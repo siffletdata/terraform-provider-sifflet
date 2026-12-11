@@ -319,15 +319,18 @@ Optional:
 
 Required:
 
-- `credentials` (String) Name of the credentials used to connect to the source.
 - `default_database` (String) Name of a database of your Redshift cluster or workgroup. Sifflet connects to this database to list the other databases of the cluster or workgroup.
 - `host` (String) Redshift server hostname
 - `port` (Number) Redshift server port
 
 Optional:
 
+- `credentials` (String) Name of the credentials used to connect to the source (password authentication). Exactly one of `credentials` or `role_arn` must be set.
+- `region` (String) AWS region of the Redshift Serverless workgroup. Only used with IAM authentication, and required when `host` is not a standard Redshift Serverless hostname.
+- `role_arn` (String) ARN of the AWS IAM role Sifflet assumes to connect to Redshift (IAM authentication). Exactly one of `credentials` or `role_arn` must be set.
 - `schedule` (String) Schedule for the source. Must be a valid cron expression. If empty, the source will only be refreshed when manually triggered.
 - `ssl` (Boolean) Whether to use SSL to connect to your Redshift server
+- `workgroup_name` (String) Redshift Serverless workgroup name. Only used with IAM authentication, and required when `host` is not a standard Redshift Serverless hostname.
 
 
 <a id="nestedatt--parameters--snowflake"></a>
