@@ -807,3 +807,37 @@ func TestAccSourceV2DeletedOutOfBand(t *testing.T) {
 		},
 	})
 }
+
+// Removing the schedule from the configuration must unschedule the source.
+func TestAccSourceV2ScheduleRemoval(t *testing.T) {
+	sourceName := randomSourceName()
+	hostId := providertests.RandomName()
+	credName := providertests.RandomCredentialsName()
+
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: provider.TestAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: mysqlSourceConfig(credName, sourceName, hostId, "@daily"),
+				Check: resource.TestCheckResourceAttr(
+					"sifflet_source_v2.test", "parameters.mysql.schedule", "@daily",
+				),
+			},
+			{
+				Config: mysqlSourceConfig(credName, sourceName, hostId, ""),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectResourceAction("sifflet_source_v2.test", plancheck.ResourceActionUpdate),
+					},
+					// The refresh after apply must not bring the schedule back.
+					PostApplyPostRefresh: []plancheck.PlanCheck{
+						plancheck.ExpectEmptyPlan(),
+					},
+				},
+				Check: resource.TestCheckNoResourceAttr(
+					"sifflet_source_v2.test", "parameters.mysql.schedule",
+				),
+			},
+		},
+	})
+}
