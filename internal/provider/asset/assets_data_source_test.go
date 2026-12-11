@@ -129,7 +129,7 @@ func TestAccAssetsReadErrorDataSource(t *testing.T) {
 						tags = [ { name = "a tag that doesn't exist", kind = "Classification" } ]
 					}
 				}`,
-				ExpectError: regexp.MustCompile("HTTP status code: 400. Details: Tag not found"),
+				ExpectError: regexp.MustCompile(`HTTP status code: 400\. Details: Bad Request\s+Tag\s+not\s+found`),
 			},
 		},
 	})

@@ -174,11 +174,16 @@ func (r *teamResource) Read(ctx context.Context, req resource.ReadRequest, resp 
 		return
 	}
 
+	if teamResponse.StatusCode() == http.StatusNotFound {
+		// The team was deleted outside of Terraform: remove it from the state so that it's planned for re-creation.
+		resp.State.RemoveResource(ctx)
+		return
+	}
+
 	if teamResponse.StatusCode() != http.StatusOK {
 		sifflet.HandleHttpErrorAsProblem(
 			ctx, &resp.Diagnostics, "Unable to read team",
 			teamResponse.StatusCode(), teamResponse.Body)
-		resp.State.RemoveResource(ctx)
 		return
 	}
 
@@ -264,7 +269,11 @@ func (r *teamResource) Delete(ctx context.Context, req resource.DeleteRequest, r
 		return
 	}
 
-	teamResponse, _ := r.client.PublicDeleteTeamWithResponse(ctx, id)
+	teamResponse, err := r.client.PublicDeleteTeamWithResponse(ctx, id)
+	if err != nil {
+		resp.Diagnostics.AddError("Unable to delete team", err.Error())
+		return
+	}
 
 	if teamResponse.StatusCode() != http.StatusNoContent {
 		sifflet.HandleHttpErrorAsProblem(

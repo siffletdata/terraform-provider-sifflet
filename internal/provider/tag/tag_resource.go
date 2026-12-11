@@ -91,7 +91,11 @@ func (r *tagResource) Create(ctx context.Context, req resource.CreateRequest, re
 		return
 	}
 
-	tagResponse, _ := r.client.CreateTagWithResponse(ctx, tagDto)
+	tagResponse, err := r.client.CreateTagWithResponse(ctx, tagDto)
+	if err != nil {
+		resp.Diagnostics.AddError("Unable to create tag", err.Error())
+		return
+	}
 
 	if tagResponse.StatusCode() != http.StatusCreated {
 		client.HandleHttpErrorAsProblem(
@@ -137,10 +141,15 @@ func (r *tagResource) Read(ctx context.Context, req resource.ReadRequest, resp *
 		return
 	}
 
+	if tagResponse.StatusCode() == http.StatusNotFound {
+		// The tag was deleted outside of Terraform: remove it from the state so that it's planned for re-creation.
+		resp.State.RemoveResource(ctx)
+		return
+	}
+
 	if tagResponse.StatusCode() != http.StatusOK {
 		client.HandleHttpErrorAsProblem(
 			ctx, &resp.Diagnostics, "Unable to read tag", tagResponse.StatusCode(), tagResponse.Body)
-		resp.State.RemoveResource(ctx)
 		return
 	}
 

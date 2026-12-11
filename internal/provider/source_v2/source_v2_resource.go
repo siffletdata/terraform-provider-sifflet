@@ -158,6 +158,7 @@ func (r *sourceV2Resource) Create(ctx context.Context, req resource.CreateReques
 	err = sourceDto.UnmarshalJSON(sourceResponse.Body)
 	if err != nil {
 		resp.Diagnostics.AddError("Unable to read source", err.Error())
+		return
 	}
 	diags = newState.FromDto(ctx, sourceDto)
 	resp.Diagnostics.Append(diags...)
@@ -205,6 +206,12 @@ func (r *sourceV2Resource) Read(ctx context.Context, req resource.ReadRequest, r
 		return
 	}
 
+	if res.StatusCode() == http.StatusNotFound {
+		// The source was deleted outside of Terraform: remove it from the state so that it's planned for re-creation.
+		resp.State.RemoveResource(ctx)
+		return
+	}
+
 	if res.StatusCode() != http.StatusOK {
 		sifflet.HandleHttpErrorAsProblem(
 			ctx, &resp.Diagnostics, "Unable to read source", res.StatusCode(), res.Body)
@@ -216,6 +223,7 @@ func (r *sourceV2Resource) Read(ctx context.Context, req resource.ReadRequest, r
 	err = sourceDto.UnmarshalJSON(res.Body)
 	if err != nil {
 		resp.Diagnostics.AddError("Unable to read source", err.Error())
+		return
 	}
 	diags = newState.FromDto(ctx, sourceDto)
 	resp.Diagnostics.Append(diags...)
@@ -280,6 +288,7 @@ func (r *sourceV2Resource) Update(ctx context.Context, req resource.UpdateReques
 	err = sourceDto.UnmarshalJSON(updateResponse.Body)
 	if err != nil {
 		resp.Diagnostics.AddError("Unable to read source", err.Error())
+		return
 	}
 	diags = newState.FromDto(ctx, sourceDto)
 	resp.Diagnostics.Append(diags...)

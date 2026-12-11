@@ -78,7 +78,7 @@ func TestAccAssetReadErrorDataSource(t *testing.T) {
 				data "sifflet_asset" "test" {
 					uri = "%s"
 				}`, assetUri),
-				ExpectError: regexp.MustCompile("HTTP status code: 403. Details: Access Denied"),
+				ExpectError: regexp.MustCompile(`HTTP status code: 403\. Details: Forbidden\s+Access\s+Denied`),
 			},
 		},
 	})
