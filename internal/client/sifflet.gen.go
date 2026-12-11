@@ -152,7 +152,6 @@ func (e AsCodeAggregationClauseDtoV1Kind) Valid() bool {
 // Defines values for AsCodeAggregationClauseDtoV2Kind.
 const (
 	AsCodeAggregationClauseDtoV2KindAverage           AsCodeAggregationClauseDtoV2Kind = "Average"
-	AsCodeAggregationClauseDtoV2KindCount             AsCodeAggregationClauseDtoV2Kind = "Count"
 	AsCodeAggregationClauseDtoV2KindCountAllRows      AsCodeAggregationClauseDtoV2Kind = "CountAllRows"
 	AsCodeAggregationClauseDtoV2KindCustomAggregation AsCodeAggregationClauseDtoV2Kind = "CustomAggregation"
 	AsCodeAggregationClauseDtoV2KindDistinctCount     AsCodeAggregationClauseDtoV2Kind = "DistinctCount"
@@ -169,8 +168,6 @@ const (
 func (e AsCodeAggregationClauseDtoV2Kind) Valid() bool {
 	switch e {
 	case AsCodeAggregationClauseDtoV2KindAverage:
-		return true
-	case AsCodeAggregationClauseDtoV2KindCount:
 		return true
 	case AsCodeAggregationClauseDtoV2KindCountAllRows:
 		return true
@@ -365,8 +362,10 @@ const (
 	AsCodeConditionDtoKindEquals              AsCodeConditionDtoKind = "equals"
 	AsCodeConditionDtoKindGreaterThan         AsCodeConditionDtoKind = "greaterThan"
 	AsCodeConditionDtoKindGreaterThanOrEquals AsCodeConditionDtoKind = "greaterThanOrEquals"
+	AsCodeConditionDtoKindIsFalse             AsCodeConditionDtoKind = "isFalse"
 	AsCodeConditionDtoKindIsNotNull           AsCodeConditionDtoKind = "isNotNull"
 	AsCodeConditionDtoKindIsNull              AsCodeConditionDtoKind = "isNull"
+	AsCodeConditionDtoKindIsTrue              AsCodeConditionDtoKind = "isTrue"
 	AsCodeConditionDtoKindLessThan            AsCodeConditionDtoKind = "lessThan"
 	AsCodeConditionDtoKindLessThanOrEquals    AsCodeConditionDtoKind = "lessThanOrEquals"
 	AsCodeConditionDtoKindNotContains         AsCodeConditionDtoKind = "notContains"
@@ -391,9 +390,13 @@ func (e AsCodeConditionDtoKind) Valid() bool {
 		return true
 	case AsCodeConditionDtoKindGreaterThanOrEquals:
 		return true
+	case AsCodeConditionDtoKindIsFalse:
+		return true
 	case AsCodeConditionDtoKindIsNotNull:
 		return true
 	case AsCodeConditionDtoKindIsNull:
+		return true
+	case AsCodeConditionDtoKindIsTrue:
 		return true
 	case AsCodeConditionDtoKindLessThan:
 		return true
@@ -419,8 +422,10 @@ const (
 	AsCodeConditionGroupDtoKindEquals              AsCodeConditionGroupDtoKind = "equals"
 	AsCodeConditionGroupDtoKindGreaterThan         AsCodeConditionGroupDtoKind = "greaterThan"
 	AsCodeConditionGroupDtoKindGreaterThanOrEquals AsCodeConditionGroupDtoKind = "greaterThanOrEquals"
+	AsCodeConditionGroupDtoKindIsFalse             AsCodeConditionGroupDtoKind = "isFalse"
 	AsCodeConditionGroupDtoKindIsNotNull           AsCodeConditionGroupDtoKind = "isNotNull"
 	AsCodeConditionGroupDtoKindIsNull              AsCodeConditionGroupDtoKind = "isNull"
+	AsCodeConditionGroupDtoKindIsTrue              AsCodeConditionGroupDtoKind = "isTrue"
 	AsCodeConditionGroupDtoKindLessThan            AsCodeConditionGroupDtoKind = "lessThan"
 	AsCodeConditionGroupDtoKindLessThanOrEquals    AsCodeConditionGroupDtoKind = "lessThanOrEquals"
 	AsCodeConditionGroupDtoKindNotContains         AsCodeConditionGroupDtoKind = "notContains"
@@ -445,9 +450,13 @@ func (e AsCodeConditionGroupDtoKind) Valid() bool {
 		return true
 	case AsCodeConditionGroupDtoKindGreaterThanOrEquals:
 		return true
+	case AsCodeConditionGroupDtoKindIsFalse:
+		return true
 	case AsCodeConditionGroupDtoKindIsNotNull:
 		return true
 	case AsCodeConditionGroupDtoKindIsNull:
+		return true
+	case AsCodeConditionGroupDtoKindIsTrue:
 		return true
 	case AsCodeConditionGroupDtoKindLessThan:
 		return true
@@ -647,7 +656,6 @@ func (e AsCodeCorrelatedMetricsMonitorParamsDtoKind) Valid() bool {
 // Defines values for AsCodeCustomAggregationClauseDtoV2Kind.
 const (
 	AsCodeCustomAggregationClauseDtoV2KindAverage           AsCodeCustomAggregationClauseDtoV2Kind = "Average"
-	AsCodeCustomAggregationClauseDtoV2KindCount             AsCodeCustomAggregationClauseDtoV2Kind = "Count"
 	AsCodeCustomAggregationClauseDtoV2KindCountAllRows      AsCodeCustomAggregationClauseDtoV2Kind = "CountAllRows"
 	AsCodeCustomAggregationClauseDtoV2KindCustomAggregation AsCodeCustomAggregationClauseDtoV2Kind = "CustomAggregation"
 	AsCodeCustomAggregationClauseDtoV2KindDistinctCount     AsCodeCustomAggregationClauseDtoV2Kind = "DistinctCount"
@@ -664,8 +672,6 @@ const (
 func (e AsCodeCustomAggregationClauseDtoV2Kind) Valid() bool {
 	switch e {
 	case AsCodeCustomAggregationClauseDtoV2KindAverage:
-		return true
-	case AsCodeCustomAggregationClauseDtoV2KindCount:
 		return true
 	case AsCodeCustomAggregationClauseDtoV2KindCountAllRows:
 		return true
@@ -1001,8 +1007,10 @@ const (
 	AsCodeDateConditionDtoKindEquals              AsCodeDateConditionDtoKind = "equals"
 	AsCodeDateConditionDtoKindGreaterThan         AsCodeDateConditionDtoKind = "greaterThan"
 	AsCodeDateConditionDtoKindGreaterThanOrEquals AsCodeDateConditionDtoKind = "greaterThanOrEquals"
+	AsCodeDateConditionDtoKindIsFalse             AsCodeDateConditionDtoKind = "isFalse"
 	AsCodeDateConditionDtoKindIsNotNull           AsCodeDateConditionDtoKind = "isNotNull"
 	AsCodeDateConditionDtoKindIsNull              AsCodeDateConditionDtoKind = "isNull"
+	AsCodeDateConditionDtoKindIsTrue              AsCodeDateConditionDtoKind = "isTrue"
 	AsCodeDateConditionDtoKindLessThan            AsCodeDateConditionDtoKind = "lessThan"
 	AsCodeDateConditionDtoKindLessThanOrEquals    AsCodeDateConditionDtoKind = "lessThanOrEquals"
 	AsCodeDateConditionDtoKindNotContains         AsCodeDateConditionDtoKind = "notContains"
@@ -1027,9 +1035,13 @@ func (e AsCodeDateConditionDtoKind) Valid() bool {
 		return true
 	case AsCodeDateConditionDtoKindGreaterThanOrEquals:
 		return true
+	case AsCodeDateConditionDtoKindIsFalse:
+		return true
 	case AsCodeDateConditionDtoKindIsNotNull:
 		return true
 	case AsCodeDateConditionDtoKindIsNull:
+		return true
+	case AsCodeDateConditionDtoKindIsTrue:
 		return true
 	case AsCodeDateConditionDtoKindLessThan:
 		return true
@@ -3059,60 +3071,6 @@ func (e AsCodeNotificationReferenceDtoKind) Valid() bool {
 	}
 }
 
-// Defines values for AsCodeNullCheckConditionDtoKind.
-const (
-	AsCodeNullCheckConditionDtoKindAndGroup            AsCodeNullCheckConditionDtoKind = "andGroup"
-	AsCodeNullCheckConditionDtoKindContains            AsCodeNullCheckConditionDtoKind = "contains"
-	AsCodeNullCheckConditionDtoKindDateOlderThan       AsCodeNullCheckConditionDtoKind = "dateOlderThan"
-	AsCodeNullCheckConditionDtoKindDateYoungerThan     AsCodeNullCheckConditionDtoKind = "dateYoungerThan"
-	AsCodeNullCheckConditionDtoKindEquals              AsCodeNullCheckConditionDtoKind = "equals"
-	AsCodeNullCheckConditionDtoKindGreaterThan         AsCodeNullCheckConditionDtoKind = "greaterThan"
-	AsCodeNullCheckConditionDtoKindGreaterThanOrEquals AsCodeNullCheckConditionDtoKind = "greaterThanOrEquals"
-	AsCodeNullCheckConditionDtoKindIsNotNull           AsCodeNullCheckConditionDtoKind = "isNotNull"
-	AsCodeNullCheckConditionDtoKindIsNull              AsCodeNullCheckConditionDtoKind = "isNull"
-	AsCodeNullCheckConditionDtoKindLessThan            AsCodeNullCheckConditionDtoKind = "lessThan"
-	AsCodeNullCheckConditionDtoKindLessThanOrEquals    AsCodeNullCheckConditionDtoKind = "lessThanOrEquals"
-	AsCodeNullCheckConditionDtoKindNotContains         AsCodeNullCheckConditionDtoKind = "notContains"
-	AsCodeNullCheckConditionDtoKindNotEquals           AsCodeNullCheckConditionDtoKind = "notEquals"
-	AsCodeNullCheckConditionDtoKindOrGroup             AsCodeNullCheckConditionDtoKind = "orGroup"
-)
-
-// Valid indicates whether the value is a known member of the AsCodeNullCheckConditionDtoKind enum.
-func (e AsCodeNullCheckConditionDtoKind) Valid() bool {
-	switch e {
-	case AsCodeNullCheckConditionDtoKindAndGroup:
-		return true
-	case AsCodeNullCheckConditionDtoKindContains:
-		return true
-	case AsCodeNullCheckConditionDtoKindDateOlderThan:
-		return true
-	case AsCodeNullCheckConditionDtoKindDateYoungerThan:
-		return true
-	case AsCodeNullCheckConditionDtoKindEquals:
-		return true
-	case AsCodeNullCheckConditionDtoKindGreaterThan:
-		return true
-	case AsCodeNullCheckConditionDtoKindGreaterThanOrEquals:
-		return true
-	case AsCodeNullCheckConditionDtoKindIsNotNull:
-		return true
-	case AsCodeNullCheckConditionDtoKindIsNull:
-		return true
-	case AsCodeNullCheckConditionDtoKindLessThan:
-		return true
-	case AsCodeNullCheckConditionDtoKindLessThanOrEquals:
-		return true
-	case AsCodeNullCheckConditionDtoKindNotContains:
-		return true
-	case AsCodeNullCheckConditionDtoKindNotEquals:
-		return true
-	case AsCodeNullCheckConditionDtoKindOrGroup:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for AsCodeNullFieldProfilingClauseDtoKind.
 const (
 	AsCodeNullFieldProfilingClauseDtoKindDuplicateCount      AsCodeNullFieldProfilingClauseDtoKind = "DuplicateCount"
@@ -3167,8 +3125,10 @@ const (
 	AsCodeNumericComparisonConditionDtoKindEquals              AsCodeNumericComparisonConditionDtoKind = "equals"
 	AsCodeNumericComparisonConditionDtoKindGreaterThan         AsCodeNumericComparisonConditionDtoKind = "greaterThan"
 	AsCodeNumericComparisonConditionDtoKindGreaterThanOrEquals AsCodeNumericComparisonConditionDtoKind = "greaterThanOrEquals"
+	AsCodeNumericComparisonConditionDtoKindIsFalse             AsCodeNumericComparisonConditionDtoKind = "isFalse"
 	AsCodeNumericComparisonConditionDtoKindIsNotNull           AsCodeNumericComparisonConditionDtoKind = "isNotNull"
 	AsCodeNumericComparisonConditionDtoKindIsNull              AsCodeNumericComparisonConditionDtoKind = "isNull"
+	AsCodeNumericComparisonConditionDtoKindIsTrue              AsCodeNumericComparisonConditionDtoKind = "isTrue"
 	AsCodeNumericComparisonConditionDtoKindLessThan            AsCodeNumericComparisonConditionDtoKind = "lessThan"
 	AsCodeNumericComparisonConditionDtoKindLessThanOrEquals    AsCodeNumericComparisonConditionDtoKind = "lessThanOrEquals"
 	AsCodeNumericComparisonConditionDtoKindNotContains         AsCodeNumericComparisonConditionDtoKind = "notContains"
@@ -3193,9 +3153,13 @@ func (e AsCodeNumericComparisonConditionDtoKind) Valid() bool {
 		return true
 	case AsCodeNumericComparisonConditionDtoKindGreaterThanOrEquals:
 		return true
+	case AsCodeNumericComparisonConditionDtoKindIsFalse:
+		return true
 	case AsCodeNumericComparisonConditionDtoKindIsNotNull:
 		return true
 	case AsCodeNumericComparisonConditionDtoKindIsNull:
+		return true
+	case AsCodeNumericComparisonConditionDtoKindIsTrue:
 		return true
 	case AsCodeNumericComparisonConditionDtoKindLessThan:
 		return true
@@ -3281,7 +3245,6 @@ func (e AsCodeQuantileAggregationClauseDtoV1Kind) Valid() bool {
 // Defines values for AsCodeQuantileAggregationClauseDtoV2Kind.
 const (
 	AsCodeQuantileAggregationClauseDtoV2KindAverage           AsCodeQuantileAggregationClauseDtoV2Kind = "Average"
-	AsCodeQuantileAggregationClauseDtoV2KindCount             AsCodeQuantileAggregationClauseDtoV2Kind = "Count"
 	AsCodeQuantileAggregationClauseDtoV2KindCountAllRows      AsCodeQuantileAggregationClauseDtoV2Kind = "CountAllRows"
 	AsCodeQuantileAggregationClauseDtoV2KindCustomAggregation AsCodeQuantileAggregationClauseDtoV2Kind = "CustomAggregation"
 	AsCodeQuantileAggregationClauseDtoV2KindDistinctCount     AsCodeQuantileAggregationClauseDtoV2Kind = "DistinctCount"
@@ -3298,8 +3261,6 @@ const (
 func (e AsCodeQuantileAggregationClauseDtoV2Kind) Valid() bool {
 	switch e {
 	case AsCodeQuantileAggregationClauseDtoV2KindAverage:
-		return true
-	case AsCodeQuantileAggregationClauseDtoV2KindCount:
 		return true
 	case AsCodeQuantileAggregationClauseDtoV2KindCountAllRows:
 		return true
@@ -4265,8 +4226,10 @@ const (
 	AsCodeStringConditionDtoKindEquals              AsCodeStringConditionDtoKind = "equals"
 	AsCodeStringConditionDtoKindGreaterThan         AsCodeStringConditionDtoKind = "greaterThan"
 	AsCodeStringConditionDtoKindGreaterThanOrEquals AsCodeStringConditionDtoKind = "greaterThanOrEquals"
+	AsCodeStringConditionDtoKindIsFalse             AsCodeStringConditionDtoKind = "isFalse"
 	AsCodeStringConditionDtoKindIsNotNull           AsCodeStringConditionDtoKind = "isNotNull"
 	AsCodeStringConditionDtoKindIsNull              AsCodeStringConditionDtoKind = "isNull"
+	AsCodeStringConditionDtoKindIsTrue              AsCodeStringConditionDtoKind = "isTrue"
 	AsCodeStringConditionDtoKindLessThan            AsCodeStringConditionDtoKind = "lessThan"
 	AsCodeStringConditionDtoKindLessThanOrEquals    AsCodeStringConditionDtoKind = "lessThanOrEquals"
 	AsCodeStringConditionDtoKindNotContains         AsCodeStringConditionDtoKind = "notContains"
@@ -4291,9 +4254,13 @@ func (e AsCodeStringConditionDtoKind) Valid() bool {
 		return true
 	case AsCodeStringConditionDtoKindGreaterThanOrEquals:
 		return true
+	case AsCodeStringConditionDtoKindIsFalse:
+		return true
 	case AsCodeStringConditionDtoKindIsNotNull:
 		return true
 	case AsCodeStringConditionDtoKindIsNull:
+		return true
+	case AsCodeStringConditionDtoKindIsTrue:
 		return true
 	case AsCodeStringConditionDtoKindLessThan:
 		return true
@@ -4379,6 +4346,66 @@ func (e AsCodeTimeUnitColumnPartitionClauseDtoKind) Valid() bool {
 	case AsCodeTimeUnitColumnPartitionClauseDtoKindIntegerRange:
 		return true
 	case AsCodeTimeUnitColumnPartitionClauseDtoKindTimeUnitColumn:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AsCodeUnaryConditionDtoKind.
+const (
+	AsCodeUnaryConditionDtoKindAndGroup            AsCodeUnaryConditionDtoKind = "andGroup"
+	AsCodeUnaryConditionDtoKindContains            AsCodeUnaryConditionDtoKind = "contains"
+	AsCodeUnaryConditionDtoKindDateOlderThan       AsCodeUnaryConditionDtoKind = "dateOlderThan"
+	AsCodeUnaryConditionDtoKindDateYoungerThan     AsCodeUnaryConditionDtoKind = "dateYoungerThan"
+	AsCodeUnaryConditionDtoKindEquals              AsCodeUnaryConditionDtoKind = "equals"
+	AsCodeUnaryConditionDtoKindGreaterThan         AsCodeUnaryConditionDtoKind = "greaterThan"
+	AsCodeUnaryConditionDtoKindGreaterThanOrEquals AsCodeUnaryConditionDtoKind = "greaterThanOrEquals"
+	AsCodeUnaryConditionDtoKindIsFalse             AsCodeUnaryConditionDtoKind = "isFalse"
+	AsCodeUnaryConditionDtoKindIsNotNull           AsCodeUnaryConditionDtoKind = "isNotNull"
+	AsCodeUnaryConditionDtoKindIsNull              AsCodeUnaryConditionDtoKind = "isNull"
+	AsCodeUnaryConditionDtoKindIsTrue              AsCodeUnaryConditionDtoKind = "isTrue"
+	AsCodeUnaryConditionDtoKindLessThan            AsCodeUnaryConditionDtoKind = "lessThan"
+	AsCodeUnaryConditionDtoKindLessThanOrEquals    AsCodeUnaryConditionDtoKind = "lessThanOrEquals"
+	AsCodeUnaryConditionDtoKindNotContains         AsCodeUnaryConditionDtoKind = "notContains"
+	AsCodeUnaryConditionDtoKindNotEquals           AsCodeUnaryConditionDtoKind = "notEquals"
+	AsCodeUnaryConditionDtoKindOrGroup             AsCodeUnaryConditionDtoKind = "orGroup"
+)
+
+// Valid indicates whether the value is a known member of the AsCodeUnaryConditionDtoKind enum.
+func (e AsCodeUnaryConditionDtoKind) Valid() bool {
+	switch e {
+	case AsCodeUnaryConditionDtoKindAndGroup:
+		return true
+	case AsCodeUnaryConditionDtoKindContains:
+		return true
+	case AsCodeUnaryConditionDtoKindDateOlderThan:
+		return true
+	case AsCodeUnaryConditionDtoKindDateYoungerThan:
+		return true
+	case AsCodeUnaryConditionDtoKindEquals:
+		return true
+	case AsCodeUnaryConditionDtoKindGreaterThan:
+		return true
+	case AsCodeUnaryConditionDtoKindGreaterThanOrEquals:
+		return true
+	case AsCodeUnaryConditionDtoKindIsFalse:
+		return true
+	case AsCodeUnaryConditionDtoKindIsNotNull:
+		return true
+	case AsCodeUnaryConditionDtoKindIsNull:
+		return true
+	case AsCodeUnaryConditionDtoKindIsTrue:
+		return true
+	case AsCodeUnaryConditionDtoKindLessThan:
+		return true
+	case AsCodeUnaryConditionDtoKindLessThanOrEquals:
+		return true
+	case AsCodeUnaryConditionDtoKindNotContains:
+		return true
+	case AsCodeUnaryConditionDtoKindNotEquals:
+		return true
+	case AsCodeUnaryConditionDtoKindOrGroup:
 		return true
 	default:
 		return false
@@ -4728,8 +4755,10 @@ const (
 	EntityCustomMetadataDtoLineagePlatformAMAZONSAGEMAKER           EntityCustomMetadataDtoLineagePlatform = "AMAZON_SAGEMAKER"
 	EntityCustomMetadataDtoLineagePlatformAMAZONSELLINGPARTNER      EntityCustomMetadataDtoLineagePlatform = "AMAZON_SELLING_PARTNER"
 	EntityCustomMetadataDtoLineagePlatformAMPLITUDE                 EntityCustomMetadataDtoLineagePlatform = "AMPLITUDE"
+	EntityCustomMetadataDtoLineagePlatformAMUNDSEN                  EntityCustomMetadataDtoLineagePlatform = "AMUNDSEN"
 	EntityCustomMetadataDtoLineagePlatformANAPLAN                   EntityCustomMetadataDtoLineagePlatform = "ANAPLAN"
 	EntityCustomMetadataDtoLineagePlatformANOMALO                   EntityCustomMetadataDtoLineagePlatform = "ANOMALO"
+	EntityCustomMetadataDtoLineagePlatformAPACHEATLAS               EntityCustomMetadataDtoLineagePlatform = "APACHE_ATLAS"
 	EntityCustomMetadataDtoLineagePlatformAPACHEKAFKA               EntityCustomMetadataDtoLineagePlatform = "APACHE_KAFKA"
 	EntityCustomMetadataDtoLineagePlatformAPACHESPARK               EntityCustomMetadataDtoLineagePlatform = "APACHE_SPARK"
 	EntityCustomMetadataDtoLineagePlatformAPPCUES                   EntityCustomMetadataDtoLineagePlatform = "APPCUES"
@@ -4796,6 +4825,7 @@ const (
 	EntityCustomMetadataDtoLineagePlatformCOMPOSER                  EntityCustomMetadataDtoLineagePlatform = "COMPOSER"
 	EntityCustomMetadataDtoLineagePlatformCONFLUENTCLOUD            EntityCustomMetadataDtoLineagePlatform = "CONFLUENT_CLOUD"
 	EntityCustomMetadataDtoLineagePlatformCONTRASTSECURITY          EntityCustomMetadataDtoLineagePlatform = "CONTRAST_SECURITY"
+	EntityCustomMetadataDtoLineagePlatformCOUNT                     EntityCustomMetadataDtoLineagePlatform = "COUNT"
 	EntityCustomMetadataDtoLineagePlatformCOUPA                     EntityCustomMetadataDtoLineagePlatform = "COUPA"
 	EntityCustomMetadataDtoLineagePlatformCRITEO                    EntityCustomMetadataDtoLineagePlatform = "CRITEO"
 	EntityCustomMetadataDtoLineagePlatformCROSSBEAM                 EntityCustomMetadataDtoLineagePlatform = "CROSSBEAM"
@@ -5218,9 +5248,13 @@ func (e EntityCustomMetadataDtoLineagePlatform) Valid() bool {
 		return true
 	case EntityCustomMetadataDtoLineagePlatformAMPLITUDE:
 		return true
+	case EntityCustomMetadataDtoLineagePlatformAMUNDSEN:
+		return true
 	case EntityCustomMetadataDtoLineagePlatformANAPLAN:
 		return true
 	case EntityCustomMetadataDtoLineagePlatformANOMALO:
+		return true
+	case EntityCustomMetadataDtoLineagePlatformAPACHEATLAS:
 		return true
 	case EntityCustomMetadataDtoLineagePlatformAPACHEKAFKA:
 		return true
@@ -5353,6 +5387,8 @@ func (e EntityCustomMetadataDtoLineagePlatform) Valid() bool {
 	case EntityCustomMetadataDtoLineagePlatformCONFLUENTCLOUD:
 		return true
 	case EntityCustomMetadataDtoLineagePlatformCONTRASTSECURITY:
+		return true
+	case EntityCustomMetadataDtoLineagePlatformCOUNT:
 		return true
 	case EntityCustomMetadataDtoLineagePlatformCOUPA:
 		return true
@@ -6334,15 +6370,11 @@ func (e GoogleChatWebhookParamsType) Valid() bool {
 
 // Defines values for IncidentLightDtoQualification.
 const (
-	AUTOMATIC                       IncidentLightDtoQualification = "AUTOMATIC"
-	DUPLICATE                       IncidentLightDtoQualification = "DUPLICATE"
-	FALSEPOSITIVE                   IncidentLightDtoQualification = "FALSE_POSITIVE"
-	FIXED                           IncidentLightDtoQualification = "FIXED"
-	NOACTIONNEEDED                  IncidentLightDtoQualification = "NO_ACTION_NEEDED"
-	QUALIFIEDMONITORSFALSEPOSITIVE  IncidentLightDtoQualification = "QUALIFIED_MONITORS_FALSE_POSITIVE"
-	QUALIFIEDMONITORSNOACTIONNEEDED IncidentLightDtoQualification = "QUALIFIED_MONITORS_NO_ACTION_NEEDED"
-	QUALIFIEDMONITORSREVIEWED       IncidentLightDtoQualification = "QUALIFIED_MONITORS_REVIEWED"
-	REVIEWED                        IncidentLightDtoQualification = "REVIEWED"
+	AUTOMATIC      IncidentLightDtoQualification = "AUTOMATIC"
+	DUPLICATE      IncidentLightDtoQualification = "DUPLICATE"
+	FALSEPOSITIVE  IncidentLightDtoQualification = "FALSE_POSITIVE"
+	FIXED          IncidentLightDtoQualification = "FIXED"
+	NOACTIONNEEDED IncidentLightDtoQualification = "NO_ACTION_NEEDED"
 )
 
 // Valid indicates whether the value is a known member of the IncidentLightDtoQualification enum.
@@ -6357,14 +6389,6 @@ func (e IncidentLightDtoQualification) Valid() bool {
 	case FIXED:
 		return true
 	case NOACTIONNEEDED:
-		return true
-	case QUALIFIEDMONITORSFALSEPOSITIVE:
-		return true
-	case QUALIFIEDMONITORSNOACTIONNEEDED:
-		return true
-	case QUALIFIEDMONITORSREVIEWED:
-		return true
-	case REVIEWED:
 		return true
 	default:
 		return false
@@ -6560,10 +6584,89 @@ func (e PublicAirflowParametersDtoType) Valid() bool {
 	}
 }
 
+// Defines values for PublicAllNotificationRuleAssetScopeDtoType.
+const (
+	PublicAllNotificationRuleAssetScopeDtoTypeALL     PublicAllNotificationRuleAssetScopeDtoType = "ALL"
+	PublicAllNotificationRuleAssetScopeDtoTypeDYNAMIC PublicAllNotificationRuleAssetScopeDtoType = "DYNAMIC"
+	PublicAllNotificationRuleAssetScopeDtoTypeSTATIC  PublicAllNotificationRuleAssetScopeDtoType = "STATIC"
+)
+
+// Valid indicates whether the value is a known member of the PublicAllNotificationRuleAssetScopeDtoType enum.
+func (e PublicAllNotificationRuleAssetScopeDtoType) Valid() bool {
+	switch e {
+	case PublicAllNotificationRuleAssetScopeDtoTypeALL:
+		return true
+	case PublicAllNotificationRuleAssetScopeDtoTypeDYNAMIC:
+		return true
+	case PublicAllNotificationRuleAssetScopeDtoTypeSTATIC:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicAllNotificationRuleMonitorScopeDtoType.
+const (
+	PublicAllNotificationRuleMonitorScopeDtoTypeALL      PublicAllNotificationRuleMonitorScopeDtoType = "ALL"
+	PublicAllNotificationRuleMonitorScopeDtoTypeFILTERED PublicAllNotificationRuleMonitorScopeDtoType = "FILTERED"
+)
+
+// Valid indicates whether the value is a known member of the PublicAllNotificationRuleMonitorScopeDtoType enum.
+func (e PublicAllNotificationRuleMonitorScopeDtoType) Valid() bool {
+	switch e {
+	case PublicAllNotificationRuleMonitorScopeDtoTypeALL:
+		return true
+	case PublicAllNotificationRuleMonitorScopeDtoTypeFILTERED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicAssetFilterDomainConditionDtoOperator.
+const (
+	PublicAssetFilterDomainConditionDtoOperatorIS    PublicAssetFilterDomainConditionDtoOperator = "IS"
+	PublicAssetFilterDomainConditionDtoOperatorISNOT PublicAssetFilterDomainConditionDtoOperator = "IS_NOT"
+)
+
+// Valid indicates whether the value is a known member of the PublicAssetFilterDomainConditionDtoOperator enum.
+func (e PublicAssetFilterDomainConditionDtoOperator) Valid() bool {
+	switch e {
+	case PublicAssetFilterDomainConditionDtoOperatorIS:
+		return true
+	case PublicAssetFilterDomainConditionDtoOperatorISNOT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicAssetFilterDomainConditionDtoType.
+const (
+	PublicAssetFilterDomainConditionDtoTypeASSET  PublicAssetFilterDomainConditionDtoType = "ASSET"
+	PublicAssetFilterDomainConditionDtoTypeSOURCE PublicAssetFilterDomainConditionDtoType = "SOURCE"
+	PublicAssetFilterDomainConditionDtoTypeTAG    PublicAssetFilterDomainConditionDtoType = "TAG"
+)
+
+// Valid indicates whether the value is a known member of the PublicAssetFilterDomainConditionDtoType enum.
+func (e PublicAssetFilterDomainConditionDtoType) Valid() bool {
+	switch e {
+	case PublicAssetFilterDomainConditionDtoTypeASSET:
+		return true
+	case PublicAssetFilterDomainConditionDtoTypeSOURCE:
+		return true
+	case PublicAssetFilterDomainConditionDtoTypeTAG:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PublicAssetFilterDtoHealthStatus.
 const (
 	PublicAssetFilterDtoHealthStatusHIGHRISKINCIDENTS PublicAssetFilterDtoHealthStatus = "HIGH_RISK_INCIDENTS"
 	PublicAssetFilterDtoHealthStatusNOINCIDENTS       PublicAssetFilterDtoHealthStatus = "NO_INCIDENTS"
+	PublicAssetFilterDtoHealthStatusNOTFOUND          PublicAssetFilterDtoHealthStatus = "NOT_FOUND"
 	PublicAssetFilterDtoHealthStatusNOTMONITORED      PublicAssetFilterDtoHealthStatus = "NOT_MONITORED"
 	PublicAssetFilterDtoHealthStatusUNSUPPORTED       PublicAssetFilterDtoHealthStatus = "UNSUPPORTED"
 	PublicAssetFilterDtoHealthStatusURGENTINCIDENTS   PublicAssetFilterDtoHealthStatus = "URGENT_INCIDENTS"
@@ -6575,6 +6678,8 @@ func (e PublicAssetFilterDtoHealthStatus) Valid() bool {
 	case PublicAssetFilterDtoHealthStatusHIGHRISKINCIDENTS:
 		return true
 	case PublicAssetFilterDtoHealthStatusNOINCIDENTS:
+		return true
+	case PublicAssetFilterDtoHealthStatusNOTFOUND:
 		return true
 	case PublicAssetFilterDtoHealthStatusNOTMONITORED:
 		return true
@@ -6623,6 +6728,66 @@ func (e PublicAssetFilterDtoLevelOfUsage) Valid() bool {
 	case PublicAssetFilterDtoLevelOfUsageMEDIUM:
 		return true
 	case PublicAssetFilterDtoLevelOfUsageUNSUPPORTED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicAssetFilterNotificationRuleAssetScopeConditionDtoOperator.
+const (
+	PublicAssetFilterNotificationRuleAssetScopeConditionDtoOperatorIS    PublicAssetFilterNotificationRuleAssetScopeConditionDtoOperator = "IS"
+	PublicAssetFilterNotificationRuleAssetScopeConditionDtoOperatorISNOT PublicAssetFilterNotificationRuleAssetScopeConditionDtoOperator = "IS_NOT"
+)
+
+// Valid indicates whether the value is a known member of the PublicAssetFilterNotificationRuleAssetScopeConditionDtoOperator enum.
+func (e PublicAssetFilterNotificationRuleAssetScopeConditionDtoOperator) Valid() bool {
+	switch e {
+	case PublicAssetFilterNotificationRuleAssetScopeConditionDtoOperatorIS:
+		return true
+	case PublicAssetFilterNotificationRuleAssetScopeConditionDtoOperatorISNOT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicAssetFilterNotificationRuleAssetScopeConditionDtoType.
+const (
+	PublicAssetFilterNotificationRuleAssetScopeConditionDtoTypeASSET       PublicAssetFilterNotificationRuleAssetScopeConditionDtoType = "ASSET"
+	PublicAssetFilterNotificationRuleAssetScopeConditionDtoTypeDATAPRODUCT PublicAssetFilterNotificationRuleAssetScopeConditionDtoType = "DATA_PRODUCT"
+	PublicAssetFilterNotificationRuleAssetScopeConditionDtoTypeSOURCE      PublicAssetFilterNotificationRuleAssetScopeConditionDtoType = "SOURCE"
+	PublicAssetFilterNotificationRuleAssetScopeConditionDtoTypeTAG         PublicAssetFilterNotificationRuleAssetScopeConditionDtoType = "TAG"
+)
+
+// Valid indicates whether the value is a known member of the PublicAssetFilterNotificationRuleAssetScopeConditionDtoType enum.
+func (e PublicAssetFilterNotificationRuleAssetScopeConditionDtoType) Valid() bool {
+	switch e {
+	case PublicAssetFilterNotificationRuleAssetScopeConditionDtoTypeASSET:
+		return true
+	case PublicAssetFilterNotificationRuleAssetScopeConditionDtoTypeDATAPRODUCT:
+		return true
+	case PublicAssetFilterNotificationRuleAssetScopeConditionDtoTypeSOURCE:
+		return true
+	case PublicAssetFilterNotificationRuleAssetScopeConditionDtoTypeTAG:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicAssetImportResultDtoStatus.
+const (
+	PublicAssetImportResultDtoStatusFAILED  PublicAssetImportResultDtoStatus = "FAILED"
+	PublicAssetImportResultDtoStatusSUCCESS PublicAssetImportResultDtoStatus = "SUCCESS"
+)
+
+// Valid indicates whether the value is a known member of the PublicAssetImportResultDtoStatus enum.
+func (e PublicAssetImportResultDtoStatus) Valid() bool {
+	switch e {
+	case PublicAssetImportResultDtoStatusFAILED:
+		return true
+	case PublicAssetImportResultDtoStatusSUCCESS:
 		return true
 	default:
 		return false
@@ -6812,6 +6977,51 @@ func (e PublicCalendarGetDtoStandardCalendar) Valid() bool {
 	}
 }
 
+// Defines values for PublicConfigurationImportDtoCatalogProvider.
+const (
+	PublicConfigurationImportDtoCatalogProviderALATION        PublicConfigurationImportDtoCatalogProvider = "ALATION"
+	PublicConfigurationImportDtoCatalogProviderAMUNDSEN       PublicConfigurationImportDtoCatalogProvider = "AMUNDSEN"
+	PublicConfigurationImportDtoCatalogProviderAPACHEATLAS    PublicConfigurationImportDtoCatalogProvider = "APACHE_ATLAS"
+	PublicConfigurationImportDtoCatalogProviderATLAN          PublicConfigurationImportDtoCatalogProvider = "ATLAN"
+	PublicConfigurationImportDtoCatalogProviderCASTORDOC      PublicConfigurationImportDtoCatalogProvider = "CASTOR_DOC"
+	PublicConfigurationImportDtoCatalogProviderCATALOGGENERIC PublicConfigurationImportDtoCatalogProvider = "CATALOG_GENERIC"
+	PublicConfigurationImportDtoCatalogProviderCOLLIBRA       PublicConfigurationImportDtoCatalogProvider = "COLLIBRA"
+	PublicConfigurationImportDtoCatalogProviderDATAGALAXY     PublicConfigurationImportDtoCatalogProvider = "DATAGALAXY"
+	PublicConfigurationImportDtoCatalogProviderINFORMATICA    PublicConfigurationImportDtoCatalogProvider = "INFORMATICA"
+	PublicConfigurationImportDtoCatalogProviderSECODA         PublicConfigurationImportDtoCatalogProvider = "SECODA"
+	PublicConfigurationImportDtoCatalogProviderSELECTSTAR     PublicConfigurationImportDtoCatalogProvider = "SELECT_STAR"
+)
+
+// Valid indicates whether the value is a known member of the PublicConfigurationImportDtoCatalogProvider enum.
+func (e PublicConfigurationImportDtoCatalogProvider) Valid() bool {
+	switch e {
+	case PublicConfigurationImportDtoCatalogProviderALATION:
+		return true
+	case PublicConfigurationImportDtoCatalogProviderAMUNDSEN:
+		return true
+	case PublicConfigurationImportDtoCatalogProviderAPACHEATLAS:
+		return true
+	case PublicConfigurationImportDtoCatalogProviderATLAN:
+		return true
+	case PublicConfigurationImportDtoCatalogProviderCASTORDOC:
+		return true
+	case PublicConfigurationImportDtoCatalogProviderCATALOGGENERIC:
+		return true
+	case PublicConfigurationImportDtoCatalogProviderCOLLIBRA:
+		return true
+	case PublicConfigurationImportDtoCatalogProviderDATAGALAXY:
+		return true
+	case PublicConfigurationImportDtoCatalogProviderINFORMATICA:
+		return true
+	case PublicConfigurationImportDtoCatalogProviderSECODA:
+		return true
+	case PublicConfigurationImportDtoCatalogProviderSELECTSTAR:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PublicCreateAdfSourceV2DtoType.
 const (
 	PublicCreateAdfSourceV2DtoTypeADF            PublicCreateAdfSourceV2DtoType = "ADF"
@@ -6827,6 +7037,7 @@ const (
 	PublicCreateAdfSourceV2DtoTypeLOOKER         PublicCreateAdfSourceV2DtoType = "LOOKER"
 	PublicCreateAdfSourceV2DtoTypeMICROSTRATEGY  PublicCreateAdfSourceV2DtoType = "MICROSTRATEGY"
 	PublicCreateAdfSourceV2DtoTypeMSSQL          PublicCreateAdfSourceV2DtoType = "MSSQL"
+	PublicCreateAdfSourceV2DtoTypeMWAA           PublicCreateAdfSourceV2DtoType = "MWAA"
 	PublicCreateAdfSourceV2DtoTypeMYSQL          PublicCreateAdfSourceV2DtoType = "MYSQL"
 	PublicCreateAdfSourceV2DtoTypeORACLE         PublicCreateAdfSourceV2DtoType = "ORACLE"
 	PublicCreateAdfSourceV2DtoTypePOSTGRESQL     PublicCreateAdfSourceV2DtoType = "POSTGRESQL"
@@ -6868,6 +7079,8 @@ func (e PublicCreateAdfSourceV2DtoType) Valid() bool {
 		return true
 	case PublicCreateAdfSourceV2DtoTypeMSSQL:
 		return true
+	case PublicCreateAdfSourceV2DtoTypeMWAA:
+		return true
 	case PublicCreateAdfSourceV2DtoTypeMYSQL:
 		return true
 	case PublicCreateAdfSourceV2DtoTypeORACLE:
@@ -6908,6 +7121,7 @@ const (
 	PublicCreateAirflowSourceV2DtoTypeLOOKER         PublicCreateAirflowSourceV2DtoType = "LOOKER"
 	PublicCreateAirflowSourceV2DtoTypeMICROSTRATEGY  PublicCreateAirflowSourceV2DtoType = "MICROSTRATEGY"
 	PublicCreateAirflowSourceV2DtoTypeMSSQL          PublicCreateAirflowSourceV2DtoType = "MSSQL"
+	PublicCreateAirflowSourceV2DtoTypeMWAA           PublicCreateAirflowSourceV2DtoType = "MWAA"
 	PublicCreateAirflowSourceV2DtoTypeMYSQL          PublicCreateAirflowSourceV2DtoType = "MYSQL"
 	PublicCreateAirflowSourceV2DtoTypeORACLE         PublicCreateAirflowSourceV2DtoType = "ORACLE"
 	PublicCreateAirflowSourceV2DtoTypePOSTGRESQL     PublicCreateAirflowSourceV2DtoType = "POSTGRESQL"
@@ -6949,6 +7163,8 @@ func (e PublicCreateAirflowSourceV2DtoType) Valid() bool {
 		return true
 	case PublicCreateAirflowSourceV2DtoTypeMSSQL:
 		return true
+	case PublicCreateAirflowSourceV2DtoTypeMWAA:
+		return true
 	case PublicCreateAirflowSourceV2DtoTypeMYSQL:
 		return true
 	case PublicCreateAirflowSourceV2DtoTypeORACLE:
@@ -6989,6 +7205,7 @@ const (
 	PublicCreateAthenaSourceV2DtoTypeLOOKER         PublicCreateAthenaSourceV2DtoType = "LOOKER"
 	PublicCreateAthenaSourceV2DtoTypeMICROSTRATEGY  PublicCreateAthenaSourceV2DtoType = "MICROSTRATEGY"
 	PublicCreateAthenaSourceV2DtoTypeMSSQL          PublicCreateAthenaSourceV2DtoType = "MSSQL"
+	PublicCreateAthenaSourceV2DtoTypeMWAA           PublicCreateAthenaSourceV2DtoType = "MWAA"
 	PublicCreateAthenaSourceV2DtoTypeMYSQL          PublicCreateAthenaSourceV2DtoType = "MYSQL"
 	PublicCreateAthenaSourceV2DtoTypeORACLE         PublicCreateAthenaSourceV2DtoType = "ORACLE"
 	PublicCreateAthenaSourceV2DtoTypePOSTGRESQL     PublicCreateAthenaSourceV2DtoType = "POSTGRESQL"
@@ -7030,6 +7247,8 @@ func (e PublicCreateAthenaSourceV2DtoType) Valid() bool {
 		return true
 	case PublicCreateAthenaSourceV2DtoTypeMSSQL:
 		return true
+	case PublicCreateAthenaSourceV2DtoTypeMWAA:
+		return true
 	case PublicCreateAthenaSourceV2DtoTypeMYSQL:
 		return true
 	case PublicCreateAthenaSourceV2DtoTypeORACLE:
@@ -7070,6 +7289,7 @@ const (
 	PublicCreateBigQuerySourceV2DtoTypeLOOKER         PublicCreateBigQuerySourceV2DtoType = "LOOKER"
 	PublicCreateBigQuerySourceV2DtoTypeMICROSTRATEGY  PublicCreateBigQuerySourceV2DtoType = "MICROSTRATEGY"
 	PublicCreateBigQuerySourceV2DtoTypeMSSQL          PublicCreateBigQuerySourceV2DtoType = "MSSQL"
+	PublicCreateBigQuerySourceV2DtoTypeMWAA           PublicCreateBigQuerySourceV2DtoType = "MWAA"
 	PublicCreateBigQuerySourceV2DtoTypeMYSQL          PublicCreateBigQuerySourceV2DtoType = "MYSQL"
 	PublicCreateBigQuerySourceV2DtoTypeORACLE         PublicCreateBigQuerySourceV2DtoType = "ORACLE"
 	PublicCreateBigQuerySourceV2DtoTypePOSTGRESQL     PublicCreateBigQuerySourceV2DtoType = "POSTGRESQL"
@@ -7111,6 +7331,8 @@ func (e PublicCreateBigQuerySourceV2DtoType) Valid() bool {
 		return true
 	case PublicCreateBigQuerySourceV2DtoTypeMSSQL:
 		return true
+	case PublicCreateBigQuerySourceV2DtoTypeMWAA:
+		return true
 	case PublicCreateBigQuerySourceV2DtoTypeMYSQL:
 		return true
 	case PublicCreateBigQuerySourceV2DtoTypeORACLE:
@@ -7151,6 +7373,7 @@ const (
 	PublicCreateDatabricksJobsSourceV2DtoTypeLOOKER         PublicCreateDatabricksJobsSourceV2DtoType = "LOOKER"
 	PublicCreateDatabricksJobsSourceV2DtoTypeMICROSTRATEGY  PublicCreateDatabricksJobsSourceV2DtoType = "MICROSTRATEGY"
 	PublicCreateDatabricksJobsSourceV2DtoTypeMSSQL          PublicCreateDatabricksJobsSourceV2DtoType = "MSSQL"
+	PublicCreateDatabricksJobsSourceV2DtoTypeMWAA           PublicCreateDatabricksJobsSourceV2DtoType = "MWAA"
 	PublicCreateDatabricksJobsSourceV2DtoTypeMYSQL          PublicCreateDatabricksJobsSourceV2DtoType = "MYSQL"
 	PublicCreateDatabricksJobsSourceV2DtoTypeORACLE         PublicCreateDatabricksJobsSourceV2DtoType = "ORACLE"
 	PublicCreateDatabricksJobsSourceV2DtoTypePOSTGRESQL     PublicCreateDatabricksJobsSourceV2DtoType = "POSTGRESQL"
@@ -7192,6 +7415,8 @@ func (e PublicCreateDatabricksJobsSourceV2DtoType) Valid() bool {
 		return true
 	case PublicCreateDatabricksJobsSourceV2DtoTypeMSSQL:
 		return true
+	case PublicCreateDatabricksJobsSourceV2DtoTypeMWAA:
+		return true
 	case PublicCreateDatabricksJobsSourceV2DtoTypeMYSQL:
 		return true
 	case PublicCreateDatabricksJobsSourceV2DtoTypeORACLE:
@@ -7232,6 +7457,7 @@ const (
 	PublicCreateDatabricksSourceV2DtoTypeLOOKER         PublicCreateDatabricksSourceV2DtoType = "LOOKER"
 	PublicCreateDatabricksSourceV2DtoTypeMICROSTRATEGY  PublicCreateDatabricksSourceV2DtoType = "MICROSTRATEGY"
 	PublicCreateDatabricksSourceV2DtoTypeMSSQL          PublicCreateDatabricksSourceV2DtoType = "MSSQL"
+	PublicCreateDatabricksSourceV2DtoTypeMWAA           PublicCreateDatabricksSourceV2DtoType = "MWAA"
 	PublicCreateDatabricksSourceV2DtoTypeMYSQL          PublicCreateDatabricksSourceV2DtoType = "MYSQL"
 	PublicCreateDatabricksSourceV2DtoTypeORACLE         PublicCreateDatabricksSourceV2DtoType = "ORACLE"
 	PublicCreateDatabricksSourceV2DtoTypePOSTGRESQL     PublicCreateDatabricksSourceV2DtoType = "POSTGRESQL"
@@ -7273,6 +7499,8 @@ func (e PublicCreateDatabricksSourceV2DtoType) Valid() bool {
 		return true
 	case PublicCreateDatabricksSourceV2DtoTypeMSSQL:
 		return true
+	case PublicCreateDatabricksSourceV2DtoTypeMWAA:
+		return true
 	case PublicCreateDatabricksSourceV2DtoTypeMYSQL:
 		return true
 	case PublicCreateDatabricksSourceV2DtoTypeORACLE:
@@ -7313,6 +7541,7 @@ const (
 	PublicCreateDbtCloudSourceV2DtoTypeLOOKER         PublicCreateDbtCloudSourceV2DtoType = "LOOKER"
 	PublicCreateDbtCloudSourceV2DtoTypeMICROSTRATEGY  PublicCreateDbtCloudSourceV2DtoType = "MICROSTRATEGY"
 	PublicCreateDbtCloudSourceV2DtoTypeMSSQL          PublicCreateDbtCloudSourceV2DtoType = "MSSQL"
+	PublicCreateDbtCloudSourceV2DtoTypeMWAA           PublicCreateDbtCloudSourceV2DtoType = "MWAA"
 	PublicCreateDbtCloudSourceV2DtoTypeMYSQL          PublicCreateDbtCloudSourceV2DtoType = "MYSQL"
 	PublicCreateDbtCloudSourceV2DtoTypeORACLE         PublicCreateDbtCloudSourceV2DtoType = "ORACLE"
 	PublicCreateDbtCloudSourceV2DtoTypePOSTGRESQL     PublicCreateDbtCloudSourceV2DtoType = "POSTGRESQL"
@@ -7354,6 +7583,8 @@ func (e PublicCreateDbtCloudSourceV2DtoType) Valid() bool {
 		return true
 	case PublicCreateDbtCloudSourceV2DtoTypeMSSQL:
 		return true
+	case PublicCreateDbtCloudSourceV2DtoTypeMWAA:
+		return true
 	case PublicCreateDbtCloudSourceV2DtoTypeMYSQL:
 		return true
 	case PublicCreateDbtCloudSourceV2DtoTypeORACLE:
@@ -7394,6 +7625,7 @@ const (
 	PublicCreateDbtSourceV2DtoTypeLOOKER         PublicCreateDbtSourceV2DtoType = "LOOKER"
 	PublicCreateDbtSourceV2DtoTypeMICROSTRATEGY  PublicCreateDbtSourceV2DtoType = "MICROSTRATEGY"
 	PublicCreateDbtSourceV2DtoTypeMSSQL          PublicCreateDbtSourceV2DtoType = "MSSQL"
+	PublicCreateDbtSourceV2DtoTypeMWAA           PublicCreateDbtSourceV2DtoType = "MWAA"
 	PublicCreateDbtSourceV2DtoTypeMYSQL          PublicCreateDbtSourceV2DtoType = "MYSQL"
 	PublicCreateDbtSourceV2DtoTypeORACLE         PublicCreateDbtSourceV2DtoType = "ORACLE"
 	PublicCreateDbtSourceV2DtoTypePOSTGRESQL     PublicCreateDbtSourceV2DtoType = "POSTGRESQL"
@@ -7435,6 +7667,8 @@ func (e PublicCreateDbtSourceV2DtoType) Valid() bool {
 		return true
 	case PublicCreateDbtSourceV2DtoTypeMSSQL:
 		return true
+	case PublicCreateDbtSourceV2DtoTypeMWAA:
+		return true
 	case PublicCreateDbtSourceV2DtoTypeMYSQL:
 		return true
 	case PublicCreateDbtSourceV2DtoTypeORACLE:
@@ -7475,6 +7709,7 @@ const (
 	PublicCreateFivetranSourceV2DtoTypeLOOKER         PublicCreateFivetranSourceV2DtoType = "LOOKER"
 	PublicCreateFivetranSourceV2DtoTypeMICROSTRATEGY  PublicCreateFivetranSourceV2DtoType = "MICROSTRATEGY"
 	PublicCreateFivetranSourceV2DtoTypeMSSQL          PublicCreateFivetranSourceV2DtoType = "MSSQL"
+	PublicCreateFivetranSourceV2DtoTypeMWAA           PublicCreateFivetranSourceV2DtoType = "MWAA"
 	PublicCreateFivetranSourceV2DtoTypeMYSQL          PublicCreateFivetranSourceV2DtoType = "MYSQL"
 	PublicCreateFivetranSourceV2DtoTypeORACLE         PublicCreateFivetranSourceV2DtoType = "ORACLE"
 	PublicCreateFivetranSourceV2DtoTypePOSTGRESQL     PublicCreateFivetranSourceV2DtoType = "POSTGRESQL"
@@ -7516,6 +7751,8 @@ func (e PublicCreateFivetranSourceV2DtoType) Valid() bool {
 		return true
 	case PublicCreateFivetranSourceV2DtoTypeMSSQL:
 		return true
+	case PublicCreateFivetranSourceV2DtoTypeMWAA:
+		return true
 	case PublicCreateFivetranSourceV2DtoTypeMYSQL:
 		return true
 	case PublicCreateFivetranSourceV2DtoTypeORACLE:
@@ -7556,6 +7793,7 @@ const (
 	PublicCreateLookerSourceV2DtoTypeLOOKER         PublicCreateLookerSourceV2DtoType = "LOOKER"
 	PublicCreateLookerSourceV2DtoTypeMICROSTRATEGY  PublicCreateLookerSourceV2DtoType = "MICROSTRATEGY"
 	PublicCreateLookerSourceV2DtoTypeMSSQL          PublicCreateLookerSourceV2DtoType = "MSSQL"
+	PublicCreateLookerSourceV2DtoTypeMWAA           PublicCreateLookerSourceV2DtoType = "MWAA"
 	PublicCreateLookerSourceV2DtoTypeMYSQL          PublicCreateLookerSourceV2DtoType = "MYSQL"
 	PublicCreateLookerSourceV2DtoTypeORACLE         PublicCreateLookerSourceV2DtoType = "ORACLE"
 	PublicCreateLookerSourceV2DtoTypePOSTGRESQL     PublicCreateLookerSourceV2DtoType = "POSTGRESQL"
@@ -7597,6 +7835,8 @@ func (e PublicCreateLookerSourceV2DtoType) Valid() bool {
 		return true
 	case PublicCreateLookerSourceV2DtoTypeMSSQL:
 		return true
+	case PublicCreateLookerSourceV2DtoTypeMWAA:
+		return true
 	case PublicCreateLookerSourceV2DtoTypeMYSQL:
 		return true
 	case PublicCreateLookerSourceV2DtoTypeORACLE:
@@ -7637,6 +7877,7 @@ const (
 	PublicCreateMicrostrategySourceV2DtoTypeLOOKER         PublicCreateMicrostrategySourceV2DtoType = "LOOKER"
 	PublicCreateMicrostrategySourceV2DtoTypeMICROSTRATEGY  PublicCreateMicrostrategySourceV2DtoType = "MICROSTRATEGY"
 	PublicCreateMicrostrategySourceV2DtoTypeMSSQL          PublicCreateMicrostrategySourceV2DtoType = "MSSQL"
+	PublicCreateMicrostrategySourceV2DtoTypeMWAA           PublicCreateMicrostrategySourceV2DtoType = "MWAA"
 	PublicCreateMicrostrategySourceV2DtoTypeMYSQL          PublicCreateMicrostrategySourceV2DtoType = "MYSQL"
 	PublicCreateMicrostrategySourceV2DtoTypeORACLE         PublicCreateMicrostrategySourceV2DtoType = "ORACLE"
 	PublicCreateMicrostrategySourceV2DtoTypePOSTGRESQL     PublicCreateMicrostrategySourceV2DtoType = "POSTGRESQL"
@@ -7678,6 +7919,8 @@ func (e PublicCreateMicrostrategySourceV2DtoType) Valid() bool {
 		return true
 	case PublicCreateMicrostrategySourceV2DtoTypeMSSQL:
 		return true
+	case PublicCreateMicrostrategySourceV2DtoTypeMWAA:
+		return true
 	case PublicCreateMicrostrategySourceV2DtoTypeMYSQL:
 		return true
 	case PublicCreateMicrostrategySourceV2DtoTypeORACLE:
@@ -7718,6 +7961,7 @@ const (
 	PublicCreateMssqlSourceV2DtoTypeLOOKER         PublicCreateMssqlSourceV2DtoType = "LOOKER"
 	PublicCreateMssqlSourceV2DtoTypeMICROSTRATEGY  PublicCreateMssqlSourceV2DtoType = "MICROSTRATEGY"
 	PublicCreateMssqlSourceV2DtoTypeMSSQL          PublicCreateMssqlSourceV2DtoType = "MSSQL"
+	PublicCreateMssqlSourceV2DtoTypeMWAA           PublicCreateMssqlSourceV2DtoType = "MWAA"
 	PublicCreateMssqlSourceV2DtoTypeMYSQL          PublicCreateMssqlSourceV2DtoType = "MYSQL"
 	PublicCreateMssqlSourceV2DtoTypeORACLE         PublicCreateMssqlSourceV2DtoType = "ORACLE"
 	PublicCreateMssqlSourceV2DtoTypePOSTGRESQL     PublicCreateMssqlSourceV2DtoType = "POSTGRESQL"
@@ -7759,6 +8003,8 @@ func (e PublicCreateMssqlSourceV2DtoType) Valid() bool {
 		return true
 	case PublicCreateMssqlSourceV2DtoTypeMSSQL:
 		return true
+	case PublicCreateMssqlSourceV2DtoTypeMWAA:
+		return true
 	case PublicCreateMssqlSourceV2DtoTypeMYSQL:
 		return true
 	case PublicCreateMssqlSourceV2DtoTypeORACLE:
@@ -7784,6 +8030,90 @@ func (e PublicCreateMssqlSourceV2DtoType) Valid() bool {
 	}
 }
 
+// Defines values for PublicCreateMwaaSourceV2DtoType.
+const (
+	PublicCreateMwaaSourceV2DtoTypeADF            PublicCreateMwaaSourceV2DtoType = "ADF"
+	PublicCreateMwaaSourceV2DtoTypeAIRFLOW        PublicCreateMwaaSourceV2DtoType = "AIRFLOW"
+	PublicCreateMwaaSourceV2DtoTypeATHENA         PublicCreateMwaaSourceV2DtoType = "ATHENA"
+	PublicCreateMwaaSourceV2DtoTypeBIGQUERY       PublicCreateMwaaSourceV2DtoType = "BIGQUERY"
+	PublicCreateMwaaSourceV2DtoTypeDATABRICKS     PublicCreateMwaaSourceV2DtoType = "DATABRICKS"
+	PublicCreateMwaaSourceV2DtoTypeDATABRICKSJOBS PublicCreateMwaaSourceV2DtoType = "DATABRICKS_JOBS"
+	PublicCreateMwaaSourceV2DtoTypeDBT            PublicCreateMwaaSourceV2DtoType = "DBT"
+	PublicCreateMwaaSourceV2DtoTypeDBTCLOUD       PublicCreateMwaaSourceV2DtoType = "DBTCLOUD"
+	PublicCreateMwaaSourceV2DtoTypeDECLARATIVE    PublicCreateMwaaSourceV2DtoType = "DECLARATIVE"
+	PublicCreateMwaaSourceV2DtoTypeFIVETRAN       PublicCreateMwaaSourceV2DtoType = "FIVETRAN"
+	PublicCreateMwaaSourceV2DtoTypeLOOKER         PublicCreateMwaaSourceV2DtoType = "LOOKER"
+	PublicCreateMwaaSourceV2DtoTypeMICROSTRATEGY  PublicCreateMwaaSourceV2DtoType = "MICROSTRATEGY"
+	PublicCreateMwaaSourceV2DtoTypeMSSQL          PublicCreateMwaaSourceV2DtoType = "MSSQL"
+	PublicCreateMwaaSourceV2DtoTypeMWAA           PublicCreateMwaaSourceV2DtoType = "MWAA"
+	PublicCreateMwaaSourceV2DtoTypeMYSQL          PublicCreateMwaaSourceV2DtoType = "MYSQL"
+	PublicCreateMwaaSourceV2DtoTypeORACLE         PublicCreateMwaaSourceV2DtoType = "ORACLE"
+	PublicCreateMwaaSourceV2DtoTypePOSTGRESQL     PublicCreateMwaaSourceV2DtoType = "POSTGRESQL"
+	PublicCreateMwaaSourceV2DtoTypePOWERBI        PublicCreateMwaaSourceV2DtoType = "POWER_BI"
+	PublicCreateMwaaSourceV2DtoTypeQLIK           PublicCreateMwaaSourceV2DtoType = "QLIK"
+	PublicCreateMwaaSourceV2DtoTypeQUICKSIGHT     PublicCreateMwaaSourceV2DtoType = "QUICKSIGHT"
+	PublicCreateMwaaSourceV2DtoTypeREDSHIFT       PublicCreateMwaaSourceV2DtoType = "REDSHIFT"
+	PublicCreateMwaaSourceV2DtoTypeSNOWFLAKE      PublicCreateMwaaSourceV2DtoType = "SNOWFLAKE"
+	PublicCreateMwaaSourceV2DtoTypeSYNAPSE        PublicCreateMwaaSourceV2DtoType = "SYNAPSE"
+	PublicCreateMwaaSourceV2DtoTypeTABLEAU        PublicCreateMwaaSourceV2DtoType = "TABLEAU"
+)
+
+// Valid indicates whether the value is a known member of the PublicCreateMwaaSourceV2DtoType enum.
+func (e PublicCreateMwaaSourceV2DtoType) Valid() bool {
+	switch e {
+	case PublicCreateMwaaSourceV2DtoTypeADF:
+		return true
+	case PublicCreateMwaaSourceV2DtoTypeAIRFLOW:
+		return true
+	case PublicCreateMwaaSourceV2DtoTypeATHENA:
+		return true
+	case PublicCreateMwaaSourceV2DtoTypeBIGQUERY:
+		return true
+	case PublicCreateMwaaSourceV2DtoTypeDATABRICKS:
+		return true
+	case PublicCreateMwaaSourceV2DtoTypeDATABRICKSJOBS:
+		return true
+	case PublicCreateMwaaSourceV2DtoTypeDBT:
+		return true
+	case PublicCreateMwaaSourceV2DtoTypeDBTCLOUD:
+		return true
+	case PublicCreateMwaaSourceV2DtoTypeDECLARATIVE:
+		return true
+	case PublicCreateMwaaSourceV2DtoTypeFIVETRAN:
+		return true
+	case PublicCreateMwaaSourceV2DtoTypeLOOKER:
+		return true
+	case PublicCreateMwaaSourceV2DtoTypeMICROSTRATEGY:
+		return true
+	case PublicCreateMwaaSourceV2DtoTypeMSSQL:
+		return true
+	case PublicCreateMwaaSourceV2DtoTypeMWAA:
+		return true
+	case PublicCreateMwaaSourceV2DtoTypeMYSQL:
+		return true
+	case PublicCreateMwaaSourceV2DtoTypeORACLE:
+		return true
+	case PublicCreateMwaaSourceV2DtoTypePOSTGRESQL:
+		return true
+	case PublicCreateMwaaSourceV2DtoTypePOWERBI:
+		return true
+	case PublicCreateMwaaSourceV2DtoTypeQLIK:
+		return true
+	case PublicCreateMwaaSourceV2DtoTypeQUICKSIGHT:
+		return true
+	case PublicCreateMwaaSourceV2DtoTypeREDSHIFT:
+		return true
+	case PublicCreateMwaaSourceV2DtoTypeSNOWFLAKE:
+		return true
+	case PublicCreateMwaaSourceV2DtoTypeSYNAPSE:
+		return true
+	case PublicCreateMwaaSourceV2DtoTypeTABLEAU:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PublicCreateMysqlSourceV2DtoType.
 const (
 	PublicCreateMysqlSourceV2DtoTypeADF            PublicCreateMysqlSourceV2DtoType = "ADF"
@@ -7799,6 +8129,7 @@ const (
 	PublicCreateMysqlSourceV2DtoTypeLOOKER         PublicCreateMysqlSourceV2DtoType = "LOOKER"
 	PublicCreateMysqlSourceV2DtoTypeMICROSTRATEGY  PublicCreateMysqlSourceV2DtoType = "MICROSTRATEGY"
 	PublicCreateMysqlSourceV2DtoTypeMSSQL          PublicCreateMysqlSourceV2DtoType = "MSSQL"
+	PublicCreateMysqlSourceV2DtoTypeMWAA           PublicCreateMysqlSourceV2DtoType = "MWAA"
 	PublicCreateMysqlSourceV2DtoTypeMYSQL          PublicCreateMysqlSourceV2DtoType = "MYSQL"
 	PublicCreateMysqlSourceV2DtoTypeORACLE         PublicCreateMysqlSourceV2DtoType = "ORACLE"
 	PublicCreateMysqlSourceV2DtoTypePOSTGRESQL     PublicCreateMysqlSourceV2DtoType = "POSTGRESQL"
@@ -7840,6 +8171,8 @@ func (e PublicCreateMysqlSourceV2DtoType) Valid() bool {
 		return true
 	case PublicCreateMysqlSourceV2DtoTypeMSSQL:
 		return true
+	case PublicCreateMysqlSourceV2DtoTypeMWAA:
+		return true
 	case PublicCreateMysqlSourceV2DtoTypeMYSQL:
 		return true
 	case PublicCreateMysqlSourceV2DtoTypeORACLE:
@@ -7880,6 +8213,7 @@ const (
 	PublicCreateOracleSourceV2DtoTypeLOOKER         PublicCreateOracleSourceV2DtoType = "LOOKER"
 	PublicCreateOracleSourceV2DtoTypeMICROSTRATEGY  PublicCreateOracleSourceV2DtoType = "MICROSTRATEGY"
 	PublicCreateOracleSourceV2DtoTypeMSSQL          PublicCreateOracleSourceV2DtoType = "MSSQL"
+	PublicCreateOracleSourceV2DtoTypeMWAA           PublicCreateOracleSourceV2DtoType = "MWAA"
 	PublicCreateOracleSourceV2DtoTypeMYSQL          PublicCreateOracleSourceV2DtoType = "MYSQL"
 	PublicCreateOracleSourceV2DtoTypeORACLE         PublicCreateOracleSourceV2DtoType = "ORACLE"
 	PublicCreateOracleSourceV2DtoTypePOSTGRESQL     PublicCreateOracleSourceV2DtoType = "POSTGRESQL"
@@ -7921,6 +8255,8 @@ func (e PublicCreateOracleSourceV2DtoType) Valid() bool {
 		return true
 	case PublicCreateOracleSourceV2DtoTypeMSSQL:
 		return true
+	case PublicCreateOracleSourceV2DtoTypeMWAA:
+		return true
 	case PublicCreateOracleSourceV2DtoTypeMYSQL:
 		return true
 	case PublicCreateOracleSourceV2DtoTypeORACLE:
@@ -7961,6 +8297,7 @@ const (
 	PublicCreatePostgresqlSourceV2DtoTypeLOOKER         PublicCreatePostgresqlSourceV2DtoType = "LOOKER"
 	PublicCreatePostgresqlSourceV2DtoTypeMICROSTRATEGY  PublicCreatePostgresqlSourceV2DtoType = "MICROSTRATEGY"
 	PublicCreatePostgresqlSourceV2DtoTypeMSSQL          PublicCreatePostgresqlSourceV2DtoType = "MSSQL"
+	PublicCreatePostgresqlSourceV2DtoTypeMWAA           PublicCreatePostgresqlSourceV2DtoType = "MWAA"
 	PublicCreatePostgresqlSourceV2DtoTypeMYSQL          PublicCreatePostgresqlSourceV2DtoType = "MYSQL"
 	PublicCreatePostgresqlSourceV2DtoTypeORACLE         PublicCreatePostgresqlSourceV2DtoType = "ORACLE"
 	PublicCreatePostgresqlSourceV2DtoTypePOSTGRESQL     PublicCreatePostgresqlSourceV2DtoType = "POSTGRESQL"
@@ -8002,6 +8339,8 @@ func (e PublicCreatePostgresqlSourceV2DtoType) Valid() bool {
 		return true
 	case PublicCreatePostgresqlSourceV2DtoTypeMSSQL:
 		return true
+	case PublicCreatePostgresqlSourceV2DtoTypeMWAA:
+		return true
 	case PublicCreatePostgresqlSourceV2DtoTypeMYSQL:
 		return true
 	case PublicCreatePostgresqlSourceV2DtoTypeORACLE:
@@ -8042,6 +8381,7 @@ const (
 	PublicCreatePowerBiSourceV2DtoTypeLOOKER         PublicCreatePowerBiSourceV2DtoType = "LOOKER"
 	PublicCreatePowerBiSourceV2DtoTypeMICROSTRATEGY  PublicCreatePowerBiSourceV2DtoType = "MICROSTRATEGY"
 	PublicCreatePowerBiSourceV2DtoTypeMSSQL          PublicCreatePowerBiSourceV2DtoType = "MSSQL"
+	PublicCreatePowerBiSourceV2DtoTypeMWAA           PublicCreatePowerBiSourceV2DtoType = "MWAA"
 	PublicCreatePowerBiSourceV2DtoTypeMYSQL          PublicCreatePowerBiSourceV2DtoType = "MYSQL"
 	PublicCreatePowerBiSourceV2DtoTypeORACLE         PublicCreatePowerBiSourceV2DtoType = "ORACLE"
 	PublicCreatePowerBiSourceV2DtoTypePOSTGRESQL     PublicCreatePowerBiSourceV2DtoType = "POSTGRESQL"
@@ -8083,6 +8423,8 @@ func (e PublicCreatePowerBiSourceV2DtoType) Valid() bool {
 		return true
 	case PublicCreatePowerBiSourceV2DtoTypeMSSQL:
 		return true
+	case PublicCreatePowerBiSourceV2DtoTypeMWAA:
+		return true
 	case PublicCreatePowerBiSourceV2DtoTypeMYSQL:
 		return true
 	case PublicCreatePowerBiSourceV2DtoTypeORACLE:
@@ -8123,6 +8465,7 @@ const (
 	PublicCreateQlikSourceV2DtoTypeLOOKER         PublicCreateQlikSourceV2DtoType = "LOOKER"
 	PublicCreateQlikSourceV2DtoTypeMICROSTRATEGY  PublicCreateQlikSourceV2DtoType = "MICROSTRATEGY"
 	PublicCreateQlikSourceV2DtoTypeMSSQL          PublicCreateQlikSourceV2DtoType = "MSSQL"
+	PublicCreateQlikSourceV2DtoTypeMWAA           PublicCreateQlikSourceV2DtoType = "MWAA"
 	PublicCreateQlikSourceV2DtoTypeMYSQL          PublicCreateQlikSourceV2DtoType = "MYSQL"
 	PublicCreateQlikSourceV2DtoTypeORACLE         PublicCreateQlikSourceV2DtoType = "ORACLE"
 	PublicCreateQlikSourceV2DtoTypePOSTGRESQL     PublicCreateQlikSourceV2DtoType = "POSTGRESQL"
@@ -8164,6 +8507,8 @@ func (e PublicCreateQlikSourceV2DtoType) Valid() bool {
 		return true
 	case PublicCreateQlikSourceV2DtoTypeMSSQL:
 		return true
+	case PublicCreateQlikSourceV2DtoTypeMWAA:
+		return true
 	case PublicCreateQlikSourceV2DtoTypeMYSQL:
 		return true
 	case PublicCreateQlikSourceV2DtoTypeORACLE:
@@ -8204,6 +8549,7 @@ const (
 	PublicCreateQuicksightSourceV2DtoTypeLOOKER         PublicCreateQuicksightSourceV2DtoType = "LOOKER"
 	PublicCreateQuicksightSourceV2DtoTypeMICROSTRATEGY  PublicCreateQuicksightSourceV2DtoType = "MICROSTRATEGY"
 	PublicCreateQuicksightSourceV2DtoTypeMSSQL          PublicCreateQuicksightSourceV2DtoType = "MSSQL"
+	PublicCreateQuicksightSourceV2DtoTypeMWAA           PublicCreateQuicksightSourceV2DtoType = "MWAA"
 	PublicCreateQuicksightSourceV2DtoTypeMYSQL          PublicCreateQuicksightSourceV2DtoType = "MYSQL"
 	PublicCreateQuicksightSourceV2DtoTypeORACLE         PublicCreateQuicksightSourceV2DtoType = "ORACLE"
 	PublicCreateQuicksightSourceV2DtoTypePOSTGRESQL     PublicCreateQuicksightSourceV2DtoType = "POSTGRESQL"
@@ -8245,6 +8591,8 @@ func (e PublicCreateQuicksightSourceV2DtoType) Valid() bool {
 		return true
 	case PublicCreateQuicksightSourceV2DtoTypeMSSQL:
 		return true
+	case PublicCreateQuicksightSourceV2DtoTypeMWAA:
+		return true
 	case PublicCreateQuicksightSourceV2DtoTypeMYSQL:
 		return true
 	case PublicCreateQuicksightSourceV2DtoTypeORACLE:
@@ -8285,6 +8633,7 @@ const (
 	PublicCreateRedshiftSourceV2DtoTypeLOOKER         PublicCreateRedshiftSourceV2DtoType = "LOOKER"
 	PublicCreateRedshiftSourceV2DtoTypeMICROSTRATEGY  PublicCreateRedshiftSourceV2DtoType = "MICROSTRATEGY"
 	PublicCreateRedshiftSourceV2DtoTypeMSSQL          PublicCreateRedshiftSourceV2DtoType = "MSSQL"
+	PublicCreateRedshiftSourceV2DtoTypeMWAA           PublicCreateRedshiftSourceV2DtoType = "MWAA"
 	PublicCreateRedshiftSourceV2DtoTypeMYSQL          PublicCreateRedshiftSourceV2DtoType = "MYSQL"
 	PublicCreateRedshiftSourceV2DtoTypeORACLE         PublicCreateRedshiftSourceV2DtoType = "ORACLE"
 	PublicCreateRedshiftSourceV2DtoTypePOSTGRESQL     PublicCreateRedshiftSourceV2DtoType = "POSTGRESQL"
@@ -8326,6 +8675,8 @@ func (e PublicCreateRedshiftSourceV2DtoType) Valid() bool {
 		return true
 	case PublicCreateRedshiftSourceV2DtoTypeMSSQL:
 		return true
+	case PublicCreateRedshiftSourceV2DtoTypeMWAA:
+		return true
 	case PublicCreateRedshiftSourceV2DtoTypeMYSQL:
 		return true
 	case PublicCreateRedshiftSourceV2DtoTypeORACLE:
@@ -8366,6 +8717,7 @@ const (
 	PublicCreateSnowflakeSourceV2DtoTypeLOOKER         PublicCreateSnowflakeSourceV2DtoType = "LOOKER"
 	PublicCreateSnowflakeSourceV2DtoTypeMICROSTRATEGY  PublicCreateSnowflakeSourceV2DtoType = "MICROSTRATEGY"
 	PublicCreateSnowflakeSourceV2DtoTypeMSSQL          PublicCreateSnowflakeSourceV2DtoType = "MSSQL"
+	PublicCreateSnowflakeSourceV2DtoTypeMWAA           PublicCreateSnowflakeSourceV2DtoType = "MWAA"
 	PublicCreateSnowflakeSourceV2DtoTypeMYSQL          PublicCreateSnowflakeSourceV2DtoType = "MYSQL"
 	PublicCreateSnowflakeSourceV2DtoTypeORACLE         PublicCreateSnowflakeSourceV2DtoType = "ORACLE"
 	PublicCreateSnowflakeSourceV2DtoTypePOSTGRESQL     PublicCreateSnowflakeSourceV2DtoType = "POSTGRESQL"
@@ -8407,6 +8759,8 @@ func (e PublicCreateSnowflakeSourceV2DtoType) Valid() bool {
 		return true
 	case PublicCreateSnowflakeSourceV2DtoTypeMSSQL:
 		return true
+	case PublicCreateSnowflakeSourceV2DtoTypeMWAA:
+		return true
 	case PublicCreateSnowflakeSourceV2DtoTypeMYSQL:
 		return true
 	case PublicCreateSnowflakeSourceV2DtoTypeORACLE:
@@ -8447,6 +8801,7 @@ const (
 	PublicCreateSourceV2DtoTypeLOOKER         PublicCreateSourceV2DtoType = "LOOKER"
 	PublicCreateSourceV2DtoTypeMICROSTRATEGY  PublicCreateSourceV2DtoType = "MICROSTRATEGY"
 	PublicCreateSourceV2DtoTypeMSSQL          PublicCreateSourceV2DtoType = "MSSQL"
+	PublicCreateSourceV2DtoTypeMWAA           PublicCreateSourceV2DtoType = "MWAA"
 	PublicCreateSourceV2DtoTypeMYSQL          PublicCreateSourceV2DtoType = "MYSQL"
 	PublicCreateSourceV2DtoTypeORACLE         PublicCreateSourceV2DtoType = "ORACLE"
 	PublicCreateSourceV2DtoTypePOSTGRESQL     PublicCreateSourceV2DtoType = "POSTGRESQL"
@@ -8488,6 +8843,8 @@ func (e PublicCreateSourceV2DtoType) Valid() bool {
 		return true
 	case PublicCreateSourceV2DtoTypeMSSQL:
 		return true
+	case PublicCreateSourceV2DtoTypeMWAA:
+		return true
 	case PublicCreateSourceV2DtoTypeMYSQL:
 		return true
 	case PublicCreateSourceV2DtoTypeORACLE:
@@ -8528,6 +8885,7 @@ const (
 	PublicCreateSynapseSourceV2DtoTypeLOOKER         PublicCreateSynapseSourceV2DtoType = "LOOKER"
 	PublicCreateSynapseSourceV2DtoTypeMICROSTRATEGY  PublicCreateSynapseSourceV2DtoType = "MICROSTRATEGY"
 	PublicCreateSynapseSourceV2DtoTypeMSSQL          PublicCreateSynapseSourceV2DtoType = "MSSQL"
+	PublicCreateSynapseSourceV2DtoTypeMWAA           PublicCreateSynapseSourceV2DtoType = "MWAA"
 	PublicCreateSynapseSourceV2DtoTypeMYSQL          PublicCreateSynapseSourceV2DtoType = "MYSQL"
 	PublicCreateSynapseSourceV2DtoTypeORACLE         PublicCreateSynapseSourceV2DtoType = "ORACLE"
 	PublicCreateSynapseSourceV2DtoTypePOSTGRESQL     PublicCreateSynapseSourceV2DtoType = "POSTGRESQL"
@@ -8569,6 +8927,8 @@ func (e PublicCreateSynapseSourceV2DtoType) Valid() bool {
 		return true
 	case PublicCreateSynapseSourceV2DtoTypeMSSQL:
 		return true
+	case PublicCreateSynapseSourceV2DtoTypeMWAA:
+		return true
 	case PublicCreateSynapseSourceV2DtoTypeMYSQL:
 		return true
 	case PublicCreateSynapseSourceV2DtoTypeORACLE:
@@ -8609,6 +8969,7 @@ const (
 	PublicCreateTableauSourceV2DtoTypeLOOKER         PublicCreateTableauSourceV2DtoType = "LOOKER"
 	PublicCreateTableauSourceV2DtoTypeMICROSTRATEGY  PublicCreateTableauSourceV2DtoType = "MICROSTRATEGY"
 	PublicCreateTableauSourceV2DtoTypeMSSQL          PublicCreateTableauSourceV2DtoType = "MSSQL"
+	PublicCreateTableauSourceV2DtoTypeMWAA           PublicCreateTableauSourceV2DtoType = "MWAA"
 	PublicCreateTableauSourceV2DtoTypeMYSQL          PublicCreateTableauSourceV2DtoType = "MYSQL"
 	PublicCreateTableauSourceV2DtoTypeORACLE         PublicCreateTableauSourceV2DtoType = "ORACLE"
 	PublicCreateTableauSourceV2DtoTypePOSTGRESQL     PublicCreateTableauSourceV2DtoType = "POSTGRESQL"
@@ -8649,6 +9010,8 @@ func (e PublicCreateTableauSourceV2DtoType) Valid() bool {
 	case PublicCreateTableauSourceV2DtoTypeMICROSTRATEGY:
 		return true
 	case PublicCreateTableauSourceV2DtoTypeMSSQL:
+		return true
+	case PublicCreateTableauSourceV2DtoTypeMWAA:
 		return true
 	case PublicCreateTableauSourceV2DtoTypeMYSQL:
 		return true
@@ -8789,6 +9152,48 @@ func (e PublicCustomMetadataEntryUserReferenceDtoType) Valid() bool {
 	case PublicCustomMetadataEntryUserReferenceDtoTypeTEAM:
 		return true
 	case PublicCustomMetadataEntryUserReferenceDtoTypeUSER:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicDataProductFilterNotificationRuleAssetScopeConditionDtoOperator.
+const (
+	PublicDataProductFilterNotificationRuleAssetScopeConditionDtoOperatorIS    PublicDataProductFilterNotificationRuleAssetScopeConditionDtoOperator = "IS"
+	PublicDataProductFilterNotificationRuleAssetScopeConditionDtoOperatorISNOT PublicDataProductFilterNotificationRuleAssetScopeConditionDtoOperator = "IS_NOT"
+)
+
+// Valid indicates whether the value is a known member of the PublicDataProductFilterNotificationRuleAssetScopeConditionDtoOperator enum.
+func (e PublicDataProductFilterNotificationRuleAssetScopeConditionDtoOperator) Valid() bool {
+	switch e {
+	case PublicDataProductFilterNotificationRuleAssetScopeConditionDtoOperatorIS:
+		return true
+	case PublicDataProductFilterNotificationRuleAssetScopeConditionDtoOperatorISNOT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicDataProductFilterNotificationRuleAssetScopeConditionDtoType.
+const (
+	PublicDataProductFilterNotificationRuleAssetScopeConditionDtoTypeASSET       PublicDataProductFilterNotificationRuleAssetScopeConditionDtoType = "ASSET"
+	PublicDataProductFilterNotificationRuleAssetScopeConditionDtoTypeDATAPRODUCT PublicDataProductFilterNotificationRuleAssetScopeConditionDtoType = "DATA_PRODUCT"
+	PublicDataProductFilterNotificationRuleAssetScopeConditionDtoTypeSOURCE      PublicDataProductFilterNotificationRuleAssetScopeConditionDtoType = "SOURCE"
+	PublicDataProductFilterNotificationRuleAssetScopeConditionDtoTypeTAG         PublicDataProductFilterNotificationRuleAssetScopeConditionDtoType = "TAG"
+)
+
+// Valid indicates whether the value is a known member of the PublicDataProductFilterNotificationRuleAssetScopeConditionDtoType enum.
+func (e PublicDataProductFilterNotificationRuleAssetScopeConditionDtoType) Valid() bool {
+	switch e {
+	case PublicDataProductFilterNotificationRuleAssetScopeConditionDtoTypeASSET:
+		return true
+	case PublicDataProductFilterNotificationRuleAssetScopeConditionDtoTypeDATAPRODUCT:
+		return true
+	case PublicDataProductFilterNotificationRuleAssetScopeConditionDtoTypeSOURCE:
+		return true
+	case PublicDataProductFilterNotificationRuleAssetScopeConditionDtoTypeTAG:
 		return true
 	default:
 		return false
@@ -9138,8 +9543,10 @@ const (
 	PublicDescriptionDtoOriginAMAZONSAGEMAKER           PublicDescriptionDtoOrigin = "AMAZON_SAGEMAKER"
 	PublicDescriptionDtoOriginAMAZONSELLINGPARTNER      PublicDescriptionDtoOrigin = "AMAZON_SELLING_PARTNER"
 	PublicDescriptionDtoOriginAMPLITUDE                 PublicDescriptionDtoOrigin = "AMPLITUDE"
+	PublicDescriptionDtoOriginAMUNDSEN                  PublicDescriptionDtoOrigin = "AMUNDSEN"
 	PublicDescriptionDtoOriginANAPLAN                   PublicDescriptionDtoOrigin = "ANAPLAN"
 	PublicDescriptionDtoOriginANOMALO                   PublicDescriptionDtoOrigin = "ANOMALO"
+	PublicDescriptionDtoOriginAPACHEATLAS               PublicDescriptionDtoOrigin = "APACHE_ATLAS"
 	PublicDescriptionDtoOriginAPACHEKAFKA               PublicDescriptionDtoOrigin = "APACHE_KAFKA"
 	PublicDescriptionDtoOriginAPACHESPARK               PublicDescriptionDtoOrigin = "APACHE_SPARK"
 	PublicDescriptionDtoOriginAPPCUES                   PublicDescriptionDtoOrigin = "APPCUES"
@@ -9206,6 +9613,7 @@ const (
 	PublicDescriptionDtoOriginCOMPOSER                  PublicDescriptionDtoOrigin = "COMPOSER"
 	PublicDescriptionDtoOriginCONFLUENTCLOUD            PublicDescriptionDtoOrigin = "CONFLUENT_CLOUD"
 	PublicDescriptionDtoOriginCONTRASTSECURITY          PublicDescriptionDtoOrigin = "CONTRAST_SECURITY"
+	PublicDescriptionDtoOriginCOUNT                     PublicDescriptionDtoOrigin = "COUNT"
 	PublicDescriptionDtoOriginCOUPA                     PublicDescriptionDtoOrigin = "COUPA"
 	PublicDescriptionDtoOriginCRITEO                    PublicDescriptionDtoOrigin = "CRITEO"
 	PublicDescriptionDtoOriginCROSSBEAM                 PublicDescriptionDtoOrigin = "CROSSBEAM"
@@ -9628,9 +10036,13 @@ func (e PublicDescriptionDtoOrigin) Valid() bool {
 		return true
 	case PublicDescriptionDtoOriginAMPLITUDE:
 		return true
+	case PublicDescriptionDtoOriginAMUNDSEN:
+		return true
 	case PublicDescriptionDtoOriginANAPLAN:
 		return true
 	case PublicDescriptionDtoOriginANOMALO:
+		return true
+	case PublicDescriptionDtoOriginAPACHEATLAS:
 		return true
 	case PublicDescriptionDtoOriginAPACHEKAFKA:
 		return true
@@ -9763,6 +10175,8 @@ func (e PublicDescriptionDtoOrigin) Valid() bool {
 	case PublicDescriptionDtoOriginCONFLUENTCLOUD:
 		return true
 	case PublicDescriptionDtoOriginCONTRASTSECURITY:
+		return true
+	case PublicDescriptionDtoOriginCOUNT:
 		return true
 	case PublicDescriptionDtoOriginCOUPA:
 		return true
@@ -10543,16 +10957,16 @@ func (e PublicDomainTeamPermissionDtoDomainRole) Valid() bool {
 
 // Defines values for PublicDynamicDomainContentDefinitionDtoFilterLogicalOperator.
 const (
-	AND PublicDynamicDomainContentDefinitionDtoFilterLogicalOperator = "AND"
-	OR  PublicDynamicDomainContentDefinitionDtoFilterLogicalOperator = "OR"
+	PublicDynamicDomainContentDefinitionDtoFilterLogicalOperatorAND PublicDynamicDomainContentDefinitionDtoFilterLogicalOperator = "AND"
+	PublicDynamicDomainContentDefinitionDtoFilterLogicalOperatorOR  PublicDynamicDomainContentDefinitionDtoFilterLogicalOperator = "OR"
 )
 
 // Valid indicates whether the value is a known member of the PublicDynamicDomainContentDefinitionDtoFilterLogicalOperator enum.
 func (e PublicDynamicDomainContentDefinitionDtoFilterLogicalOperator) Valid() bool {
 	switch e {
-	case AND:
+	case PublicDynamicDomainContentDefinitionDtoFilterLogicalOperatorAND:
 		return true
-	case OR:
+	case PublicDynamicDomainContentDefinitionDtoFilterLogicalOperatorOR:
 		return true
 	default:
 		return false
@@ -10577,14 +10991,83 @@ func (e PublicDynamicDomainContentDefinitionDtoType) Valid() bool {
 	}
 }
 
+// Defines values for PublicDynamicNotificationRuleAssetScopeDtoFilterLogicalOperator.
+const (
+	PublicDynamicNotificationRuleAssetScopeDtoFilterLogicalOperatorAND PublicDynamicNotificationRuleAssetScopeDtoFilterLogicalOperator = "AND"
+	PublicDynamicNotificationRuleAssetScopeDtoFilterLogicalOperatorOR  PublicDynamicNotificationRuleAssetScopeDtoFilterLogicalOperator = "OR"
+)
+
+// Valid indicates whether the value is a known member of the PublicDynamicNotificationRuleAssetScopeDtoFilterLogicalOperator enum.
+func (e PublicDynamicNotificationRuleAssetScopeDtoFilterLogicalOperator) Valid() bool {
+	switch e {
+	case PublicDynamicNotificationRuleAssetScopeDtoFilterLogicalOperatorAND:
+		return true
+	case PublicDynamicNotificationRuleAssetScopeDtoFilterLogicalOperatorOR:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicDynamicNotificationRuleAssetScopeDtoType.
+const (
+	PublicDynamicNotificationRuleAssetScopeDtoTypeALL     PublicDynamicNotificationRuleAssetScopeDtoType = "ALL"
+	PublicDynamicNotificationRuleAssetScopeDtoTypeDYNAMIC PublicDynamicNotificationRuleAssetScopeDtoType = "DYNAMIC"
+	PublicDynamicNotificationRuleAssetScopeDtoTypeSTATIC  PublicDynamicNotificationRuleAssetScopeDtoType = "STATIC"
+)
+
+// Valid indicates whether the value is a known member of the PublicDynamicNotificationRuleAssetScopeDtoType enum.
+func (e PublicDynamicNotificationRuleAssetScopeDtoType) Valid() bool {
+	switch e {
+	case PublicDynamicNotificationRuleAssetScopeDtoTypeALL:
+		return true
+	case PublicDynamicNotificationRuleAssetScopeDtoTypeDYNAMIC:
+		return true
+	case PublicDynamicNotificationRuleAssetScopeDtoTypeSTATIC:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicExternalCatalogImportResultDtoImportStatus.
+const (
+	PublicExternalCatalogImportResultDtoImportStatusFAILURE        PublicExternalCatalogImportResultDtoImportStatus = "FAILURE"
+	PublicExternalCatalogImportResultDtoImportStatusPARTIALSUCCESS PublicExternalCatalogImportResultDtoImportStatus = "PARTIAL_SUCCESS"
+	PublicExternalCatalogImportResultDtoImportStatusSUCCESS        PublicExternalCatalogImportResultDtoImportStatus = "SUCCESS"
+)
+
+// Valid indicates whether the value is a known member of the PublicExternalCatalogImportResultDtoImportStatus enum.
+func (e PublicExternalCatalogImportResultDtoImportStatus) Valid() bool {
+	switch e {
+	case PublicExternalCatalogImportResultDtoImportStatusFAILURE:
+		return true
+	case PublicExternalCatalogImportResultDtoImportStatusPARTIALSUCCESS:
+		return true
+	case PublicExternalCatalogImportResultDtoImportStatusSUCCESS:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PublicExternalTagReferenceDtoKind.
 const (
 	PublicExternalTagReferenceDtoKindADFEXTERNAL            PublicExternalTagReferenceDtoKind = "ADF_EXTERNAL"
+	PublicExternalTagReferenceDtoKindALATIONEXTERNAL        PublicExternalTagReferenceDtoKind = "ALATION_EXTERNAL"
+	PublicExternalTagReferenceDtoKindAMUNDSENEXTERNAL       PublicExternalTagReferenceDtoKind = "AMUNDSEN_EXTERNAL"
+	PublicExternalTagReferenceDtoKindAPACHEATLASEXTERNAL    PublicExternalTagReferenceDtoKind = "APACHE_ATLAS_EXTERNAL"
 	PublicExternalTagReferenceDtoKindATLANEXTERNAL          PublicExternalTagReferenceDtoKind = "ATLAN_EXTERNAL"
 	PublicExternalTagReferenceDtoKindBIGQUERYEXTERNAL       PublicExternalTagReferenceDtoKind = "BIGQUERY_EXTERNAL"
+	PublicExternalTagReferenceDtoKindCASTORDOCEXTERNAL      PublicExternalTagReferenceDtoKind = "CASTOR_DOC_EXTERNAL"
+	PublicExternalTagReferenceDtoKindCOLLIBRAEXTERNAL       PublicExternalTagReferenceDtoKind = "COLLIBRA_EXTERNAL"
 	PublicExternalTagReferenceDtoKindDATABRICKSEXTERNAL     PublicExternalTagReferenceDtoKind = "DATABRICKS_EXTERNAL"
+	PublicExternalTagReferenceDtoKindDATAGALAXYEXTERNAL     PublicExternalTagReferenceDtoKind = "DATAGALAXY_EXTERNAL"
 	PublicExternalTagReferenceDtoKindDBTEXTERNAL            PublicExternalTagReferenceDtoKind = "DBT_EXTERNAL"
 	PublicExternalTagReferenceDtoKindGENERICCATALOGEXTERNAL PublicExternalTagReferenceDtoKind = "GENERIC_CATALOG_EXTERNAL"
+	PublicExternalTagReferenceDtoKindINFORMATICAEXTERNAL    PublicExternalTagReferenceDtoKind = "INFORMATICA_EXTERNAL"
+	PublicExternalTagReferenceDtoKindSECODAEXTERNAL         PublicExternalTagReferenceDtoKind = "SECODA_EXTERNAL"
+	PublicExternalTagReferenceDtoKindSELECTSTAREXTERNAL     PublicExternalTagReferenceDtoKind = "SELECT_STAR_EXTERNAL"
 	PublicExternalTagReferenceDtoKindSNOWFLAKEEXTERNAL      PublicExternalTagReferenceDtoKind = "SNOWFLAKE_EXTERNAL"
 )
 
@@ -10593,15 +11076,33 @@ func (e PublicExternalTagReferenceDtoKind) Valid() bool {
 	switch e {
 	case PublicExternalTagReferenceDtoKindADFEXTERNAL:
 		return true
+	case PublicExternalTagReferenceDtoKindALATIONEXTERNAL:
+		return true
+	case PublicExternalTagReferenceDtoKindAMUNDSENEXTERNAL:
+		return true
+	case PublicExternalTagReferenceDtoKindAPACHEATLASEXTERNAL:
+		return true
 	case PublicExternalTagReferenceDtoKindATLANEXTERNAL:
 		return true
 	case PublicExternalTagReferenceDtoKindBIGQUERYEXTERNAL:
 		return true
+	case PublicExternalTagReferenceDtoKindCASTORDOCEXTERNAL:
+		return true
+	case PublicExternalTagReferenceDtoKindCOLLIBRAEXTERNAL:
+		return true
 	case PublicExternalTagReferenceDtoKindDATABRICKSEXTERNAL:
+		return true
+	case PublicExternalTagReferenceDtoKindDATAGALAXYEXTERNAL:
 		return true
 	case PublicExternalTagReferenceDtoKindDBTEXTERNAL:
 		return true
 	case PublicExternalTagReferenceDtoKindGENERICCATALOGEXTERNAL:
+		return true
+	case PublicExternalTagReferenceDtoKindINFORMATICAEXTERNAL:
+		return true
+	case PublicExternalTagReferenceDtoKindSECODAEXTERNAL:
+		return true
+	case PublicExternalTagReferenceDtoKindSELECTSTAREXTERNAL:
 		return true
 	case PublicExternalTagReferenceDtoKindSNOWFLAKEEXTERNAL:
 		return true
@@ -10612,16 +11113,43 @@ func (e PublicExternalTagReferenceDtoKind) Valid() bool {
 
 // Defines values for PublicExternalTermReferenceDtoKind.
 const (
+	PublicExternalTermReferenceDtoKindALATIONEXTERNAL        PublicExternalTermReferenceDtoKind = "ALATION_EXTERNAL"
+	PublicExternalTermReferenceDtoKindAMUNDSENEXTERNAL       PublicExternalTermReferenceDtoKind = "AMUNDSEN_EXTERNAL"
+	PublicExternalTermReferenceDtoKindAPACHEATLASEXTERNAL    PublicExternalTermReferenceDtoKind = "APACHE_ATLAS_EXTERNAL"
 	PublicExternalTermReferenceDtoKindATLANEXTERNAL          PublicExternalTermReferenceDtoKind = "ATLAN_EXTERNAL"
+	PublicExternalTermReferenceDtoKindCASTORDOCEXTERNAL      PublicExternalTermReferenceDtoKind = "CASTOR_DOC_EXTERNAL"
+	PublicExternalTermReferenceDtoKindCOLLIBRAEXTERNAL       PublicExternalTermReferenceDtoKind = "COLLIBRA_EXTERNAL"
+	PublicExternalTermReferenceDtoKindDATAGALAXYEXTERNAL     PublicExternalTermReferenceDtoKind = "DATAGALAXY_EXTERNAL"
 	PublicExternalTermReferenceDtoKindGENERICCATALOGEXTERNAL PublicExternalTermReferenceDtoKind = "GENERIC_CATALOG_EXTERNAL"
+	PublicExternalTermReferenceDtoKindINFORMATICAEXTERNAL    PublicExternalTermReferenceDtoKind = "INFORMATICA_EXTERNAL"
+	PublicExternalTermReferenceDtoKindSECODAEXTERNAL         PublicExternalTermReferenceDtoKind = "SECODA_EXTERNAL"
+	PublicExternalTermReferenceDtoKindSELECTSTAREXTERNAL     PublicExternalTermReferenceDtoKind = "SELECT_STAR_EXTERNAL"
 )
 
 // Valid indicates whether the value is a known member of the PublicExternalTermReferenceDtoKind enum.
 func (e PublicExternalTermReferenceDtoKind) Valid() bool {
 	switch e {
+	case PublicExternalTermReferenceDtoKindALATIONEXTERNAL:
+		return true
+	case PublicExternalTermReferenceDtoKindAMUNDSENEXTERNAL:
+		return true
+	case PublicExternalTermReferenceDtoKindAPACHEATLASEXTERNAL:
+		return true
 	case PublicExternalTermReferenceDtoKindATLANEXTERNAL:
 		return true
+	case PublicExternalTermReferenceDtoKindCASTORDOCEXTERNAL:
+		return true
+	case PublicExternalTermReferenceDtoKindCOLLIBRAEXTERNAL:
+		return true
+	case PublicExternalTermReferenceDtoKindDATAGALAXYEXTERNAL:
+		return true
 	case PublicExternalTermReferenceDtoKindGENERICCATALOGEXTERNAL:
+		return true
+	case PublicExternalTermReferenceDtoKindINFORMATICAEXTERNAL:
+		return true
+	case PublicExternalTermReferenceDtoKindSECODAEXTERNAL:
+		return true
+	case PublicExternalTermReferenceDtoKindSELECTSTAREXTERNAL:
 		return true
 	default:
 		return false
@@ -10630,6 +11158,7 @@ func (e PublicExternalTermReferenceDtoKind) Valid() bool {
 
 // Defines values for PublicFilterDomainConditionDtoType.
 const (
+	PublicFilterDomainConditionDtoTypeASSET  PublicFilterDomainConditionDtoType = "ASSET"
 	PublicFilterDomainConditionDtoTypeSOURCE PublicFilterDomainConditionDtoType = "SOURCE"
 	PublicFilterDomainConditionDtoTypeTAG    PublicFilterDomainConditionDtoType = "TAG"
 )
@@ -10637,9 +11166,92 @@ const (
 // Valid indicates whether the value is a known member of the PublicFilterDomainConditionDtoType enum.
 func (e PublicFilterDomainConditionDtoType) Valid() bool {
 	switch e {
+	case PublicFilterDomainConditionDtoTypeASSET:
+		return true
 	case PublicFilterDomainConditionDtoTypeSOURCE:
 		return true
 	case PublicFilterDomainConditionDtoTypeTAG:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicFilterNotificationRuleAssetScopeConditionDtoType.
+const (
+	PublicFilterNotificationRuleAssetScopeConditionDtoTypeASSET       PublicFilterNotificationRuleAssetScopeConditionDtoType = "ASSET"
+	PublicFilterNotificationRuleAssetScopeConditionDtoTypeDATAPRODUCT PublicFilterNotificationRuleAssetScopeConditionDtoType = "DATA_PRODUCT"
+	PublicFilterNotificationRuleAssetScopeConditionDtoTypeSOURCE      PublicFilterNotificationRuleAssetScopeConditionDtoType = "SOURCE"
+	PublicFilterNotificationRuleAssetScopeConditionDtoTypeTAG         PublicFilterNotificationRuleAssetScopeConditionDtoType = "TAG"
+)
+
+// Valid indicates whether the value is a known member of the PublicFilterNotificationRuleAssetScopeConditionDtoType enum.
+func (e PublicFilterNotificationRuleAssetScopeConditionDtoType) Valid() bool {
+	switch e {
+	case PublicFilterNotificationRuleAssetScopeConditionDtoTypeASSET:
+		return true
+	case PublicFilterNotificationRuleAssetScopeConditionDtoTypeDATAPRODUCT:
+		return true
+	case PublicFilterNotificationRuleAssetScopeConditionDtoTypeSOURCE:
+		return true
+	case PublicFilterNotificationRuleAssetScopeConditionDtoTypeTAG:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicFilterNotificationRuleMonitorScopeConditionDtoType.
+const (
+	PublicFilterNotificationRuleMonitorScopeConditionDtoTypeMONITORTEMPLATE PublicFilterNotificationRuleMonitorScopeConditionDtoType = "MONITOR_TEMPLATE"
+	PublicFilterNotificationRuleMonitorScopeConditionDtoTypeSEVERITY        PublicFilterNotificationRuleMonitorScopeConditionDtoType = "SEVERITY"
+	PublicFilterNotificationRuleMonitorScopeConditionDtoTypeTAG             PublicFilterNotificationRuleMonitorScopeConditionDtoType = "TAG"
+)
+
+// Valid indicates whether the value is a known member of the PublicFilterNotificationRuleMonitorScopeConditionDtoType enum.
+func (e PublicFilterNotificationRuleMonitorScopeConditionDtoType) Valid() bool {
+	switch e {
+	case PublicFilterNotificationRuleMonitorScopeConditionDtoTypeMONITORTEMPLATE:
+		return true
+	case PublicFilterNotificationRuleMonitorScopeConditionDtoTypeSEVERITY:
+		return true
+	case PublicFilterNotificationRuleMonitorScopeConditionDtoTypeTAG:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicFilteredNotificationRuleMonitorScopeDtoFilterLogicalOperator.
+const (
+	PublicFilteredNotificationRuleMonitorScopeDtoFilterLogicalOperatorAND PublicFilteredNotificationRuleMonitorScopeDtoFilterLogicalOperator = "AND"
+	PublicFilteredNotificationRuleMonitorScopeDtoFilterLogicalOperatorOR  PublicFilteredNotificationRuleMonitorScopeDtoFilterLogicalOperator = "OR"
+)
+
+// Valid indicates whether the value is a known member of the PublicFilteredNotificationRuleMonitorScopeDtoFilterLogicalOperator enum.
+func (e PublicFilteredNotificationRuleMonitorScopeDtoFilterLogicalOperator) Valid() bool {
+	switch e {
+	case PublicFilteredNotificationRuleMonitorScopeDtoFilterLogicalOperatorAND:
+		return true
+	case PublicFilteredNotificationRuleMonitorScopeDtoFilterLogicalOperatorOR:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicFilteredNotificationRuleMonitorScopeDtoType.
+const (
+	PublicFilteredNotificationRuleMonitorScopeDtoTypeALL      PublicFilteredNotificationRuleMonitorScopeDtoType = "ALL"
+	PublicFilteredNotificationRuleMonitorScopeDtoTypeFILTERED PublicFilteredNotificationRuleMonitorScopeDtoType = "FILTERED"
+)
+
+// Valid indicates whether the value is a known member of the PublicFilteredNotificationRuleMonitorScopeDtoType enum.
+func (e PublicFilteredNotificationRuleMonitorScopeDtoType) Valid() bool {
+	switch e {
+	case PublicFilteredNotificationRuleMonitorScopeDtoTypeALL:
+		return true
+	case PublicFilteredNotificationRuleMonitorScopeDtoTypeFILTERED:
 		return true
 	default:
 		return false
@@ -10733,6 +11345,7 @@ const (
 	PublicGetAdfSourceV2DtoTypeLOOKER         PublicGetAdfSourceV2DtoType = "LOOKER"
 	PublicGetAdfSourceV2DtoTypeMICROSTRATEGY  PublicGetAdfSourceV2DtoType = "MICROSTRATEGY"
 	PublicGetAdfSourceV2DtoTypeMSSQL          PublicGetAdfSourceV2DtoType = "MSSQL"
+	PublicGetAdfSourceV2DtoTypeMWAA           PublicGetAdfSourceV2DtoType = "MWAA"
 	PublicGetAdfSourceV2DtoTypeMYSQL          PublicGetAdfSourceV2DtoType = "MYSQL"
 	PublicGetAdfSourceV2DtoTypeORACLE         PublicGetAdfSourceV2DtoType = "ORACLE"
 	PublicGetAdfSourceV2DtoTypePOSTGRESQL     PublicGetAdfSourceV2DtoType = "POSTGRESQL"
@@ -10774,6 +11387,8 @@ func (e PublicGetAdfSourceV2DtoType) Valid() bool {
 		return true
 	case PublicGetAdfSourceV2DtoTypeMSSQL:
 		return true
+	case PublicGetAdfSourceV2DtoTypeMWAA:
+		return true
 	case PublicGetAdfSourceV2DtoTypeMYSQL:
 		return true
 	case PublicGetAdfSourceV2DtoTypeORACLE:
@@ -10814,6 +11429,7 @@ const (
 	PublicGetAirflowSourceV2DtoTypeLOOKER         PublicGetAirflowSourceV2DtoType = "LOOKER"
 	PublicGetAirflowSourceV2DtoTypeMICROSTRATEGY  PublicGetAirflowSourceV2DtoType = "MICROSTRATEGY"
 	PublicGetAirflowSourceV2DtoTypeMSSQL          PublicGetAirflowSourceV2DtoType = "MSSQL"
+	PublicGetAirflowSourceV2DtoTypeMWAA           PublicGetAirflowSourceV2DtoType = "MWAA"
 	PublicGetAirflowSourceV2DtoTypeMYSQL          PublicGetAirflowSourceV2DtoType = "MYSQL"
 	PublicGetAirflowSourceV2DtoTypeORACLE         PublicGetAirflowSourceV2DtoType = "ORACLE"
 	PublicGetAirflowSourceV2DtoTypePOSTGRESQL     PublicGetAirflowSourceV2DtoType = "POSTGRESQL"
@@ -10855,6 +11471,8 @@ func (e PublicGetAirflowSourceV2DtoType) Valid() bool {
 		return true
 	case PublicGetAirflowSourceV2DtoTypeMSSQL:
 		return true
+	case PublicGetAirflowSourceV2DtoTypeMWAA:
+		return true
 	case PublicGetAirflowSourceV2DtoTypeMYSQL:
 		return true
 	case PublicGetAirflowSourceV2DtoTypeORACLE:
@@ -10884,6 +11502,7 @@ func (e PublicGetAirflowSourceV2DtoType) Valid() bool {
 const (
 	PublicGetAssetDtoHealthStatusHIGHRISKINCIDENTS PublicGetAssetDtoHealthStatus = "HIGH_RISK_INCIDENTS"
 	PublicGetAssetDtoHealthStatusNOINCIDENTS       PublicGetAssetDtoHealthStatus = "NO_INCIDENTS"
+	PublicGetAssetDtoHealthStatusNOTFOUND          PublicGetAssetDtoHealthStatus = "NOT_FOUND"
 	PublicGetAssetDtoHealthStatusNOTMONITORED      PublicGetAssetDtoHealthStatus = "NOT_MONITORED"
 	PublicGetAssetDtoHealthStatusUNSUPPORTED       PublicGetAssetDtoHealthStatus = "UNSUPPORTED"
 	PublicGetAssetDtoHealthStatusURGENTINCIDENTS   PublicGetAssetDtoHealthStatus = "URGENT_INCIDENTS"
@@ -10895,6 +11514,8 @@ func (e PublicGetAssetDtoHealthStatus) Valid() bool {
 	case PublicGetAssetDtoHealthStatusHIGHRISKINCIDENTS:
 		return true
 	case PublicGetAssetDtoHealthStatusNOINCIDENTS:
+		return true
+	case PublicGetAssetDtoHealthStatusNOTFOUND:
 		return true
 	case PublicGetAssetDtoHealthStatusNOTMONITORED:
 		return true
@@ -10953,8 +11574,10 @@ const (
 	PublicGetAssetDtoTechnologyAMAZONSAGEMAKER           PublicGetAssetDtoTechnology = "AMAZON_SAGEMAKER"
 	PublicGetAssetDtoTechnologyAMAZONSELLINGPARTNER      PublicGetAssetDtoTechnology = "AMAZON_SELLING_PARTNER"
 	PublicGetAssetDtoTechnologyAMPLITUDE                 PublicGetAssetDtoTechnology = "AMPLITUDE"
+	PublicGetAssetDtoTechnologyAMUNDSEN                  PublicGetAssetDtoTechnology = "AMUNDSEN"
 	PublicGetAssetDtoTechnologyANAPLAN                   PublicGetAssetDtoTechnology = "ANAPLAN"
 	PublicGetAssetDtoTechnologyANOMALO                   PublicGetAssetDtoTechnology = "ANOMALO"
+	PublicGetAssetDtoTechnologyAPACHEATLAS               PublicGetAssetDtoTechnology = "APACHE_ATLAS"
 	PublicGetAssetDtoTechnologyAPACHEKAFKA               PublicGetAssetDtoTechnology = "APACHE_KAFKA"
 	PublicGetAssetDtoTechnologyAPACHESPARK               PublicGetAssetDtoTechnology = "APACHE_SPARK"
 	PublicGetAssetDtoTechnologyAPPCUES                   PublicGetAssetDtoTechnology = "APPCUES"
@@ -11021,6 +11644,7 @@ const (
 	PublicGetAssetDtoTechnologyCOMPOSER                  PublicGetAssetDtoTechnology = "COMPOSER"
 	PublicGetAssetDtoTechnologyCONFLUENTCLOUD            PublicGetAssetDtoTechnology = "CONFLUENT_CLOUD"
 	PublicGetAssetDtoTechnologyCONTRASTSECURITY          PublicGetAssetDtoTechnology = "CONTRAST_SECURITY"
+	PublicGetAssetDtoTechnologyCOUNT                     PublicGetAssetDtoTechnology = "COUNT"
 	PublicGetAssetDtoTechnologyCOUPA                     PublicGetAssetDtoTechnology = "COUPA"
 	PublicGetAssetDtoTechnologyCRITEO                    PublicGetAssetDtoTechnology = "CRITEO"
 	PublicGetAssetDtoTechnologyCROSSBEAM                 PublicGetAssetDtoTechnology = "CROSSBEAM"
@@ -11443,9 +12067,13 @@ func (e PublicGetAssetDtoTechnology) Valid() bool {
 		return true
 	case PublicGetAssetDtoTechnologyAMPLITUDE:
 		return true
+	case PublicGetAssetDtoTechnologyAMUNDSEN:
+		return true
 	case PublicGetAssetDtoTechnologyANAPLAN:
 		return true
 	case PublicGetAssetDtoTechnologyANOMALO:
+		return true
+	case PublicGetAssetDtoTechnologyAPACHEATLAS:
 		return true
 	case PublicGetAssetDtoTechnologyAPACHEKAFKA:
 		return true
@@ -11578,6 +12206,8 @@ func (e PublicGetAssetDtoTechnology) Valid() bool {
 	case PublicGetAssetDtoTechnologyCONFLUENTCLOUD:
 		return true
 	case PublicGetAssetDtoTechnologyCONTRASTSECURITY:
+		return true
+	case PublicGetAssetDtoTechnologyCOUNT:
 		return true
 	case PublicGetAssetDtoTechnologyCOUPA:
 		return true
@@ -12399,6 +13029,7 @@ func (e PublicGetAssetDtoUsage) Valid() bool {
 const (
 	PublicGetAssetListDtoHealthStatusHIGHRISKINCIDENTS PublicGetAssetListDtoHealthStatus = "HIGH_RISK_INCIDENTS"
 	PublicGetAssetListDtoHealthStatusNOINCIDENTS       PublicGetAssetListDtoHealthStatus = "NO_INCIDENTS"
+	PublicGetAssetListDtoHealthStatusNOTFOUND          PublicGetAssetListDtoHealthStatus = "NOT_FOUND"
 	PublicGetAssetListDtoHealthStatusNOTMONITORED      PublicGetAssetListDtoHealthStatus = "NOT_MONITORED"
 	PublicGetAssetListDtoHealthStatusUNSUPPORTED       PublicGetAssetListDtoHealthStatus = "UNSUPPORTED"
 	PublicGetAssetListDtoHealthStatusURGENTINCIDENTS   PublicGetAssetListDtoHealthStatus = "URGENT_INCIDENTS"
@@ -12410,6 +13041,8 @@ func (e PublicGetAssetListDtoHealthStatus) Valid() bool {
 	case PublicGetAssetListDtoHealthStatusHIGHRISKINCIDENTS:
 		return true
 	case PublicGetAssetListDtoHealthStatusNOINCIDENTS:
+		return true
+	case PublicGetAssetListDtoHealthStatusNOTFOUND:
 		return true
 	case PublicGetAssetListDtoHealthStatusNOTMONITORED:
 		return true
@@ -12468,8 +13101,10 @@ const (
 	PublicGetAssetListDtoTechnologyAMAZONSAGEMAKER           PublicGetAssetListDtoTechnology = "AMAZON_SAGEMAKER"
 	PublicGetAssetListDtoTechnologyAMAZONSELLINGPARTNER      PublicGetAssetListDtoTechnology = "AMAZON_SELLING_PARTNER"
 	PublicGetAssetListDtoTechnologyAMPLITUDE                 PublicGetAssetListDtoTechnology = "AMPLITUDE"
+	PublicGetAssetListDtoTechnologyAMUNDSEN                  PublicGetAssetListDtoTechnology = "AMUNDSEN"
 	PublicGetAssetListDtoTechnologyANAPLAN                   PublicGetAssetListDtoTechnology = "ANAPLAN"
 	PublicGetAssetListDtoTechnologyANOMALO                   PublicGetAssetListDtoTechnology = "ANOMALO"
+	PublicGetAssetListDtoTechnologyAPACHEATLAS               PublicGetAssetListDtoTechnology = "APACHE_ATLAS"
 	PublicGetAssetListDtoTechnologyAPACHEKAFKA               PublicGetAssetListDtoTechnology = "APACHE_KAFKA"
 	PublicGetAssetListDtoTechnologyAPACHESPARK               PublicGetAssetListDtoTechnology = "APACHE_SPARK"
 	PublicGetAssetListDtoTechnologyAPPCUES                   PublicGetAssetListDtoTechnology = "APPCUES"
@@ -12536,6 +13171,7 @@ const (
 	PublicGetAssetListDtoTechnologyCOMPOSER                  PublicGetAssetListDtoTechnology = "COMPOSER"
 	PublicGetAssetListDtoTechnologyCONFLUENTCLOUD            PublicGetAssetListDtoTechnology = "CONFLUENT_CLOUD"
 	PublicGetAssetListDtoTechnologyCONTRASTSECURITY          PublicGetAssetListDtoTechnology = "CONTRAST_SECURITY"
+	PublicGetAssetListDtoTechnologyCOUNT                     PublicGetAssetListDtoTechnology = "COUNT"
 	PublicGetAssetListDtoTechnologyCOUPA                     PublicGetAssetListDtoTechnology = "COUPA"
 	PublicGetAssetListDtoTechnologyCRITEO                    PublicGetAssetListDtoTechnology = "CRITEO"
 	PublicGetAssetListDtoTechnologyCROSSBEAM                 PublicGetAssetListDtoTechnology = "CROSSBEAM"
@@ -12958,9 +13594,13 @@ func (e PublicGetAssetListDtoTechnology) Valid() bool {
 		return true
 	case PublicGetAssetListDtoTechnologyAMPLITUDE:
 		return true
+	case PublicGetAssetListDtoTechnologyAMUNDSEN:
+		return true
 	case PublicGetAssetListDtoTechnologyANAPLAN:
 		return true
 	case PublicGetAssetListDtoTechnologyANOMALO:
+		return true
+	case PublicGetAssetListDtoTechnologyAPACHEATLAS:
 		return true
 	case PublicGetAssetListDtoTechnologyAPACHEKAFKA:
 		return true
@@ -13093,6 +13733,8 @@ func (e PublicGetAssetListDtoTechnology) Valid() bool {
 	case PublicGetAssetListDtoTechnologyCONFLUENTCLOUD:
 		return true
 	case PublicGetAssetListDtoTechnologyCONTRASTSECURITY:
+		return true
+	case PublicGetAssetListDtoTechnologyCOUNT:
 		return true
 	case PublicGetAssetListDtoTechnologyCOUPA:
 		return true
@@ -13925,6 +14567,7 @@ const (
 	PublicGetAthenaSourceV2DtoTypeLOOKER         PublicGetAthenaSourceV2DtoType = "LOOKER"
 	PublicGetAthenaSourceV2DtoTypeMICROSTRATEGY  PublicGetAthenaSourceV2DtoType = "MICROSTRATEGY"
 	PublicGetAthenaSourceV2DtoTypeMSSQL          PublicGetAthenaSourceV2DtoType = "MSSQL"
+	PublicGetAthenaSourceV2DtoTypeMWAA           PublicGetAthenaSourceV2DtoType = "MWAA"
 	PublicGetAthenaSourceV2DtoTypeMYSQL          PublicGetAthenaSourceV2DtoType = "MYSQL"
 	PublicGetAthenaSourceV2DtoTypeORACLE         PublicGetAthenaSourceV2DtoType = "ORACLE"
 	PublicGetAthenaSourceV2DtoTypePOSTGRESQL     PublicGetAthenaSourceV2DtoType = "POSTGRESQL"
@@ -13966,6 +14609,8 @@ func (e PublicGetAthenaSourceV2DtoType) Valid() bool {
 		return true
 	case PublicGetAthenaSourceV2DtoTypeMSSQL:
 		return true
+	case PublicGetAthenaSourceV2DtoTypeMWAA:
+		return true
 	case PublicGetAthenaSourceV2DtoTypeMYSQL:
 		return true
 	case PublicGetAthenaSourceV2DtoTypeORACLE:
@@ -14006,6 +14651,7 @@ const (
 	PublicGetBigQuerySourceV2DtoTypeLOOKER         PublicGetBigQuerySourceV2DtoType = "LOOKER"
 	PublicGetBigQuerySourceV2DtoTypeMICROSTRATEGY  PublicGetBigQuerySourceV2DtoType = "MICROSTRATEGY"
 	PublicGetBigQuerySourceV2DtoTypeMSSQL          PublicGetBigQuerySourceV2DtoType = "MSSQL"
+	PublicGetBigQuerySourceV2DtoTypeMWAA           PublicGetBigQuerySourceV2DtoType = "MWAA"
 	PublicGetBigQuerySourceV2DtoTypeMYSQL          PublicGetBigQuerySourceV2DtoType = "MYSQL"
 	PublicGetBigQuerySourceV2DtoTypeORACLE         PublicGetBigQuerySourceV2DtoType = "ORACLE"
 	PublicGetBigQuerySourceV2DtoTypePOSTGRESQL     PublicGetBigQuerySourceV2DtoType = "POSTGRESQL"
@@ -14046,6 +14692,8 @@ func (e PublicGetBigQuerySourceV2DtoType) Valid() bool {
 	case PublicGetBigQuerySourceV2DtoTypeMICROSTRATEGY:
 		return true
 	case PublicGetBigQuerySourceV2DtoTypeMSSQL:
+		return true
+	case PublicGetBigQuerySourceV2DtoTypeMWAA:
 		return true
 	case PublicGetBigQuerySourceV2DtoTypeMYSQL:
 		return true
@@ -14207,6 +14855,7 @@ const (
 	PublicGetDatabricksJobsSourceV2DtoTypeLOOKER         PublicGetDatabricksJobsSourceV2DtoType = "LOOKER"
 	PublicGetDatabricksJobsSourceV2DtoTypeMICROSTRATEGY  PublicGetDatabricksJobsSourceV2DtoType = "MICROSTRATEGY"
 	PublicGetDatabricksJobsSourceV2DtoTypeMSSQL          PublicGetDatabricksJobsSourceV2DtoType = "MSSQL"
+	PublicGetDatabricksJobsSourceV2DtoTypeMWAA           PublicGetDatabricksJobsSourceV2DtoType = "MWAA"
 	PublicGetDatabricksJobsSourceV2DtoTypeMYSQL          PublicGetDatabricksJobsSourceV2DtoType = "MYSQL"
 	PublicGetDatabricksJobsSourceV2DtoTypeORACLE         PublicGetDatabricksJobsSourceV2DtoType = "ORACLE"
 	PublicGetDatabricksJobsSourceV2DtoTypePOSTGRESQL     PublicGetDatabricksJobsSourceV2DtoType = "POSTGRESQL"
@@ -14248,6 +14897,8 @@ func (e PublicGetDatabricksJobsSourceV2DtoType) Valid() bool {
 		return true
 	case PublicGetDatabricksJobsSourceV2DtoTypeMSSQL:
 		return true
+	case PublicGetDatabricksJobsSourceV2DtoTypeMWAA:
+		return true
 	case PublicGetDatabricksJobsSourceV2DtoTypeMYSQL:
 		return true
 	case PublicGetDatabricksJobsSourceV2DtoTypeORACLE:
@@ -14288,6 +14939,7 @@ const (
 	PublicGetDatabricksSourceV2DtoTypeLOOKER         PublicGetDatabricksSourceV2DtoType = "LOOKER"
 	PublicGetDatabricksSourceV2DtoTypeMICROSTRATEGY  PublicGetDatabricksSourceV2DtoType = "MICROSTRATEGY"
 	PublicGetDatabricksSourceV2DtoTypeMSSQL          PublicGetDatabricksSourceV2DtoType = "MSSQL"
+	PublicGetDatabricksSourceV2DtoTypeMWAA           PublicGetDatabricksSourceV2DtoType = "MWAA"
 	PublicGetDatabricksSourceV2DtoTypeMYSQL          PublicGetDatabricksSourceV2DtoType = "MYSQL"
 	PublicGetDatabricksSourceV2DtoTypeORACLE         PublicGetDatabricksSourceV2DtoType = "ORACLE"
 	PublicGetDatabricksSourceV2DtoTypePOSTGRESQL     PublicGetDatabricksSourceV2DtoType = "POSTGRESQL"
@@ -14329,6 +14981,8 @@ func (e PublicGetDatabricksSourceV2DtoType) Valid() bool {
 		return true
 	case PublicGetDatabricksSourceV2DtoTypeMSSQL:
 		return true
+	case PublicGetDatabricksSourceV2DtoTypeMWAA:
+		return true
 	case PublicGetDatabricksSourceV2DtoTypeMYSQL:
 		return true
 	case PublicGetDatabricksSourceV2DtoTypeORACLE:
@@ -14369,6 +15023,7 @@ const (
 	PublicGetDbtCloudSourceV2DtoTypeLOOKER         PublicGetDbtCloudSourceV2DtoType = "LOOKER"
 	PublicGetDbtCloudSourceV2DtoTypeMICROSTRATEGY  PublicGetDbtCloudSourceV2DtoType = "MICROSTRATEGY"
 	PublicGetDbtCloudSourceV2DtoTypeMSSQL          PublicGetDbtCloudSourceV2DtoType = "MSSQL"
+	PublicGetDbtCloudSourceV2DtoTypeMWAA           PublicGetDbtCloudSourceV2DtoType = "MWAA"
 	PublicGetDbtCloudSourceV2DtoTypeMYSQL          PublicGetDbtCloudSourceV2DtoType = "MYSQL"
 	PublicGetDbtCloudSourceV2DtoTypeORACLE         PublicGetDbtCloudSourceV2DtoType = "ORACLE"
 	PublicGetDbtCloudSourceV2DtoTypePOSTGRESQL     PublicGetDbtCloudSourceV2DtoType = "POSTGRESQL"
@@ -14410,6 +15065,8 @@ func (e PublicGetDbtCloudSourceV2DtoType) Valid() bool {
 		return true
 	case PublicGetDbtCloudSourceV2DtoTypeMSSQL:
 		return true
+	case PublicGetDbtCloudSourceV2DtoTypeMWAA:
+		return true
 	case PublicGetDbtCloudSourceV2DtoTypeMYSQL:
 		return true
 	case PublicGetDbtCloudSourceV2DtoTypeORACLE:
@@ -14450,6 +15107,7 @@ const (
 	PublicGetDbtSourceV2DtoTypeLOOKER         PublicGetDbtSourceV2DtoType = "LOOKER"
 	PublicGetDbtSourceV2DtoTypeMICROSTRATEGY  PublicGetDbtSourceV2DtoType = "MICROSTRATEGY"
 	PublicGetDbtSourceV2DtoTypeMSSQL          PublicGetDbtSourceV2DtoType = "MSSQL"
+	PublicGetDbtSourceV2DtoTypeMWAA           PublicGetDbtSourceV2DtoType = "MWAA"
 	PublicGetDbtSourceV2DtoTypeMYSQL          PublicGetDbtSourceV2DtoType = "MYSQL"
 	PublicGetDbtSourceV2DtoTypeORACLE         PublicGetDbtSourceV2DtoType = "ORACLE"
 	PublicGetDbtSourceV2DtoTypePOSTGRESQL     PublicGetDbtSourceV2DtoType = "POSTGRESQL"
@@ -14491,6 +15149,8 @@ func (e PublicGetDbtSourceV2DtoType) Valid() bool {
 		return true
 	case PublicGetDbtSourceV2DtoTypeMSSQL:
 		return true
+	case PublicGetDbtSourceV2DtoTypeMWAA:
+		return true
 	case PublicGetDbtSourceV2DtoTypeMYSQL:
 		return true
 	case PublicGetDbtSourceV2DtoTypeORACLE:
@@ -14531,6 +15191,7 @@ const (
 	PublicGetFivetranSourceV2DtoTypeLOOKER         PublicGetFivetranSourceV2DtoType = "LOOKER"
 	PublicGetFivetranSourceV2DtoTypeMICROSTRATEGY  PublicGetFivetranSourceV2DtoType = "MICROSTRATEGY"
 	PublicGetFivetranSourceV2DtoTypeMSSQL          PublicGetFivetranSourceV2DtoType = "MSSQL"
+	PublicGetFivetranSourceV2DtoTypeMWAA           PublicGetFivetranSourceV2DtoType = "MWAA"
 	PublicGetFivetranSourceV2DtoTypeMYSQL          PublicGetFivetranSourceV2DtoType = "MYSQL"
 	PublicGetFivetranSourceV2DtoTypeORACLE         PublicGetFivetranSourceV2DtoType = "ORACLE"
 	PublicGetFivetranSourceV2DtoTypePOSTGRESQL     PublicGetFivetranSourceV2DtoType = "POSTGRESQL"
@@ -14571,6 +15232,8 @@ func (e PublicGetFivetranSourceV2DtoType) Valid() bool {
 	case PublicGetFivetranSourceV2DtoTypeMICROSTRATEGY:
 		return true
 	case PublicGetFivetranSourceV2DtoTypeMSSQL:
+		return true
+	case PublicGetFivetranSourceV2DtoTypeMWAA:
 		return true
 	case PublicGetFivetranSourceV2DtoTypeMYSQL:
 		return true
@@ -14663,6 +15326,7 @@ const (
 	PublicGetLookerSourceV2DtoTypeLOOKER         PublicGetLookerSourceV2DtoType = "LOOKER"
 	PublicGetLookerSourceV2DtoTypeMICROSTRATEGY  PublicGetLookerSourceV2DtoType = "MICROSTRATEGY"
 	PublicGetLookerSourceV2DtoTypeMSSQL          PublicGetLookerSourceV2DtoType = "MSSQL"
+	PublicGetLookerSourceV2DtoTypeMWAA           PublicGetLookerSourceV2DtoType = "MWAA"
 	PublicGetLookerSourceV2DtoTypeMYSQL          PublicGetLookerSourceV2DtoType = "MYSQL"
 	PublicGetLookerSourceV2DtoTypeORACLE         PublicGetLookerSourceV2DtoType = "ORACLE"
 	PublicGetLookerSourceV2DtoTypePOSTGRESQL     PublicGetLookerSourceV2DtoType = "POSTGRESQL"
@@ -14704,6 +15368,8 @@ func (e PublicGetLookerSourceV2DtoType) Valid() bool {
 		return true
 	case PublicGetLookerSourceV2DtoTypeMSSQL:
 		return true
+	case PublicGetLookerSourceV2DtoTypeMWAA:
+		return true
 	case PublicGetLookerSourceV2DtoTypeMYSQL:
 		return true
 	case PublicGetLookerSourceV2DtoTypeORACLE:
@@ -14744,6 +15410,7 @@ const (
 	PublicGetMicrostrategySourceV2DtoTypeLOOKER         PublicGetMicrostrategySourceV2DtoType = "LOOKER"
 	PublicGetMicrostrategySourceV2DtoTypeMICROSTRATEGY  PublicGetMicrostrategySourceV2DtoType = "MICROSTRATEGY"
 	PublicGetMicrostrategySourceV2DtoTypeMSSQL          PublicGetMicrostrategySourceV2DtoType = "MSSQL"
+	PublicGetMicrostrategySourceV2DtoTypeMWAA           PublicGetMicrostrategySourceV2DtoType = "MWAA"
 	PublicGetMicrostrategySourceV2DtoTypeMYSQL          PublicGetMicrostrategySourceV2DtoType = "MYSQL"
 	PublicGetMicrostrategySourceV2DtoTypeORACLE         PublicGetMicrostrategySourceV2DtoType = "ORACLE"
 	PublicGetMicrostrategySourceV2DtoTypePOSTGRESQL     PublicGetMicrostrategySourceV2DtoType = "POSTGRESQL"
@@ -14785,6 +15452,8 @@ func (e PublicGetMicrostrategySourceV2DtoType) Valid() bool {
 		return true
 	case PublicGetMicrostrategySourceV2DtoTypeMSSQL:
 		return true
+	case PublicGetMicrostrategySourceV2DtoTypeMWAA:
+		return true
 	case PublicGetMicrostrategySourceV2DtoTypeMYSQL:
 		return true
 	case PublicGetMicrostrategySourceV2DtoTypeORACLE:
@@ -14825,6 +15494,7 @@ const (
 	PublicGetMssqlSourceV2DtoTypeLOOKER         PublicGetMssqlSourceV2DtoType = "LOOKER"
 	PublicGetMssqlSourceV2DtoTypeMICROSTRATEGY  PublicGetMssqlSourceV2DtoType = "MICROSTRATEGY"
 	PublicGetMssqlSourceV2DtoTypeMSSQL          PublicGetMssqlSourceV2DtoType = "MSSQL"
+	PublicGetMssqlSourceV2DtoTypeMWAA           PublicGetMssqlSourceV2DtoType = "MWAA"
 	PublicGetMssqlSourceV2DtoTypeMYSQL          PublicGetMssqlSourceV2DtoType = "MYSQL"
 	PublicGetMssqlSourceV2DtoTypeORACLE         PublicGetMssqlSourceV2DtoType = "ORACLE"
 	PublicGetMssqlSourceV2DtoTypePOSTGRESQL     PublicGetMssqlSourceV2DtoType = "POSTGRESQL"
@@ -14866,6 +15536,8 @@ func (e PublicGetMssqlSourceV2DtoType) Valid() bool {
 		return true
 	case PublicGetMssqlSourceV2DtoTypeMSSQL:
 		return true
+	case PublicGetMssqlSourceV2DtoTypeMWAA:
+		return true
 	case PublicGetMssqlSourceV2DtoTypeMYSQL:
 		return true
 	case PublicGetMssqlSourceV2DtoTypeORACLE:
@@ -14891,6 +15563,90 @@ func (e PublicGetMssqlSourceV2DtoType) Valid() bool {
 	}
 }
 
+// Defines values for PublicGetMwaaSourceV2DtoType.
+const (
+	PublicGetMwaaSourceV2DtoTypeADF            PublicGetMwaaSourceV2DtoType = "ADF"
+	PublicGetMwaaSourceV2DtoTypeAIRFLOW        PublicGetMwaaSourceV2DtoType = "AIRFLOW"
+	PublicGetMwaaSourceV2DtoTypeATHENA         PublicGetMwaaSourceV2DtoType = "ATHENA"
+	PublicGetMwaaSourceV2DtoTypeBIGQUERY       PublicGetMwaaSourceV2DtoType = "BIGQUERY"
+	PublicGetMwaaSourceV2DtoTypeDATABRICKS     PublicGetMwaaSourceV2DtoType = "DATABRICKS"
+	PublicGetMwaaSourceV2DtoTypeDATABRICKSJOBS PublicGetMwaaSourceV2DtoType = "DATABRICKS_JOBS"
+	PublicGetMwaaSourceV2DtoTypeDBT            PublicGetMwaaSourceV2DtoType = "DBT"
+	PublicGetMwaaSourceV2DtoTypeDBTCLOUD       PublicGetMwaaSourceV2DtoType = "DBTCLOUD"
+	PublicGetMwaaSourceV2DtoTypeDECLARATIVE    PublicGetMwaaSourceV2DtoType = "DECLARATIVE"
+	PublicGetMwaaSourceV2DtoTypeFIVETRAN       PublicGetMwaaSourceV2DtoType = "FIVETRAN"
+	PublicGetMwaaSourceV2DtoTypeLOOKER         PublicGetMwaaSourceV2DtoType = "LOOKER"
+	PublicGetMwaaSourceV2DtoTypeMICROSTRATEGY  PublicGetMwaaSourceV2DtoType = "MICROSTRATEGY"
+	PublicGetMwaaSourceV2DtoTypeMSSQL          PublicGetMwaaSourceV2DtoType = "MSSQL"
+	PublicGetMwaaSourceV2DtoTypeMWAA           PublicGetMwaaSourceV2DtoType = "MWAA"
+	PublicGetMwaaSourceV2DtoTypeMYSQL          PublicGetMwaaSourceV2DtoType = "MYSQL"
+	PublicGetMwaaSourceV2DtoTypeORACLE         PublicGetMwaaSourceV2DtoType = "ORACLE"
+	PublicGetMwaaSourceV2DtoTypePOSTGRESQL     PublicGetMwaaSourceV2DtoType = "POSTGRESQL"
+	PublicGetMwaaSourceV2DtoTypePOWERBI        PublicGetMwaaSourceV2DtoType = "POWER_BI"
+	PublicGetMwaaSourceV2DtoTypeQLIK           PublicGetMwaaSourceV2DtoType = "QLIK"
+	PublicGetMwaaSourceV2DtoTypeQUICKSIGHT     PublicGetMwaaSourceV2DtoType = "QUICKSIGHT"
+	PublicGetMwaaSourceV2DtoTypeREDSHIFT       PublicGetMwaaSourceV2DtoType = "REDSHIFT"
+	PublicGetMwaaSourceV2DtoTypeSNOWFLAKE      PublicGetMwaaSourceV2DtoType = "SNOWFLAKE"
+	PublicGetMwaaSourceV2DtoTypeSYNAPSE        PublicGetMwaaSourceV2DtoType = "SYNAPSE"
+	PublicGetMwaaSourceV2DtoTypeTABLEAU        PublicGetMwaaSourceV2DtoType = "TABLEAU"
+)
+
+// Valid indicates whether the value is a known member of the PublicGetMwaaSourceV2DtoType enum.
+func (e PublicGetMwaaSourceV2DtoType) Valid() bool {
+	switch e {
+	case PublicGetMwaaSourceV2DtoTypeADF:
+		return true
+	case PublicGetMwaaSourceV2DtoTypeAIRFLOW:
+		return true
+	case PublicGetMwaaSourceV2DtoTypeATHENA:
+		return true
+	case PublicGetMwaaSourceV2DtoTypeBIGQUERY:
+		return true
+	case PublicGetMwaaSourceV2DtoTypeDATABRICKS:
+		return true
+	case PublicGetMwaaSourceV2DtoTypeDATABRICKSJOBS:
+		return true
+	case PublicGetMwaaSourceV2DtoTypeDBT:
+		return true
+	case PublicGetMwaaSourceV2DtoTypeDBTCLOUD:
+		return true
+	case PublicGetMwaaSourceV2DtoTypeDECLARATIVE:
+		return true
+	case PublicGetMwaaSourceV2DtoTypeFIVETRAN:
+		return true
+	case PublicGetMwaaSourceV2DtoTypeLOOKER:
+		return true
+	case PublicGetMwaaSourceV2DtoTypeMICROSTRATEGY:
+		return true
+	case PublicGetMwaaSourceV2DtoTypeMSSQL:
+		return true
+	case PublicGetMwaaSourceV2DtoTypeMWAA:
+		return true
+	case PublicGetMwaaSourceV2DtoTypeMYSQL:
+		return true
+	case PublicGetMwaaSourceV2DtoTypeORACLE:
+		return true
+	case PublicGetMwaaSourceV2DtoTypePOSTGRESQL:
+		return true
+	case PublicGetMwaaSourceV2DtoTypePOWERBI:
+		return true
+	case PublicGetMwaaSourceV2DtoTypeQLIK:
+		return true
+	case PublicGetMwaaSourceV2DtoTypeQUICKSIGHT:
+		return true
+	case PublicGetMwaaSourceV2DtoTypeREDSHIFT:
+		return true
+	case PublicGetMwaaSourceV2DtoTypeSNOWFLAKE:
+		return true
+	case PublicGetMwaaSourceV2DtoTypeSYNAPSE:
+		return true
+	case PublicGetMwaaSourceV2DtoTypeTABLEAU:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PublicGetMysqlSourceV2DtoType.
 const (
 	PublicGetMysqlSourceV2DtoTypeADF            PublicGetMysqlSourceV2DtoType = "ADF"
@@ -14906,6 +15662,7 @@ const (
 	PublicGetMysqlSourceV2DtoTypeLOOKER         PublicGetMysqlSourceV2DtoType = "LOOKER"
 	PublicGetMysqlSourceV2DtoTypeMICROSTRATEGY  PublicGetMysqlSourceV2DtoType = "MICROSTRATEGY"
 	PublicGetMysqlSourceV2DtoTypeMSSQL          PublicGetMysqlSourceV2DtoType = "MSSQL"
+	PublicGetMysqlSourceV2DtoTypeMWAA           PublicGetMysqlSourceV2DtoType = "MWAA"
 	PublicGetMysqlSourceV2DtoTypeMYSQL          PublicGetMysqlSourceV2DtoType = "MYSQL"
 	PublicGetMysqlSourceV2DtoTypeORACLE         PublicGetMysqlSourceV2DtoType = "ORACLE"
 	PublicGetMysqlSourceV2DtoTypePOSTGRESQL     PublicGetMysqlSourceV2DtoType = "POSTGRESQL"
@@ -14947,6 +15704,8 @@ func (e PublicGetMysqlSourceV2DtoType) Valid() bool {
 		return true
 	case PublicGetMysqlSourceV2DtoTypeMSSQL:
 		return true
+	case PublicGetMysqlSourceV2DtoTypeMWAA:
+		return true
 	case PublicGetMysqlSourceV2DtoTypeMYSQL:
 		return true
 	case PublicGetMysqlSourceV2DtoTypeORACLE:
@@ -14987,6 +15746,7 @@ const (
 	PublicGetOracleSourceV2DtoTypeLOOKER         PublicGetOracleSourceV2DtoType = "LOOKER"
 	PublicGetOracleSourceV2DtoTypeMICROSTRATEGY  PublicGetOracleSourceV2DtoType = "MICROSTRATEGY"
 	PublicGetOracleSourceV2DtoTypeMSSQL          PublicGetOracleSourceV2DtoType = "MSSQL"
+	PublicGetOracleSourceV2DtoTypeMWAA           PublicGetOracleSourceV2DtoType = "MWAA"
 	PublicGetOracleSourceV2DtoTypeMYSQL          PublicGetOracleSourceV2DtoType = "MYSQL"
 	PublicGetOracleSourceV2DtoTypeORACLE         PublicGetOracleSourceV2DtoType = "ORACLE"
 	PublicGetOracleSourceV2DtoTypePOSTGRESQL     PublicGetOracleSourceV2DtoType = "POSTGRESQL"
@@ -15028,6 +15788,8 @@ func (e PublicGetOracleSourceV2DtoType) Valid() bool {
 		return true
 	case PublicGetOracleSourceV2DtoTypeMSSQL:
 		return true
+	case PublicGetOracleSourceV2DtoTypeMWAA:
+		return true
 	case PublicGetOracleSourceV2DtoTypeMYSQL:
 		return true
 	case PublicGetOracleSourceV2DtoTypeORACLE:
@@ -15068,6 +15830,7 @@ const (
 	PublicGetPostgresqlSourceV2DtoTypeLOOKER         PublicGetPostgresqlSourceV2DtoType = "LOOKER"
 	PublicGetPostgresqlSourceV2DtoTypeMICROSTRATEGY  PublicGetPostgresqlSourceV2DtoType = "MICROSTRATEGY"
 	PublicGetPostgresqlSourceV2DtoTypeMSSQL          PublicGetPostgresqlSourceV2DtoType = "MSSQL"
+	PublicGetPostgresqlSourceV2DtoTypeMWAA           PublicGetPostgresqlSourceV2DtoType = "MWAA"
 	PublicGetPostgresqlSourceV2DtoTypeMYSQL          PublicGetPostgresqlSourceV2DtoType = "MYSQL"
 	PublicGetPostgresqlSourceV2DtoTypeORACLE         PublicGetPostgresqlSourceV2DtoType = "ORACLE"
 	PublicGetPostgresqlSourceV2DtoTypePOSTGRESQL     PublicGetPostgresqlSourceV2DtoType = "POSTGRESQL"
@@ -15109,6 +15872,8 @@ func (e PublicGetPostgresqlSourceV2DtoType) Valid() bool {
 		return true
 	case PublicGetPostgresqlSourceV2DtoTypeMSSQL:
 		return true
+	case PublicGetPostgresqlSourceV2DtoTypeMWAA:
+		return true
 	case PublicGetPostgresqlSourceV2DtoTypeMYSQL:
 		return true
 	case PublicGetPostgresqlSourceV2DtoTypeORACLE:
@@ -15149,6 +15914,7 @@ const (
 	PublicGetPowerBiSourceV2DtoTypeLOOKER         PublicGetPowerBiSourceV2DtoType = "LOOKER"
 	PublicGetPowerBiSourceV2DtoTypeMICROSTRATEGY  PublicGetPowerBiSourceV2DtoType = "MICROSTRATEGY"
 	PublicGetPowerBiSourceV2DtoTypeMSSQL          PublicGetPowerBiSourceV2DtoType = "MSSQL"
+	PublicGetPowerBiSourceV2DtoTypeMWAA           PublicGetPowerBiSourceV2DtoType = "MWAA"
 	PublicGetPowerBiSourceV2DtoTypeMYSQL          PublicGetPowerBiSourceV2DtoType = "MYSQL"
 	PublicGetPowerBiSourceV2DtoTypeORACLE         PublicGetPowerBiSourceV2DtoType = "ORACLE"
 	PublicGetPowerBiSourceV2DtoTypePOSTGRESQL     PublicGetPowerBiSourceV2DtoType = "POSTGRESQL"
@@ -15190,6 +15956,8 @@ func (e PublicGetPowerBiSourceV2DtoType) Valid() bool {
 		return true
 	case PublicGetPowerBiSourceV2DtoTypeMSSQL:
 		return true
+	case PublicGetPowerBiSourceV2DtoTypeMWAA:
+		return true
 	case PublicGetPowerBiSourceV2DtoTypeMYSQL:
 		return true
 	case PublicGetPowerBiSourceV2DtoTypeORACLE:
@@ -15230,6 +15998,7 @@ const (
 	PublicGetQlikSourceV2DtoTypeLOOKER         PublicGetQlikSourceV2DtoType = "LOOKER"
 	PublicGetQlikSourceV2DtoTypeMICROSTRATEGY  PublicGetQlikSourceV2DtoType = "MICROSTRATEGY"
 	PublicGetQlikSourceV2DtoTypeMSSQL          PublicGetQlikSourceV2DtoType = "MSSQL"
+	PublicGetQlikSourceV2DtoTypeMWAA           PublicGetQlikSourceV2DtoType = "MWAA"
 	PublicGetQlikSourceV2DtoTypeMYSQL          PublicGetQlikSourceV2DtoType = "MYSQL"
 	PublicGetQlikSourceV2DtoTypeORACLE         PublicGetQlikSourceV2DtoType = "ORACLE"
 	PublicGetQlikSourceV2DtoTypePOSTGRESQL     PublicGetQlikSourceV2DtoType = "POSTGRESQL"
@@ -15271,6 +16040,8 @@ func (e PublicGetQlikSourceV2DtoType) Valid() bool {
 		return true
 	case PublicGetQlikSourceV2DtoTypeMSSQL:
 		return true
+	case PublicGetQlikSourceV2DtoTypeMWAA:
+		return true
 	case PublicGetQlikSourceV2DtoTypeMYSQL:
 		return true
 	case PublicGetQlikSourceV2DtoTypeORACLE:
@@ -15311,6 +16082,7 @@ const (
 	PublicGetQuicksightSourceV2DtoTypeLOOKER         PublicGetQuicksightSourceV2DtoType = "LOOKER"
 	PublicGetQuicksightSourceV2DtoTypeMICROSTRATEGY  PublicGetQuicksightSourceV2DtoType = "MICROSTRATEGY"
 	PublicGetQuicksightSourceV2DtoTypeMSSQL          PublicGetQuicksightSourceV2DtoType = "MSSQL"
+	PublicGetQuicksightSourceV2DtoTypeMWAA           PublicGetQuicksightSourceV2DtoType = "MWAA"
 	PublicGetQuicksightSourceV2DtoTypeMYSQL          PublicGetQuicksightSourceV2DtoType = "MYSQL"
 	PublicGetQuicksightSourceV2DtoTypeORACLE         PublicGetQuicksightSourceV2DtoType = "ORACLE"
 	PublicGetQuicksightSourceV2DtoTypePOSTGRESQL     PublicGetQuicksightSourceV2DtoType = "POSTGRESQL"
@@ -15352,6 +16124,8 @@ func (e PublicGetQuicksightSourceV2DtoType) Valid() bool {
 		return true
 	case PublicGetQuicksightSourceV2DtoTypeMSSQL:
 		return true
+	case PublicGetQuicksightSourceV2DtoTypeMWAA:
+		return true
 	case PublicGetQuicksightSourceV2DtoTypeMYSQL:
 		return true
 	case PublicGetQuicksightSourceV2DtoTypeORACLE:
@@ -15392,6 +16166,7 @@ const (
 	PublicGetRedshiftSourceV2DtoTypeLOOKER         PublicGetRedshiftSourceV2DtoType = "LOOKER"
 	PublicGetRedshiftSourceV2DtoTypeMICROSTRATEGY  PublicGetRedshiftSourceV2DtoType = "MICROSTRATEGY"
 	PublicGetRedshiftSourceV2DtoTypeMSSQL          PublicGetRedshiftSourceV2DtoType = "MSSQL"
+	PublicGetRedshiftSourceV2DtoTypeMWAA           PublicGetRedshiftSourceV2DtoType = "MWAA"
 	PublicGetRedshiftSourceV2DtoTypeMYSQL          PublicGetRedshiftSourceV2DtoType = "MYSQL"
 	PublicGetRedshiftSourceV2DtoTypeORACLE         PublicGetRedshiftSourceV2DtoType = "ORACLE"
 	PublicGetRedshiftSourceV2DtoTypePOSTGRESQL     PublicGetRedshiftSourceV2DtoType = "POSTGRESQL"
@@ -15433,6 +16208,8 @@ func (e PublicGetRedshiftSourceV2DtoType) Valid() bool {
 		return true
 	case PublicGetRedshiftSourceV2DtoTypeMSSQL:
 		return true
+	case PublicGetRedshiftSourceV2DtoTypeMWAA:
+		return true
 	case PublicGetRedshiftSourceV2DtoTypeMYSQL:
 		return true
 	case PublicGetRedshiftSourceV2DtoTypeORACLE:
@@ -15473,6 +16250,7 @@ const (
 	PublicGetSnowflakeSourceV2DtoTypeLOOKER         PublicGetSnowflakeSourceV2DtoType = "LOOKER"
 	PublicGetSnowflakeSourceV2DtoTypeMICROSTRATEGY  PublicGetSnowflakeSourceV2DtoType = "MICROSTRATEGY"
 	PublicGetSnowflakeSourceV2DtoTypeMSSQL          PublicGetSnowflakeSourceV2DtoType = "MSSQL"
+	PublicGetSnowflakeSourceV2DtoTypeMWAA           PublicGetSnowflakeSourceV2DtoType = "MWAA"
 	PublicGetSnowflakeSourceV2DtoTypeMYSQL          PublicGetSnowflakeSourceV2DtoType = "MYSQL"
 	PublicGetSnowflakeSourceV2DtoTypeORACLE         PublicGetSnowflakeSourceV2DtoType = "ORACLE"
 	PublicGetSnowflakeSourceV2DtoTypePOSTGRESQL     PublicGetSnowflakeSourceV2DtoType = "POSTGRESQL"
@@ -15514,6 +16292,8 @@ func (e PublicGetSnowflakeSourceV2DtoType) Valid() bool {
 		return true
 	case PublicGetSnowflakeSourceV2DtoTypeMSSQL:
 		return true
+	case PublicGetSnowflakeSourceV2DtoTypeMWAA:
+		return true
 	case PublicGetSnowflakeSourceV2DtoTypeMYSQL:
 		return true
 	case PublicGetSnowflakeSourceV2DtoTypeORACLE:
@@ -15554,6 +16334,7 @@ const (
 	PublicGetSourceV2DtoTypeLOOKER         PublicGetSourceV2DtoType = "LOOKER"
 	PublicGetSourceV2DtoTypeMICROSTRATEGY  PublicGetSourceV2DtoType = "MICROSTRATEGY"
 	PublicGetSourceV2DtoTypeMSSQL          PublicGetSourceV2DtoType = "MSSQL"
+	PublicGetSourceV2DtoTypeMWAA           PublicGetSourceV2DtoType = "MWAA"
 	PublicGetSourceV2DtoTypeMYSQL          PublicGetSourceV2DtoType = "MYSQL"
 	PublicGetSourceV2DtoTypeORACLE         PublicGetSourceV2DtoType = "ORACLE"
 	PublicGetSourceV2DtoTypePOSTGRESQL     PublicGetSourceV2DtoType = "POSTGRESQL"
@@ -15595,6 +16376,8 @@ func (e PublicGetSourceV2DtoType) Valid() bool {
 		return true
 	case PublicGetSourceV2DtoTypeMSSQL:
 		return true
+	case PublicGetSourceV2DtoTypeMWAA:
+		return true
 	case PublicGetSourceV2DtoTypeMYSQL:
 		return true
 	case PublicGetSourceV2DtoTypeORACLE:
@@ -15635,6 +16418,7 @@ const (
 	PublicGetSynapseSourceV2DtoTypeLOOKER         PublicGetSynapseSourceV2DtoType = "LOOKER"
 	PublicGetSynapseSourceV2DtoTypeMICROSTRATEGY  PublicGetSynapseSourceV2DtoType = "MICROSTRATEGY"
 	PublicGetSynapseSourceV2DtoTypeMSSQL          PublicGetSynapseSourceV2DtoType = "MSSQL"
+	PublicGetSynapseSourceV2DtoTypeMWAA           PublicGetSynapseSourceV2DtoType = "MWAA"
 	PublicGetSynapseSourceV2DtoTypeMYSQL          PublicGetSynapseSourceV2DtoType = "MYSQL"
 	PublicGetSynapseSourceV2DtoTypeORACLE         PublicGetSynapseSourceV2DtoType = "ORACLE"
 	PublicGetSynapseSourceV2DtoTypePOSTGRESQL     PublicGetSynapseSourceV2DtoType = "POSTGRESQL"
@@ -15676,6 +16460,8 @@ func (e PublicGetSynapseSourceV2DtoType) Valid() bool {
 		return true
 	case PublicGetSynapseSourceV2DtoTypeMSSQL:
 		return true
+	case PublicGetSynapseSourceV2DtoTypeMWAA:
+		return true
 	case PublicGetSynapseSourceV2DtoTypeMYSQL:
 		return true
 	case PublicGetSynapseSourceV2DtoTypeORACLE:
@@ -15716,6 +16502,7 @@ const (
 	PublicGetTableauSourceV2DtoTypeLOOKER         PublicGetTableauSourceV2DtoType = "LOOKER"
 	PublicGetTableauSourceV2DtoTypeMICROSTRATEGY  PublicGetTableauSourceV2DtoType = "MICROSTRATEGY"
 	PublicGetTableauSourceV2DtoTypeMSSQL          PublicGetTableauSourceV2DtoType = "MSSQL"
+	PublicGetTableauSourceV2DtoTypeMWAA           PublicGetTableauSourceV2DtoType = "MWAA"
 	PublicGetTableauSourceV2DtoTypeMYSQL          PublicGetTableauSourceV2DtoType = "MYSQL"
 	PublicGetTableauSourceV2DtoTypeORACLE         PublicGetTableauSourceV2DtoType = "ORACLE"
 	PublicGetTableauSourceV2DtoTypePOSTGRESQL     PublicGetTableauSourceV2DtoType = "POSTGRESQL"
@@ -15757,6 +16544,8 @@ func (e PublicGetTableauSourceV2DtoType) Valid() bool {
 		return true
 	case PublicGetTableauSourceV2DtoTypeMSSQL:
 		return true
+	case PublicGetTableauSourceV2DtoTypeMWAA:
+		return true
 	case PublicGetTableauSourceV2DtoTypeMYSQL:
 		return true
 	case PublicGetTableauSourceV2DtoTypeORACLE:
@@ -15776,6 +16565,24 @@ func (e PublicGetTableauSourceV2DtoType) Valid() bool {
 	case PublicGetTableauSourceV2DtoTypeSYNAPSE:
 		return true
 	case PublicGetTableauSourceV2DtoTypeTABLEAU:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicJiraTicketingDestinationParamsDtoType.
+const (
+	PublicJiraTicketingDestinationParamsDtoTypeJIRA       PublicJiraTicketingDestinationParamsDtoType = "JIRA"
+	PublicJiraTicketingDestinationParamsDtoTypeSERVICENOW PublicJiraTicketingDestinationParamsDtoType = "SERVICENOW"
+)
+
+// Valid indicates whether the value is a known member of the PublicJiraTicketingDestinationParamsDtoType enum.
+func (e PublicJiraTicketingDestinationParamsDtoType) Valid() bool {
+	switch e {
+	case PublicJiraTicketingDestinationParamsDtoTypeJIRA:
+		return true
+	case PublicJiraTicketingDestinationParamsDtoTypeSERVICENOW:
 		return true
 	default:
 		return false
@@ -15848,6 +16655,252 @@ func (e PublicLookerParametersDtoType) Valid() bool {
 	case PublicLookerParametersDtoTypeTABLEAU:
 		return true
 	case PublicLookerParametersDtoTypeUnderscoreUNKNOWN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMailNotificationDestinationReferenceDtoType.
+const (
+	PublicMailNotificationDestinationReferenceDtoTypeMAIL    PublicMailNotificationDestinationReferenceDtoType = "MAIL"
+	PublicMailNotificationDestinationReferenceDtoTypeMSTEAMS PublicMailNotificationDestinationReferenceDtoType = "MS_TEAMS"
+	PublicMailNotificationDestinationReferenceDtoTypeSLACK   PublicMailNotificationDestinationReferenceDtoType = "SLACK"
+	PublicMailNotificationDestinationReferenceDtoTypeWEBHOOK PublicMailNotificationDestinationReferenceDtoType = "WEBHOOK"
+)
+
+// Valid indicates whether the value is a known member of the PublicMailNotificationDestinationReferenceDtoType enum.
+func (e PublicMailNotificationDestinationReferenceDtoType) Valid() bool {
+	switch e {
+	case PublicMailNotificationDestinationReferenceDtoTypeMAIL:
+		return true
+	case PublicMailNotificationDestinationReferenceDtoTypeMSTEAMS:
+		return true
+	case PublicMailNotificationDestinationReferenceDtoTypeSLACK:
+		return true
+	case PublicMailNotificationDestinationReferenceDtoTypeWEBHOOK:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates.
+const (
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesCOMPLETENESS            PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates = "COMPLETENESS"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesCORRELATEDMETRICS       PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates = "CORRELATED_METRICS"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesCOUNTDUPLICATE          PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates = "COUNT_DUPLICATE"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesCUSTOMMETRICS           PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates = "CUSTOM_METRICS"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesDBT                     PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates = "DBT"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesDISTRIBUTION            PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates = "DISTRIBUTION"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesFRESHNESS               PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates = "FRESHNESS"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesFRESHNESSUPDATETIMEGAP  PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesISEMAIL                 PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates = "IS_EMAIL"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesISPHONENUMBER           PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates = "IS_PHONE_NUMBER"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesISUUID                  PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates = "IS_UUID"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesMATCHESREGEX            PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates = "MATCHES_REGEX"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesNOCODECONDITION         PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates = "NO_CODE_CONDITION"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesNOTINLIST               PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates = "NOT_IN_LIST"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesNULLS                   PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates = "NULLS"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesNUMERICALTRANSFORMATION PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates = "NUMERICAL_TRANSFORMATION"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesREFERENTIALINTEGRITY    PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates = "REFERENTIAL_INTEGRITY"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesROWLEVELDUPLICATES      PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesSCHEMACHANGE            PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates = "SCHEMA_CHANGE"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesSQL                     PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates = "SQL"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesSQLCONDITION            PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates = "SQL_CONDITION"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesUNIQUE                  PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates = "UNIQUE"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesVALUERANGE              PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates = "VALUE_RANGE"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates enum.
+func (e PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates) Valid() bool {
+	switch e {
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesCOMPLETENESS:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesCORRELATEDMETRICS:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesCOUNTDUPLICATE:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesCUSTOMMETRICS:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesDBT:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesDISTRIBUTION:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesFRESHNESS:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesISEMAIL:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesISPHONENUMBER:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesISUUID:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesMATCHESREGEX:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesNOCODECONDITION:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesNOTINLIST:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesNULLS:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesNUMERICALTRANSFORMATION:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesSCHEMACHANGE:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesSQL:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesSQLCONDITION:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesUNIQUE:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplatesVALUERANGE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoOperator.
+const (
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoOperatorIS    PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoOperator = "IS"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoOperatorISNOT PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoOperator = "IS_NOT"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoOperator enum.
+func (e PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoOperator) Valid() bool {
+	switch e {
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoOperatorIS:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoOperatorISNOT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoType.
+const (
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoTypeMONITORTEMPLATE PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoType = "MONITOR_TEMPLATE"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoTypeSEVERITY        PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoType = "SEVERITY"
+	PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoTypeTAG             PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoType = "TAG"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoType enum.
+func (e PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoType) Valid() bool {
+	switch e {
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoTypeMONITORTEMPLATE:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoTypeSEVERITY:
+		return true
+	case PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoTypeTAG:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2DatapointDtoAnomalyStatus.
+const (
+	PublicMonitorV2DatapointDtoAnomalyStatusANOMALY    PublicMonitorV2DatapointDtoAnomalyStatus = "ANOMALY"
+	PublicMonitorV2DatapointDtoAnomalyStatusNOTANOMALY PublicMonitorV2DatapointDtoAnomalyStatus = "NOT_ANOMALY"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2DatapointDtoAnomalyStatus enum.
+func (e PublicMonitorV2DatapointDtoAnomalyStatus) Valid() bool {
+	switch e {
+	case PublicMonitorV2DatapointDtoAnomalyStatusANOMALY:
+		return true
+	case PublicMonitorV2DatapointDtoAnomalyStatusNOTANOMALY:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2DatapointQualificationDtoAnomalyStatus.
+const (
+	PublicMonitorV2DatapointQualificationDtoAnomalyStatusANOMALY    PublicMonitorV2DatapointQualificationDtoAnomalyStatus = "ANOMALY"
+	PublicMonitorV2DatapointQualificationDtoAnomalyStatusNOTANOMALY PublicMonitorV2DatapointQualificationDtoAnomalyStatus = "NOT_ANOMALY"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2DatapointQualificationDtoAnomalyStatus enum.
+func (e PublicMonitorV2DatapointQualificationDtoAnomalyStatus) Valid() bool {
+	switch e {
+	case PublicMonitorV2DatapointQualificationDtoAnomalyStatusANOMALY:
+		return true
+	case PublicMonitorV2DatapointQualificationDtoAnomalyStatusNOTANOMALY:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2DatapointQualificationDtoReviewStatus.
+const (
+	PublicMonitorV2DatapointQualificationDtoReviewStatusPENDING  PublicMonitorV2DatapointQualificationDtoReviewStatus = "PENDING"
+	PublicMonitorV2DatapointQualificationDtoReviewStatusREVIEWED PublicMonitorV2DatapointQualificationDtoReviewStatus = "REVIEWED"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2DatapointQualificationDtoReviewStatus enum.
+func (e PublicMonitorV2DatapointQualificationDtoReviewStatus) Valid() bool {
+	switch e {
+	case PublicMonitorV2DatapointQualificationDtoReviewStatusPENDING:
+		return true
+	case PublicMonitorV2DatapointQualificationDtoReviewStatusREVIEWED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ProviderDtoType.
+const (
+	PublicMonitorV2ProviderDtoTypeACCESSTOKEN PublicMonitorV2ProviderDtoType = "ACCESS_TOKEN"
+	PublicMonitorV2ProviderDtoTypeGENERIC     PublicMonitorV2ProviderDtoType = "GENERIC"
+	PublicMonitorV2ProviderDtoTypeSOURCE      PublicMonitorV2ProviderDtoType = "SOURCE"
+	PublicMonitorV2ProviderDtoTypeUSER        PublicMonitorV2ProviderDtoType = "USER"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ProviderDtoType enum.
+func (e PublicMonitorV2ProviderDtoType) Valid() bool {
+	switch e {
+	case PublicMonitorV2ProviderDtoTypeACCESSTOKEN:
+		return true
+	case PublicMonitorV2ProviderDtoTypeGENERIC:
+		return true
+	case PublicMonitorV2ProviderDtoTypeSOURCE:
+		return true
+	case PublicMonitorV2ProviderDtoTypeUSER:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMsTeamsNotificationDestinationReferenceDtoType.
+const (
+	PublicMsTeamsNotificationDestinationReferenceDtoTypeMAIL    PublicMsTeamsNotificationDestinationReferenceDtoType = "MAIL"
+	PublicMsTeamsNotificationDestinationReferenceDtoTypeMSTEAMS PublicMsTeamsNotificationDestinationReferenceDtoType = "MS_TEAMS"
+	PublicMsTeamsNotificationDestinationReferenceDtoTypeSLACK   PublicMsTeamsNotificationDestinationReferenceDtoType = "SLACK"
+	PublicMsTeamsNotificationDestinationReferenceDtoTypeWEBHOOK PublicMsTeamsNotificationDestinationReferenceDtoType = "WEBHOOK"
+)
+
+// Valid indicates whether the value is a known member of the PublicMsTeamsNotificationDestinationReferenceDtoType enum.
+func (e PublicMsTeamsNotificationDestinationReferenceDtoType) Valid() bool {
+	switch e {
+	case PublicMsTeamsNotificationDestinationReferenceDtoTypeMAIL:
+		return true
+	case PublicMsTeamsNotificationDestinationReferenceDtoTypeMSTEAMS:
+		return true
+	case PublicMsTeamsNotificationDestinationReferenceDtoTypeSLACK:
+		return true
+	case PublicMsTeamsNotificationDestinationReferenceDtoTypeWEBHOOK:
 		return true
 	default:
 		return false
@@ -16010,6 +17063,87 @@ func (e PublicMysqlParametersDtoType) Valid() bool {
 	case PublicMysqlParametersDtoTypeTABLEAU:
 		return true
 	case PublicMysqlParametersDtoTypeUnderscoreUNKNOWN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicNotificationDestinationReferenceDtoType.
+const (
+	PublicNotificationDestinationReferenceDtoTypeMAIL    PublicNotificationDestinationReferenceDtoType = "MAIL"
+	PublicNotificationDestinationReferenceDtoTypeMSTEAMS PublicNotificationDestinationReferenceDtoType = "MS_TEAMS"
+	PublicNotificationDestinationReferenceDtoTypeSLACK   PublicNotificationDestinationReferenceDtoType = "SLACK"
+	PublicNotificationDestinationReferenceDtoTypeWEBHOOK PublicNotificationDestinationReferenceDtoType = "WEBHOOK"
+)
+
+// Valid indicates whether the value is a known member of the PublicNotificationDestinationReferenceDtoType enum.
+func (e PublicNotificationDestinationReferenceDtoType) Valid() bool {
+	switch e {
+	case PublicNotificationDestinationReferenceDtoTypeMAIL:
+		return true
+	case PublicNotificationDestinationReferenceDtoTypeMSTEAMS:
+		return true
+	case PublicNotificationDestinationReferenceDtoTypeSLACK:
+		return true
+	case PublicNotificationDestinationReferenceDtoTypeWEBHOOK:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicNotificationRuleAssetScopeDtoType.
+const (
+	PublicNotificationRuleAssetScopeDtoTypeALL     PublicNotificationRuleAssetScopeDtoType = "ALL"
+	PublicNotificationRuleAssetScopeDtoTypeDYNAMIC PublicNotificationRuleAssetScopeDtoType = "DYNAMIC"
+	PublicNotificationRuleAssetScopeDtoTypeSTATIC  PublicNotificationRuleAssetScopeDtoType = "STATIC"
+)
+
+// Valid indicates whether the value is a known member of the PublicNotificationRuleAssetScopeDtoType enum.
+func (e PublicNotificationRuleAssetScopeDtoType) Valid() bool {
+	switch e {
+	case PublicNotificationRuleAssetScopeDtoTypeALL:
+		return true
+	case PublicNotificationRuleAssetScopeDtoTypeDYNAMIC:
+		return true
+	case PublicNotificationRuleAssetScopeDtoTypeSTATIC:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicNotificationRuleMonitorScopeDtoType.
+const (
+	PublicNotificationRuleMonitorScopeDtoTypeALL      PublicNotificationRuleMonitorScopeDtoType = "ALL"
+	PublicNotificationRuleMonitorScopeDtoTypeFILTERED PublicNotificationRuleMonitorScopeDtoType = "FILTERED"
+)
+
+// Valid indicates whether the value is a known member of the PublicNotificationRuleMonitorScopeDtoType enum.
+func (e PublicNotificationRuleMonitorScopeDtoType) Valid() bool {
+	switch e {
+	case PublicNotificationRuleMonitorScopeDtoTypeALL:
+		return true
+	case PublicNotificationRuleMonitorScopeDtoTypeFILTERED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicNotificationRuleTriggersDtoStatuses.
+const (
+	PublicNotificationRuleTriggersDtoStatusesFAILING        PublicNotificationRuleTriggersDtoStatuses = "FAILING"
+	PublicNotificationRuleTriggersDtoStatusesNEEDSATTENTION PublicNotificationRuleTriggersDtoStatuses = "NEEDS_ATTENTION"
+)
+
+// Valid indicates whether the value is a known member of the PublicNotificationRuleTriggersDtoStatuses enum.
+func (e PublicNotificationRuleTriggersDtoStatuses) Valid() bool {
+	switch e {
+	case PublicNotificationRuleTriggersDtoStatusesFAILING:
+		return true
+	case PublicNotificationRuleTriggersDtoStatusesNEEDSATTENTION:
 		return true
 	default:
 		return false
@@ -16376,6 +17510,111 @@ func (e PublicRedshiftParametersDtoType) Valid() bool {
 	}
 }
 
+// Defines values for PublicServiceNowTicketingDestinationParamsDtoType.
+const (
+	PublicServiceNowTicketingDestinationParamsDtoTypeJIRA       PublicServiceNowTicketingDestinationParamsDtoType = "JIRA"
+	PublicServiceNowTicketingDestinationParamsDtoTypeSERVICENOW PublicServiceNowTicketingDestinationParamsDtoType = "SERVICENOW"
+)
+
+// Valid indicates whether the value is a known member of the PublicServiceNowTicketingDestinationParamsDtoType enum.
+func (e PublicServiceNowTicketingDestinationParamsDtoType) Valid() bool {
+	switch e {
+	case PublicServiceNowTicketingDestinationParamsDtoTypeJIRA:
+		return true
+	case PublicServiceNowTicketingDestinationParamsDtoTypeSERVICENOW:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicSeverity.
+const (
+	PublicSeverityCRITICAL PublicSeverity = "CRITICAL"
+	PublicSeverityHIGH     PublicSeverity = "HIGH"
+	PublicSeverityLOW      PublicSeverity = "LOW"
+	PublicSeverityMODERATE PublicSeverity = "MODERATE"
+)
+
+// Valid indicates whether the value is a known member of the PublicSeverity enum.
+func (e PublicSeverity) Valid() bool {
+	switch e {
+	case PublicSeverityCRITICAL:
+		return true
+	case PublicSeverityHIGH:
+		return true
+	case PublicSeverityLOW:
+		return true
+	case PublicSeverityMODERATE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoOperator.
+const (
+	PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoOperatorIS    PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoOperator = "IS"
+	PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoOperatorISNOT PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoOperator = "IS_NOT"
+)
+
+// Valid indicates whether the value is a known member of the PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoOperator enum.
+func (e PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoOperator) Valid() bool {
+	switch e {
+	case PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoOperatorIS:
+		return true
+	case PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoOperatorISNOT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoType.
+const (
+	PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoTypeMONITORTEMPLATE PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoType = "MONITOR_TEMPLATE"
+	PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoTypeSEVERITY        PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoType = "SEVERITY"
+	PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoTypeTAG             PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoType = "TAG"
+)
+
+// Valid indicates whether the value is a known member of the PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoType enum.
+func (e PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoType) Valid() bool {
+	switch e {
+	case PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoTypeMONITORTEMPLATE:
+		return true
+	case PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoTypeSEVERITY:
+		return true
+	case PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoTypeTAG:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicSlackNotificationDestinationReferenceDtoType.
+const (
+	PublicSlackNotificationDestinationReferenceDtoTypeMAIL    PublicSlackNotificationDestinationReferenceDtoType = "MAIL"
+	PublicSlackNotificationDestinationReferenceDtoTypeMSTEAMS PublicSlackNotificationDestinationReferenceDtoType = "MS_TEAMS"
+	PublicSlackNotificationDestinationReferenceDtoTypeSLACK   PublicSlackNotificationDestinationReferenceDtoType = "SLACK"
+	PublicSlackNotificationDestinationReferenceDtoTypeWEBHOOK PublicSlackNotificationDestinationReferenceDtoType = "WEBHOOK"
+)
+
+// Valid indicates whether the value is a known member of the PublicSlackNotificationDestinationReferenceDtoType enum.
+func (e PublicSlackNotificationDestinationReferenceDtoType) Valid() bool {
+	switch e {
+	case PublicSlackNotificationDestinationReferenceDtoTypeMAIL:
+		return true
+	case PublicSlackNotificationDestinationReferenceDtoTypeMSTEAMS:
+		return true
+	case PublicSlackNotificationDestinationReferenceDtoTypeSLACK:
+		return true
+	case PublicSlackNotificationDestinationReferenceDtoTypeWEBHOOK:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PublicSnowflakeParametersDtoType.
 const (
 	PublicSnowflakeParametersDtoTypeAIRFLOW           PublicSnowflakeParametersDtoType = "AIRFLOW"
@@ -16468,6 +17707,7 @@ func (e PublicSourceFilterDomainConditionDtoOperator) Valid() bool {
 
 // Defines values for PublicSourceFilterDomainConditionDtoType.
 const (
+	PublicSourceFilterDomainConditionDtoTypeASSET  PublicSourceFilterDomainConditionDtoType = "ASSET"
 	PublicSourceFilterDomainConditionDtoTypeSOURCE PublicSourceFilterDomainConditionDtoType = "SOURCE"
 	PublicSourceFilterDomainConditionDtoTypeTAG    PublicSourceFilterDomainConditionDtoType = "TAG"
 )
@@ -16475,6 +17715,8 @@ const (
 // Valid indicates whether the value is a known member of the PublicSourceFilterDomainConditionDtoType enum.
 func (e PublicSourceFilterDomainConditionDtoType) Valid() bool {
 	switch e {
+	case PublicSourceFilterDomainConditionDtoTypeASSET:
+		return true
 	case PublicSourceFilterDomainConditionDtoTypeSOURCE:
 		return true
 	case PublicSourceFilterDomainConditionDtoTypeTAG:
@@ -16550,6 +17792,48 @@ func (e PublicSourceFilterDtoTypes) Valid() bool {
 	case PublicSourceFilterDtoTypesTABLEAU:
 		return true
 	case PublicSourceFilterDtoTypesUnderscoreUNKNOWN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicSourceFilterNotificationRuleAssetScopeConditionDtoOperator.
+const (
+	PublicSourceFilterNotificationRuleAssetScopeConditionDtoOperatorIS    PublicSourceFilterNotificationRuleAssetScopeConditionDtoOperator = "IS"
+	PublicSourceFilterNotificationRuleAssetScopeConditionDtoOperatorISNOT PublicSourceFilterNotificationRuleAssetScopeConditionDtoOperator = "IS_NOT"
+)
+
+// Valid indicates whether the value is a known member of the PublicSourceFilterNotificationRuleAssetScopeConditionDtoOperator enum.
+func (e PublicSourceFilterNotificationRuleAssetScopeConditionDtoOperator) Valid() bool {
+	switch e {
+	case PublicSourceFilterNotificationRuleAssetScopeConditionDtoOperatorIS:
+		return true
+	case PublicSourceFilterNotificationRuleAssetScopeConditionDtoOperatorISNOT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicSourceFilterNotificationRuleAssetScopeConditionDtoType.
+const (
+	PublicSourceFilterNotificationRuleAssetScopeConditionDtoTypeASSET       PublicSourceFilterNotificationRuleAssetScopeConditionDtoType = "ASSET"
+	PublicSourceFilterNotificationRuleAssetScopeConditionDtoTypeDATAPRODUCT PublicSourceFilterNotificationRuleAssetScopeConditionDtoType = "DATA_PRODUCT"
+	PublicSourceFilterNotificationRuleAssetScopeConditionDtoTypeSOURCE      PublicSourceFilterNotificationRuleAssetScopeConditionDtoType = "SOURCE"
+	PublicSourceFilterNotificationRuleAssetScopeConditionDtoTypeTAG         PublicSourceFilterNotificationRuleAssetScopeConditionDtoType = "TAG"
+)
+
+// Valid indicates whether the value is a known member of the PublicSourceFilterNotificationRuleAssetScopeConditionDtoType enum.
+func (e PublicSourceFilterNotificationRuleAssetScopeConditionDtoType) Valid() bool {
+	switch e {
+	case PublicSourceFilterNotificationRuleAssetScopeConditionDtoTypeASSET:
+		return true
+	case PublicSourceFilterNotificationRuleAssetScopeConditionDtoTypeDATAPRODUCT:
+		return true
+	case PublicSourceFilterNotificationRuleAssetScopeConditionDtoTypeSOURCE:
+		return true
+	case PublicSourceFilterNotificationRuleAssetScopeConditionDtoTypeTAG:
 		return true
 	default:
 		return false
@@ -16640,6 +17924,27 @@ func (e PublicStaticDomainContentDefinitionDtoType) Valid() bool {
 	case PublicStaticDomainContentDefinitionDtoTypeDYNAMIC:
 		return true
 	case PublicStaticDomainContentDefinitionDtoTypeSTATIC:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicStaticNotificationRuleAssetScopeDtoType.
+const (
+	PublicStaticNotificationRuleAssetScopeDtoTypeALL     PublicStaticNotificationRuleAssetScopeDtoType = "ALL"
+	PublicStaticNotificationRuleAssetScopeDtoTypeDYNAMIC PublicStaticNotificationRuleAssetScopeDtoType = "DYNAMIC"
+	PublicStaticNotificationRuleAssetScopeDtoTypeSTATIC  PublicStaticNotificationRuleAssetScopeDtoType = "STATIC"
+)
+
+// Valid indicates whether the value is a known member of the PublicStaticNotificationRuleAssetScopeDtoType enum.
+func (e PublicStaticNotificationRuleAssetScopeDtoType) Valid() bool {
+	switch e {
+	case PublicStaticNotificationRuleAssetScopeDtoTypeALL:
+		return true
+	case PublicStaticNotificationRuleAssetScopeDtoTypeDYNAMIC:
+		return true
+	case PublicStaticNotificationRuleAssetScopeDtoTypeSTATIC:
 		return true
 	default:
 		return false
@@ -16810,6 +18115,7 @@ func (e PublicTagFilterDomainConditionDtoOperator) Valid() bool {
 
 // Defines values for PublicTagFilterDomainConditionDtoType.
 const (
+	PublicTagFilterDomainConditionDtoTypeASSET  PublicTagFilterDomainConditionDtoType = "ASSET"
 	PublicTagFilterDomainConditionDtoTypeSOURCE PublicTagFilterDomainConditionDtoType = "SOURCE"
 	PublicTagFilterDomainConditionDtoTypeTAG    PublicTagFilterDomainConditionDtoType = "TAG"
 )
@@ -16817,9 +18123,92 @@ const (
 // Valid indicates whether the value is a known member of the PublicTagFilterDomainConditionDtoType enum.
 func (e PublicTagFilterDomainConditionDtoType) Valid() bool {
 	switch e {
+	case PublicTagFilterDomainConditionDtoTypeASSET:
+		return true
 	case PublicTagFilterDomainConditionDtoTypeSOURCE:
 		return true
 	case PublicTagFilterDomainConditionDtoTypeTAG:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicTagFilterNotificationRuleAssetScopeConditionDtoOperator.
+const (
+	PublicTagFilterNotificationRuleAssetScopeConditionDtoOperatorIS    PublicTagFilterNotificationRuleAssetScopeConditionDtoOperator = "IS"
+	PublicTagFilterNotificationRuleAssetScopeConditionDtoOperatorISNOT PublicTagFilterNotificationRuleAssetScopeConditionDtoOperator = "IS_NOT"
+)
+
+// Valid indicates whether the value is a known member of the PublicTagFilterNotificationRuleAssetScopeConditionDtoOperator enum.
+func (e PublicTagFilterNotificationRuleAssetScopeConditionDtoOperator) Valid() bool {
+	switch e {
+	case PublicTagFilterNotificationRuleAssetScopeConditionDtoOperatorIS:
+		return true
+	case PublicTagFilterNotificationRuleAssetScopeConditionDtoOperatorISNOT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicTagFilterNotificationRuleAssetScopeConditionDtoType.
+const (
+	PublicTagFilterNotificationRuleAssetScopeConditionDtoTypeASSET       PublicTagFilterNotificationRuleAssetScopeConditionDtoType = "ASSET"
+	PublicTagFilterNotificationRuleAssetScopeConditionDtoTypeDATAPRODUCT PublicTagFilterNotificationRuleAssetScopeConditionDtoType = "DATA_PRODUCT"
+	PublicTagFilterNotificationRuleAssetScopeConditionDtoTypeSOURCE      PublicTagFilterNotificationRuleAssetScopeConditionDtoType = "SOURCE"
+	PublicTagFilterNotificationRuleAssetScopeConditionDtoTypeTAG         PublicTagFilterNotificationRuleAssetScopeConditionDtoType = "TAG"
+)
+
+// Valid indicates whether the value is a known member of the PublicTagFilterNotificationRuleAssetScopeConditionDtoType enum.
+func (e PublicTagFilterNotificationRuleAssetScopeConditionDtoType) Valid() bool {
+	switch e {
+	case PublicTagFilterNotificationRuleAssetScopeConditionDtoTypeASSET:
+		return true
+	case PublicTagFilterNotificationRuleAssetScopeConditionDtoTypeDATAPRODUCT:
+		return true
+	case PublicTagFilterNotificationRuleAssetScopeConditionDtoTypeSOURCE:
+		return true
+	case PublicTagFilterNotificationRuleAssetScopeConditionDtoTypeTAG:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicTagFilterNotificationRuleMonitorScopeConditionDtoOperator.
+const (
+	PublicTagFilterNotificationRuleMonitorScopeConditionDtoOperatorIS    PublicTagFilterNotificationRuleMonitorScopeConditionDtoOperator = "IS"
+	PublicTagFilterNotificationRuleMonitorScopeConditionDtoOperatorISNOT PublicTagFilterNotificationRuleMonitorScopeConditionDtoOperator = "IS_NOT"
+)
+
+// Valid indicates whether the value is a known member of the PublicTagFilterNotificationRuleMonitorScopeConditionDtoOperator enum.
+func (e PublicTagFilterNotificationRuleMonitorScopeConditionDtoOperator) Valid() bool {
+	switch e {
+	case PublicTagFilterNotificationRuleMonitorScopeConditionDtoOperatorIS:
+		return true
+	case PublicTagFilterNotificationRuleMonitorScopeConditionDtoOperatorISNOT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicTagFilterNotificationRuleMonitorScopeConditionDtoType.
+const (
+	PublicTagFilterNotificationRuleMonitorScopeConditionDtoTypeMONITORTEMPLATE PublicTagFilterNotificationRuleMonitorScopeConditionDtoType = "MONITOR_TEMPLATE"
+	PublicTagFilterNotificationRuleMonitorScopeConditionDtoTypeSEVERITY        PublicTagFilterNotificationRuleMonitorScopeConditionDtoType = "SEVERITY"
+	PublicTagFilterNotificationRuleMonitorScopeConditionDtoTypeTAG             PublicTagFilterNotificationRuleMonitorScopeConditionDtoType = "TAG"
+)
+
+// Valid indicates whether the value is a known member of the PublicTagFilterNotificationRuleMonitorScopeConditionDtoType enum.
+func (e PublicTagFilterNotificationRuleMonitorScopeConditionDtoType) Valid() bool {
+	switch e {
+	case PublicTagFilterNotificationRuleMonitorScopeConditionDtoTypeMONITORTEMPLATE:
+		return true
+	case PublicTagFilterNotificationRuleMonitorScopeConditionDtoTypeSEVERITY:
+		return true
+	case PublicTagFilterNotificationRuleMonitorScopeConditionDtoTypeTAG:
 		return true
 	default:
 		return false
@@ -16868,14 +18257,1232 @@ func (e PublicTeamPermissionAssignmentDtoDomainRole) Valid() bool {
 	}
 }
 
+// Defines values for PublicTestAdfSubsourceConnectionV2DtoType.
+const (
+	PublicTestAdfSubsourceConnectionV2DtoTypeADF            PublicTestAdfSubsourceConnectionV2DtoType = "ADF"
+	PublicTestAdfSubsourceConnectionV2DtoTypeAIRFLOW        PublicTestAdfSubsourceConnectionV2DtoType = "AIRFLOW"
+	PublicTestAdfSubsourceConnectionV2DtoTypeATHENA         PublicTestAdfSubsourceConnectionV2DtoType = "ATHENA"
+	PublicTestAdfSubsourceConnectionV2DtoTypeBIGQUERY       PublicTestAdfSubsourceConnectionV2DtoType = "BIGQUERY"
+	PublicTestAdfSubsourceConnectionV2DtoTypeDATABRICKS     PublicTestAdfSubsourceConnectionV2DtoType = "DATABRICKS"
+	PublicTestAdfSubsourceConnectionV2DtoTypeDATABRICKSJOBS PublicTestAdfSubsourceConnectionV2DtoType = "DATABRICKS_JOBS"
+	PublicTestAdfSubsourceConnectionV2DtoTypeDBT            PublicTestAdfSubsourceConnectionV2DtoType = "DBT"
+	PublicTestAdfSubsourceConnectionV2DtoTypeDBTCLOUD       PublicTestAdfSubsourceConnectionV2DtoType = "DBTCLOUD"
+	PublicTestAdfSubsourceConnectionV2DtoTypeDECLARATIVE    PublicTestAdfSubsourceConnectionV2DtoType = "DECLARATIVE"
+	PublicTestAdfSubsourceConnectionV2DtoTypeFIVETRAN       PublicTestAdfSubsourceConnectionV2DtoType = "FIVETRAN"
+	PublicTestAdfSubsourceConnectionV2DtoTypeLOOKER         PublicTestAdfSubsourceConnectionV2DtoType = "LOOKER"
+	PublicTestAdfSubsourceConnectionV2DtoTypeMICROSTRATEGY  PublicTestAdfSubsourceConnectionV2DtoType = "MICROSTRATEGY"
+	PublicTestAdfSubsourceConnectionV2DtoTypeMSSQL          PublicTestAdfSubsourceConnectionV2DtoType = "MSSQL"
+	PublicTestAdfSubsourceConnectionV2DtoTypeMWAA           PublicTestAdfSubsourceConnectionV2DtoType = "MWAA"
+	PublicTestAdfSubsourceConnectionV2DtoTypeMYSQL          PublicTestAdfSubsourceConnectionV2DtoType = "MYSQL"
+	PublicTestAdfSubsourceConnectionV2DtoTypeORACLE         PublicTestAdfSubsourceConnectionV2DtoType = "ORACLE"
+	PublicTestAdfSubsourceConnectionV2DtoTypePOSTGRESQL     PublicTestAdfSubsourceConnectionV2DtoType = "POSTGRESQL"
+	PublicTestAdfSubsourceConnectionV2DtoTypePOWERBI        PublicTestAdfSubsourceConnectionV2DtoType = "POWER_BI"
+	PublicTestAdfSubsourceConnectionV2DtoTypeQLIK           PublicTestAdfSubsourceConnectionV2DtoType = "QLIK"
+	PublicTestAdfSubsourceConnectionV2DtoTypeQUICKSIGHT     PublicTestAdfSubsourceConnectionV2DtoType = "QUICKSIGHT"
+	PublicTestAdfSubsourceConnectionV2DtoTypeREDSHIFT       PublicTestAdfSubsourceConnectionV2DtoType = "REDSHIFT"
+	PublicTestAdfSubsourceConnectionV2DtoTypeSNOWFLAKE      PublicTestAdfSubsourceConnectionV2DtoType = "SNOWFLAKE"
+	PublicTestAdfSubsourceConnectionV2DtoTypeSYNAPSE        PublicTestAdfSubsourceConnectionV2DtoType = "SYNAPSE"
+	PublicTestAdfSubsourceConnectionV2DtoTypeTABLEAU        PublicTestAdfSubsourceConnectionV2DtoType = "TABLEAU"
+)
+
+// Valid indicates whether the value is a known member of the PublicTestAdfSubsourceConnectionV2DtoType enum.
+func (e PublicTestAdfSubsourceConnectionV2DtoType) Valid() bool {
+	switch e {
+	case PublicTestAdfSubsourceConnectionV2DtoTypeADF:
+		return true
+	case PublicTestAdfSubsourceConnectionV2DtoTypeAIRFLOW:
+		return true
+	case PublicTestAdfSubsourceConnectionV2DtoTypeATHENA:
+		return true
+	case PublicTestAdfSubsourceConnectionV2DtoTypeBIGQUERY:
+		return true
+	case PublicTestAdfSubsourceConnectionV2DtoTypeDATABRICKS:
+		return true
+	case PublicTestAdfSubsourceConnectionV2DtoTypeDATABRICKSJOBS:
+		return true
+	case PublicTestAdfSubsourceConnectionV2DtoTypeDBT:
+		return true
+	case PublicTestAdfSubsourceConnectionV2DtoTypeDBTCLOUD:
+		return true
+	case PublicTestAdfSubsourceConnectionV2DtoTypeDECLARATIVE:
+		return true
+	case PublicTestAdfSubsourceConnectionV2DtoTypeFIVETRAN:
+		return true
+	case PublicTestAdfSubsourceConnectionV2DtoTypeLOOKER:
+		return true
+	case PublicTestAdfSubsourceConnectionV2DtoTypeMICROSTRATEGY:
+		return true
+	case PublicTestAdfSubsourceConnectionV2DtoTypeMSSQL:
+		return true
+	case PublicTestAdfSubsourceConnectionV2DtoTypeMWAA:
+		return true
+	case PublicTestAdfSubsourceConnectionV2DtoTypeMYSQL:
+		return true
+	case PublicTestAdfSubsourceConnectionV2DtoTypeORACLE:
+		return true
+	case PublicTestAdfSubsourceConnectionV2DtoTypePOSTGRESQL:
+		return true
+	case PublicTestAdfSubsourceConnectionV2DtoTypePOWERBI:
+		return true
+	case PublicTestAdfSubsourceConnectionV2DtoTypeQLIK:
+		return true
+	case PublicTestAdfSubsourceConnectionV2DtoTypeQUICKSIGHT:
+		return true
+	case PublicTestAdfSubsourceConnectionV2DtoTypeREDSHIFT:
+		return true
+	case PublicTestAdfSubsourceConnectionV2DtoTypeSNOWFLAKE:
+		return true
+	case PublicTestAdfSubsourceConnectionV2DtoTypeSYNAPSE:
+		return true
+	case PublicTestAdfSubsourceConnectionV2DtoTypeTABLEAU:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicTestAthenaSubsourceConnectionV2DtoType.
+const (
+	PublicTestAthenaSubsourceConnectionV2DtoTypeADF            PublicTestAthenaSubsourceConnectionV2DtoType = "ADF"
+	PublicTestAthenaSubsourceConnectionV2DtoTypeAIRFLOW        PublicTestAthenaSubsourceConnectionV2DtoType = "AIRFLOW"
+	PublicTestAthenaSubsourceConnectionV2DtoTypeATHENA         PublicTestAthenaSubsourceConnectionV2DtoType = "ATHENA"
+	PublicTestAthenaSubsourceConnectionV2DtoTypeBIGQUERY       PublicTestAthenaSubsourceConnectionV2DtoType = "BIGQUERY"
+	PublicTestAthenaSubsourceConnectionV2DtoTypeDATABRICKS     PublicTestAthenaSubsourceConnectionV2DtoType = "DATABRICKS"
+	PublicTestAthenaSubsourceConnectionV2DtoTypeDATABRICKSJOBS PublicTestAthenaSubsourceConnectionV2DtoType = "DATABRICKS_JOBS"
+	PublicTestAthenaSubsourceConnectionV2DtoTypeDBT            PublicTestAthenaSubsourceConnectionV2DtoType = "DBT"
+	PublicTestAthenaSubsourceConnectionV2DtoTypeDBTCLOUD       PublicTestAthenaSubsourceConnectionV2DtoType = "DBTCLOUD"
+	PublicTestAthenaSubsourceConnectionV2DtoTypeDECLARATIVE    PublicTestAthenaSubsourceConnectionV2DtoType = "DECLARATIVE"
+	PublicTestAthenaSubsourceConnectionV2DtoTypeFIVETRAN       PublicTestAthenaSubsourceConnectionV2DtoType = "FIVETRAN"
+	PublicTestAthenaSubsourceConnectionV2DtoTypeLOOKER         PublicTestAthenaSubsourceConnectionV2DtoType = "LOOKER"
+	PublicTestAthenaSubsourceConnectionV2DtoTypeMICROSTRATEGY  PublicTestAthenaSubsourceConnectionV2DtoType = "MICROSTRATEGY"
+	PublicTestAthenaSubsourceConnectionV2DtoTypeMSSQL          PublicTestAthenaSubsourceConnectionV2DtoType = "MSSQL"
+	PublicTestAthenaSubsourceConnectionV2DtoTypeMWAA           PublicTestAthenaSubsourceConnectionV2DtoType = "MWAA"
+	PublicTestAthenaSubsourceConnectionV2DtoTypeMYSQL          PublicTestAthenaSubsourceConnectionV2DtoType = "MYSQL"
+	PublicTestAthenaSubsourceConnectionV2DtoTypeORACLE         PublicTestAthenaSubsourceConnectionV2DtoType = "ORACLE"
+	PublicTestAthenaSubsourceConnectionV2DtoTypePOSTGRESQL     PublicTestAthenaSubsourceConnectionV2DtoType = "POSTGRESQL"
+	PublicTestAthenaSubsourceConnectionV2DtoTypePOWERBI        PublicTestAthenaSubsourceConnectionV2DtoType = "POWER_BI"
+	PublicTestAthenaSubsourceConnectionV2DtoTypeQLIK           PublicTestAthenaSubsourceConnectionV2DtoType = "QLIK"
+	PublicTestAthenaSubsourceConnectionV2DtoTypeQUICKSIGHT     PublicTestAthenaSubsourceConnectionV2DtoType = "QUICKSIGHT"
+	PublicTestAthenaSubsourceConnectionV2DtoTypeREDSHIFT       PublicTestAthenaSubsourceConnectionV2DtoType = "REDSHIFT"
+	PublicTestAthenaSubsourceConnectionV2DtoTypeSNOWFLAKE      PublicTestAthenaSubsourceConnectionV2DtoType = "SNOWFLAKE"
+	PublicTestAthenaSubsourceConnectionV2DtoTypeSYNAPSE        PublicTestAthenaSubsourceConnectionV2DtoType = "SYNAPSE"
+	PublicTestAthenaSubsourceConnectionV2DtoTypeTABLEAU        PublicTestAthenaSubsourceConnectionV2DtoType = "TABLEAU"
+)
+
+// Valid indicates whether the value is a known member of the PublicTestAthenaSubsourceConnectionV2DtoType enum.
+func (e PublicTestAthenaSubsourceConnectionV2DtoType) Valid() bool {
+	switch e {
+	case PublicTestAthenaSubsourceConnectionV2DtoTypeADF:
+		return true
+	case PublicTestAthenaSubsourceConnectionV2DtoTypeAIRFLOW:
+		return true
+	case PublicTestAthenaSubsourceConnectionV2DtoTypeATHENA:
+		return true
+	case PublicTestAthenaSubsourceConnectionV2DtoTypeBIGQUERY:
+		return true
+	case PublicTestAthenaSubsourceConnectionV2DtoTypeDATABRICKS:
+		return true
+	case PublicTestAthenaSubsourceConnectionV2DtoTypeDATABRICKSJOBS:
+		return true
+	case PublicTestAthenaSubsourceConnectionV2DtoTypeDBT:
+		return true
+	case PublicTestAthenaSubsourceConnectionV2DtoTypeDBTCLOUD:
+		return true
+	case PublicTestAthenaSubsourceConnectionV2DtoTypeDECLARATIVE:
+		return true
+	case PublicTestAthenaSubsourceConnectionV2DtoTypeFIVETRAN:
+		return true
+	case PublicTestAthenaSubsourceConnectionV2DtoTypeLOOKER:
+		return true
+	case PublicTestAthenaSubsourceConnectionV2DtoTypeMICROSTRATEGY:
+		return true
+	case PublicTestAthenaSubsourceConnectionV2DtoTypeMSSQL:
+		return true
+	case PublicTestAthenaSubsourceConnectionV2DtoTypeMWAA:
+		return true
+	case PublicTestAthenaSubsourceConnectionV2DtoTypeMYSQL:
+		return true
+	case PublicTestAthenaSubsourceConnectionV2DtoTypeORACLE:
+		return true
+	case PublicTestAthenaSubsourceConnectionV2DtoTypePOSTGRESQL:
+		return true
+	case PublicTestAthenaSubsourceConnectionV2DtoTypePOWERBI:
+		return true
+	case PublicTestAthenaSubsourceConnectionV2DtoTypeQLIK:
+		return true
+	case PublicTestAthenaSubsourceConnectionV2DtoTypeQUICKSIGHT:
+		return true
+	case PublicTestAthenaSubsourceConnectionV2DtoTypeREDSHIFT:
+		return true
+	case PublicTestAthenaSubsourceConnectionV2DtoTypeSNOWFLAKE:
+		return true
+	case PublicTestAthenaSubsourceConnectionV2DtoTypeSYNAPSE:
+		return true
+	case PublicTestAthenaSubsourceConnectionV2DtoTypeTABLEAU:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicTestBigQuerySubsourceConnectionV2DtoType.
+const (
+	PublicTestBigQuerySubsourceConnectionV2DtoTypeADF            PublicTestBigQuerySubsourceConnectionV2DtoType = "ADF"
+	PublicTestBigQuerySubsourceConnectionV2DtoTypeAIRFLOW        PublicTestBigQuerySubsourceConnectionV2DtoType = "AIRFLOW"
+	PublicTestBigQuerySubsourceConnectionV2DtoTypeATHENA         PublicTestBigQuerySubsourceConnectionV2DtoType = "ATHENA"
+	PublicTestBigQuerySubsourceConnectionV2DtoTypeBIGQUERY       PublicTestBigQuerySubsourceConnectionV2DtoType = "BIGQUERY"
+	PublicTestBigQuerySubsourceConnectionV2DtoTypeDATABRICKS     PublicTestBigQuerySubsourceConnectionV2DtoType = "DATABRICKS"
+	PublicTestBigQuerySubsourceConnectionV2DtoTypeDATABRICKSJOBS PublicTestBigQuerySubsourceConnectionV2DtoType = "DATABRICKS_JOBS"
+	PublicTestBigQuerySubsourceConnectionV2DtoTypeDBT            PublicTestBigQuerySubsourceConnectionV2DtoType = "DBT"
+	PublicTestBigQuerySubsourceConnectionV2DtoTypeDBTCLOUD       PublicTestBigQuerySubsourceConnectionV2DtoType = "DBTCLOUD"
+	PublicTestBigQuerySubsourceConnectionV2DtoTypeDECLARATIVE    PublicTestBigQuerySubsourceConnectionV2DtoType = "DECLARATIVE"
+	PublicTestBigQuerySubsourceConnectionV2DtoTypeFIVETRAN       PublicTestBigQuerySubsourceConnectionV2DtoType = "FIVETRAN"
+	PublicTestBigQuerySubsourceConnectionV2DtoTypeLOOKER         PublicTestBigQuerySubsourceConnectionV2DtoType = "LOOKER"
+	PublicTestBigQuerySubsourceConnectionV2DtoTypeMICROSTRATEGY  PublicTestBigQuerySubsourceConnectionV2DtoType = "MICROSTRATEGY"
+	PublicTestBigQuerySubsourceConnectionV2DtoTypeMSSQL          PublicTestBigQuerySubsourceConnectionV2DtoType = "MSSQL"
+	PublicTestBigQuerySubsourceConnectionV2DtoTypeMWAA           PublicTestBigQuerySubsourceConnectionV2DtoType = "MWAA"
+	PublicTestBigQuerySubsourceConnectionV2DtoTypeMYSQL          PublicTestBigQuerySubsourceConnectionV2DtoType = "MYSQL"
+	PublicTestBigQuerySubsourceConnectionV2DtoTypeORACLE         PublicTestBigQuerySubsourceConnectionV2DtoType = "ORACLE"
+	PublicTestBigQuerySubsourceConnectionV2DtoTypePOSTGRESQL     PublicTestBigQuerySubsourceConnectionV2DtoType = "POSTGRESQL"
+	PublicTestBigQuerySubsourceConnectionV2DtoTypePOWERBI        PublicTestBigQuerySubsourceConnectionV2DtoType = "POWER_BI"
+	PublicTestBigQuerySubsourceConnectionV2DtoTypeQLIK           PublicTestBigQuerySubsourceConnectionV2DtoType = "QLIK"
+	PublicTestBigQuerySubsourceConnectionV2DtoTypeQUICKSIGHT     PublicTestBigQuerySubsourceConnectionV2DtoType = "QUICKSIGHT"
+	PublicTestBigQuerySubsourceConnectionV2DtoTypeREDSHIFT       PublicTestBigQuerySubsourceConnectionV2DtoType = "REDSHIFT"
+	PublicTestBigQuerySubsourceConnectionV2DtoTypeSNOWFLAKE      PublicTestBigQuerySubsourceConnectionV2DtoType = "SNOWFLAKE"
+	PublicTestBigQuerySubsourceConnectionV2DtoTypeSYNAPSE        PublicTestBigQuerySubsourceConnectionV2DtoType = "SYNAPSE"
+	PublicTestBigQuerySubsourceConnectionV2DtoTypeTABLEAU        PublicTestBigQuerySubsourceConnectionV2DtoType = "TABLEAU"
+)
+
+// Valid indicates whether the value is a known member of the PublicTestBigQuerySubsourceConnectionV2DtoType enum.
+func (e PublicTestBigQuerySubsourceConnectionV2DtoType) Valid() bool {
+	switch e {
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypeADF:
+		return true
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypeAIRFLOW:
+		return true
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypeATHENA:
+		return true
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypeBIGQUERY:
+		return true
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypeDATABRICKS:
+		return true
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypeDATABRICKSJOBS:
+		return true
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypeDBT:
+		return true
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypeDBTCLOUD:
+		return true
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypeDECLARATIVE:
+		return true
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypeFIVETRAN:
+		return true
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypeLOOKER:
+		return true
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypeMICROSTRATEGY:
+		return true
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypeMSSQL:
+		return true
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypeMWAA:
+		return true
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypeMYSQL:
+		return true
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypeORACLE:
+		return true
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypePOSTGRESQL:
+		return true
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypePOWERBI:
+		return true
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypeQLIK:
+		return true
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypeQUICKSIGHT:
+		return true
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypeREDSHIFT:
+		return true
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypeSNOWFLAKE:
+		return true
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypeSYNAPSE:
+		return true
+	case PublicTestBigQuerySubsourceConnectionV2DtoTypeTABLEAU:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicTestDatabricksSubsourceConnectionV2DtoType.
+const (
+	PublicTestDatabricksSubsourceConnectionV2DtoTypeADF            PublicTestDatabricksSubsourceConnectionV2DtoType = "ADF"
+	PublicTestDatabricksSubsourceConnectionV2DtoTypeAIRFLOW        PublicTestDatabricksSubsourceConnectionV2DtoType = "AIRFLOW"
+	PublicTestDatabricksSubsourceConnectionV2DtoTypeATHENA         PublicTestDatabricksSubsourceConnectionV2DtoType = "ATHENA"
+	PublicTestDatabricksSubsourceConnectionV2DtoTypeBIGQUERY       PublicTestDatabricksSubsourceConnectionV2DtoType = "BIGQUERY"
+	PublicTestDatabricksSubsourceConnectionV2DtoTypeDATABRICKS     PublicTestDatabricksSubsourceConnectionV2DtoType = "DATABRICKS"
+	PublicTestDatabricksSubsourceConnectionV2DtoTypeDATABRICKSJOBS PublicTestDatabricksSubsourceConnectionV2DtoType = "DATABRICKS_JOBS"
+	PublicTestDatabricksSubsourceConnectionV2DtoTypeDBT            PublicTestDatabricksSubsourceConnectionV2DtoType = "DBT"
+	PublicTestDatabricksSubsourceConnectionV2DtoTypeDBTCLOUD       PublicTestDatabricksSubsourceConnectionV2DtoType = "DBTCLOUD"
+	PublicTestDatabricksSubsourceConnectionV2DtoTypeDECLARATIVE    PublicTestDatabricksSubsourceConnectionV2DtoType = "DECLARATIVE"
+	PublicTestDatabricksSubsourceConnectionV2DtoTypeFIVETRAN       PublicTestDatabricksSubsourceConnectionV2DtoType = "FIVETRAN"
+	PublicTestDatabricksSubsourceConnectionV2DtoTypeLOOKER         PublicTestDatabricksSubsourceConnectionV2DtoType = "LOOKER"
+	PublicTestDatabricksSubsourceConnectionV2DtoTypeMICROSTRATEGY  PublicTestDatabricksSubsourceConnectionV2DtoType = "MICROSTRATEGY"
+	PublicTestDatabricksSubsourceConnectionV2DtoTypeMSSQL          PublicTestDatabricksSubsourceConnectionV2DtoType = "MSSQL"
+	PublicTestDatabricksSubsourceConnectionV2DtoTypeMWAA           PublicTestDatabricksSubsourceConnectionV2DtoType = "MWAA"
+	PublicTestDatabricksSubsourceConnectionV2DtoTypeMYSQL          PublicTestDatabricksSubsourceConnectionV2DtoType = "MYSQL"
+	PublicTestDatabricksSubsourceConnectionV2DtoTypeORACLE         PublicTestDatabricksSubsourceConnectionV2DtoType = "ORACLE"
+	PublicTestDatabricksSubsourceConnectionV2DtoTypePOSTGRESQL     PublicTestDatabricksSubsourceConnectionV2DtoType = "POSTGRESQL"
+	PublicTestDatabricksSubsourceConnectionV2DtoTypePOWERBI        PublicTestDatabricksSubsourceConnectionV2DtoType = "POWER_BI"
+	PublicTestDatabricksSubsourceConnectionV2DtoTypeQLIK           PublicTestDatabricksSubsourceConnectionV2DtoType = "QLIK"
+	PublicTestDatabricksSubsourceConnectionV2DtoTypeQUICKSIGHT     PublicTestDatabricksSubsourceConnectionV2DtoType = "QUICKSIGHT"
+	PublicTestDatabricksSubsourceConnectionV2DtoTypeREDSHIFT       PublicTestDatabricksSubsourceConnectionV2DtoType = "REDSHIFT"
+	PublicTestDatabricksSubsourceConnectionV2DtoTypeSNOWFLAKE      PublicTestDatabricksSubsourceConnectionV2DtoType = "SNOWFLAKE"
+	PublicTestDatabricksSubsourceConnectionV2DtoTypeSYNAPSE        PublicTestDatabricksSubsourceConnectionV2DtoType = "SYNAPSE"
+	PublicTestDatabricksSubsourceConnectionV2DtoTypeTABLEAU        PublicTestDatabricksSubsourceConnectionV2DtoType = "TABLEAU"
+)
+
+// Valid indicates whether the value is a known member of the PublicTestDatabricksSubsourceConnectionV2DtoType enum.
+func (e PublicTestDatabricksSubsourceConnectionV2DtoType) Valid() bool {
+	switch e {
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypeADF:
+		return true
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypeAIRFLOW:
+		return true
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypeATHENA:
+		return true
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypeBIGQUERY:
+		return true
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypeDATABRICKS:
+		return true
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypeDATABRICKSJOBS:
+		return true
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypeDBT:
+		return true
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypeDBTCLOUD:
+		return true
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypeDECLARATIVE:
+		return true
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypeFIVETRAN:
+		return true
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypeLOOKER:
+		return true
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypeMICROSTRATEGY:
+		return true
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypeMSSQL:
+		return true
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypeMWAA:
+		return true
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypeMYSQL:
+		return true
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypeORACLE:
+		return true
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypePOSTGRESQL:
+		return true
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypePOWERBI:
+		return true
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypeQLIK:
+		return true
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypeQUICKSIGHT:
+		return true
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypeREDSHIFT:
+		return true
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypeSNOWFLAKE:
+		return true
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypeSYNAPSE:
+		return true
+	case PublicTestDatabricksSubsourceConnectionV2DtoTypeTABLEAU:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicTestDbtCloudSubsourceConnectionV2DtoType.
+const (
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypeADF            PublicTestDbtCloudSubsourceConnectionV2DtoType = "ADF"
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypeAIRFLOW        PublicTestDbtCloudSubsourceConnectionV2DtoType = "AIRFLOW"
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypeATHENA         PublicTestDbtCloudSubsourceConnectionV2DtoType = "ATHENA"
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypeBIGQUERY       PublicTestDbtCloudSubsourceConnectionV2DtoType = "BIGQUERY"
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypeDATABRICKS     PublicTestDbtCloudSubsourceConnectionV2DtoType = "DATABRICKS"
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypeDATABRICKSJOBS PublicTestDbtCloudSubsourceConnectionV2DtoType = "DATABRICKS_JOBS"
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypeDBT            PublicTestDbtCloudSubsourceConnectionV2DtoType = "DBT"
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypeDBTCLOUD       PublicTestDbtCloudSubsourceConnectionV2DtoType = "DBTCLOUD"
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypeDECLARATIVE    PublicTestDbtCloudSubsourceConnectionV2DtoType = "DECLARATIVE"
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypeFIVETRAN       PublicTestDbtCloudSubsourceConnectionV2DtoType = "FIVETRAN"
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypeLOOKER         PublicTestDbtCloudSubsourceConnectionV2DtoType = "LOOKER"
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypeMICROSTRATEGY  PublicTestDbtCloudSubsourceConnectionV2DtoType = "MICROSTRATEGY"
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypeMSSQL          PublicTestDbtCloudSubsourceConnectionV2DtoType = "MSSQL"
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypeMWAA           PublicTestDbtCloudSubsourceConnectionV2DtoType = "MWAA"
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypeMYSQL          PublicTestDbtCloudSubsourceConnectionV2DtoType = "MYSQL"
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypeORACLE         PublicTestDbtCloudSubsourceConnectionV2DtoType = "ORACLE"
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypePOSTGRESQL     PublicTestDbtCloudSubsourceConnectionV2DtoType = "POSTGRESQL"
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypePOWERBI        PublicTestDbtCloudSubsourceConnectionV2DtoType = "POWER_BI"
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypeQLIK           PublicTestDbtCloudSubsourceConnectionV2DtoType = "QLIK"
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypeQUICKSIGHT     PublicTestDbtCloudSubsourceConnectionV2DtoType = "QUICKSIGHT"
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypeREDSHIFT       PublicTestDbtCloudSubsourceConnectionV2DtoType = "REDSHIFT"
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypeSNOWFLAKE      PublicTestDbtCloudSubsourceConnectionV2DtoType = "SNOWFLAKE"
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypeSYNAPSE        PublicTestDbtCloudSubsourceConnectionV2DtoType = "SYNAPSE"
+	PublicTestDbtCloudSubsourceConnectionV2DtoTypeTABLEAU        PublicTestDbtCloudSubsourceConnectionV2DtoType = "TABLEAU"
+)
+
+// Valid indicates whether the value is a known member of the PublicTestDbtCloudSubsourceConnectionV2DtoType enum.
+func (e PublicTestDbtCloudSubsourceConnectionV2DtoType) Valid() bool {
+	switch e {
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypeADF:
+		return true
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypeAIRFLOW:
+		return true
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypeATHENA:
+		return true
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypeBIGQUERY:
+		return true
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypeDATABRICKS:
+		return true
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypeDATABRICKSJOBS:
+		return true
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypeDBT:
+		return true
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypeDBTCLOUD:
+		return true
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypeDECLARATIVE:
+		return true
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypeFIVETRAN:
+		return true
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypeLOOKER:
+		return true
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypeMICROSTRATEGY:
+		return true
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypeMSSQL:
+		return true
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypeMWAA:
+		return true
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypeMYSQL:
+		return true
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypeORACLE:
+		return true
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypePOSTGRESQL:
+		return true
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypePOWERBI:
+		return true
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypeQLIK:
+		return true
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypeQUICKSIGHT:
+		return true
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypeREDSHIFT:
+		return true
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypeSNOWFLAKE:
+		return true
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypeSYNAPSE:
+		return true
+	case PublicTestDbtCloudSubsourceConnectionV2DtoTypeTABLEAU:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicTestMssqlSubsourceConnectionV2DtoType.
+const (
+	PublicTestMssqlSubsourceConnectionV2DtoTypeADF            PublicTestMssqlSubsourceConnectionV2DtoType = "ADF"
+	PublicTestMssqlSubsourceConnectionV2DtoTypeAIRFLOW        PublicTestMssqlSubsourceConnectionV2DtoType = "AIRFLOW"
+	PublicTestMssqlSubsourceConnectionV2DtoTypeATHENA         PublicTestMssqlSubsourceConnectionV2DtoType = "ATHENA"
+	PublicTestMssqlSubsourceConnectionV2DtoTypeBIGQUERY       PublicTestMssqlSubsourceConnectionV2DtoType = "BIGQUERY"
+	PublicTestMssqlSubsourceConnectionV2DtoTypeDATABRICKS     PublicTestMssqlSubsourceConnectionV2DtoType = "DATABRICKS"
+	PublicTestMssqlSubsourceConnectionV2DtoTypeDATABRICKSJOBS PublicTestMssqlSubsourceConnectionV2DtoType = "DATABRICKS_JOBS"
+	PublicTestMssqlSubsourceConnectionV2DtoTypeDBT            PublicTestMssqlSubsourceConnectionV2DtoType = "DBT"
+	PublicTestMssqlSubsourceConnectionV2DtoTypeDBTCLOUD       PublicTestMssqlSubsourceConnectionV2DtoType = "DBTCLOUD"
+	PublicTestMssqlSubsourceConnectionV2DtoTypeDECLARATIVE    PublicTestMssqlSubsourceConnectionV2DtoType = "DECLARATIVE"
+	PublicTestMssqlSubsourceConnectionV2DtoTypeFIVETRAN       PublicTestMssqlSubsourceConnectionV2DtoType = "FIVETRAN"
+	PublicTestMssqlSubsourceConnectionV2DtoTypeLOOKER         PublicTestMssqlSubsourceConnectionV2DtoType = "LOOKER"
+	PublicTestMssqlSubsourceConnectionV2DtoTypeMICROSTRATEGY  PublicTestMssqlSubsourceConnectionV2DtoType = "MICROSTRATEGY"
+	PublicTestMssqlSubsourceConnectionV2DtoTypeMSSQL          PublicTestMssqlSubsourceConnectionV2DtoType = "MSSQL"
+	PublicTestMssqlSubsourceConnectionV2DtoTypeMWAA           PublicTestMssqlSubsourceConnectionV2DtoType = "MWAA"
+	PublicTestMssqlSubsourceConnectionV2DtoTypeMYSQL          PublicTestMssqlSubsourceConnectionV2DtoType = "MYSQL"
+	PublicTestMssqlSubsourceConnectionV2DtoTypeORACLE         PublicTestMssqlSubsourceConnectionV2DtoType = "ORACLE"
+	PublicTestMssqlSubsourceConnectionV2DtoTypePOSTGRESQL     PublicTestMssqlSubsourceConnectionV2DtoType = "POSTGRESQL"
+	PublicTestMssqlSubsourceConnectionV2DtoTypePOWERBI        PublicTestMssqlSubsourceConnectionV2DtoType = "POWER_BI"
+	PublicTestMssqlSubsourceConnectionV2DtoTypeQLIK           PublicTestMssqlSubsourceConnectionV2DtoType = "QLIK"
+	PublicTestMssqlSubsourceConnectionV2DtoTypeQUICKSIGHT     PublicTestMssqlSubsourceConnectionV2DtoType = "QUICKSIGHT"
+	PublicTestMssqlSubsourceConnectionV2DtoTypeREDSHIFT       PublicTestMssqlSubsourceConnectionV2DtoType = "REDSHIFT"
+	PublicTestMssqlSubsourceConnectionV2DtoTypeSNOWFLAKE      PublicTestMssqlSubsourceConnectionV2DtoType = "SNOWFLAKE"
+	PublicTestMssqlSubsourceConnectionV2DtoTypeSYNAPSE        PublicTestMssqlSubsourceConnectionV2DtoType = "SYNAPSE"
+	PublicTestMssqlSubsourceConnectionV2DtoTypeTABLEAU        PublicTestMssqlSubsourceConnectionV2DtoType = "TABLEAU"
+)
+
+// Valid indicates whether the value is a known member of the PublicTestMssqlSubsourceConnectionV2DtoType enum.
+func (e PublicTestMssqlSubsourceConnectionV2DtoType) Valid() bool {
+	switch e {
+	case PublicTestMssqlSubsourceConnectionV2DtoTypeADF:
+		return true
+	case PublicTestMssqlSubsourceConnectionV2DtoTypeAIRFLOW:
+		return true
+	case PublicTestMssqlSubsourceConnectionV2DtoTypeATHENA:
+		return true
+	case PublicTestMssqlSubsourceConnectionV2DtoTypeBIGQUERY:
+		return true
+	case PublicTestMssqlSubsourceConnectionV2DtoTypeDATABRICKS:
+		return true
+	case PublicTestMssqlSubsourceConnectionV2DtoTypeDATABRICKSJOBS:
+		return true
+	case PublicTestMssqlSubsourceConnectionV2DtoTypeDBT:
+		return true
+	case PublicTestMssqlSubsourceConnectionV2DtoTypeDBTCLOUD:
+		return true
+	case PublicTestMssqlSubsourceConnectionV2DtoTypeDECLARATIVE:
+		return true
+	case PublicTestMssqlSubsourceConnectionV2DtoTypeFIVETRAN:
+		return true
+	case PublicTestMssqlSubsourceConnectionV2DtoTypeLOOKER:
+		return true
+	case PublicTestMssqlSubsourceConnectionV2DtoTypeMICROSTRATEGY:
+		return true
+	case PublicTestMssqlSubsourceConnectionV2DtoTypeMSSQL:
+		return true
+	case PublicTestMssqlSubsourceConnectionV2DtoTypeMWAA:
+		return true
+	case PublicTestMssqlSubsourceConnectionV2DtoTypeMYSQL:
+		return true
+	case PublicTestMssqlSubsourceConnectionV2DtoTypeORACLE:
+		return true
+	case PublicTestMssqlSubsourceConnectionV2DtoTypePOSTGRESQL:
+		return true
+	case PublicTestMssqlSubsourceConnectionV2DtoTypePOWERBI:
+		return true
+	case PublicTestMssqlSubsourceConnectionV2DtoTypeQLIK:
+		return true
+	case PublicTestMssqlSubsourceConnectionV2DtoTypeQUICKSIGHT:
+		return true
+	case PublicTestMssqlSubsourceConnectionV2DtoTypeREDSHIFT:
+		return true
+	case PublicTestMssqlSubsourceConnectionV2DtoTypeSNOWFLAKE:
+		return true
+	case PublicTestMssqlSubsourceConnectionV2DtoTypeSYNAPSE:
+		return true
+	case PublicTestMssqlSubsourceConnectionV2DtoTypeTABLEAU:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicTestOracleSubsourceConnectionV2DtoType.
+const (
+	PublicTestOracleSubsourceConnectionV2DtoTypeADF            PublicTestOracleSubsourceConnectionV2DtoType = "ADF"
+	PublicTestOracleSubsourceConnectionV2DtoTypeAIRFLOW        PublicTestOracleSubsourceConnectionV2DtoType = "AIRFLOW"
+	PublicTestOracleSubsourceConnectionV2DtoTypeATHENA         PublicTestOracleSubsourceConnectionV2DtoType = "ATHENA"
+	PublicTestOracleSubsourceConnectionV2DtoTypeBIGQUERY       PublicTestOracleSubsourceConnectionV2DtoType = "BIGQUERY"
+	PublicTestOracleSubsourceConnectionV2DtoTypeDATABRICKS     PublicTestOracleSubsourceConnectionV2DtoType = "DATABRICKS"
+	PublicTestOracleSubsourceConnectionV2DtoTypeDATABRICKSJOBS PublicTestOracleSubsourceConnectionV2DtoType = "DATABRICKS_JOBS"
+	PublicTestOracleSubsourceConnectionV2DtoTypeDBT            PublicTestOracleSubsourceConnectionV2DtoType = "DBT"
+	PublicTestOracleSubsourceConnectionV2DtoTypeDBTCLOUD       PublicTestOracleSubsourceConnectionV2DtoType = "DBTCLOUD"
+	PublicTestOracleSubsourceConnectionV2DtoTypeDECLARATIVE    PublicTestOracleSubsourceConnectionV2DtoType = "DECLARATIVE"
+	PublicTestOracleSubsourceConnectionV2DtoTypeFIVETRAN       PublicTestOracleSubsourceConnectionV2DtoType = "FIVETRAN"
+	PublicTestOracleSubsourceConnectionV2DtoTypeLOOKER         PublicTestOracleSubsourceConnectionV2DtoType = "LOOKER"
+	PublicTestOracleSubsourceConnectionV2DtoTypeMICROSTRATEGY  PublicTestOracleSubsourceConnectionV2DtoType = "MICROSTRATEGY"
+	PublicTestOracleSubsourceConnectionV2DtoTypeMSSQL          PublicTestOracleSubsourceConnectionV2DtoType = "MSSQL"
+	PublicTestOracleSubsourceConnectionV2DtoTypeMWAA           PublicTestOracleSubsourceConnectionV2DtoType = "MWAA"
+	PublicTestOracleSubsourceConnectionV2DtoTypeMYSQL          PublicTestOracleSubsourceConnectionV2DtoType = "MYSQL"
+	PublicTestOracleSubsourceConnectionV2DtoTypeORACLE         PublicTestOracleSubsourceConnectionV2DtoType = "ORACLE"
+	PublicTestOracleSubsourceConnectionV2DtoTypePOSTGRESQL     PublicTestOracleSubsourceConnectionV2DtoType = "POSTGRESQL"
+	PublicTestOracleSubsourceConnectionV2DtoTypePOWERBI        PublicTestOracleSubsourceConnectionV2DtoType = "POWER_BI"
+	PublicTestOracleSubsourceConnectionV2DtoTypeQLIK           PublicTestOracleSubsourceConnectionV2DtoType = "QLIK"
+	PublicTestOracleSubsourceConnectionV2DtoTypeQUICKSIGHT     PublicTestOracleSubsourceConnectionV2DtoType = "QUICKSIGHT"
+	PublicTestOracleSubsourceConnectionV2DtoTypeREDSHIFT       PublicTestOracleSubsourceConnectionV2DtoType = "REDSHIFT"
+	PublicTestOracleSubsourceConnectionV2DtoTypeSNOWFLAKE      PublicTestOracleSubsourceConnectionV2DtoType = "SNOWFLAKE"
+	PublicTestOracleSubsourceConnectionV2DtoTypeSYNAPSE        PublicTestOracleSubsourceConnectionV2DtoType = "SYNAPSE"
+	PublicTestOracleSubsourceConnectionV2DtoTypeTABLEAU        PublicTestOracleSubsourceConnectionV2DtoType = "TABLEAU"
+)
+
+// Valid indicates whether the value is a known member of the PublicTestOracleSubsourceConnectionV2DtoType enum.
+func (e PublicTestOracleSubsourceConnectionV2DtoType) Valid() bool {
+	switch e {
+	case PublicTestOracleSubsourceConnectionV2DtoTypeADF:
+		return true
+	case PublicTestOracleSubsourceConnectionV2DtoTypeAIRFLOW:
+		return true
+	case PublicTestOracleSubsourceConnectionV2DtoTypeATHENA:
+		return true
+	case PublicTestOracleSubsourceConnectionV2DtoTypeBIGQUERY:
+		return true
+	case PublicTestOracleSubsourceConnectionV2DtoTypeDATABRICKS:
+		return true
+	case PublicTestOracleSubsourceConnectionV2DtoTypeDATABRICKSJOBS:
+		return true
+	case PublicTestOracleSubsourceConnectionV2DtoTypeDBT:
+		return true
+	case PublicTestOracleSubsourceConnectionV2DtoTypeDBTCLOUD:
+		return true
+	case PublicTestOracleSubsourceConnectionV2DtoTypeDECLARATIVE:
+		return true
+	case PublicTestOracleSubsourceConnectionV2DtoTypeFIVETRAN:
+		return true
+	case PublicTestOracleSubsourceConnectionV2DtoTypeLOOKER:
+		return true
+	case PublicTestOracleSubsourceConnectionV2DtoTypeMICROSTRATEGY:
+		return true
+	case PublicTestOracleSubsourceConnectionV2DtoTypeMSSQL:
+		return true
+	case PublicTestOracleSubsourceConnectionV2DtoTypeMWAA:
+		return true
+	case PublicTestOracleSubsourceConnectionV2DtoTypeMYSQL:
+		return true
+	case PublicTestOracleSubsourceConnectionV2DtoTypeORACLE:
+		return true
+	case PublicTestOracleSubsourceConnectionV2DtoTypePOSTGRESQL:
+		return true
+	case PublicTestOracleSubsourceConnectionV2DtoTypePOWERBI:
+		return true
+	case PublicTestOracleSubsourceConnectionV2DtoTypeQLIK:
+		return true
+	case PublicTestOracleSubsourceConnectionV2DtoTypeQUICKSIGHT:
+		return true
+	case PublicTestOracleSubsourceConnectionV2DtoTypeREDSHIFT:
+		return true
+	case PublicTestOracleSubsourceConnectionV2DtoTypeSNOWFLAKE:
+		return true
+	case PublicTestOracleSubsourceConnectionV2DtoTypeSYNAPSE:
+		return true
+	case PublicTestOracleSubsourceConnectionV2DtoTypeTABLEAU:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicTestPostgresqlSubsourceConnectionV2DtoType.
+const (
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypeADF            PublicTestPostgresqlSubsourceConnectionV2DtoType = "ADF"
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypeAIRFLOW        PublicTestPostgresqlSubsourceConnectionV2DtoType = "AIRFLOW"
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypeATHENA         PublicTestPostgresqlSubsourceConnectionV2DtoType = "ATHENA"
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypeBIGQUERY       PublicTestPostgresqlSubsourceConnectionV2DtoType = "BIGQUERY"
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypeDATABRICKS     PublicTestPostgresqlSubsourceConnectionV2DtoType = "DATABRICKS"
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypeDATABRICKSJOBS PublicTestPostgresqlSubsourceConnectionV2DtoType = "DATABRICKS_JOBS"
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypeDBT            PublicTestPostgresqlSubsourceConnectionV2DtoType = "DBT"
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypeDBTCLOUD       PublicTestPostgresqlSubsourceConnectionV2DtoType = "DBTCLOUD"
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypeDECLARATIVE    PublicTestPostgresqlSubsourceConnectionV2DtoType = "DECLARATIVE"
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypeFIVETRAN       PublicTestPostgresqlSubsourceConnectionV2DtoType = "FIVETRAN"
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypeLOOKER         PublicTestPostgresqlSubsourceConnectionV2DtoType = "LOOKER"
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypeMICROSTRATEGY  PublicTestPostgresqlSubsourceConnectionV2DtoType = "MICROSTRATEGY"
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypeMSSQL          PublicTestPostgresqlSubsourceConnectionV2DtoType = "MSSQL"
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypeMWAA           PublicTestPostgresqlSubsourceConnectionV2DtoType = "MWAA"
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypeMYSQL          PublicTestPostgresqlSubsourceConnectionV2DtoType = "MYSQL"
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypeORACLE         PublicTestPostgresqlSubsourceConnectionV2DtoType = "ORACLE"
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypePOSTGRESQL     PublicTestPostgresqlSubsourceConnectionV2DtoType = "POSTGRESQL"
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypePOWERBI        PublicTestPostgresqlSubsourceConnectionV2DtoType = "POWER_BI"
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypeQLIK           PublicTestPostgresqlSubsourceConnectionV2DtoType = "QLIK"
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypeQUICKSIGHT     PublicTestPostgresqlSubsourceConnectionV2DtoType = "QUICKSIGHT"
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypeREDSHIFT       PublicTestPostgresqlSubsourceConnectionV2DtoType = "REDSHIFT"
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypeSNOWFLAKE      PublicTestPostgresqlSubsourceConnectionV2DtoType = "SNOWFLAKE"
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypeSYNAPSE        PublicTestPostgresqlSubsourceConnectionV2DtoType = "SYNAPSE"
+	PublicTestPostgresqlSubsourceConnectionV2DtoTypeTABLEAU        PublicTestPostgresqlSubsourceConnectionV2DtoType = "TABLEAU"
+)
+
+// Valid indicates whether the value is a known member of the PublicTestPostgresqlSubsourceConnectionV2DtoType enum.
+func (e PublicTestPostgresqlSubsourceConnectionV2DtoType) Valid() bool {
+	switch e {
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypeADF:
+		return true
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypeAIRFLOW:
+		return true
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypeATHENA:
+		return true
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypeBIGQUERY:
+		return true
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypeDATABRICKS:
+		return true
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypeDATABRICKSJOBS:
+		return true
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypeDBT:
+		return true
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypeDBTCLOUD:
+		return true
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypeDECLARATIVE:
+		return true
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypeFIVETRAN:
+		return true
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypeLOOKER:
+		return true
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypeMICROSTRATEGY:
+		return true
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypeMSSQL:
+		return true
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypeMWAA:
+		return true
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypeMYSQL:
+		return true
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypeORACLE:
+		return true
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypePOSTGRESQL:
+		return true
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypePOWERBI:
+		return true
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypeQLIK:
+		return true
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypeQUICKSIGHT:
+		return true
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypeREDSHIFT:
+		return true
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypeSNOWFLAKE:
+		return true
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypeSYNAPSE:
+		return true
+	case PublicTestPostgresqlSubsourceConnectionV2DtoTypeTABLEAU:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicTestPowerBiSubsourceConnectionV2DtoType.
+const (
+	PublicTestPowerBiSubsourceConnectionV2DtoTypeADF            PublicTestPowerBiSubsourceConnectionV2DtoType = "ADF"
+	PublicTestPowerBiSubsourceConnectionV2DtoTypeAIRFLOW        PublicTestPowerBiSubsourceConnectionV2DtoType = "AIRFLOW"
+	PublicTestPowerBiSubsourceConnectionV2DtoTypeATHENA         PublicTestPowerBiSubsourceConnectionV2DtoType = "ATHENA"
+	PublicTestPowerBiSubsourceConnectionV2DtoTypeBIGQUERY       PublicTestPowerBiSubsourceConnectionV2DtoType = "BIGQUERY"
+	PublicTestPowerBiSubsourceConnectionV2DtoTypeDATABRICKS     PublicTestPowerBiSubsourceConnectionV2DtoType = "DATABRICKS"
+	PublicTestPowerBiSubsourceConnectionV2DtoTypeDATABRICKSJOBS PublicTestPowerBiSubsourceConnectionV2DtoType = "DATABRICKS_JOBS"
+	PublicTestPowerBiSubsourceConnectionV2DtoTypeDBT            PublicTestPowerBiSubsourceConnectionV2DtoType = "DBT"
+	PublicTestPowerBiSubsourceConnectionV2DtoTypeDBTCLOUD       PublicTestPowerBiSubsourceConnectionV2DtoType = "DBTCLOUD"
+	PublicTestPowerBiSubsourceConnectionV2DtoTypeDECLARATIVE    PublicTestPowerBiSubsourceConnectionV2DtoType = "DECLARATIVE"
+	PublicTestPowerBiSubsourceConnectionV2DtoTypeFIVETRAN       PublicTestPowerBiSubsourceConnectionV2DtoType = "FIVETRAN"
+	PublicTestPowerBiSubsourceConnectionV2DtoTypeLOOKER         PublicTestPowerBiSubsourceConnectionV2DtoType = "LOOKER"
+	PublicTestPowerBiSubsourceConnectionV2DtoTypeMICROSTRATEGY  PublicTestPowerBiSubsourceConnectionV2DtoType = "MICROSTRATEGY"
+	PublicTestPowerBiSubsourceConnectionV2DtoTypeMSSQL          PublicTestPowerBiSubsourceConnectionV2DtoType = "MSSQL"
+	PublicTestPowerBiSubsourceConnectionV2DtoTypeMWAA           PublicTestPowerBiSubsourceConnectionV2DtoType = "MWAA"
+	PublicTestPowerBiSubsourceConnectionV2DtoTypeMYSQL          PublicTestPowerBiSubsourceConnectionV2DtoType = "MYSQL"
+	PublicTestPowerBiSubsourceConnectionV2DtoTypeORACLE         PublicTestPowerBiSubsourceConnectionV2DtoType = "ORACLE"
+	PublicTestPowerBiSubsourceConnectionV2DtoTypePOSTGRESQL     PublicTestPowerBiSubsourceConnectionV2DtoType = "POSTGRESQL"
+	PublicTestPowerBiSubsourceConnectionV2DtoTypePOWERBI        PublicTestPowerBiSubsourceConnectionV2DtoType = "POWER_BI"
+	PublicTestPowerBiSubsourceConnectionV2DtoTypeQLIK           PublicTestPowerBiSubsourceConnectionV2DtoType = "QLIK"
+	PublicTestPowerBiSubsourceConnectionV2DtoTypeQUICKSIGHT     PublicTestPowerBiSubsourceConnectionV2DtoType = "QUICKSIGHT"
+	PublicTestPowerBiSubsourceConnectionV2DtoTypeREDSHIFT       PublicTestPowerBiSubsourceConnectionV2DtoType = "REDSHIFT"
+	PublicTestPowerBiSubsourceConnectionV2DtoTypeSNOWFLAKE      PublicTestPowerBiSubsourceConnectionV2DtoType = "SNOWFLAKE"
+	PublicTestPowerBiSubsourceConnectionV2DtoTypeSYNAPSE        PublicTestPowerBiSubsourceConnectionV2DtoType = "SYNAPSE"
+	PublicTestPowerBiSubsourceConnectionV2DtoTypeTABLEAU        PublicTestPowerBiSubsourceConnectionV2DtoType = "TABLEAU"
+)
+
+// Valid indicates whether the value is a known member of the PublicTestPowerBiSubsourceConnectionV2DtoType enum.
+func (e PublicTestPowerBiSubsourceConnectionV2DtoType) Valid() bool {
+	switch e {
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypeADF:
+		return true
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypeAIRFLOW:
+		return true
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypeATHENA:
+		return true
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypeBIGQUERY:
+		return true
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypeDATABRICKS:
+		return true
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypeDATABRICKSJOBS:
+		return true
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypeDBT:
+		return true
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypeDBTCLOUD:
+		return true
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypeDECLARATIVE:
+		return true
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypeFIVETRAN:
+		return true
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypeLOOKER:
+		return true
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypeMICROSTRATEGY:
+		return true
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypeMSSQL:
+		return true
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypeMWAA:
+		return true
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypeMYSQL:
+		return true
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypeORACLE:
+		return true
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypePOSTGRESQL:
+		return true
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypePOWERBI:
+		return true
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypeQLIK:
+		return true
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypeQUICKSIGHT:
+		return true
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypeREDSHIFT:
+		return true
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypeSNOWFLAKE:
+		return true
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypeSYNAPSE:
+		return true
+	case PublicTestPowerBiSubsourceConnectionV2DtoTypeTABLEAU:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicTestQlikSubsourceConnectionV2DtoType.
+const (
+	PublicTestQlikSubsourceConnectionV2DtoTypeADF            PublicTestQlikSubsourceConnectionV2DtoType = "ADF"
+	PublicTestQlikSubsourceConnectionV2DtoTypeAIRFLOW        PublicTestQlikSubsourceConnectionV2DtoType = "AIRFLOW"
+	PublicTestQlikSubsourceConnectionV2DtoTypeATHENA         PublicTestQlikSubsourceConnectionV2DtoType = "ATHENA"
+	PublicTestQlikSubsourceConnectionV2DtoTypeBIGQUERY       PublicTestQlikSubsourceConnectionV2DtoType = "BIGQUERY"
+	PublicTestQlikSubsourceConnectionV2DtoTypeDATABRICKS     PublicTestQlikSubsourceConnectionV2DtoType = "DATABRICKS"
+	PublicTestQlikSubsourceConnectionV2DtoTypeDATABRICKSJOBS PublicTestQlikSubsourceConnectionV2DtoType = "DATABRICKS_JOBS"
+	PublicTestQlikSubsourceConnectionV2DtoTypeDBT            PublicTestQlikSubsourceConnectionV2DtoType = "DBT"
+	PublicTestQlikSubsourceConnectionV2DtoTypeDBTCLOUD       PublicTestQlikSubsourceConnectionV2DtoType = "DBTCLOUD"
+	PublicTestQlikSubsourceConnectionV2DtoTypeDECLARATIVE    PublicTestQlikSubsourceConnectionV2DtoType = "DECLARATIVE"
+	PublicTestQlikSubsourceConnectionV2DtoTypeFIVETRAN       PublicTestQlikSubsourceConnectionV2DtoType = "FIVETRAN"
+	PublicTestQlikSubsourceConnectionV2DtoTypeLOOKER         PublicTestQlikSubsourceConnectionV2DtoType = "LOOKER"
+	PublicTestQlikSubsourceConnectionV2DtoTypeMICROSTRATEGY  PublicTestQlikSubsourceConnectionV2DtoType = "MICROSTRATEGY"
+	PublicTestQlikSubsourceConnectionV2DtoTypeMSSQL          PublicTestQlikSubsourceConnectionV2DtoType = "MSSQL"
+	PublicTestQlikSubsourceConnectionV2DtoTypeMWAA           PublicTestQlikSubsourceConnectionV2DtoType = "MWAA"
+	PublicTestQlikSubsourceConnectionV2DtoTypeMYSQL          PublicTestQlikSubsourceConnectionV2DtoType = "MYSQL"
+	PublicTestQlikSubsourceConnectionV2DtoTypeORACLE         PublicTestQlikSubsourceConnectionV2DtoType = "ORACLE"
+	PublicTestQlikSubsourceConnectionV2DtoTypePOSTGRESQL     PublicTestQlikSubsourceConnectionV2DtoType = "POSTGRESQL"
+	PublicTestQlikSubsourceConnectionV2DtoTypePOWERBI        PublicTestQlikSubsourceConnectionV2DtoType = "POWER_BI"
+	PublicTestQlikSubsourceConnectionV2DtoTypeQLIK           PublicTestQlikSubsourceConnectionV2DtoType = "QLIK"
+	PublicTestQlikSubsourceConnectionV2DtoTypeQUICKSIGHT     PublicTestQlikSubsourceConnectionV2DtoType = "QUICKSIGHT"
+	PublicTestQlikSubsourceConnectionV2DtoTypeREDSHIFT       PublicTestQlikSubsourceConnectionV2DtoType = "REDSHIFT"
+	PublicTestQlikSubsourceConnectionV2DtoTypeSNOWFLAKE      PublicTestQlikSubsourceConnectionV2DtoType = "SNOWFLAKE"
+	PublicTestQlikSubsourceConnectionV2DtoTypeSYNAPSE        PublicTestQlikSubsourceConnectionV2DtoType = "SYNAPSE"
+	PublicTestQlikSubsourceConnectionV2DtoTypeTABLEAU        PublicTestQlikSubsourceConnectionV2DtoType = "TABLEAU"
+)
+
+// Valid indicates whether the value is a known member of the PublicTestQlikSubsourceConnectionV2DtoType enum.
+func (e PublicTestQlikSubsourceConnectionV2DtoType) Valid() bool {
+	switch e {
+	case PublicTestQlikSubsourceConnectionV2DtoTypeADF:
+		return true
+	case PublicTestQlikSubsourceConnectionV2DtoTypeAIRFLOW:
+		return true
+	case PublicTestQlikSubsourceConnectionV2DtoTypeATHENA:
+		return true
+	case PublicTestQlikSubsourceConnectionV2DtoTypeBIGQUERY:
+		return true
+	case PublicTestQlikSubsourceConnectionV2DtoTypeDATABRICKS:
+		return true
+	case PublicTestQlikSubsourceConnectionV2DtoTypeDATABRICKSJOBS:
+		return true
+	case PublicTestQlikSubsourceConnectionV2DtoTypeDBT:
+		return true
+	case PublicTestQlikSubsourceConnectionV2DtoTypeDBTCLOUD:
+		return true
+	case PublicTestQlikSubsourceConnectionV2DtoTypeDECLARATIVE:
+		return true
+	case PublicTestQlikSubsourceConnectionV2DtoTypeFIVETRAN:
+		return true
+	case PublicTestQlikSubsourceConnectionV2DtoTypeLOOKER:
+		return true
+	case PublicTestQlikSubsourceConnectionV2DtoTypeMICROSTRATEGY:
+		return true
+	case PublicTestQlikSubsourceConnectionV2DtoTypeMSSQL:
+		return true
+	case PublicTestQlikSubsourceConnectionV2DtoTypeMWAA:
+		return true
+	case PublicTestQlikSubsourceConnectionV2DtoTypeMYSQL:
+		return true
+	case PublicTestQlikSubsourceConnectionV2DtoTypeORACLE:
+		return true
+	case PublicTestQlikSubsourceConnectionV2DtoTypePOSTGRESQL:
+		return true
+	case PublicTestQlikSubsourceConnectionV2DtoTypePOWERBI:
+		return true
+	case PublicTestQlikSubsourceConnectionV2DtoTypeQLIK:
+		return true
+	case PublicTestQlikSubsourceConnectionV2DtoTypeQUICKSIGHT:
+		return true
+	case PublicTestQlikSubsourceConnectionV2DtoTypeREDSHIFT:
+		return true
+	case PublicTestQlikSubsourceConnectionV2DtoTypeSNOWFLAKE:
+		return true
+	case PublicTestQlikSubsourceConnectionV2DtoTypeSYNAPSE:
+		return true
+	case PublicTestQlikSubsourceConnectionV2DtoTypeTABLEAU:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicTestRedshiftSubsourceConnectionV2DtoType.
+const (
+	PublicTestRedshiftSubsourceConnectionV2DtoTypeADF            PublicTestRedshiftSubsourceConnectionV2DtoType = "ADF"
+	PublicTestRedshiftSubsourceConnectionV2DtoTypeAIRFLOW        PublicTestRedshiftSubsourceConnectionV2DtoType = "AIRFLOW"
+	PublicTestRedshiftSubsourceConnectionV2DtoTypeATHENA         PublicTestRedshiftSubsourceConnectionV2DtoType = "ATHENA"
+	PublicTestRedshiftSubsourceConnectionV2DtoTypeBIGQUERY       PublicTestRedshiftSubsourceConnectionV2DtoType = "BIGQUERY"
+	PublicTestRedshiftSubsourceConnectionV2DtoTypeDATABRICKS     PublicTestRedshiftSubsourceConnectionV2DtoType = "DATABRICKS"
+	PublicTestRedshiftSubsourceConnectionV2DtoTypeDATABRICKSJOBS PublicTestRedshiftSubsourceConnectionV2DtoType = "DATABRICKS_JOBS"
+	PublicTestRedshiftSubsourceConnectionV2DtoTypeDBT            PublicTestRedshiftSubsourceConnectionV2DtoType = "DBT"
+	PublicTestRedshiftSubsourceConnectionV2DtoTypeDBTCLOUD       PublicTestRedshiftSubsourceConnectionV2DtoType = "DBTCLOUD"
+	PublicTestRedshiftSubsourceConnectionV2DtoTypeDECLARATIVE    PublicTestRedshiftSubsourceConnectionV2DtoType = "DECLARATIVE"
+	PublicTestRedshiftSubsourceConnectionV2DtoTypeFIVETRAN       PublicTestRedshiftSubsourceConnectionV2DtoType = "FIVETRAN"
+	PublicTestRedshiftSubsourceConnectionV2DtoTypeLOOKER         PublicTestRedshiftSubsourceConnectionV2DtoType = "LOOKER"
+	PublicTestRedshiftSubsourceConnectionV2DtoTypeMICROSTRATEGY  PublicTestRedshiftSubsourceConnectionV2DtoType = "MICROSTRATEGY"
+	PublicTestRedshiftSubsourceConnectionV2DtoTypeMSSQL          PublicTestRedshiftSubsourceConnectionV2DtoType = "MSSQL"
+	PublicTestRedshiftSubsourceConnectionV2DtoTypeMWAA           PublicTestRedshiftSubsourceConnectionV2DtoType = "MWAA"
+	PublicTestRedshiftSubsourceConnectionV2DtoTypeMYSQL          PublicTestRedshiftSubsourceConnectionV2DtoType = "MYSQL"
+	PublicTestRedshiftSubsourceConnectionV2DtoTypeORACLE         PublicTestRedshiftSubsourceConnectionV2DtoType = "ORACLE"
+	PublicTestRedshiftSubsourceConnectionV2DtoTypePOSTGRESQL     PublicTestRedshiftSubsourceConnectionV2DtoType = "POSTGRESQL"
+	PublicTestRedshiftSubsourceConnectionV2DtoTypePOWERBI        PublicTestRedshiftSubsourceConnectionV2DtoType = "POWER_BI"
+	PublicTestRedshiftSubsourceConnectionV2DtoTypeQLIK           PublicTestRedshiftSubsourceConnectionV2DtoType = "QLIK"
+	PublicTestRedshiftSubsourceConnectionV2DtoTypeQUICKSIGHT     PublicTestRedshiftSubsourceConnectionV2DtoType = "QUICKSIGHT"
+	PublicTestRedshiftSubsourceConnectionV2DtoTypeREDSHIFT       PublicTestRedshiftSubsourceConnectionV2DtoType = "REDSHIFT"
+	PublicTestRedshiftSubsourceConnectionV2DtoTypeSNOWFLAKE      PublicTestRedshiftSubsourceConnectionV2DtoType = "SNOWFLAKE"
+	PublicTestRedshiftSubsourceConnectionV2DtoTypeSYNAPSE        PublicTestRedshiftSubsourceConnectionV2DtoType = "SYNAPSE"
+	PublicTestRedshiftSubsourceConnectionV2DtoTypeTABLEAU        PublicTestRedshiftSubsourceConnectionV2DtoType = "TABLEAU"
+)
+
+// Valid indicates whether the value is a known member of the PublicTestRedshiftSubsourceConnectionV2DtoType enum.
+func (e PublicTestRedshiftSubsourceConnectionV2DtoType) Valid() bool {
+	switch e {
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypeADF:
+		return true
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypeAIRFLOW:
+		return true
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypeATHENA:
+		return true
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypeBIGQUERY:
+		return true
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypeDATABRICKS:
+		return true
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypeDATABRICKSJOBS:
+		return true
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypeDBT:
+		return true
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypeDBTCLOUD:
+		return true
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypeDECLARATIVE:
+		return true
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypeFIVETRAN:
+		return true
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypeLOOKER:
+		return true
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypeMICROSTRATEGY:
+		return true
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypeMSSQL:
+		return true
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypeMWAA:
+		return true
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypeMYSQL:
+		return true
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypeORACLE:
+		return true
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypePOSTGRESQL:
+		return true
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypePOWERBI:
+		return true
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypeQLIK:
+		return true
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypeQUICKSIGHT:
+		return true
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypeREDSHIFT:
+		return true
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypeSNOWFLAKE:
+		return true
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypeSYNAPSE:
+		return true
+	case PublicTestRedshiftSubsourceConnectionV2DtoTypeTABLEAU:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicTestSnowflakeSubsourceConnectionV2DtoType.
+const (
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypeADF            PublicTestSnowflakeSubsourceConnectionV2DtoType = "ADF"
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypeAIRFLOW        PublicTestSnowflakeSubsourceConnectionV2DtoType = "AIRFLOW"
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypeATHENA         PublicTestSnowflakeSubsourceConnectionV2DtoType = "ATHENA"
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypeBIGQUERY       PublicTestSnowflakeSubsourceConnectionV2DtoType = "BIGQUERY"
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypeDATABRICKS     PublicTestSnowflakeSubsourceConnectionV2DtoType = "DATABRICKS"
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypeDATABRICKSJOBS PublicTestSnowflakeSubsourceConnectionV2DtoType = "DATABRICKS_JOBS"
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypeDBT            PublicTestSnowflakeSubsourceConnectionV2DtoType = "DBT"
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypeDBTCLOUD       PublicTestSnowflakeSubsourceConnectionV2DtoType = "DBTCLOUD"
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypeDECLARATIVE    PublicTestSnowflakeSubsourceConnectionV2DtoType = "DECLARATIVE"
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypeFIVETRAN       PublicTestSnowflakeSubsourceConnectionV2DtoType = "FIVETRAN"
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypeLOOKER         PublicTestSnowflakeSubsourceConnectionV2DtoType = "LOOKER"
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypeMICROSTRATEGY  PublicTestSnowflakeSubsourceConnectionV2DtoType = "MICROSTRATEGY"
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypeMSSQL          PublicTestSnowflakeSubsourceConnectionV2DtoType = "MSSQL"
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypeMWAA           PublicTestSnowflakeSubsourceConnectionV2DtoType = "MWAA"
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypeMYSQL          PublicTestSnowflakeSubsourceConnectionV2DtoType = "MYSQL"
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypeORACLE         PublicTestSnowflakeSubsourceConnectionV2DtoType = "ORACLE"
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypePOSTGRESQL     PublicTestSnowflakeSubsourceConnectionV2DtoType = "POSTGRESQL"
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypePOWERBI        PublicTestSnowflakeSubsourceConnectionV2DtoType = "POWER_BI"
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypeQLIK           PublicTestSnowflakeSubsourceConnectionV2DtoType = "QLIK"
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypeQUICKSIGHT     PublicTestSnowflakeSubsourceConnectionV2DtoType = "QUICKSIGHT"
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypeREDSHIFT       PublicTestSnowflakeSubsourceConnectionV2DtoType = "REDSHIFT"
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypeSNOWFLAKE      PublicTestSnowflakeSubsourceConnectionV2DtoType = "SNOWFLAKE"
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypeSYNAPSE        PublicTestSnowflakeSubsourceConnectionV2DtoType = "SYNAPSE"
+	PublicTestSnowflakeSubsourceConnectionV2DtoTypeTABLEAU        PublicTestSnowflakeSubsourceConnectionV2DtoType = "TABLEAU"
+)
+
+// Valid indicates whether the value is a known member of the PublicTestSnowflakeSubsourceConnectionV2DtoType enum.
+func (e PublicTestSnowflakeSubsourceConnectionV2DtoType) Valid() bool {
+	switch e {
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypeADF:
+		return true
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypeAIRFLOW:
+		return true
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypeATHENA:
+		return true
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypeBIGQUERY:
+		return true
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypeDATABRICKS:
+		return true
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypeDATABRICKSJOBS:
+		return true
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypeDBT:
+		return true
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypeDBTCLOUD:
+		return true
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypeDECLARATIVE:
+		return true
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypeFIVETRAN:
+		return true
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypeLOOKER:
+		return true
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypeMICROSTRATEGY:
+		return true
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypeMSSQL:
+		return true
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypeMWAA:
+		return true
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypeMYSQL:
+		return true
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypeORACLE:
+		return true
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypePOSTGRESQL:
+		return true
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypePOWERBI:
+		return true
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypeQLIK:
+		return true
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypeQUICKSIGHT:
+		return true
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypeREDSHIFT:
+		return true
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypeSNOWFLAKE:
+		return true
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypeSYNAPSE:
+		return true
+	case PublicTestSnowflakeSubsourceConnectionV2DtoTypeTABLEAU:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicTestSourceConnectionResponseV2DtoStatus.
+const (
+	PublicTestSourceConnectionResponseV2DtoStatusERROR   PublicTestSourceConnectionResponseV2DtoStatus = "ERROR"
+	PublicTestSourceConnectionResponseV2DtoStatusSUCCESS PublicTestSourceConnectionResponseV2DtoStatus = "SUCCESS"
+	PublicTestSourceConnectionResponseV2DtoStatusWARNING PublicTestSourceConnectionResponseV2DtoStatus = "WARNING"
+)
+
+// Valid indicates whether the value is a known member of the PublicTestSourceConnectionResponseV2DtoStatus enum.
+func (e PublicTestSourceConnectionResponseV2DtoStatus) Valid() bool {
+	switch e {
+	case PublicTestSourceConnectionResponseV2DtoStatusERROR:
+		return true
+	case PublicTestSourceConnectionResponseV2DtoStatusSUCCESS:
+		return true
+	case PublicTestSourceConnectionResponseV2DtoStatusWARNING:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicTestSubsourceConnectionV2DtoType.
+const (
+	PublicTestSubsourceConnectionV2DtoTypeADF            PublicTestSubsourceConnectionV2DtoType = "ADF"
+	PublicTestSubsourceConnectionV2DtoTypeAIRFLOW        PublicTestSubsourceConnectionV2DtoType = "AIRFLOW"
+	PublicTestSubsourceConnectionV2DtoTypeATHENA         PublicTestSubsourceConnectionV2DtoType = "ATHENA"
+	PublicTestSubsourceConnectionV2DtoTypeBIGQUERY       PublicTestSubsourceConnectionV2DtoType = "BIGQUERY"
+	PublicTestSubsourceConnectionV2DtoTypeDATABRICKS     PublicTestSubsourceConnectionV2DtoType = "DATABRICKS"
+	PublicTestSubsourceConnectionV2DtoTypeDATABRICKSJOBS PublicTestSubsourceConnectionV2DtoType = "DATABRICKS_JOBS"
+	PublicTestSubsourceConnectionV2DtoTypeDBT            PublicTestSubsourceConnectionV2DtoType = "DBT"
+	PublicTestSubsourceConnectionV2DtoTypeDBTCLOUD       PublicTestSubsourceConnectionV2DtoType = "DBTCLOUD"
+	PublicTestSubsourceConnectionV2DtoTypeDECLARATIVE    PublicTestSubsourceConnectionV2DtoType = "DECLARATIVE"
+	PublicTestSubsourceConnectionV2DtoTypeFIVETRAN       PublicTestSubsourceConnectionV2DtoType = "FIVETRAN"
+	PublicTestSubsourceConnectionV2DtoTypeLOOKER         PublicTestSubsourceConnectionV2DtoType = "LOOKER"
+	PublicTestSubsourceConnectionV2DtoTypeMICROSTRATEGY  PublicTestSubsourceConnectionV2DtoType = "MICROSTRATEGY"
+	PublicTestSubsourceConnectionV2DtoTypeMSSQL          PublicTestSubsourceConnectionV2DtoType = "MSSQL"
+	PublicTestSubsourceConnectionV2DtoTypeMWAA           PublicTestSubsourceConnectionV2DtoType = "MWAA"
+	PublicTestSubsourceConnectionV2DtoTypeMYSQL          PublicTestSubsourceConnectionV2DtoType = "MYSQL"
+	PublicTestSubsourceConnectionV2DtoTypeORACLE         PublicTestSubsourceConnectionV2DtoType = "ORACLE"
+	PublicTestSubsourceConnectionV2DtoTypePOSTGRESQL     PublicTestSubsourceConnectionV2DtoType = "POSTGRESQL"
+	PublicTestSubsourceConnectionV2DtoTypePOWERBI        PublicTestSubsourceConnectionV2DtoType = "POWER_BI"
+	PublicTestSubsourceConnectionV2DtoTypeQLIK           PublicTestSubsourceConnectionV2DtoType = "QLIK"
+	PublicTestSubsourceConnectionV2DtoTypeQUICKSIGHT     PublicTestSubsourceConnectionV2DtoType = "QUICKSIGHT"
+	PublicTestSubsourceConnectionV2DtoTypeREDSHIFT       PublicTestSubsourceConnectionV2DtoType = "REDSHIFT"
+	PublicTestSubsourceConnectionV2DtoTypeSNOWFLAKE      PublicTestSubsourceConnectionV2DtoType = "SNOWFLAKE"
+	PublicTestSubsourceConnectionV2DtoTypeSYNAPSE        PublicTestSubsourceConnectionV2DtoType = "SYNAPSE"
+	PublicTestSubsourceConnectionV2DtoTypeTABLEAU        PublicTestSubsourceConnectionV2DtoType = "TABLEAU"
+)
+
+// Valid indicates whether the value is a known member of the PublicTestSubsourceConnectionV2DtoType enum.
+func (e PublicTestSubsourceConnectionV2DtoType) Valid() bool {
+	switch e {
+	case PublicTestSubsourceConnectionV2DtoTypeADF:
+		return true
+	case PublicTestSubsourceConnectionV2DtoTypeAIRFLOW:
+		return true
+	case PublicTestSubsourceConnectionV2DtoTypeATHENA:
+		return true
+	case PublicTestSubsourceConnectionV2DtoTypeBIGQUERY:
+		return true
+	case PublicTestSubsourceConnectionV2DtoTypeDATABRICKS:
+		return true
+	case PublicTestSubsourceConnectionV2DtoTypeDATABRICKSJOBS:
+		return true
+	case PublicTestSubsourceConnectionV2DtoTypeDBT:
+		return true
+	case PublicTestSubsourceConnectionV2DtoTypeDBTCLOUD:
+		return true
+	case PublicTestSubsourceConnectionV2DtoTypeDECLARATIVE:
+		return true
+	case PublicTestSubsourceConnectionV2DtoTypeFIVETRAN:
+		return true
+	case PublicTestSubsourceConnectionV2DtoTypeLOOKER:
+		return true
+	case PublicTestSubsourceConnectionV2DtoTypeMICROSTRATEGY:
+		return true
+	case PublicTestSubsourceConnectionV2DtoTypeMSSQL:
+		return true
+	case PublicTestSubsourceConnectionV2DtoTypeMWAA:
+		return true
+	case PublicTestSubsourceConnectionV2DtoTypeMYSQL:
+		return true
+	case PublicTestSubsourceConnectionV2DtoTypeORACLE:
+		return true
+	case PublicTestSubsourceConnectionV2DtoTypePOSTGRESQL:
+		return true
+	case PublicTestSubsourceConnectionV2DtoTypePOWERBI:
+		return true
+	case PublicTestSubsourceConnectionV2DtoTypeQLIK:
+		return true
+	case PublicTestSubsourceConnectionV2DtoTypeQUICKSIGHT:
+		return true
+	case PublicTestSubsourceConnectionV2DtoTypeREDSHIFT:
+		return true
+	case PublicTestSubsourceConnectionV2DtoTypeSNOWFLAKE:
+		return true
+	case PublicTestSubsourceConnectionV2DtoTypeSYNAPSE:
+		return true
+	case PublicTestSubsourceConnectionV2DtoTypeTABLEAU:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicTestSynapseSubsourceConnectionV2DtoType.
+const (
+	PublicTestSynapseSubsourceConnectionV2DtoTypeADF            PublicTestSynapseSubsourceConnectionV2DtoType = "ADF"
+	PublicTestSynapseSubsourceConnectionV2DtoTypeAIRFLOW        PublicTestSynapseSubsourceConnectionV2DtoType = "AIRFLOW"
+	PublicTestSynapseSubsourceConnectionV2DtoTypeATHENA         PublicTestSynapseSubsourceConnectionV2DtoType = "ATHENA"
+	PublicTestSynapseSubsourceConnectionV2DtoTypeBIGQUERY       PublicTestSynapseSubsourceConnectionV2DtoType = "BIGQUERY"
+	PublicTestSynapseSubsourceConnectionV2DtoTypeDATABRICKS     PublicTestSynapseSubsourceConnectionV2DtoType = "DATABRICKS"
+	PublicTestSynapseSubsourceConnectionV2DtoTypeDATABRICKSJOBS PublicTestSynapseSubsourceConnectionV2DtoType = "DATABRICKS_JOBS"
+	PublicTestSynapseSubsourceConnectionV2DtoTypeDBT            PublicTestSynapseSubsourceConnectionV2DtoType = "DBT"
+	PublicTestSynapseSubsourceConnectionV2DtoTypeDBTCLOUD       PublicTestSynapseSubsourceConnectionV2DtoType = "DBTCLOUD"
+	PublicTestSynapseSubsourceConnectionV2DtoTypeDECLARATIVE    PublicTestSynapseSubsourceConnectionV2DtoType = "DECLARATIVE"
+	PublicTestSynapseSubsourceConnectionV2DtoTypeFIVETRAN       PublicTestSynapseSubsourceConnectionV2DtoType = "FIVETRAN"
+	PublicTestSynapseSubsourceConnectionV2DtoTypeLOOKER         PublicTestSynapseSubsourceConnectionV2DtoType = "LOOKER"
+	PublicTestSynapseSubsourceConnectionV2DtoTypeMICROSTRATEGY  PublicTestSynapseSubsourceConnectionV2DtoType = "MICROSTRATEGY"
+	PublicTestSynapseSubsourceConnectionV2DtoTypeMSSQL          PublicTestSynapseSubsourceConnectionV2DtoType = "MSSQL"
+	PublicTestSynapseSubsourceConnectionV2DtoTypeMWAA           PublicTestSynapseSubsourceConnectionV2DtoType = "MWAA"
+	PublicTestSynapseSubsourceConnectionV2DtoTypeMYSQL          PublicTestSynapseSubsourceConnectionV2DtoType = "MYSQL"
+	PublicTestSynapseSubsourceConnectionV2DtoTypeORACLE         PublicTestSynapseSubsourceConnectionV2DtoType = "ORACLE"
+	PublicTestSynapseSubsourceConnectionV2DtoTypePOSTGRESQL     PublicTestSynapseSubsourceConnectionV2DtoType = "POSTGRESQL"
+	PublicTestSynapseSubsourceConnectionV2DtoTypePOWERBI        PublicTestSynapseSubsourceConnectionV2DtoType = "POWER_BI"
+	PublicTestSynapseSubsourceConnectionV2DtoTypeQLIK           PublicTestSynapseSubsourceConnectionV2DtoType = "QLIK"
+	PublicTestSynapseSubsourceConnectionV2DtoTypeQUICKSIGHT     PublicTestSynapseSubsourceConnectionV2DtoType = "QUICKSIGHT"
+	PublicTestSynapseSubsourceConnectionV2DtoTypeREDSHIFT       PublicTestSynapseSubsourceConnectionV2DtoType = "REDSHIFT"
+	PublicTestSynapseSubsourceConnectionV2DtoTypeSNOWFLAKE      PublicTestSynapseSubsourceConnectionV2DtoType = "SNOWFLAKE"
+	PublicTestSynapseSubsourceConnectionV2DtoTypeSYNAPSE        PublicTestSynapseSubsourceConnectionV2DtoType = "SYNAPSE"
+	PublicTestSynapseSubsourceConnectionV2DtoTypeTABLEAU        PublicTestSynapseSubsourceConnectionV2DtoType = "TABLEAU"
+)
+
+// Valid indicates whether the value is a known member of the PublicTestSynapseSubsourceConnectionV2DtoType enum.
+func (e PublicTestSynapseSubsourceConnectionV2DtoType) Valid() bool {
+	switch e {
+	case PublicTestSynapseSubsourceConnectionV2DtoTypeADF:
+		return true
+	case PublicTestSynapseSubsourceConnectionV2DtoTypeAIRFLOW:
+		return true
+	case PublicTestSynapseSubsourceConnectionV2DtoTypeATHENA:
+		return true
+	case PublicTestSynapseSubsourceConnectionV2DtoTypeBIGQUERY:
+		return true
+	case PublicTestSynapseSubsourceConnectionV2DtoTypeDATABRICKS:
+		return true
+	case PublicTestSynapseSubsourceConnectionV2DtoTypeDATABRICKSJOBS:
+		return true
+	case PublicTestSynapseSubsourceConnectionV2DtoTypeDBT:
+		return true
+	case PublicTestSynapseSubsourceConnectionV2DtoTypeDBTCLOUD:
+		return true
+	case PublicTestSynapseSubsourceConnectionV2DtoTypeDECLARATIVE:
+		return true
+	case PublicTestSynapseSubsourceConnectionV2DtoTypeFIVETRAN:
+		return true
+	case PublicTestSynapseSubsourceConnectionV2DtoTypeLOOKER:
+		return true
+	case PublicTestSynapseSubsourceConnectionV2DtoTypeMICROSTRATEGY:
+		return true
+	case PublicTestSynapseSubsourceConnectionV2DtoTypeMSSQL:
+		return true
+	case PublicTestSynapseSubsourceConnectionV2DtoTypeMWAA:
+		return true
+	case PublicTestSynapseSubsourceConnectionV2DtoTypeMYSQL:
+		return true
+	case PublicTestSynapseSubsourceConnectionV2DtoTypeORACLE:
+		return true
+	case PublicTestSynapseSubsourceConnectionV2DtoTypePOSTGRESQL:
+		return true
+	case PublicTestSynapseSubsourceConnectionV2DtoTypePOWERBI:
+		return true
+	case PublicTestSynapseSubsourceConnectionV2DtoTypeQLIK:
+		return true
+	case PublicTestSynapseSubsourceConnectionV2DtoTypeQUICKSIGHT:
+		return true
+	case PublicTestSynapseSubsourceConnectionV2DtoTypeREDSHIFT:
+		return true
+	case PublicTestSynapseSubsourceConnectionV2DtoTypeSNOWFLAKE:
+		return true
+	case PublicTestSynapseSubsourceConnectionV2DtoTypeSYNAPSE:
+		return true
+	case PublicTestSynapseSubsourceConnectionV2DtoTypeTABLEAU:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicTicketingDestinationParamsDtoType.
+const (
+	PublicTicketingDestinationParamsDtoTypeJIRA       PublicTicketingDestinationParamsDtoType = "JIRA"
+	PublicTicketingDestinationParamsDtoTypeSERVICENOW PublicTicketingDestinationParamsDtoType = "SERVICENOW"
+)
+
+// Valid indicates whether the value is a known member of the PublicTicketingDestinationParamsDtoType enum.
+func (e PublicTicketingDestinationParamsDtoType) Valid() bool {
+	switch e {
+	case PublicTicketingDestinationParamsDtoTypeJIRA:
+		return true
+	case PublicTicketingDestinationParamsDtoTypeSERVICENOW:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PublicTransformationRunDtoLastRunStatus.
 const (
 	PublicTransformationRunDtoLastRunStatusERROR          PublicTransformationRunDtoLastRunStatus = "ERROR"
+	PublicTransformationRunDtoLastRunStatusNOOP           PublicTransformationRunDtoLastRunStatus = "NO_OP"
 	PublicTransformationRunDtoLastRunStatusNOTTARGETED    PublicTransformationRunDtoLastRunStatus = "NOT_TARGETED"
 	PublicTransformationRunDtoLastRunStatusPARTIALSUCCESS PublicTransformationRunDtoLastRunStatus = "PARTIAL_SUCCESS"
+	PublicTransformationRunDtoLastRunStatusREUSED         PublicTransformationRunDtoLastRunStatus = "REUSED"
 	PublicTransformationRunDtoLastRunStatusSKIPPED        PublicTransformationRunDtoLastRunStatus = "SKIPPED"
 	PublicTransformationRunDtoLastRunStatusSUCCESS        PublicTransformationRunDtoLastRunStatus = "SUCCESS"
 	PublicTransformationRunDtoLastRunStatusUNKNOWN        PublicTransformationRunDtoLastRunStatus = "UNKNOWN"
+	PublicTransformationRunDtoLastRunStatusWARN           PublicTransformationRunDtoLastRunStatus = "WARN"
 )
 
 // Valid indicates whether the value is a known member of the PublicTransformationRunDtoLastRunStatus enum.
@@ -16883,15 +19490,105 @@ func (e PublicTransformationRunDtoLastRunStatus) Valid() bool {
 	switch e {
 	case PublicTransformationRunDtoLastRunStatusERROR:
 		return true
+	case PublicTransformationRunDtoLastRunStatusNOOP:
+		return true
 	case PublicTransformationRunDtoLastRunStatusNOTTARGETED:
 		return true
 	case PublicTransformationRunDtoLastRunStatusPARTIALSUCCESS:
+		return true
+	case PublicTransformationRunDtoLastRunStatusREUSED:
 		return true
 	case PublicTransformationRunDtoLastRunStatusSKIPPED:
 		return true
 	case PublicTransformationRunDtoLastRunStatusSUCCESS:
 		return true
 	case PublicTransformationRunDtoLastRunStatusUNKNOWN:
+		return true
+	case PublicTransformationRunDtoLastRunStatusWARN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicUpdateAdfSourceV2DtoType.
+const (
+	PublicUpdateAdfSourceV2DtoTypeADF            PublicUpdateAdfSourceV2DtoType = "ADF"
+	PublicUpdateAdfSourceV2DtoTypeAIRFLOW        PublicUpdateAdfSourceV2DtoType = "AIRFLOW"
+	PublicUpdateAdfSourceV2DtoTypeATHENA         PublicUpdateAdfSourceV2DtoType = "ATHENA"
+	PublicUpdateAdfSourceV2DtoTypeBIGQUERY       PublicUpdateAdfSourceV2DtoType = "BIGQUERY"
+	PublicUpdateAdfSourceV2DtoTypeDATABRICKS     PublicUpdateAdfSourceV2DtoType = "DATABRICKS"
+	PublicUpdateAdfSourceV2DtoTypeDATABRICKSJOBS PublicUpdateAdfSourceV2DtoType = "DATABRICKS_JOBS"
+	PublicUpdateAdfSourceV2DtoTypeDBT            PublicUpdateAdfSourceV2DtoType = "DBT"
+	PublicUpdateAdfSourceV2DtoTypeDBTCLOUD       PublicUpdateAdfSourceV2DtoType = "DBTCLOUD"
+	PublicUpdateAdfSourceV2DtoTypeDECLARATIVE    PublicUpdateAdfSourceV2DtoType = "DECLARATIVE"
+	PublicUpdateAdfSourceV2DtoTypeFIVETRAN       PublicUpdateAdfSourceV2DtoType = "FIVETRAN"
+	PublicUpdateAdfSourceV2DtoTypeLOOKER         PublicUpdateAdfSourceV2DtoType = "LOOKER"
+	PublicUpdateAdfSourceV2DtoTypeMICROSTRATEGY  PublicUpdateAdfSourceV2DtoType = "MICROSTRATEGY"
+	PublicUpdateAdfSourceV2DtoTypeMSSQL          PublicUpdateAdfSourceV2DtoType = "MSSQL"
+	PublicUpdateAdfSourceV2DtoTypeMWAA           PublicUpdateAdfSourceV2DtoType = "MWAA"
+	PublicUpdateAdfSourceV2DtoTypeMYSQL          PublicUpdateAdfSourceV2DtoType = "MYSQL"
+	PublicUpdateAdfSourceV2DtoTypeORACLE         PublicUpdateAdfSourceV2DtoType = "ORACLE"
+	PublicUpdateAdfSourceV2DtoTypePOSTGRESQL     PublicUpdateAdfSourceV2DtoType = "POSTGRESQL"
+	PublicUpdateAdfSourceV2DtoTypePOWERBI        PublicUpdateAdfSourceV2DtoType = "POWER_BI"
+	PublicUpdateAdfSourceV2DtoTypeQLIK           PublicUpdateAdfSourceV2DtoType = "QLIK"
+	PublicUpdateAdfSourceV2DtoTypeQUICKSIGHT     PublicUpdateAdfSourceV2DtoType = "QUICKSIGHT"
+	PublicUpdateAdfSourceV2DtoTypeREDSHIFT       PublicUpdateAdfSourceV2DtoType = "REDSHIFT"
+	PublicUpdateAdfSourceV2DtoTypeSNOWFLAKE      PublicUpdateAdfSourceV2DtoType = "SNOWFLAKE"
+	PublicUpdateAdfSourceV2DtoTypeSYNAPSE        PublicUpdateAdfSourceV2DtoType = "SYNAPSE"
+	PublicUpdateAdfSourceV2DtoTypeTABLEAU        PublicUpdateAdfSourceV2DtoType = "TABLEAU"
+)
+
+// Valid indicates whether the value is a known member of the PublicUpdateAdfSourceV2DtoType enum.
+func (e PublicUpdateAdfSourceV2DtoType) Valid() bool {
+	switch e {
+	case PublicUpdateAdfSourceV2DtoTypeADF:
+		return true
+	case PublicUpdateAdfSourceV2DtoTypeAIRFLOW:
+		return true
+	case PublicUpdateAdfSourceV2DtoTypeATHENA:
+		return true
+	case PublicUpdateAdfSourceV2DtoTypeBIGQUERY:
+		return true
+	case PublicUpdateAdfSourceV2DtoTypeDATABRICKS:
+		return true
+	case PublicUpdateAdfSourceV2DtoTypeDATABRICKSJOBS:
+		return true
+	case PublicUpdateAdfSourceV2DtoTypeDBT:
+		return true
+	case PublicUpdateAdfSourceV2DtoTypeDBTCLOUD:
+		return true
+	case PublicUpdateAdfSourceV2DtoTypeDECLARATIVE:
+		return true
+	case PublicUpdateAdfSourceV2DtoTypeFIVETRAN:
+		return true
+	case PublicUpdateAdfSourceV2DtoTypeLOOKER:
+		return true
+	case PublicUpdateAdfSourceV2DtoTypeMICROSTRATEGY:
+		return true
+	case PublicUpdateAdfSourceV2DtoTypeMSSQL:
+		return true
+	case PublicUpdateAdfSourceV2DtoTypeMWAA:
+		return true
+	case PublicUpdateAdfSourceV2DtoTypeMYSQL:
+		return true
+	case PublicUpdateAdfSourceV2DtoTypeORACLE:
+		return true
+	case PublicUpdateAdfSourceV2DtoTypePOSTGRESQL:
+		return true
+	case PublicUpdateAdfSourceV2DtoTypePOWERBI:
+		return true
+	case PublicUpdateAdfSourceV2DtoTypeQLIK:
+		return true
+	case PublicUpdateAdfSourceV2DtoTypeQUICKSIGHT:
+		return true
+	case PublicUpdateAdfSourceV2DtoTypeREDSHIFT:
+		return true
+	case PublicUpdateAdfSourceV2DtoTypeSNOWFLAKE:
+		return true
+	case PublicUpdateAdfSourceV2DtoTypeSYNAPSE:
+		return true
+	case PublicUpdateAdfSourceV2DtoTypeTABLEAU:
 		return true
 	default:
 		return false
@@ -16913,6 +19610,7 @@ const (
 	PublicUpdateAirflowSourceV2DtoTypeLOOKER         PublicUpdateAirflowSourceV2DtoType = "LOOKER"
 	PublicUpdateAirflowSourceV2DtoTypeMICROSTRATEGY  PublicUpdateAirflowSourceV2DtoType = "MICROSTRATEGY"
 	PublicUpdateAirflowSourceV2DtoTypeMSSQL          PublicUpdateAirflowSourceV2DtoType = "MSSQL"
+	PublicUpdateAirflowSourceV2DtoTypeMWAA           PublicUpdateAirflowSourceV2DtoType = "MWAA"
 	PublicUpdateAirflowSourceV2DtoTypeMYSQL          PublicUpdateAirflowSourceV2DtoType = "MYSQL"
 	PublicUpdateAirflowSourceV2DtoTypeORACLE         PublicUpdateAirflowSourceV2DtoType = "ORACLE"
 	PublicUpdateAirflowSourceV2DtoTypePOSTGRESQL     PublicUpdateAirflowSourceV2DtoType = "POSTGRESQL"
@@ -16954,6 +19652,8 @@ func (e PublicUpdateAirflowSourceV2DtoType) Valid() bool {
 		return true
 	case PublicUpdateAirflowSourceV2DtoTypeMSSQL:
 		return true
+	case PublicUpdateAirflowSourceV2DtoTypeMWAA:
+		return true
 	case PublicUpdateAirflowSourceV2DtoTypeMYSQL:
 		return true
 	case PublicUpdateAirflowSourceV2DtoTypeORACLE:
@@ -16994,6 +19694,7 @@ const (
 	PublicUpdateAthenaSourceV2DtoTypeLOOKER         PublicUpdateAthenaSourceV2DtoType = "LOOKER"
 	PublicUpdateAthenaSourceV2DtoTypeMICROSTRATEGY  PublicUpdateAthenaSourceV2DtoType = "MICROSTRATEGY"
 	PublicUpdateAthenaSourceV2DtoTypeMSSQL          PublicUpdateAthenaSourceV2DtoType = "MSSQL"
+	PublicUpdateAthenaSourceV2DtoTypeMWAA           PublicUpdateAthenaSourceV2DtoType = "MWAA"
 	PublicUpdateAthenaSourceV2DtoTypeMYSQL          PublicUpdateAthenaSourceV2DtoType = "MYSQL"
 	PublicUpdateAthenaSourceV2DtoTypeORACLE         PublicUpdateAthenaSourceV2DtoType = "ORACLE"
 	PublicUpdateAthenaSourceV2DtoTypePOSTGRESQL     PublicUpdateAthenaSourceV2DtoType = "POSTGRESQL"
@@ -17035,6 +19736,8 @@ func (e PublicUpdateAthenaSourceV2DtoType) Valid() bool {
 		return true
 	case PublicUpdateAthenaSourceV2DtoTypeMSSQL:
 		return true
+	case PublicUpdateAthenaSourceV2DtoTypeMWAA:
+		return true
 	case PublicUpdateAthenaSourceV2DtoTypeMYSQL:
 		return true
 	case PublicUpdateAthenaSourceV2DtoTypeORACLE:
@@ -17075,6 +19778,7 @@ const (
 	PublicUpdateBigQuerySourceV2DtoTypeLOOKER         PublicUpdateBigQuerySourceV2DtoType = "LOOKER"
 	PublicUpdateBigQuerySourceV2DtoTypeMICROSTRATEGY  PublicUpdateBigQuerySourceV2DtoType = "MICROSTRATEGY"
 	PublicUpdateBigQuerySourceV2DtoTypeMSSQL          PublicUpdateBigQuerySourceV2DtoType = "MSSQL"
+	PublicUpdateBigQuerySourceV2DtoTypeMWAA           PublicUpdateBigQuerySourceV2DtoType = "MWAA"
 	PublicUpdateBigQuerySourceV2DtoTypeMYSQL          PublicUpdateBigQuerySourceV2DtoType = "MYSQL"
 	PublicUpdateBigQuerySourceV2DtoTypeORACLE         PublicUpdateBigQuerySourceV2DtoType = "ORACLE"
 	PublicUpdateBigQuerySourceV2DtoTypePOSTGRESQL     PublicUpdateBigQuerySourceV2DtoType = "POSTGRESQL"
@@ -17116,6 +19820,8 @@ func (e PublicUpdateBigQuerySourceV2DtoType) Valid() bool {
 		return true
 	case PublicUpdateBigQuerySourceV2DtoTypeMSSQL:
 		return true
+	case PublicUpdateBigQuerySourceV2DtoTypeMWAA:
+		return true
 	case PublicUpdateBigQuerySourceV2DtoTypeMYSQL:
 		return true
 	case PublicUpdateBigQuerySourceV2DtoTypeORACLE:
@@ -17156,6 +19862,7 @@ const (
 	PublicUpdateDatabricksJobsSourceV2DtoTypeLOOKER         PublicUpdateDatabricksJobsSourceV2DtoType = "LOOKER"
 	PublicUpdateDatabricksJobsSourceV2DtoTypeMICROSTRATEGY  PublicUpdateDatabricksJobsSourceV2DtoType = "MICROSTRATEGY"
 	PublicUpdateDatabricksJobsSourceV2DtoTypeMSSQL          PublicUpdateDatabricksJobsSourceV2DtoType = "MSSQL"
+	PublicUpdateDatabricksJobsSourceV2DtoTypeMWAA           PublicUpdateDatabricksJobsSourceV2DtoType = "MWAA"
 	PublicUpdateDatabricksJobsSourceV2DtoTypeMYSQL          PublicUpdateDatabricksJobsSourceV2DtoType = "MYSQL"
 	PublicUpdateDatabricksJobsSourceV2DtoTypeORACLE         PublicUpdateDatabricksJobsSourceV2DtoType = "ORACLE"
 	PublicUpdateDatabricksJobsSourceV2DtoTypePOSTGRESQL     PublicUpdateDatabricksJobsSourceV2DtoType = "POSTGRESQL"
@@ -17197,6 +19904,8 @@ func (e PublicUpdateDatabricksJobsSourceV2DtoType) Valid() bool {
 		return true
 	case PublicUpdateDatabricksJobsSourceV2DtoTypeMSSQL:
 		return true
+	case PublicUpdateDatabricksJobsSourceV2DtoTypeMWAA:
+		return true
 	case PublicUpdateDatabricksJobsSourceV2DtoTypeMYSQL:
 		return true
 	case PublicUpdateDatabricksJobsSourceV2DtoTypeORACLE:
@@ -17237,6 +19946,7 @@ const (
 	PublicUpdateDatabricksSourceV2DtoTypeLOOKER         PublicUpdateDatabricksSourceV2DtoType = "LOOKER"
 	PublicUpdateDatabricksSourceV2DtoTypeMICROSTRATEGY  PublicUpdateDatabricksSourceV2DtoType = "MICROSTRATEGY"
 	PublicUpdateDatabricksSourceV2DtoTypeMSSQL          PublicUpdateDatabricksSourceV2DtoType = "MSSQL"
+	PublicUpdateDatabricksSourceV2DtoTypeMWAA           PublicUpdateDatabricksSourceV2DtoType = "MWAA"
 	PublicUpdateDatabricksSourceV2DtoTypeMYSQL          PublicUpdateDatabricksSourceV2DtoType = "MYSQL"
 	PublicUpdateDatabricksSourceV2DtoTypeORACLE         PublicUpdateDatabricksSourceV2DtoType = "ORACLE"
 	PublicUpdateDatabricksSourceV2DtoTypePOSTGRESQL     PublicUpdateDatabricksSourceV2DtoType = "POSTGRESQL"
@@ -17278,6 +19988,8 @@ func (e PublicUpdateDatabricksSourceV2DtoType) Valid() bool {
 		return true
 	case PublicUpdateDatabricksSourceV2DtoTypeMSSQL:
 		return true
+	case PublicUpdateDatabricksSourceV2DtoTypeMWAA:
+		return true
 	case PublicUpdateDatabricksSourceV2DtoTypeMYSQL:
 		return true
 	case PublicUpdateDatabricksSourceV2DtoTypeORACLE:
@@ -17318,6 +20030,7 @@ const (
 	PublicUpdateDbtCloudSourceV2DtoTypeLOOKER         PublicUpdateDbtCloudSourceV2DtoType = "LOOKER"
 	PublicUpdateDbtCloudSourceV2DtoTypeMICROSTRATEGY  PublicUpdateDbtCloudSourceV2DtoType = "MICROSTRATEGY"
 	PublicUpdateDbtCloudSourceV2DtoTypeMSSQL          PublicUpdateDbtCloudSourceV2DtoType = "MSSQL"
+	PublicUpdateDbtCloudSourceV2DtoTypeMWAA           PublicUpdateDbtCloudSourceV2DtoType = "MWAA"
 	PublicUpdateDbtCloudSourceV2DtoTypeMYSQL          PublicUpdateDbtCloudSourceV2DtoType = "MYSQL"
 	PublicUpdateDbtCloudSourceV2DtoTypeORACLE         PublicUpdateDbtCloudSourceV2DtoType = "ORACLE"
 	PublicUpdateDbtCloudSourceV2DtoTypePOSTGRESQL     PublicUpdateDbtCloudSourceV2DtoType = "POSTGRESQL"
@@ -17359,6 +20072,8 @@ func (e PublicUpdateDbtCloudSourceV2DtoType) Valid() bool {
 		return true
 	case PublicUpdateDbtCloudSourceV2DtoTypeMSSQL:
 		return true
+	case PublicUpdateDbtCloudSourceV2DtoTypeMWAA:
+		return true
 	case PublicUpdateDbtCloudSourceV2DtoTypeMYSQL:
 		return true
 	case PublicUpdateDbtCloudSourceV2DtoTypeORACLE:
@@ -17399,6 +20114,7 @@ const (
 	PublicUpdateDbtSourceV2DtoTypeLOOKER         PublicUpdateDbtSourceV2DtoType = "LOOKER"
 	PublicUpdateDbtSourceV2DtoTypeMICROSTRATEGY  PublicUpdateDbtSourceV2DtoType = "MICROSTRATEGY"
 	PublicUpdateDbtSourceV2DtoTypeMSSQL          PublicUpdateDbtSourceV2DtoType = "MSSQL"
+	PublicUpdateDbtSourceV2DtoTypeMWAA           PublicUpdateDbtSourceV2DtoType = "MWAA"
 	PublicUpdateDbtSourceV2DtoTypeMYSQL          PublicUpdateDbtSourceV2DtoType = "MYSQL"
 	PublicUpdateDbtSourceV2DtoTypeORACLE         PublicUpdateDbtSourceV2DtoType = "ORACLE"
 	PublicUpdateDbtSourceV2DtoTypePOSTGRESQL     PublicUpdateDbtSourceV2DtoType = "POSTGRESQL"
@@ -17440,6 +20156,8 @@ func (e PublicUpdateDbtSourceV2DtoType) Valid() bool {
 		return true
 	case PublicUpdateDbtSourceV2DtoTypeMSSQL:
 		return true
+	case PublicUpdateDbtSourceV2DtoTypeMWAA:
+		return true
 	case PublicUpdateDbtSourceV2DtoTypeMYSQL:
 		return true
 	case PublicUpdateDbtSourceV2DtoTypeORACLE:
@@ -17480,6 +20198,7 @@ const (
 	PublicUpdateFivetranSourceV2DtoTypeLOOKER         PublicUpdateFivetranSourceV2DtoType = "LOOKER"
 	PublicUpdateFivetranSourceV2DtoTypeMICROSTRATEGY  PublicUpdateFivetranSourceV2DtoType = "MICROSTRATEGY"
 	PublicUpdateFivetranSourceV2DtoTypeMSSQL          PublicUpdateFivetranSourceV2DtoType = "MSSQL"
+	PublicUpdateFivetranSourceV2DtoTypeMWAA           PublicUpdateFivetranSourceV2DtoType = "MWAA"
 	PublicUpdateFivetranSourceV2DtoTypeMYSQL          PublicUpdateFivetranSourceV2DtoType = "MYSQL"
 	PublicUpdateFivetranSourceV2DtoTypeORACLE         PublicUpdateFivetranSourceV2DtoType = "ORACLE"
 	PublicUpdateFivetranSourceV2DtoTypePOSTGRESQL     PublicUpdateFivetranSourceV2DtoType = "POSTGRESQL"
@@ -17521,6 +20240,8 @@ func (e PublicUpdateFivetranSourceV2DtoType) Valid() bool {
 		return true
 	case PublicUpdateFivetranSourceV2DtoTypeMSSQL:
 		return true
+	case PublicUpdateFivetranSourceV2DtoTypeMWAA:
+		return true
 	case PublicUpdateFivetranSourceV2DtoTypeMYSQL:
 		return true
 	case PublicUpdateFivetranSourceV2DtoTypeORACLE:
@@ -17561,6 +20282,7 @@ const (
 	PublicUpdateLookerSourceV2DtoTypeLOOKER         PublicUpdateLookerSourceV2DtoType = "LOOKER"
 	PublicUpdateLookerSourceV2DtoTypeMICROSTRATEGY  PublicUpdateLookerSourceV2DtoType = "MICROSTRATEGY"
 	PublicUpdateLookerSourceV2DtoTypeMSSQL          PublicUpdateLookerSourceV2DtoType = "MSSQL"
+	PublicUpdateLookerSourceV2DtoTypeMWAA           PublicUpdateLookerSourceV2DtoType = "MWAA"
 	PublicUpdateLookerSourceV2DtoTypeMYSQL          PublicUpdateLookerSourceV2DtoType = "MYSQL"
 	PublicUpdateLookerSourceV2DtoTypeORACLE         PublicUpdateLookerSourceV2DtoType = "ORACLE"
 	PublicUpdateLookerSourceV2DtoTypePOSTGRESQL     PublicUpdateLookerSourceV2DtoType = "POSTGRESQL"
@@ -17602,6 +20324,8 @@ func (e PublicUpdateLookerSourceV2DtoType) Valid() bool {
 		return true
 	case PublicUpdateLookerSourceV2DtoTypeMSSQL:
 		return true
+	case PublicUpdateLookerSourceV2DtoTypeMWAA:
+		return true
 	case PublicUpdateLookerSourceV2DtoTypeMYSQL:
 		return true
 	case PublicUpdateLookerSourceV2DtoTypeORACLE:
@@ -17642,6 +20366,7 @@ const (
 	PublicUpdateMicrostrategySourceV2DtoTypeLOOKER         PublicUpdateMicrostrategySourceV2DtoType = "LOOKER"
 	PublicUpdateMicrostrategySourceV2DtoTypeMICROSTRATEGY  PublicUpdateMicrostrategySourceV2DtoType = "MICROSTRATEGY"
 	PublicUpdateMicrostrategySourceV2DtoTypeMSSQL          PublicUpdateMicrostrategySourceV2DtoType = "MSSQL"
+	PublicUpdateMicrostrategySourceV2DtoTypeMWAA           PublicUpdateMicrostrategySourceV2DtoType = "MWAA"
 	PublicUpdateMicrostrategySourceV2DtoTypeMYSQL          PublicUpdateMicrostrategySourceV2DtoType = "MYSQL"
 	PublicUpdateMicrostrategySourceV2DtoTypeORACLE         PublicUpdateMicrostrategySourceV2DtoType = "ORACLE"
 	PublicUpdateMicrostrategySourceV2DtoTypePOSTGRESQL     PublicUpdateMicrostrategySourceV2DtoType = "POSTGRESQL"
@@ -17683,6 +20408,8 @@ func (e PublicUpdateMicrostrategySourceV2DtoType) Valid() bool {
 		return true
 	case PublicUpdateMicrostrategySourceV2DtoTypeMSSQL:
 		return true
+	case PublicUpdateMicrostrategySourceV2DtoTypeMWAA:
+		return true
 	case PublicUpdateMicrostrategySourceV2DtoTypeMYSQL:
 		return true
 	case PublicUpdateMicrostrategySourceV2DtoTypeORACLE:
@@ -17723,6 +20450,7 @@ const (
 	PublicUpdateMssqlSourceV2DtoTypeLOOKER         PublicUpdateMssqlSourceV2DtoType = "LOOKER"
 	PublicUpdateMssqlSourceV2DtoTypeMICROSTRATEGY  PublicUpdateMssqlSourceV2DtoType = "MICROSTRATEGY"
 	PublicUpdateMssqlSourceV2DtoTypeMSSQL          PublicUpdateMssqlSourceV2DtoType = "MSSQL"
+	PublicUpdateMssqlSourceV2DtoTypeMWAA           PublicUpdateMssqlSourceV2DtoType = "MWAA"
 	PublicUpdateMssqlSourceV2DtoTypeMYSQL          PublicUpdateMssqlSourceV2DtoType = "MYSQL"
 	PublicUpdateMssqlSourceV2DtoTypeORACLE         PublicUpdateMssqlSourceV2DtoType = "ORACLE"
 	PublicUpdateMssqlSourceV2DtoTypePOSTGRESQL     PublicUpdateMssqlSourceV2DtoType = "POSTGRESQL"
@@ -17764,6 +20492,8 @@ func (e PublicUpdateMssqlSourceV2DtoType) Valid() bool {
 		return true
 	case PublicUpdateMssqlSourceV2DtoTypeMSSQL:
 		return true
+	case PublicUpdateMssqlSourceV2DtoTypeMWAA:
+		return true
 	case PublicUpdateMssqlSourceV2DtoTypeMYSQL:
 		return true
 	case PublicUpdateMssqlSourceV2DtoTypeORACLE:
@@ -17789,6 +20519,90 @@ func (e PublicUpdateMssqlSourceV2DtoType) Valid() bool {
 	}
 }
 
+// Defines values for PublicUpdateMwaaSourceV2DtoType.
+const (
+	PublicUpdateMwaaSourceV2DtoTypeADF            PublicUpdateMwaaSourceV2DtoType = "ADF"
+	PublicUpdateMwaaSourceV2DtoTypeAIRFLOW        PublicUpdateMwaaSourceV2DtoType = "AIRFLOW"
+	PublicUpdateMwaaSourceV2DtoTypeATHENA         PublicUpdateMwaaSourceV2DtoType = "ATHENA"
+	PublicUpdateMwaaSourceV2DtoTypeBIGQUERY       PublicUpdateMwaaSourceV2DtoType = "BIGQUERY"
+	PublicUpdateMwaaSourceV2DtoTypeDATABRICKS     PublicUpdateMwaaSourceV2DtoType = "DATABRICKS"
+	PublicUpdateMwaaSourceV2DtoTypeDATABRICKSJOBS PublicUpdateMwaaSourceV2DtoType = "DATABRICKS_JOBS"
+	PublicUpdateMwaaSourceV2DtoTypeDBT            PublicUpdateMwaaSourceV2DtoType = "DBT"
+	PublicUpdateMwaaSourceV2DtoTypeDBTCLOUD       PublicUpdateMwaaSourceV2DtoType = "DBTCLOUD"
+	PublicUpdateMwaaSourceV2DtoTypeDECLARATIVE    PublicUpdateMwaaSourceV2DtoType = "DECLARATIVE"
+	PublicUpdateMwaaSourceV2DtoTypeFIVETRAN       PublicUpdateMwaaSourceV2DtoType = "FIVETRAN"
+	PublicUpdateMwaaSourceV2DtoTypeLOOKER         PublicUpdateMwaaSourceV2DtoType = "LOOKER"
+	PublicUpdateMwaaSourceV2DtoTypeMICROSTRATEGY  PublicUpdateMwaaSourceV2DtoType = "MICROSTRATEGY"
+	PublicUpdateMwaaSourceV2DtoTypeMSSQL          PublicUpdateMwaaSourceV2DtoType = "MSSQL"
+	PublicUpdateMwaaSourceV2DtoTypeMWAA           PublicUpdateMwaaSourceV2DtoType = "MWAA"
+	PublicUpdateMwaaSourceV2DtoTypeMYSQL          PublicUpdateMwaaSourceV2DtoType = "MYSQL"
+	PublicUpdateMwaaSourceV2DtoTypeORACLE         PublicUpdateMwaaSourceV2DtoType = "ORACLE"
+	PublicUpdateMwaaSourceV2DtoTypePOSTGRESQL     PublicUpdateMwaaSourceV2DtoType = "POSTGRESQL"
+	PublicUpdateMwaaSourceV2DtoTypePOWERBI        PublicUpdateMwaaSourceV2DtoType = "POWER_BI"
+	PublicUpdateMwaaSourceV2DtoTypeQLIK           PublicUpdateMwaaSourceV2DtoType = "QLIK"
+	PublicUpdateMwaaSourceV2DtoTypeQUICKSIGHT     PublicUpdateMwaaSourceV2DtoType = "QUICKSIGHT"
+	PublicUpdateMwaaSourceV2DtoTypeREDSHIFT       PublicUpdateMwaaSourceV2DtoType = "REDSHIFT"
+	PublicUpdateMwaaSourceV2DtoTypeSNOWFLAKE      PublicUpdateMwaaSourceV2DtoType = "SNOWFLAKE"
+	PublicUpdateMwaaSourceV2DtoTypeSYNAPSE        PublicUpdateMwaaSourceV2DtoType = "SYNAPSE"
+	PublicUpdateMwaaSourceV2DtoTypeTABLEAU        PublicUpdateMwaaSourceV2DtoType = "TABLEAU"
+)
+
+// Valid indicates whether the value is a known member of the PublicUpdateMwaaSourceV2DtoType enum.
+func (e PublicUpdateMwaaSourceV2DtoType) Valid() bool {
+	switch e {
+	case PublicUpdateMwaaSourceV2DtoTypeADF:
+		return true
+	case PublicUpdateMwaaSourceV2DtoTypeAIRFLOW:
+		return true
+	case PublicUpdateMwaaSourceV2DtoTypeATHENA:
+		return true
+	case PublicUpdateMwaaSourceV2DtoTypeBIGQUERY:
+		return true
+	case PublicUpdateMwaaSourceV2DtoTypeDATABRICKS:
+		return true
+	case PublicUpdateMwaaSourceV2DtoTypeDATABRICKSJOBS:
+		return true
+	case PublicUpdateMwaaSourceV2DtoTypeDBT:
+		return true
+	case PublicUpdateMwaaSourceV2DtoTypeDBTCLOUD:
+		return true
+	case PublicUpdateMwaaSourceV2DtoTypeDECLARATIVE:
+		return true
+	case PublicUpdateMwaaSourceV2DtoTypeFIVETRAN:
+		return true
+	case PublicUpdateMwaaSourceV2DtoTypeLOOKER:
+		return true
+	case PublicUpdateMwaaSourceV2DtoTypeMICROSTRATEGY:
+		return true
+	case PublicUpdateMwaaSourceV2DtoTypeMSSQL:
+		return true
+	case PublicUpdateMwaaSourceV2DtoTypeMWAA:
+		return true
+	case PublicUpdateMwaaSourceV2DtoTypeMYSQL:
+		return true
+	case PublicUpdateMwaaSourceV2DtoTypeORACLE:
+		return true
+	case PublicUpdateMwaaSourceV2DtoTypePOSTGRESQL:
+		return true
+	case PublicUpdateMwaaSourceV2DtoTypePOWERBI:
+		return true
+	case PublicUpdateMwaaSourceV2DtoTypeQLIK:
+		return true
+	case PublicUpdateMwaaSourceV2DtoTypeQUICKSIGHT:
+		return true
+	case PublicUpdateMwaaSourceV2DtoTypeREDSHIFT:
+		return true
+	case PublicUpdateMwaaSourceV2DtoTypeSNOWFLAKE:
+		return true
+	case PublicUpdateMwaaSourceV2DtoTypeSYNAPSE:
+		return true
+	case PublicUpdateMwaaSourceV2DtoTypeTABLEAU:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PublicUpdateMysqlSourceV2DtoType.
 const (
 	PublicUpdateMysqlSourceV2DtoTypeADF            PublicUpdateMysqlSourceV2DtoType = "ADF"
@@ -17804,6 +20618,7 @@ const (
 	PublicUpdateMysqlSourceV2DtoTypeLOOKER         PublicUpdateMysqlSourceV2DtoType = "LOOKER"
 	PublicUpdateMysqlSourceV2DtoTypeMICROSTRATEGY  PublicUpdateMysqlSourceV2DtoType = "MICROSTRATEGY"
 	PublicUpdateMysqlSourceV2DtoTypeMSSQL          PublicUpdateMysqlSourceV2DtoType = "MSSQL"
+	PublicUpdateMysqlSourceV2DtoTypeMWAA           PublicUpdateMysqlSourceV2DtoType = "MWAA"
 	PublicUpdateMysqlSourceV2DtoTypeMYSQL          PublicUpdateMysqlSourceV2DtoType = "MYSQL"
 	PublicUpdateMysqlSourceV2DtoTypeORACLE         PublicUpdateMysqlSourceV2DtoType = "ORACLE"
 	PublicUpdateMysqlSourceV2DtoTypePOSTGRESQL     PublicUpdateMysqlSourceV2DtoType = "POSTGRESQL"
@@ -17845,6 +20660,8 @@ func (e PublicUpdateMysqlSourceV2DtoType) Valid() bool {
 		return true
 	case PublicUpdateMysqlSourceV2DtoTypeMSSQL:
 		return true
+	case PublicUpdateMysqlSourceV2DtoTypeMWAA:
+		return true
 	case PublicUpdateMysqlSourceV2DtoTypeMYSQL:
 		return true
 	case PublicUpdateMysqlSourceV2DtoTypeORACLE:
@@ -17885,6 +20702,7 @@ const (
 	PublicUpdateOracleSourceV2DtoTypeLOOKER         PublicUpdateOracleSourceV2DtoType = "LOOKER"
 	PublicUpdateOracleSourceV2DtoTypeMICROSTRATEGY  PublicUpdateOracleSourceV2DtoType = "MICROSTRATEGY"
 	PublicUpdateOracleSourceV2DtoTypeMSSQL          PublicUpdateOracleSourceV2DtoType = "MSSQL"
+	PublicUpdateOracleSourceV2DtoTypeMWAA           PublicUpdateOracleSourceV2DtoType = "MWAA"
 	PublicUpdateOracleSourceV2DtoTypeMYSQL          PublicUpdateOracleSourceV2DtoType = "MYSQL"
 	PublicUpdateOracleSourceV2DtoTypeORACLE         PublicUpdateOracleSourceV2DtoType = "ORACLE"
 	PublicUpdateOracleSourceV2DtoTypePOSTGRESQL     PublicUpdateOracleSourceV2DtoType = "POSTGRESQL"
@@ -17926,6 +20744,8 @@ func (e PublicUpdateOracleSourceV2DtoType) Valid() bool {
 		return true
 	case PublicUpdateOracleSourceV2DtoTypeMSSQL:
 		return true
+	case PublicUpdateOracleSourceV2DtoTypeMWAA:
+		return true
 	case PublicUpdateOracleSourceV2DtoTypeMYSQL:
 		return true
 	case PublicUpdateOracleSourceV2DtoTypeORACLE:
@@ -17966,6 +20786,7 @@ const (
 	PublicUpdatePostgresqlSourceV2DtoTypeLOOKER         PublicUpdatePostgresqlSourceV2DtoType = "LOOKER"
 	PublicUpdatePostgresqlSourceV2DtoTypeMICROSTRATEGY  PublicUpdatePostgresqlSourceV2DtoType = "MICROSTRATEGY"
 	PublicUpdatePostgresqlSourceV2DtoTypeMSSQL          PublicUpdatePostgresqlSourceV2DtoType = "MSSQL"
+	PublicUpdatePostgresqlSourceV2DtoTypeMWAA           PublicUpdatePostgresqlSourceV2DtoType = "MWAA"
 	PublicUpdatePostgresqlSourceV2DtoTypeMYSQL          PublicUpdatePostgresqlSourceV2DtoType = "MYSQL"
 	PublicUpdatePostgresqlSourceV2DtoTypeORACLE         PublicUpdatePostgresqlSourceV2DtoType = "ORACLE"
 	PublicUpdatePostgresqlSourceV2DtoTypePOSTGRESQL     PublicUpdatePostgresqlSourceV2DtoType = "POSTGRESQL"
@@ -18007,6 +20828,8 @@ func (e PublicUpdatePostgresqlSourceV2DtoType) Valid() bool {
 		return true
 	case PublicUpdatePostgresqlSourceV2DtoTypeMSSQL:
 		return true
+	case PublicUpdatePostgresqlSourceV2DtoTypeMWAA:
+		return true
 	case PublicUpdatePostgresqlSourceV2DtoTypeMYSQL:
 		return true
 	case PublicUpdatePostgresqlSourceV2DtoTypeORACLE:
@@ -18047,6 +20870,7 @@ const (
 	PublicUpdatePowerBiSourceV2DtoTypeLOOKER         PublicUpdatePowerBiSourceV2DtoType = "LOOKER"
 	PublicUpdatePowerBiSourceV2DtoTypeMICROSTRATEGY  PublicUpdatePowerBiSourceV2DtoType = "MICROSTRATEGY"
 	PublicUpdatePowerBiSourceV2DtoTypeMSSQL          PublicUpdatePowerBiSourceV2DtoType = "MSSQL"
+	PublicUpdatePowerBiSourceV2DtoTypeMWAA           PublicUpdatePowerBiSourceV2DtoType = "MWAA"
 	PublicUpdatePowerBiSourceV2DtoTypeMYSQL          PublicUpdatePowerBiSourceV2DtoType = "MYSQL"
 	PublicUpdatePowerBiSourceV2DtoTypeORACLE         PublicUpdatePowerBiSourceV2DtoType = "ORACLE"
 	PublicUpdatePowerBiSourceV2DtoTypePOSTGRESQL     PublicUpdatePowerBiSourceV2DtoType = "POSTGRESQL"
@@ -18088,6 +20912,8 @@ func (e PublicUpdatePowerBiSourceV2DtoType) Valid() bool {
 		return true
 	case PublicUpdatePowerBiSourceV2DtoTypeMSSQL:
 		return true
+	case PublicUpdatePowerBiSourceV2DtoTypeMWAA:
+		return true
 	case PublicUpdatePowerBiSourceV2DtoTypeMYSQL:
 		return true
 	case PublicUpdatePowerBiSourceV2DtoTypeORACLE:
@@ -18128,6 +20954,7 @@ const (
 	PublicUpdateQlikSourceV2DtoTypeLOOKER         PublicUpdateQlikSourceV2DtoType = "LOOKER"
 	PublicUpdateQlikSourceV2DtoTypeMICROSTRATEGY  PublicUpdateQlikSourceV2DtoType = "MICROSTRATEGY"
 	PublicUpdateQlikSourceV2DtoTypeMSSQL          PublicUpdateQlikSourceV2DtoType = "MSSQL"
+	PublicUpdateQlikSourceV2DtoTypeMWAA           PublicUpdateQlikSourceV2DtoType = "MWAA"
 	PublicUpdateQlikSourceV2DtoTypeMYSQL          PublicUpdateQlikSourceV2DtoType = "MYSQL"
 	PublicUpdateQlikSourceV2DtoTypeORACLE         PublicUpdateQlikSourceV2DtoType = "ORACLE"
 	PublicUpdateQlikSourceV2DtoTypePOSTGRESQL     PublicUpdateQlikSourceV2DtoType = "POSTGRESQL"
@@ -18169,6 +20996,8 @@ func (e PublicUpdateQlikSourceV2DtoType) Valid() bool {
 		return true
 	case PublicUpdateQlikSourceV2DtoTypeMSSQL:
 		return true
+	case PublicUpdateQlikSourceV2DtoTypeMWAA:
+		return true
 	case PublicUpdateQlikSourceV2DtoTypeMYSQL:
 		return true
 	case PublicUpdateQlikSourceV2DtoTypeORACLE:
@@ -18209,6 +21038,7 @@ const (
 	PublicUpdateQuicksightSourceV2DtoTypeLOOKER         PublicUpdateQuicksightSourceV2DtoType = "LOOKER"
 	PublicUpdateQuicksightSourceV2DtoTypeMICROSTRATEGY  PublicUpdateQuicksightSourceV2DtoType = "MICROSTRATEGY"
 	PublicUpdateQuicksightSourceV2DtoTypeMSSQL          PublicUpdateQuicksightSourceV2DtoType = "MSSQL"
+	PublicUpdateQuicksightSourceV2DtoTypeMWAA           PublicUpdateQuicksightSourceV2DtoType = "MWAA"
 	PublicUpdateQuicksightSourceV2DtoTypeMYSQL          PublicUpdateQuicksightSourceV2DtoType = "MYSQL"
 	PublicUpdateQuicksightSourceV2DtoTypeORACLE         PublicUpdateQuicksightSourceV2DtoType = "ORACLE"
 	PublicUpdateQuicksightSourceV2DtoTypePOSTGRESQL     PublicUpdateQuicksightSourceV2DtoType = "POSTGRESQL"
@@ -18250,6 +21080,8 @@ func (e PublicUpdateQuicksightSourceV2DtoType) Valid() bool {
 		return true
 	case PublicUpdateQuicksightSourceV2DtoTypeMSSQL:
 		return true
+	case PublicUpdateQuicksightSourceV2DtoTypeMWAA:
+		return true
 	case PublicUpdateQuicksightSourceV2DtoTypeMYSQL:
 		return true
 	case PublicUpdateQuicksightSourceV2DtoTypeORACLE:
@@ -18290,6 +21122,7 @@ const (
 	PublicUpdateRedshiftSourceV2DtoTypeLOOKER         PublicUpdateRedshiftSourceV2DtoType = "LOOKER"
 	PublicUpdateRedshiftSourceV2DtoTypeMICROSTRATEGY  PublicUpdateRedshiftSourceV2DtoType = "MICROSTRATEGY"
 	PublicUpdateRedshiftSourceV2DtoTypeMSSQL          PublicUpdateRedshiftSourceV2DtoType = "MSSQL"
+	PublicUpdateRedshiftSourceV2DtoTypeMWAA           PublicUpdateRedshiftSourceV2DtoType = "MWAA"
 	PublicUpdateRedshiftSourceV2DtoTypeMYSQL          PublicUpdateRedshiftSourceV2DtoType = "MYSQL"
 	PublicUpdateRedshiftSourceV2DtoTypeORACLE         PublicUpdateRedshiftSourceV2DtoType = "ORACLE"
 	PublicUpdateRedshiftSourceV2DtoTypePOSTGRESQL     PublicUpdateRedshiftSourceV2DtoType = "POSTGRESQL"
@@ -18331,6 +21164,8 @@ func (e PublicUpdateRedshiftSourceV2DtoType) Valid() bool {
 		return true
 	case PublicUpdateRedshiftSourceV2DtoTypeMSSQL:
 		return true
+	case PublicUpdateRedshiftSourceV2DtoTypeMWAA:
+		return true
 	case PublicUpdateRedshiftSourceV2DtoTypeMYSQL:
 		return true
 	case PublicUpdateRedshiftSourceV2DtoTypeORACLE:
@@ -18371,6 +21206,7 @@ const (
 	PublicUpdateSnowflakeSourceV2DtoTypeLOOKER         PublicUpdateSnowflakeSourceV2DtoType = "LOOKER"
 	PublicUpdateSnowflakeSourceV2DtoTypeMICROSTRATEGY  PublicUpdateSnowflakeSourceV2DtoType = "MICROSTRATEGY"
 	PublicUpdateSnowflakeSourceV2DtoTypeMSSQL          PublicUpdateSnowflakeSourceV2DtoType = "MSSQL"
+	PublicUpdateSnowflakeSourceV2DtoTypeMWAA           PublicUpdateSnowflakeSourceV2DtoType = "MWAA"
 	PublicUpdateSnowflakeSourceV2DtoTypeMYSQL          PublicUpdateSnowflakeSourceV2DtoType = "MYSQL"
 	PublicUpdateSnowflakeSourceV2DtoTypeORACLE         PublicUpdateSnowflakeSourceV2DtoType = "ORACLE"
 	PublicUpdateSnowflakeSourceV2DtoTypePOSTGRESQL     PublicUpdateSnowflakeSourceV2DtoType = "POSTGRESQL"
@@ -18412,6 +21248,8 @@ func (e PublicUpdateSnowflakeSourceV2DtoType) Valid() bool {
 		return true
 	case PublicUpdateSnowflakeSourceV2DtoTypeMSSQL:
 		return true
+	case PublicUpdateSnowflakeSourceV2DtoTypeMWAA:
+		return true
 	case PublicUpdateSnowflakeSourceV2DtoTypeMYSQL:
 		return true
 	case PublicUpdateSnowflakeSourceV2DtoTypeORACLE:
@@ -18452,6 +21290,7 @@ const (
 	PublicUpdateSourceV2DtoTypeLOOKER         PublicUpdateSourceV2DtoType = "LOOKER"
 	PublicUpdateSourceV2DtoTypeMICROSTRATEGY  PublicUpdateSourceV2DtoType = "MICROSTRATEGY"
 	PublicUpdateSourceV2DtoTypeMSSQL          PublicUpdateSourceV2DtoType = "MSSQL"
+	PublicUpdateSourceV2DtoTypeMWAA           PublicUpdateSourceV2DtoType = "MWAA"
 	PublicUpdateSourceV2DtoTypeMYSQL          PublicUpdateSourceV2DtoType = "MYSQL"
 	PublicUpdateSourceV2DtoTypeORACLE         PublicUpdateSourceV2DtoType = "ORACLE"
 	PublicUpdateSourceV2DtoTypePOSTGRESQL     PublicUpdateSourceV2DtoType = "POSTGRESQL"
@@ -18493,6 +21332,8 @@ func (e PublicUpdateSourceV2DtoType) Valid() bool {
 		return true
 	case PublicUpdateSourceV2DtoTypeMSSQL:
 		return true
+	case PublicUpdateSourceV2DtoTypeMWAA:
+		return true
 	case PublicUpdateSourceV2DtoTypeMYSQL:
 		return true
 	case PublicUpdateSourceV2DtoTypeORACLE:
@@ -18533,6 +21374,7 @@ const (
 	PublicUpdateSynapseSourceV2DtoTypeLOOKER         PublicUpdateSynapseSourceV2DtoType = "LOOKER"
 	PublicUpdateSynapseSourceV2DtoTypeMICROSTRATEGY  PublicUpdateSynapseSourceV2DtoType = "MICROSTRATEGY"
 	PublicUpdateSynapseSourceV2DtoTypeMSSQL          PublicUpdateSynapseSourceV2DtoType = "MSSQL"
+	PublicUpdateSynapseSourceV2DtoTypeMWAA           PublicUpdateSynapseSourceV2DtoType = "MWAA"
 	PublicUpdateSynapseSourceV2DtoTypeMYSQL          PublicUpdateSynapseSourceV2DtoType = "MYSQL"
 	PublicUpdateSynapseSourceV2DtoTypeORACLE         PublicUpdateSynapseSourceV2DtoType = "ORACLE"
 	PublicUpdateSynapseSourceV2DtoTypePOSTGRESQL     PublicUpdateSynapseSourceV2DtoType = "POSTGRESQL"
@@ -18574,6 +21416,8 @@ func (e PublicUpdateSynapseSourceV2DtoType) Valid() bool {
 		return true
 	case PublicUpdateSynapseSourceV2DtoTypeMSSQL:
 		return true
+	case PublicUpdateSynapseSourceV2DtoTypeMWAA:
+		return true
 	case PublicUpdateSynapseSourceV2DtoTypeMYSQL:
 		return true
 	case PublicUpdateSynapseSourceV2DtoTypeORACLE:
@@ -18614,6 +21458,7 @@ const (
 	PublicUpdateTableauSourceV2DtoTypeLOOKER         PublicUpdateTableauSourceV2DtoType = "LOOKER"
 	PublicUpdateTableauSourceV2DtoTypeMICROSTRATEGY  PublicUpdateTableauSourceV2DtoType = "MICROSTRATEGY"
 	PublicUpdateTableauSourceV2DtoTypeMSSQL          PublicUpdateTableauSourceV2DtoType = "MSSQL"
+	PublicUpdateTableauSourceV2DtoTypeMWAA           PublicUpdateTableauSourceV2DtoType = "MWAA"
 	PublicUpdateTableauSourceV2DtoTypeMYSQL          PublicUpdateTableauSourceV2DtoType = "MYSQL"
 	PublicUpdateTableauSourceV2DtoTypeORACLE         PublicUpdateTableauSourceV2DtoType = "ORACLE"
 	PublicUpdateTableauSourceV2DtoTypePOSTGRESQL     PublicUpdateTableauSourceV2DtoType = "POSTGRESQL"
@@ -18654,6 +21499,8 @@ func (e PublicUpdateTableauSourceV2DtoType) Valid() bool {
 	case PublicUpdateTableauSourceV2DtoTypeMICROSTRATEGY:
 		return true
 	case PublicUpdateTableauSourceV2DtoTypeMSSQL:
+		return true
+	case PublicUpdateTableauSourceV2DtoTypeMWAA:
 		return true
 	case PublicUpdateTableauSourceV2DtoTypeMYSQL:
 		return true
@@ -18839,6 +21686,30 @@ func (e PublicUserUpdateDtoRole) Valid() bool {
 	}
 }
 
+// Defines values for PublicWebhookNotificationDestinationReferenceDtoType.
+const (
+	PublicWebhookNotificationDestinationReferenceDtoTypeMAIL    PublicWebhookNotificationDestinationReferenceDtoType = "MAIL"
+	PublicWebhookNotificationDestinationReferenceDtoTypeMSTEAMS PublicWebhookNotificationDestinationReferenceDtoType = "MS_TEAMS"
+	PublicWebhookNotificationDestinationReferenceDtoTypeSLACK   PublicWebhookNotificationDestinationReferenceDtoType = "SLACK"
+	PublicWebhookNotificationDestinationReferenceDtoTypeWEBHOOK PublicWebhookNotificationDestinationReferenceDtoType = "WEBHOOK"
+)
+
+// Valid indicates whether the value is a known member of the PublicWebhookNotificationDestinationReferenceDtoType enum.
+func (e PublicWebhookNotificationDestinationReferenceDtoType) Valid() bool {
+	switch e {
+	case PublicWebhookNotificationDestinationReferenceDtoTypeMAIL:
+		return true
+	case PublicWebhookNotificationDestinationReferenceDtoTypeMSTEAMS:
+		return true
+	case PublicWebhookNotificationDestinationReferenceDtoTypeSLACK:
+		return true
+	case PublicWebhookNotificationDestinationReferenceDtoTypeWEBHOOK:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RuleCatalogAssetDtoRuleType.
 const (
 	AUTOMATICRULE RuleCatalogAssetDtoRuleType = "AUTOMATIC_RULE"
@@ -18902,6 +21773,30 @@ func (e RuleInfoDtoLastRunStatus) Valid() bool {
 	case RuleInfoDtoLastRunStatusSUCCESS:
 		return true
 	case RuleInfoDtoLastRunStatusTECHNICALERROR:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RuleInfoDtoMutingMode.
+const (
+	INDEFINITE              RuleInfoDtoMutingMode = "INDEFINITE"
+	NOTMUTED                RuleInfoDtoMutingMode = "NOT_MUTED"
+	UNTILDATE               RuleInfoDtoMutingMode = "UNTIL_DATE"
+	UNTILNEXTSTATUSIMPROVES RuleInfoDtoMutingMode = "UNTIL_NEXT_STATUS_IMPROVES"
+)
+
+// Valid indicates whether the value is a known member of the RuleInfoDtoMutingMode enum.
+func (e RuleInfoDtoMutingMode) Valid() bool {
+	switch e {
+	case INDEFINITE:
+		return true
+	case NOTMUTED:
+		return true
+	case UNTILDATE:
+		return true
+	case UNTILNEXTSTATUSIMPROVES:
 		return true
 	default:
 		return false
@@ -19082,15 +21977,33 @@ func (e SimpleDurationUnit) Valid() bool {
 // Defines values for TagDtoType.
 const (
 	TagDtoTypeADFEXTERNAL                TagDtoType = "ADF_EXTERNAL"
+	TagDtoTypeALATIONEXTERNAL            TagDtoType = "ALATION_EXTERNAL"
+	TagDtoTypeALATIONEXTERNALTERM        TagDtoType = "ALATION_EXTERNAL_TERM"
+	TagDtoTypeAMUNDSENEXTERNAL           TagDtoType = "AMUNDSEN_EXTERNAL"
+	TagDtoTypeAMUNDSENEXTERNALTERM       TagDtoType = "AMUNDSEN_EXTERNAL_TERM"
+	TagDtoTypeAPACHEATLASEXTERNAL        TagDtoType = "APACHE_ATLAS_EXTERNAL"
+	TagDtoTypeAPACHEATLASEXTERNALTERM    TagDtoType = "APACHE_ATLAS_EXTERNAL_TERM"
 	TagDtoTypeATLANEXTERNAL              TagDtoType = "ATLAN_EXTERNAL"
 	TagDtoTypeATLANEXTERNALTERM          TagDtoType = "ATLAN_EXTERNAL_TERM"
 	TagDtoTypeBIGQUERYEXTERNAL           TagDtoType = "BIGQUERY_EXTERNAL"
+	TagDtoTypeCASTORDOCEXTERNAL          TagDtoType = "CASTOR_DOC_EXTERNAL"
+	TagDtoTypeCASTORDOCEXTERNALTERM      TagDtoType = "CASTOR_DOC_EXTERNAL_TERM"
+	TagDtoTypeCOLLIBRAEXTERNAL           TagDtoType = "COLLIBRA_EXTERNAL"
+	TagDtoTypeCOLLIBRAEXTERNALTERM       TagDtoType = "COLLIBRA_EXTERNAL_TERM"
 	TagDtoTypeDATABRICKSEXTERNAL         TagDtoType = "DATABRICKS_EXTERNAL"
+	TagDtoTypeDATAGALAXYEXTERNAL         TagDtoType = "DATAGALAXY_EXTERNAL"
+	TagDtoTypeDATAGALAXYEXTERNALTERM     TagDtoType = "DATAGALAXY_EXTERNAL_TERM"
 	TagDtoTypeDBTEXTERNAL                TagDtoType = "DBT_EXTERNAL"
 	TagDtoTypeGENERIC                    TagDtoType = "GENERIC"
 	TagDtoTypeGENERICCATALOGEXTERNAL     TagDtoType = "GENERIC_CATALOG_EXTERNAL"
 	TagDtoTypeGENERICCATALOGEXTERNALTERM TagDtoType = "GENERIC_CATALOG_EXTERNAL_TERM"
 	TagDtoTypeHIDDENDATACLASSIFICATION   TagDtoType = "HIDDEN_DATA_CLASSIFICATION"
+	TagDtoTypeINFORMATICAEXTERNAL        TagDtoType = "INFORMATICA_EXTERNAL"
+	TagDtoTypeINFORMATICAEXTERNALTERM    TagDtoType = "INFORMATICA_EXTERNAL_TERM"
+	TagDtoTypeSECODAEXTERNAL             TagDtoType = "SECODA_EXTERNAL"
+	TagDtoTypeSECODAEXTERNALTERM         TagDtoType = "SECODA_EXTERNAL_TERM"
+	TagDtoTypeSELECTSTAREXTERNAL         TagDtoType = "SELECT_STAR_EXTERNAL"
+	TagDtoTypeSELECTSTAREXTERNALTERM     TagDtoType = "SELECT_STAR_EXTERNAL_TERM"
 	TagDtoTypeSNOWFLAKEEXTERNAL          TagDtoType = "SNOWFLAKE_EXTERNAL"
 	TagDtoTypeTERM                       TagDtoType = "TERM"
 	TagDtoTypeVISIBLEDATACLASSIFICATION  TagDtoType = "VISIBLE_DATA_CLASSIFICATION"
@@ -19101,13 +22014,37 @@ func (e TagDtoType) Valid() bool {
 	switch e {
 	case TagDtoTypeADFEXTERNAL:
 		return true
+	case TagDtoTypeALATIONEXTERNAL:
+		return true
+	case TagDtoTypeALATIONEXTERNALTERM:
+		return true
+	case TagDtoTypeAMUNDSENEXTERNAL:
+		return true
+	case TagDtoTypeAMUNDSENEXTERNALTERM:
+		return true
+	case TagDtoTypeAPACHEATLASEXTERNAL:
+		return true
+	case TagDtoTypeAPACHEATLASEXTERNALTERM:
+		return true
 	case TagDtoTypeATLANEXTERNAL:
 		return true
 	case TagDtoTypeATLANEXTERNALTERM:
 		return true
 	case TagDtoTypeBIGQUERYEXTERNAL:
 		return true
+	case TagDtoTypeCASTORDOCEXTERNAL:
+		return true
+	case TagDtoTypeCASTORDOCEXTERNALTERM:
+		return true
+	case TagDtoTypeCOLLIBRAEXTERNAL:
+		return true
+	case TagDtoTypeCOLLIBRAEXTERNALTERM:
+		return true
 	case TagDtoTypeDATABRICKSEXTERNAL:
+		return true
+	case TagDtoTypeDATAGALAXYEXTERNAL:
+		return true
+	case TagDtoTypeDATAGALAXYEXTERNALTERM:
 		return true
 	case TagDtoTypeDBTEXTERNAL:
 		return true
@@ -19118,6 +22055,18 @@ func (e TagDtoType) Valid() bool {
 	case TagDtoTypeGENERICCATALOGEXTERNALTERM:
 		return true
 	case TagDtoTypeHIDDENDATACLASSIFICATION:
+		return true
+	case TagDtoTypeINFORMATICAEXTERNAL:
+		return true
+	case TagDtoTypeINFORMATICAEXTERNALTERM:
+		return true
+	case TagDtoTypeSECODAEXTERNAL:
+		return true
+	case TagDtoTypeSECODAEXTERNALTERM:
+		return true
+	case TagDtoTypeSELECTSTAREXTERNAL:
+		return true
+	case TagDtoTypeSELECTSTAREXTERNALTERM:
 		return true
 	case TagDtoTypeSNOWFLAKEEXTERNAL:
 		return true
@@ -20320,23 +23269,24 @@ type AsCodeMetricsMonitorParamsDto_Threshold struct {
 
 // AsCodeMonitorDto defines model for AsCodeMonitorDto.
 type AsCodeMonitorDto struct {
-	Connection            *AsCodeConnectionParamsOverrideDto       `json:"connection,omitempty"`
-	CustomMetadataEntries *[]AsCodeCustomMetadataEntryReferenceDto `json:"customMetadataEntries,omitempty"`
-	Datasets              *[]AsCodeDatasetReferenceDto             `json:"datasets,omitempty"`
-	Description           *string                                  `json:"description,omitempty"`
-	FriendlyId            *string                                  `json:"friendlyId,omitempty"`
-	Id                    *openapi_types.UUID                      `json:"id,omitempty"`
-	Incident              AsCodeIncidentDto                        `json:"incident"`
-	Joins                 []AsCodeJoinDto                          `json:"joins"`
-	Kind                  *AsCodeMonitorDtoKind                    `json:"kind,omitempty"`
-	Name                  string                                   `json:"name"`
-	Notifications         *[]AsCodeMonitorDto_Notifications_Item   `json:"notifications,omitempty"`
-	Parameters            AsCodeMonitorDto_Parameters              `json:"parameters"`
-	Schedule              *string                                  `json:"schedule,omitempty"`
-	ScheduleTimezone      *string                                  `json:"scheduleTimezone,omitempty"`
-	Tags                  *[]AsCodeTagReferenceDto                 `json:"tags,omitempty"`
-	Terms                 *[]AsCodeReferenceByIdOrNameDtoImpl      `json:"terms,omitempty"`
-	Version               int32                                    `json:"version"`
+	Connection                *AsCodeConnectionParamsOverrideDto       `json:"connection,omitempty"`
+	CustomMetadataEntries     *[]AsCodeCustomMetadataEntryReferenceDto `json:"customMetadataEntries,omitempty"`
+	Datasets                  *[]AsCodeDatasetReferenceDto             `json:"datasets,omitempty"`
+	Description               *string                                  `json:"description,omitempty"`
+	FriendlyId                *string                                  `json:"friendlyId,omitempty"`
+	Id                        *openapi_types.UUID                      `json:"id,omitempty"`
+	Incident                  AsCodeIncidentDto                        `json:"incident"`
+	Joins                     []AsCodeJoinDto                          `json:"joins"`
+	Kind                      *AsCodeMonitorDtoKind                    `json:"kind,omitempty"`
+	Name                      string                                   `json:"name"`
+	Notifications             *[]AsCodeMonitorDto_Notifications_Item   `json:"notifications,omitempty"`
+	OverrideNotificationRules *bool                                    `json:"overrideNotificationRules,omitempty"`
+	Parameters                AsCodeMonitorDto_Parameters              `json:"parameters"`
+	Schedule                  *string                                  `json:"schedule,omitempty"`
+	ScheduleTimezone          *string                                  `json:"scheduleTimezone,omitempty"`
+	Tags                      *[]AsCodeTagReferenceDto                 `json:"tags,omitempty"`
+	Terms                     *[]AsCodeReferenceByIdOrNameDtoImpl      `json:"terms,omitempty"`
+	Version                   int32                                    `json:"version"`
 }
 
 // AsCodeMonitorDtoKind defines model for AsCodeMonitorDto.Kind.
@@ -20367,15 +23317,6 @@ type AsCodeNotificationReferenceDto struct {
 
 // AsCodeNotificationReferenceDtoKind defines model for AsCodeNotificationReferenceDto.Kind.
 type AsCodeNotificationReferenceDtoKind string
-
-// AsCodeNullCheckConditionDto defines model for AsCodeNullCheckConditionDto.
-type AsCodeNullCheckConditionDto struct {
-	Expression AsCodeFieldExpressionDto        `json:"expression"`
-	Kind       AsCodeNullCheckConditionDtoKind `json:"kind"`
-}
-
-// AsCodeNullCheckConditionDtoKind defines model for AsCodeNullCheckConditionDto.Kind.
-type AsCodeNullCheckConditionDtoKind string
 
 // AsCodeNullFieldProfilingClauseDto defines model for AsCodeNullFieldProfilingClauseDto.
 type AsCodeNullFieldProfilingClauseDto struct {
@@ -20558,7 +23499,6 @@ type AsCodeSchemaChangeMonitorParamsDto = AsCodeMonitorParamsDto
 
 // AsCodeServiceNowNotificationDto defines model for AsCodeServiceNowNotificationDto.
 type AsCodeServiceNowNotificationDto struct {
-	Enabled      *bool                               `json:"enabled,omitempty"`
 	Kind         AsCodeServiceNowNotificationDtoKind `json:"kind"`
 	TemplateName *string                             `json:"templateName,omitempty"`
 }
@@ -20832,6 +23772,15 @@ type AsCodeTimeWindowWithOffsetFrequencyAndRollingClauseDto struct {
 	RollingTimeWindow    *SimpleDuration `json:"rollingTimeWindow,omitempty"`
 }
 
+// AsCodeUnaryConditionDto defines model for AsCodeUnaryConditionDto.
+type AsCodeUnaryConditionDto struct {
+	Expression AsCodeFieldExpressionDto    `json:"expression"`
+	Kind       AsCodeUnaryConditionDtoKind `json:"kind"`
+}
+
+// AsCodeUnaryConditionDtoKind defines model for AsCodeUnaryConditionDto.Kind.
+type AsCodeUnaryConditionDtoKind string
+
 // AsCodeValueExpressionDto defines model for AsCodeValueExpressionDto.
 type AsCodeValueExpressionDto struct {
 	Kind  AsCodeValueExpressionDtoKind `json:"kind"`
@@ -20907,10 +23856,10 @@ type AthenaInformation struct {
 	// Example: arn:aws:iam::123456789101:role/sifflet_athena_read_role
 	RoleArn string `json:"roleArn"`
 
-	// S3OutputLocation The S3 location where Athena query results are stored
+	// S3OutputLocation The S3 location where Athena query results are stored. Leave it empty to use the workgroup's settings, for instance with Athena managed query results
 	//
 	// Example: s3://my-athena-bucket/
-	S3OutputLocation string `json:"s3OutputLocation"`
+	S3OutputLocation *string `json:"s3OutputLocation,omitempty"`
 
 	// VpcUrl Your VPC URL for Athena connection
 	VpcUrl *string `json:"vpcUrl,omitempty"`
@@ -21223,9 +24172,11 @@ type IncidentLightDto struct {
 	Criticality            int32                          `json:"criticality"`
 	Datasets               []DatasetBriefDto              `json:"datasets"`
 	Id                     openapi_types.UUID             `json:"id"`
+	IsMutedIndefinitely    bool                           `json:"isMutedIndefinitely"`
 	IssueNo                int32                          `json:"issueNo"`
 	LastModifiedDate       *int64                         `json:"lastModifiedDate,omitempty"`
 	LastOccurredDate       int64                          `json:"lastOccurredDate"`
+	MutedUntil             *int64                         `json:"mutedUntil,omitempty"`
 	Name                   string                         `json:"name"`
 	Owners                 []UserDto                      `json:"owners"`
 	Qualification          *IncidentLightDtoQualification `json:"qualification,omitempty"`
@@ -21314,6 +24265,24 @@ type MssqlInformation struct {
 
 	// Ssl Whether to use SSL to connect to your MSSQL server (recommended: true)
 	Ssl bool `json:"ssl"`
+}
+
+// MwaaInformation MWAA connection settings
+type MwaaInformation struct {
+	// EnvironmentName Your MWAA environment name
+	//
+	// Example: my-mwaa-environment
+	EnvironmentName string `json:"environmentName"`
+
+	// Region Your AWS region
+	//
+	// Example: us-east-1
+	Region string `json:"region"`
+
+	// RoleArn ARN of the IAM role to use to access your MWAA environment
+	//
+	// Example: arn:aws:iam::123456789101:role/sifflet_mwaa_read_role
+	RoleArn string `json:"roleArn"`
 }
 
 // MysqlInformation MySQL connection settings
@@ -21446,6 +24415,42 @@ type PublicAirflowParametersDto struct {
 // PublicAirflowParametersDtoType defines model for PublicAirflowParametersDto.Type.
 type PublicAirflowParametersDtoType string
 
+// PublicAllNotificationRuleAssetScopeDto defines model for PublicAllNotificationRuleAssetScopeDto.
+type PublicAllNotificationRuleAssetScopeDto struct {
+	// Type Type of the notification rule asset scope
+	Type PublicAllNotificationRuleAssetScopeDtoType `json:"type"`
+}
+
+// PublicAllNotificationRuleAssetScopeDtoType Type of the notification rule asset scope
+type PublicAllNotificationRuleAssetScopeDtoType string
+
+// PublicAllNotificationRuleMonitorScopeDto defines model for PublicAllNotificationRuleMonitorScopeDto.
+type PublicAllNotificationRuleMonitorScopeDto struct {
+	// Type Type of the notification rule monitor scope
+	Type PublicAllNotificationRuleMonitorScopeDtoType `json:"type"`
+}
+
+// PublicAllNotificationRuleMonitorScopeDtoType Type of the notification rule monitor scope
+type PublicAllNotificationRuleMonitorScopeDtoType string
+
+// PublicAssetFilterDomainConditionDto defines model for PublicAssetFilterDomainConditionDto.
+type PublicAssetFilterDomainConditionDto struct {
+	// Assets List of the assets in the condition in URI format. <a href="https://docs.siffletdata.com/docs/uri">[Read more about URIs]</a>
+	Assets []string `json:"assets"`
+
+	// Operator Operator of the condition
+	Operator PublicAssetFilterDomainConditionDtoOperator `json:"operator"`
+
+	// Type Type of the condition
+	Type PublicAssetFilterDomainConditionDtoType `json:"type"`
+}
+
+// PublicAssetFilterDomainConditionDtoOperator Operator of the condition
+type PublicAssetFilterDomainConditionDtoOperator string
+
+// PublicAssetFilterDomainConditionDtoType Type of the condition
+type PublicAssetFilterDomainConditionDtoType string
+
 // PublicAssetFilterDto Filter to apply on the assets search
 type PublicAssetFilterDto struct {
 	// AssetType List of asset types to filter on. Valid values are TABLE_AND_VIEW, PIPELINE, DASHBOARD, ML_MODEL. For filtering declared assets with custom types, you can use the format declared-asset_{custom sub type}. For example: declared-asset_Storage
@@ -21472,8 +24477,14 @@ type PublicAssetFilterDto struct {
 	// Owners List of owners to filter on
 	Owners *[]PublicReferenceByIdOrEmailDto `json:"owners,omitempty"`
 
-	// SourceId List of sources to filter on
+	// SearchInDescriptions When true, extend the text search to also match asset descriptions
+	SearchInDescriptions *bool `json:"searchInDescriptions,omitempty"`
+
+	// SourceId List of subSources to filter on by id. You should prefer using `subSourceUri` filter, and `subSourceUri` filter will be considered in priority if both of those filters are used.
 	SourceId *[]openapi_types.UUID `json:"sourceId,omitempty"`
+
+	// SubSourceUri List of subSources to filter on by subSource uri. SubSources uri for a given source can be fetched using <a href="https://docs.siffletdata.com/reference/publicgetsourceschemalist">[the list sub-sources endpoint]</a>
+	SubSourceUri *[]string `json:"subSourceUri,omitempty"`
 
 	// Tags List of tags to filter on
 	Tags *[]PublicTagReferenceDto `json:"tags,omitempty"`
@@ -21498,6 +24509,69 @@ type PublicAssetFilterDtoIngestionMethod string
 
 // PublicAssetFilterDtoLevelOfUsage List of usage qualifications to filter on
 type PublicAssetFilterDtoLevelOfUsage string
+
+// PublicAssetFilterNotificationRuleAssetScopeConditionDto defines model for PublicAssetFilterNotificationRuleAssetScopeConditionDto.
+type PublicAssetFilterNotificationRuleAssetScopeConditionDto struct {
+	// Assets List of the assets in the condition in URI format. <a href="https://docs.siffletdata.com/docs/uri">[Read more about URIs]</a>
+	Assets []string `json:"assets"`
+
+	// Operator Operator of the condition
+	Operator PublicAssetFilterNotificationRuleAssetScopeConditionDtoOperator `json:"operator"`
+
+	// Type Type of the condition
+	Type PublicAssetFilterNotificationRuleAssetScopeConditionDtoType `json:"type"`
+}
+
+// PublicAssetFilterNotificationRuleAssetScopeConditionDtoOperator Operator of the condition
+type PublicAssetFilterNotificationRuleAssetScopeConditionDtoOperator string
+
+// PublicAssetFilterNotificationRuleAssetScopeConditionDtoType Type of the condition
+type PublicAssetFilterNotificationRuleAssetScopeConditionDtoType string
+
+// PublicAssetImportDto Assets to enrich with external catalog metadata
+type PublicAssetImportDto struct {
+	// CatalogUrl URL of the asset in the external catalog. Null or empty removes the existing link.
+	//
+	// Example: https://catalog.example.com/asset/123
+	CatalogUrl *string `json:"catalogUrl,omitempty"`
+
+	// Columns Column metadata to attach to the asset's columns
+	Columns *[]PublicColumnExternalMetadataDto `json:"columns,omitempty"`
+
+	// Description Description of the asset in the external catalog. Null or empty removes the existing description.
+	Description *string `json:"description,omitempty"`
+
+	// Labels Labels to attach to the asset
+	Labels *[]PublicLabelExternalMetadataDto `json:"labels,omitempty"`
+
+	// Strings String metadata to attach to the asset
+	Strings *[]PublicStringExternalMetadataDto `json:"strings,omitempty"`
+
+	// Tags Tags to attach to the asset
+	Tags *[]PublicNamedElementExternalMetadataDto `json:"tags,omitempty"`
+
+	// Uri URI of the asset to enrich. <a href="https://docs.siffletdata.com/docs/uri">[Read more about URIs]</a>
+	//
+	// Example: bigquery:project.dataset.table
+	Uri string `json:"uri"`
+}
+
+// PublicAssetImportResultDto Per-asset import status
+type PublicAssetImportResultDto struct {
+	// Message Failure message, present only when the asset failed to import
+	Message *string `json:"message,omitempty"`
+
+	// Status Import status of the asset
+	Status *PublicAssetImportResultDtoStatus `json:"status,omitempty"`
+
+	// Uri URI of the asset
+	//
+	// Example: bigquery:project.dataset.table
+	Uri *string `json:"uri,omitempty"`
+}
+
+// PublicAssetImportResultDtoStatus Import status of the asset
+type PublicAssetImportResultDtoStatus string
 
 // PublicAssetPaginationDto Pagination to apply on the assets search
 type PublicAssetPaginationDto struct {
@@ -21544,10 +24618,10 @@ type PublicAthenaParametersDto struct {
 	// Example: arn:aws:iam::123456789101:role/sifflet_athena_read_role
 	RoleArn string `json:"roleArn"`
 
-	// S3OutputLocation The S3 location where Athena query results are stored
+	// S3OutputLocation The S3 location where Athena query results are stored. Leave it empty to use the workgroup's settings, for instance with Athena managed query results
 	//
 	// Example: s3://my-athena-bucket/
-	S3OutputLocation string                        `json:"s3OutputLocation"`
+	S3OutputLocation *string                       `json:"s3OutputLocation,omitempty"`
 	Type             PublicAthenaParametersDtoType `json:"type"`
 
 	// VpcUrl Your VPC URL for Athena connection
@@ -21615,6 +24689,30 @@ type PublicCalendarUpdateDto struct {
 	Name        string             `json:"name"`
 	Timeslots   []CalendarTimeslot `json:"timeslots"`
 }
+
+// PublicColumnExternalMetadataDto Column metadata to attach to the asset's columns
+type PublicColumnExternalMetadataDto struct {
+	// Description Description of the column in the external catalog
+	Description *string `json:"description,omitempty"`
+
+	// Name Name of the column. Use dotted path for nested columns, e.g. `address.city`. The entry is silently ignored if it doesn't match any known column
+	//
+	// Example: customer_id
+	Name string `json:"name"`
+}
+
+// PublicConfigurationImportDto Configuration of the import
+type PublicConfigurationImportDto struct {
+	// CatalogProvider Type of external catalog. If not listed, use CATALOG_GENERIC
+	//
+	// Example: APACHE_ATLAS
+	CatalogProvider PublicConfigurationImportDtoCatalogProvider `json:"catalogProvider"`
+}
+
+// PublicConfigurationImportDtoCatalogProvider Type of external catalog. If not listed, use CATALOG_GENERIC
+//
+// Example: APACHE_ATLAS
+type PublicConfigurationImportDtoCatalogProvider string
 
 // PublicCreateAdfSourceV2Dto defines model for PublicCreateAdfSourceV2Dto.
 type PublicCreateAdfSourceV2Dto struct {
@@ -21878,6 +24976,24 @@ type PublicCreateMssqlSourceV2Dto struct {
 // PublicCreateMssqlSourceV2DtoType Source type
 type PublicCreateMssqlSourceV2DtoType string
 
+// PublicCreateMwaaSourceV2Dto defines model for PublicCreateMwaaSourceV2Dto.
+type PublicCreateMwaaSourceV2Dto struct {
+	// MwaaInformation MWAA connection settings
+	MwaaInformation MwaaInformation `json:"mwaaInformation"`
+
+	// Name Name of the source
+	Name string `json:"name"`
+
+	// Schedule Schedule of the source. Supports CRON syntax. If empty, the source won't be scheduled.
+	Schedule *string `json:"schedule"`
+
+	// Type Source type
+	Type PublicCreateMwaaSourceV2DtoType `json:"type"`
+}
+
+// PublicCreateMwaaSourceV2DtoType Source type
+type PublicCreateMwaaSourceV2DtoType string
+
 // PublicCreateMysqlSourceV2Dto defines model for PublicCreateMysqlSourceV2Dto.
 type PublicCreateMysqlSourceV2Dto struct {
 	// Credentials Credentials of the source
@@ -21898,6 +25014,40 @@ type PublicCreateMysqlSourceV2Dto struct {
 
 // PublicCreateMysqlSourceV2DtoType Source type
 type PublicCreateMysqlSourceV2DtoType string
+
+// PublicCreateNotificationRuleDto defines model for PublicCreateNotificationRuleDto.
+type PublicCreateNotificationRuleDto struct {
+	// Description Description of the notification rule
+	Description *string `json:"description,omitempty"`
+
+	// DomainId Domain of the notification rule
+	DomainId openapi_types.UUID `json:"domainId"`
+
+	// Name Name of the notification rule
+	Name string `json:"name"`
+
+	// NotificationDestinations Notification destination of the notification rule, like Slack or emails
+	NotificationDestinations *[]PublicCreateNotificationRuleDto_NotificationDestinations_Item `json:"notificationDestinations,omitempty"`
+
+	// Scope Definition of the monitors bound to the notification rule
+	Scope PublicNotificationRuleScopeDto `json:"scope"`
+
+	// TicketingDestinations Ticketing destination of the notification rule, like Jira or ServiceNow
+	TicketingDestinations *[]PublicCreateNotificationRuleDto_TicketingDestinations_Item `json:"ticketingDestinations,omitempty"`
+
+	// Triggers Statuses that trigger notifications for this rule. Defaults to both FAILING and NEEDS_ATTENTION when omitted.
+	Triggers *PublicNotificationRuleTriggersDto `json:"triggers,omitempty"`
+}
+
+// PublicCreateNotificationRuleDto_NotificationDestinations_Item defines model for PublicCreateNotificationRuleDto.notificationDestinations.Item.
+type PublicCreateNotificationRuleDto_NotificationDestinations_Item struct {
+	union json.RawMessage
+}
+
+// PublicCreateNotificationRuleDto_TicketingDestinations_Item defines model for PublicCreateNotificationRuleDto.ticketingDestinations.Item.
+type PublicCreateNotificationRuleDto_TicketingDestinations_Item struct {
+	union json.RawMessage
+}
 
 // PublicCreateOracleSourceV2Dto defines model for PublicCreateOracleSourceV2Dto.
 type PublicCreateOracleSourceV2Dto struct {
@@ -22003,8 +25153,8 @@ type PublicCreateQuicksightSourceV2DtoType string
 
 // PublicCreateRedshiftSourceV2Dto defines model for PublicCreateRedshiftSourceV2Dto.
 type PublicCreateRedshiftSourceV2Dto struct {
-	// Credentials Credentials of the source
-	Credentials string `json:"credentials"`
+	// Credentials Credentials of the source. Mutually exclusive with redshiftInformation.roleArn.
+	Credentials *string `json:"credentials,omitempty"`
 
 	// Name Name of the source
 	Name string `json:"name"`
@@ -22249,6 +25399,24 @@ type PublicCustomMetadataEntryUserReferenceDto struct {
 // PublicCustomMetadataEntryUserReferenceDtoType defines model for PublicCustomMetadataEntryUserReferenceDto.Type.
 type PublicCustomMetadataEntryUserReferenceDtoType string
 
+// PublicDataProductFilterNotificationRuleAssetScopeConditionDto defines model for PublicDataProductFilterNotificationRuleAssetScopeConditionDto.
+type PublicDataProductFilterNotificationRuleAssetScopeConditionDto struct {
+	// DataProducts Data product references (id and/or name). Name-only references fail if multiple data products share that name.
+	DataProducts []PublicReferenceByIdOrNameDto `json:"dataProducts"`
+
+	// Operator Operator of the condition
+	Operator PublicDataProductFilterNotificationRuleAssetScopeConditionDtoOperator `json:"operator"`
+
+	// Type Type of the condition
+	Type PublicDataProductFilterNotificationRuleAssetScopeConditionDtoType `json:"type"`
+}
+
+// PublicDataProductFilterNotificationRuleAssetScopeConditionDtoOperator Operator of the condition
+type PublicDataProductFilterNotificationRuleAssetScopeConditionDtoOperator string
+
+// PublicDataProductFilterNotificationRuleAssetScopeConditionDtoType Type of the condition
+type PublicDataProductFilterNotificationRuleAssetScopeConditionDtoType string
+
 // PublicDatabricksParametersDto defines model for PublicDatabricksParametersDto.
 type PublicDatabricksParametersDto struct {
 	// Catalog Your Databricks catalog
@@ -22293,10 +25461,10 @@ type PublicDbtCloudParametersDto struct {
 	// Example: https://cloud.getdbt.com/api/v2
 	BaseUrl string `json:"baseUrl"`
 
-	// JobDefinitionId Your dbt Cloud job ID
+	// EnvironmentId Your dbt Cloud environment ID
 	//
-	// Example: 223344
-	JobDefinitionId *string `json:"jobDefinitionId,omitempty"`
+	// Example: 11111
+	EnvironmentId string `json:"environmentId"`
 
 	// ProjectId Your dbt Cloud project ID
 	//
@@ -22486,6 +25654,62 @@ type PublicDynamicDomainContentDefinitionDtoFilterLogicalOperator string
 // PublicDynamicDomainContentDefinitionDtoType Type of the domain content definition
 type PublicDynamicDomainContentDefinitionDtoType string
 
+// PublicDynamicNotificationRuleAssetScopeDto defines model for PublicDynamicNotificationRuleAssetScopeDto.
+type PublicDynamicNotificationRuleAssetScopeDto struct {
+	// Conditions List of the conditions defining asset scope of the notification rule
+	Conditions []PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item `json:"conditions"`
+
+	// FilterLogicalOperator Logical operator to use between conditions
+	FilterLogicalOperator PublicDynamicNotificationRuleAssetScopeDtoFilterLogicalOperator `json:"filterLogicalOperator"`
+
+	// Type Type of the notification rule asset scope
+	Type PublicDynamicNotificationRuleAssetScopeDtoType `json:"type"`
+}
+
+// PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item defines model for PublicDynamicNotificationRuleAssetScopeDto.conditions.Item.
+type PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item struct {
+	union json.RawMessage
+}
+
+// PublicDynamicNotificationRuleAssetScopeDtoFilterLogicalOperator Logical operator to use between conditions
+type PublicDynamicNotificationRuleAssetScopeDtoFilterLogicalOperator string
+
+// PublicDynamicNotificationRuleAssetScopeDtoType Type of the notification rule asset scope
+type PublicDynamicNotificationRuleAssetScopeDtoType string
+
+// PublicExternalCatalogImportDto defines model for PublicExternalCatalogImportDto.
+type PublicExternalCatalogImportDto struct {
+	// Assets Assets to enrich with external catalog metadata
+	Assets []PublicAssetImportDto `json:"assets"`
+
+	// Configuration Configuration of the import
+	Configuration PublicConfigurationImportDto `json:"configuration"`
+}
+
+// PublicExternalCatalogImportResponseDto defines model for PublicExternalCatalogImportResponseDto.
+type PublicExternalCatalogImportResponseDto struct {
+	// Detail Detailed import result
+	Detail *PublicExternalCatalogImportResultDto `json:"detail,omitempty"`
+
+	// Status HTTP status code
+	Status *int32 `json:"status,omitempty"`
+
+	// Title HTTP status title
+	Title *string `json:"title,omitempty"`
+}
+
+// PublicExternalCatalogImportResultDto Detailed import result
+type PublicExternalCatalogImportResultDto struct {
+	// ImportStatus Status of the import
+	ImportStatus *PublicExternalCatalogImportResultDtoImportStatus `json:"importStatus,omitempty"`
+
+	// Results Per-asset import status
+	Results *[]PublicAssetImportResultDto `json:"results,omitempty"`
+}
+
+// PublicExternalCatalogImportResultDtoImportStatus Status of the import
+type PublicExternalCatalogImportResultDtoImportStatus string
+
 // PublicExternalTagReferenceDto Asset tag from external providers.
 //
 // Example: {"id":"02a15477-1e58-490e-aa5c-1c7388fcb136","kind":"BIGQUERY_EXTERNAL","name":"env:prod"}
@@ -22528,6 +25752,47 @@ type PublicFilterDomainConditionDto struct {
 
 // PublicFilterDomainConditionDtoType Type of the condition
 type PublicFilterDomainConditionDtoType string
+
+// PublicFilterNotificationRuleAssetScopeConditionDto List of the conditions defining asset scope of the notification rule
+type PublicFilterNotificationRuleAssetScopeConditionDto struct {
+	// Type Type of the condition
+	Type PublicFilterNotificationRuleAssetScopeConditionDtoType `json:"type"`
+}
+
+// PublicFilterNotificationRuleAssetScopeConditionDtoType Type of the condition
+type PublicFilterNotificationRuleAssetScopeConditionDtoType string
+
+// PublicFilterNotificationRuleMonitorScopeConditionDto List of the conditions defining monitor scope of the notification rule
+type PublicFilterNotificationRuleMonitorScopeConditionDto struct {
+	// Type Type of the condition
+	Type PublicFilterNotificationRuleMonitorScopeConditionDtoType `json:"type"`
+}
+
+// PublicFilterNotificationRuleMonitorScopeConditionDtoType Type of the condition
+type PublicFilterNotificationRuleMonitorScopeConditionDtoType string
+
+// PublicFilteredNotificationRuleMonitorScopeDto defines model for PublicFilteredNotificationRuleMonitorScopeDto.
+type PublicFilteredNotificationRuleMonitorScopeDto struct {
+	// Conditions List of the conditions defining monitor scope of the notification rule
+	Conditions []PublicFilteredNotificationRuleMonitorScopeDto_Conditions_Item `json:"conditions"`
+
+	// FilterLogicalOperator Logical operator to use between conditions
+	FilterLogicalOperator PublicFilteredNotificationRuleMonitorScopeDtoFilterLogicalOperator `json:"filterLogicalOperator"`
+
+	// Type Type of the notification rule monitor scope
+	Type PublicFilteredNotificationRuleMonitorScopeDtoType `json:"type"`
+}
+
+// PublicFilteredNotificationRuleMonitorScopeDto_Conditions_Item defines model for PublicFilteredNotificationRuleMonitorScopeDto.conditions.Item.
+type PublicFilteredNotificationRuleMonitorScopeDto_Conditions_Item struct {
+	union json.RawMessage
+}
+
+// PublicFilteredNotificationRuleMonitorScopeDtoFilterLogicalOperator Logical operator to use between conditions
+type PublicFilteredNotificationRuleMonitorScopeDtoFilterLogicalOperator string
+
+// PublicFilteredNotificationRuleMonitorScopeDtoType Type of the notification rule monitor scope
+type PublicFilteredNotificationRuleMonitorScopeDtoType string
 
 // PublicFivetranParametersDto defines model for PublicFivetranParametersDto.
 type PublicFivetranParametersDto struct {
@@ -22660,6 +25925,9 @@ type PublicGetAssetDto struct {
 	// IngestionMethod Ingestion method of the asset
 	IngestionMethod PublicGetAssetDtoIngestionMethod `json:"ingestionMethod"`
 
+	// MissingSince Date since the asset has been detected as missing from its source. Only present for MISSING assets.
+	MissingSince *int64 `json:"missingSince,omitempty"`
+
 	// Name Name of the asset
 	Name string `json:"name"`
 
@@ -22667,6 +25935,9 @@ type PublicGetAssetDto struct {
 	//
 	// Example: [{"email":"john.smith@example.com","id":"01a15466-1e58-321e-bb5c-1c7388fcb222"}]
 	Owners *[]PublicReferenceByIdOrEmailDto `json:"owners,omitempty"`
+
+	// ScheduledDeletionDate Scheduled deletion date of the missing asset. Only present for MISSING assets.
+	ScheduledDeletionDate *int64 `json:"scheduledDeletionDate,omitempty"`
 
 	// Tags Tags of the asset
 	//
@@ -22742,6 +26013,9 @@ type PublicGetAssetListDto struct {
 	// IngestionMethod Ingestion method of the asset
 	IngestionMethod PublicGetAssetListDtoIngestionMethod `json:"ingestionMethod"`
 
+	// MissingSince Date since the asset has been detected as missing from its source. Only present for MISSING assets.
+	MissingSince *int64 `json:"missingSince,omitempty"`
+
 	// Name Name of the asset
 	Name string `json:"name"`
 
@@ -22749,6 +26023,9 @@ type PublicGetAssetListDto struct {
 	//
 	// Example: [{"email":"john.smith@example.com","id":"01a15466-1e58-321e-bb5c-1c7388fcb222"}]
 	Owners *[]PublicReferenceByIdOrEmailDto `json:"owners,omitempty"`
+
+	// ScheduledDeletionDate Scheduled deletion date of the missing asset. Only present for MISSING assets.
+	ScheduledDeletionDate *int64 `json:"scheduledDeletionDate,omitempty"`
 
 	// Tags Tags of the asset
 	//
@@ -23138,6 +26415,39 @@ type PublicGetMicrostrategySourceV2Dto struct {
 // PublicGetMicrostrategySourceV2DtoType Source type
 type PublicGetMicrostrategySourceV2DtoType string
 
+// PublicGetMonitorV2DatapointsDto Datapoints of a monitor (does not handle group by and distribution monitors)
+type PublicGetMonitorV2DatapointsDto struct {
+	// Data Datapoints sorted by timestamp
+	Data []PublicMonitorV2DatapointDto `json:"data"`
+
+	// Meta Counters over the returned datapoints
+	Meta PublicMonitorV2DatapointsMetaDto `json:"meta"`
+
+	// MonitorId Monitor ID
+	MonitorId openapi_types.UUID `json:"monitorId"`
+
+	// RunId ID of the monitor run that computed the datapoints
+	RunId *openapi_types.UUID `json:"runId,omitempty"`
+}
+
+// PublicGetMonitorV2GroupDatapointsDto Datapoints of one group of a monitor with a group by
+type PublicGetMonitorV2GroupDatapointsDto struct {
+	// Data Datapoints sorted by timestamp
+	Data []PublicMonitorV2DatapointDto `json:"data"`
+
+	// Group Group of a group-by monitor
+	Group PublicMonitorV2DatapointsGroupDto `json:"group"`
+
+	// Meta Counters over the returned datapoints
+	Meta PublicMonitorV2DatapointsMetaDto `json:"meta"`
+
+	// MonitorId Monitor ID
+	MonitorId openapi_types.UUID `json:"monitorId"`
+
+	// RunId ID of the monitor run that computed the datapoints
+	RunId *openapi_types.UUID `json:"runId,omitempty"`
+}
+
 // PublicGetMssqlSourceV2Dto defines model for PublicGetMssqlSourceV2Dto.
 type PublicGetMssqlSourceV2Dto struct {
 	// Credentials Credentials of the source
@@ -23165,6 +26475,30 @@ type PublicGetMssqlSourceV2Dto struct {
 // PublicGetMssqlSourceV2DtoType Source type
 type PublicGetMssqlSourceV2DtoType string
 
+// PublicGetMwaaSourceV2Dto defines model for PublicGetMwaaSourceV2Dto.
+type PublicGetMwaaSourceV2Dto struct {
+	// Id id the source
+	Id *openapi_types.UUID `json:"id,omitempty"`
+
+	// LastRun Information about the last run of the source
+	LastRun *PublicGetLastRunV2Dto `json:"lastRun,omitempty"`
+
+	// MwaaInformation MWAA connection settings
+	MwaaInformation MwaaInformation `json:"mwaaInformation"`
+
+	// Name Name of the source
+	Name string `json:"name"`
+
+	// Schedule Schedule of the source. Supports CRON syntax. If empty, the source won't be scheduled.
+	Schedule *string `json:"schedule,omitempty"`
+
+	// Type Source type
+	Type PublicGetMwaaSourceV2DtoType `json:"type"`
+}
+
+// PublicGetMwaaSourceV2DtoType Source type
+type PublicGetMwaaSourceV2DtoType string
+
 // PublicGetMysqlSourceV2Dto defines model for PublicGetMysqlSourceV2Dto.
 type PublicGetMysqlSourceV2Dto struct {
 	// Credentials Credentials of the source
@@ -23191,6 +26525,41 @@ type PublicGetMysqlSourceV2Dto struct {
 
 // PublicGetMysqlSourceV2DtoType Source type
 type PublicGetMysqlSourceV2DtoType string
+
+// PublicGetNotificationRuleDto defines model for PublicGetNotificationRuleDto.
+type PublicGetNotificationRuleDto struct {
+	// Description Description of the notification rule
+	Description *string `json:"description,omitempty"`
+
+	// DomainId Domain of the notification rule
+	DomainId openapi_types.UUID `json:"domainId"`
+	Id       openapi_types.UUID `json:"id"`
+
+	// Name Name of the notification rule
+	Name string `json:"name"`
+
+	// NotificationDestinations Notification destination of the notification rule, like Slack or emails
+	NotificationDestinations []PublicGetNotificationRuleDto_NotificationDestinations_Item `json:"notificationDestinations"`
+
+	// Scope Definition of the monitors bound to the notification rule
+	Scope PublicNotificationRuleScopeDto `json:"scope"`
+
+	// TicketingDestinations Ticketing destination of the notification rule, like Jira or ServiceNow
+	TicketingDestinations []PublicGetNotificationRuleDto_TicketingDestinations_Item `json:"ticketingDestinations"`
+
+	// Triggers Statuses that trigger notifications for this rule. Defaults to both FAILING and NEEDS_ATTENTION when omitted.
+	Triggers PublicNotificationRuleTriggersDto `json:"triggers"`
+}
+
+// PublicGetNotificationRuleDto_NotificationDestinations_Item defines model for PublicGetNotificationRuleDto.notificationDestinations.Item.
+type PublicGetNotificationRuleDto_NotificationDestinations_Item struct {
+	union json.RawMessage
+}
+
+// PublicGetNotificationRuleDto_TicketingDestinations_Item defines model for PublicGetNotificationRuleDto.ticketingDestinations.Item.
+type PublicGetNotificationRuleDto_TicketingDestinations_Item struct {
+	union json.RawMessage
+}
 
 // PublicGetOracleSourceV2Dto defines model for PublicGetOracleSourceV2Dto.
 type PublicGetOracleSourceV2Dto struct {
@@ -23327,7 +26696,7 @@ type PublicGetQuicksightSourceV2DtoType string
 // PublicGetRedshiftSourceV2Dto defines model for PublicGetRedshiftSourceV2Dto.
 type PublicGetRedshiftSourceV2Dto struct {
 	// Credentials Credentials of the source
-	Credentials string `json:"credentials"`
+	Credentials *string `json:"credentials,omitempty"`
 
 	// Id id the source
 	Id *openapi_types.UUID `json:"id,omitempty"`
@@ -23514,6 +26883,38 @@ type PublicGetTeamDto struct {
 	Users *[]PublicReferenceByIdOrEmailDto `json:"users,omitempty"`
 }
 
+// PublicJiraTemplateFieldDto Custom fields for jira template
+type PublicJiraTemplateFieldDto struct {
+	Key   string  `json:"key"`
+	Type  string  `json:"type"`
+	Value *string `json:"value,omitempty"`
+}
+
+// PublicJiraTicketingDestinationParamsDto defines model for PublicJiraTicketingDestinationParamsDto.
+type PublicJiraTicketingDestinationParamsDto struct {
+	// Fields Custom fields for jira template
+	Fields *[]PublicJiraTemplateFieldDto `json:"fields,omitempty"`
+
+	// TemplateName Name of the referenced template
+	TemplateName string                                      `json:"templateName"`
+	Type         PublicJiraTicketingDestinationParamsDtoType `json:"type"`
+}
+
+// PublicJiraTicketingDestinationParamsDtoType defines model for PublicJiraTicketingDestinationParamsDto.Type.
+type PublicJiraTicketingDestinationParamsDtoType string
+
+// PublicLabelExternalMetadataDto Labels to attach to the asset
+type PublicLabelExternalMetadataDto struct {
+	// Data Values of the label
+	Data []PublicNamedElementExternalMetadataDto `json:"data"`
+
+	// Name Name of the metadata
+	Name string `json:"name"`
+
+	// ShowInFilter Whether the label should be shown as a filter in the catalog
+	ShowInFilter *bool `json:"showInFilter,omitempty"`
+}
+
 // PublicLookerParametersDto defines model for PublicLookerParametersDto.
 type PublicLookerParametersDto struct {
 	// GitConnections The LookML configuration. See https://docs.siffletdata.com/docs/looker. If you don't use LookML, use an empty list `[]`
@@ -23531,6 +26932,201 @@ type PublicLookerParametersDto struct {
 
 // PublicLookerParametersDtoType defines model for PublicLookerParametersDto.Type.
 type PublicLookerParametersDtoType string
+
+// PublicMailNotificationDestinationReferenceDto defines model for PublicMailNotificationDestinationReferenceDto.
+type PublicMailNotificationDestinationReferenceDto struct {
+	// Email Referenced email destination address
+	Email string                                            `json:"email"`
+	Type  PublicMailNotificationDestinationReferenceDtoType `json:"type"`
+}
+
+// PublicMailNotificationDestinationReferenceDtoType defines model for PublicMailNotificationDestinationReferenceDto.Type.
+type PublicMailNotificationDestinationReferenceDtoType string
+
+// PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDto defines model for PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDto.
+type PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDto struct {
+	// MonitorTemplates List of the monitor templates in the condition
+	MonitorTemplates []PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates `json:"monitorTemplates"`
+
+	// Operator Operator of the condition
+	Operator PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoOperator `json:"operator"`
+
+	// Type Type of the condition
+	Type PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoType `json:"type"`
+}
+
+// PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates List of the monitor templates in the condition
+type PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoMonitorTemplates string
+
+// PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoOperator Operator of the condition
+type PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoOperator string
+
+// PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoType Type of the condition
+type PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoType string
+
+// PublicMonitorV2DatapointDto Datapoint of a monitor
+type PublicMonitorV2DatapointDto struct {
+	// AnomalyStatus Anomaly status given by the model. It is never overwritten by a user qualification
+	AnomalyStatus PublicMonitorV2DatapointDtoAnomalyStatus `json:"anomalyStatus"`
+
+	// EvaluatedInRun Whether the datapoint was evaluated in the run. Only returned when a runId is provided
+	EvaluatedInRun *bool `json:"evaluatedInRun,omitempty"`
+
+	// IsObsolete Whether the datapoint is obsolete and no longer taken into account
+	IsObsolete bool `json:"isObsolete"`
+
+	// LowerBound Lower bound of the expected range
+	LowerBound *float32 `json:"lowerBound"`
+
+	// Metrics Values of the compared metrics by metric name. Only returned for an interlinked metrics monitor
+	//
+	// Example: {"Orders count":1200,"Shipments count":1150}
+	Metrics *map[string]float32 `json:"metrics,omitempty"`
+
+	// PredictedValue Value predicted by the model
+	PredictedValue *float32 `json:"predictedValue"`
+
+	// Qualification User qualification of a datapoint
+	Qualification *PublicMonitorV2DatapointQualificationDto `json:"qualification,omitempty"`
+
+	// SpecialDates Special dates matching the datapoint
+	SpecialDates *[]PublicMonitorV2DatapointSpecialDateDto `json:"specialDates,omitempty"`
+
+	// Timestamp Timestamp of the datapoint
+	//
+	// Example: 2026-10-15T09:45:00Z
+	Timestamp time.Time `json:"timestamp"`
+
+	// UpperBound Upper bound of the expected range
+	UpperBound *float32 `json:"upperBound"`
+
+	// Value Observed value. For an interlinked metrics monitor, difference between the metrics
+	//
+	// Example: 0
+	Value float32 `json:"value"`
+}
+
+// PublicMonitorV2DatapointDtoAnomalyStatus Anomaly status given by the model. It is never overwritten by a user qualification
+type PublicMonitorV2DatapointDtoAnomalyStatus string
+
+// PublicMonitorV2DatapointQualificationDto User qualification of a datapoint
+type PublicMonitorV2DatapointQualificationDto struct {
+	// AnomalyStatus Anomaly status given by the user
+	AnomalyStatus PublicMonitorV2DatapointQualificationDtoAnomalyStatus `json:"anomalyStatus"`
+
+	// Comment Example: Expected: monthly batch reload
+	Comment   *string                     `json:"comment,omitempty"`
+	CreatedAt *time.Time                  `json:"createdAt,omitempty"`
+	CreatedBy *PublicMonitorV2ProviderDto `json:"createdBy,omitempty"`
+
+	// Id Qualification ID
+	Id           openapi_types.UUID                                   `json:"id"`
+	ModifiedAt   *time.Time                                           `json:"modifiedAt,omitempty"`
+	ModifiedBy   *PublicMonitorV2ProviderDto                          `json:"modifiedBy,omitempty"`
+	ReviewStatus PublicMonitorV2DatapointQualificationDtoReviewStatus `json:"reviewStatus"`
+}
+
+// PublicMonitorV2DatapointQualificationDtoAnomalyStatus Anomaly status given by the user
+type PublicMonitorV2DatapointQualificationDtoAnomalyStatus string
+
+// PublicMonitorV2DatapointQualificationDtoReviewStatus defines model for PublicMonitorV2DatapointQualificationDto.ReviewStatus.
+type PublicMonitorV2DatapointQualificationDtoReviewStatus string
+
+// PublicMonitorV2DatapointSpecialDateDto Date of a calendar that matches a datapoint
+type PublicMonitorV2DatapointSpecialDateDto struct {
+	// CalendarDescription Calendar description
+	CalendarDescription *string `json:"calendarDescription,omitempty"`
+
+	// CalendarId Calendar ID
+	CalendarId openapi_types.UUID `json:"calendarId"`
+
+	// CalendarName Calendar name. Null if the calendar no longer exists
+	//
+	// Example: Dummy Data Incidents until 2030
+	CalendarName *string `json:"calendarName,omitempty"`
+
+	// Date Example: 2026-10-21
+	Date openapi_types.Date `json:"date"`
+
+	// DateDescription Description of the date
+	//
+	// Example: No Data on that date
+	DateDescription *string `json:"dateDescription,omitempty"`
+}
+
+// PublicMonitorV2DatapointsGroupDto Group of a group-by monitor
+type PublicMonitorV2DatapointsGroupDto struct {
+	// Hash Hash identifying the group
+	Hash string `json:"hash"`
+
+	// Keys Fields the monitor is grouped by
+	Keys []PublicMonitorV2FieldReferenceDto `json:"keys"`
+
+	// Values Values of the group, in the same order as the keys
+	//
+	// Example: ["atlan"]
+	Values []string `json:"values"`
+}
+
+// PublicMonitorV2DatapointsMetaDto Counters over the returned datapoints
+type PublicMonitorV2DatapointsMetaDto struct {
+	// Anomalies Number of datapoints whose effective anomaly status is ANOMALY
+	//
+	// Example: 3
+	Anomalies int32 `json:"anomalies"`
+
+	// PendingReview Number of anomalies waiting for a review
+	//
+	// Example: 1
+	PendingReview int32 `json:"pendingReview"`
+
+	// Total Number of datapoints
+	//
+	// Example: 240
+	Total int32 `json:"total"`
+}
+
+// PublicMonitorV2DatasetReferenceDto Reference to a dataset, by ID or URI
+type PublicMonitorV2DatasetReferenceDto struct {
+	// Id Dataset ID
+	Id *openapi_types.UUID `json:"id,omitempty"`
+
+	// Uri Dataset URI
+	//
+	// Example: bigquery:project.dataset.table
+	Uri *string `json:"uri,omitempty"`
+}
+
+// PublicMonitorV2FieldReferenceDto Reference to a column of a dataset
+type PublicMonitorV2FieldReferenceDto struct {
+	// Column Column name
+	Column string `json:"column"`
+
+	// Dataset Reference to a dataset, by ID or URI
+	Dataset PublicMonitorV2DatasetReferenceDto `json:"dataset"`
+}
+
+// PublicMonitorV2ProviderDto defines model for PublicMonitorV2ProviderDto.
+type PublicMonitorV2ProviderDto struct {
+	// Name Display name of the user, API token, or source
+	Name *string `json:"name,omitempty"`
+
+	// Type Provider type
+	Type *PublicMonitorV2ProviderDtoType `json:"type,omitempty"`
+}
+
+// PublicMonitorV2ProviderDtoType Provider type
+type PublicMonitorV2ProviderDtoType string
+
+// PublicMsTeamsNotificationDestinationReferenceDto defines model for PublicMsTeamsNotificationDestinationReferenceDto.
+type PublicMsTeamsNotificationDestinationReferenceDto struct {
+	// MsTeamsName Name of the referenced microsoft teams channel
+	MsTeamsName string                                               `json:"msTeamsName"`
+	Type        PublicMsTeamsNotificationDestinationReferenceDtoType `json:"type"`
+}
+
+// PublicMsTeamsNotificationDestinationReferenceDtoType defines model for PublicMsTeamsNotificationDestinationReferenceDto.Type.
+type PublicMsTeamsNotificationDestinationReferenceDtoType string
 
 // PublicMssqlParametersDto defines model for PublicMssqlParametersDto.
 type PublicMssqlParametersDto struct {
@@ -23594,6 +27190,63 @@ type PublicMysqlParametersDtoMysqlTlsVersion string
 // PublicMysqlParametersDtoType defines model for PublicMysqlParametersDto.Type.
 type PublicMysqlParametersDtoType string
 
+// PublicNamedElementExternalMetadataDto Named value in external metadata
+type PublicNamedElementExternalMetadataDto struct {
+	// Name Name to display
+	Name string `json:"name"`
+}
+
+// PublicNotificationDestinationReferenceDto Notification destination of the notification rule, like Slack or emails
+type PublicNotificationDestinationReferenceDto struct {
+	Type PublicNotificationDestinationReferenceDtoType `json:"type"`
+}
+
+// PublicNotificationDestinationReferenceDtoType defines model for PublicNotificationDestinationReferenceDto.Type.
+type PublicNotificationDestinationReferenceDtoType string
+
+// PublicNotificationRuleAssetScopeDto Definition of the asset scope of the notification rule
+type PublicNotificationRuleAssetScopeDto struct {
+	// Type Type of the notification rule asset scope
+	Type PublicNotificationRuleAssetScopeDtoType `json:"type"`
+}
+
+// PublicNotificationRuleAssetScopeDtoType Type of the notification rule asset scope
+type PublicNotificationRuleAssetScopeDtoType string
+
+// PublicNotificationRuleMonitorScopeDto Definition of the monitor scope of the notification rule
+type PublicNotificationRuleMonitorScopeDto struct {
+	// Type Type of the notification rule monitor scope
+	Type PublicNotificationRuleMonitorScopeDtoType `json:"type"`
+}
+
+// PublicNotificationRuleMonitorScopeDtoType Type of the notification rule monitor scope
+type PublicNotificationRuleMonitorScopeDtoType string
+
+// PublicNotificationRuleScopeDto Definition of the monitors bound to the notification rule
+type PublicNotificationRuleScopeDto struct {
+	AssetScope   PublicNotificationRuleScopeDto_AssetScope   `json:"assetScope"`
+	MonitorScope PublicNotificationRuleScopeDto_MonitorScope `json:"monitorScope"`
+}
+
+// PublicNotificationRuleScopeDto_AssetScope defines model for PublicNotificationRuleScopeDto.AssetScope.
+type PublicNotificationRuleScopeDto_AssetScope struct {
+	union json.RawMessage
+}
+
+// PublicNotificationRuleScopeDto_MonitorScope defines model for PublicNotificationRuleScopeDto.MonitorScope.
+type PublicNotificationRuleScopeDto_MonitorScope struct {
+	union json.RawMessage
+}
+
+// PublicNotificationRuleTriggersDto Statuses that trigger notifications for this rule. Defaults to both FAILING and NEEDS_ATTENTION when omitted.
+type PublicNotificationRuleTriggersDto struct {
+	// Statuses Monitor statuses that cause this rule to send notifications. Supported values: FAILING, NEEDS_ATTENTION. Defaults to both when omitted on create.
+	Statuses []PublicNotificationRuleTriggersDtoStatuses `json:"statuses"`
+}
+
+// PublicNotificationRuleTriggersDtoStatuses Monitor status that causes a notification rule to send notifications
+type PublicNotificationRuleTriggersDtoStatuses string
+
 // PublicOracleParametersDto defines model for PublicOracleParametersDto.
 type PublicOracleParametersDto struct {
 	// Database Your database name
@@ -23637,6 +27290,12 @@ type PublicPageDtoPublicGetAssetListDto struct {
 type PublicPageDtoPublicGetDomainDto struct {
 	Data       []PublicGetDomainDto `json:"data"`
 	TotalCount *int64               `json:"totalCount,omitempty"`
+}
+
+// PublicPageDtoPublicGetNotificationRuleDto defines model for PublicPageDtoPublicGetNotificationRuleDto.
+type PublicPageDtoPublicGetNotificationRuleDto struct {
+	Data       []PublicGetNotificationRuleDto `json:"data"`
+	TotalCount *int64                         `json:"totalCount,omitempty"`
 }
 
 // PublicPageDtoPublicGetSourceDto defines model for PublicPageDtoPublicGetSourceDto.
@@ -23787,6 +27446,61 @@ type PublicReferenceByIdOrNameDto struct {
 	Name *string `json:"name,omitempty"`
 }
 
+// PublicRunSubsourceV2Dto defines model for PublicRunSubsourceV2Dto.
+type PublicRunSubsourceV2Dto struct {
+	Uri string `json:"uri"`
+}
+
+// PublicServiceNowTemplateFieldDto Custom fields for service now template
+type PublicServiceNowTemplateFieldDto struct {
+	Key   string  `json:"key"`
+	Value *string `json:"value,omitempty"`
+}
+
+// PublicServiceNowTicketingDestinationParamsDto defines model for PublicServiceNowTicketingDestinationParamsDto.
+type PublicServiceNowTicketingDestinationParamsDto struct {
+	// Fields Custom fields for service now template
+	Fields *[]PublicServiceNowTemplateFieldDto `json:"fields,omitempty"`
+
+	// TemplateName Name of the referenced template
+	TemplateName string                                            `json:"templateName"`
+	Type         PublicServiceNowTicketingDestinationParamsDtoType `json:"type"`
+}
+
+// PublicServiceNowTicketingDestinationParamsDtoType defines model for PublicServiceNowTicketingDestinationParamsDto.Type.
+type PublicServiceNowTicketingDestinationParamsDtoType string
+
+// PublicSeverity Monitor severity
+type PublicSeverity string
+
+// PublicSeverityFilterNotificationRuleMonitorScopeConditionDto defines model for PublicSeverityFilterNotificationRuleMonitorScopeConditionDto.
+type PublicSeverityFilterNotificationRuleMonitorScopeConditionDto struct {
+	// Operator Operator of the condition
+	Operator PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoOperator `json:"operator"`
+
+	// Severities Monitor severities to filter on. Supported values: CRITICAL, HIGH, MODERATE, LOW.
+	Severities []PublicSeverity `json:"severities"`
+
+	// Type Type of the condition
+	Type PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoType `json:"type"`
+}
+
+// PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoOperator Operator of the condition
+type PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoOperator string
+
+// PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoType Type of the condition
+type PublicSeverityFilterNotificationRuleMonitorScopeConditionDtoType string
+
+// PublicSlackNotificationDestinationReferenceDto defines model for PublicSlackNotificationDestinationReferenceDto.
+type PublicSlackNotificationDestinationReferenceDto struct {
+	// ChannelName Name of the referenced slack channel
+	ChannelName string                                             `json:"channelName"`
+	Type        PublicSlackNotificationDestinationReferenceDtoType `json:"type"`
+}
+
+// PublicSlackNotificationDestinationReferenceDtoType defines model for PublicSlackNotificationDestinationReferenceDto.Type.
+type PublicSlackNotificationDestinationReferenceDtoType string
+
 // PublicSnowflakeParametersDto defines model for PublicSnowflakeParametersDto.
 type PublicSnowflakeParametersDto struct {
 	// AccountIdentifier Your Snowflake account identifier
@@ -23847,6 +27561,24 @@ type PublicSourceFilterDto struct {
 // PublicSourceFilterDtoTypes List of source types to filter on
 type PublicSourceFilterDtoTypes string
 
+// PublicSourceFilterNotificationRuleAssetScopeConditionDto defines model for PublicSourceFilterNotificationRuleAssetScopeConditionDto.
+type PublicSourceFilterNotificationRuleAssetScopeConditionDto struct {
+	// Operator Operator of the condition
+	Operator PublicSourceFilterNotificationRuleAssetScopeConditionDtoOperator `json:"operator"`
+
+	// Sources List of the sources in the condition in URI format. <a href="https://docs.siffletdata.com/docs/uri">[Read more about URIs]</a>
+	Sources []string `json:"sources"`
+
+	// Type Type of the condition
+	Type PublicSourceFilterNotificationRuleAssetScopeConditionDtoType `json:"type"`
+}
+
+// PublicSourceFilterNotificationRuleAssetScopeConditionDtoOperator Operator of the condition
+type PublicSourceFilterNotificationRuleAssetScopeConditionDtoOperator string
+
+// PublicSourceFilterNotificationRuleAssetScopeConditionDtoType Type of the condition
+type PublicSourceFilterNotificationRuleAssetScopeConditionDtoType string
+
 // PublicSourcePaginationDto Pagination to apply on the sources search
 type PublicSourcePaginationDto struct {
 	// ItemsPerPage Default value returns all items.
@@ -23887,6 +27619,30 @@ type PublicStaticDomainContentDefinitionDto struct {
 
 // PublicStaticDomainContentDefinitionDtoType Type of the domain content definition
 type PublicStaticDomainContentDefinitionDtoType string
+
+// PublicStaticNotificationRuleAssetScopeDto defines model for PublicStaticNotificationRuleAssetScopeDto.
+type PublicStaticNotificationRuleAssetScopeDto struct {
+	// Assets List of the assets in the scope of the notification rule
+	Assets []string `json:"assets"`
+
+	// Type Type of the notification rule asset scope
+	Type PublicStaticNotificationRuleAssetScopeDtoType `json:"type"`
+}
+
+// PublicStaticNotificationRuleAssetScopeDtoType Type of the notification rule asset scope
+type PublicStaticNotificationRuleAssetScopeDtoType string
+
+// PublicStringExternalMetadataDto String metadata to attach to the asset
+type PublicStringExternalMetadataDto struct {
+	// Data Value of the metadata
+	Data string `json:"data"`
+
+	// Name Name of the metadata
+	Name string `json:"name"`
+
+	// ShowInFilter Whether the metadata should be shown as a filter in the catalog
+	ShowInFilter *bool `json:"showInFilter,omitempty"`
+}
 
 // PublicSynapseParametersDto defines model for PublicSynapseParametersDto.
 type PublicSynapseParametersDto struct {
@@ -23950,6 +27706,42 @@ type PublicTagFilterDomainConditionDtoOperator string
 // PublicTagFilterDomainConditionDtoType Type of the condition
 type PublicTagFilterDomainConditionDtoType string
 
+// PublicTagFilterNotificationRuleAssetScopeConditionDto defines model for PublicTagFilterNotificationRuleAssetScopeConditionDto.
+type PublicTagFilterNotificationRuleAssetScopeConditionDto struct {
+	// Operator Operator of the condition
+	Operator PublicTagFilterNotificationRuleAssetScopeConditionDtoOperator `json:"operator"`
+
+	// Tags List of the tags references in the condition
+	Tags []PublicExternalTagReferenceDto `json:"tags"`
+
+	// Type Type of the condition
+	Type PublicTagFilterNotificationRuleAssetScopeConditionDtoType `json:"type"`
+}
+
+// PublicTagFilterNotificationRuleAssetScopeConditionDtoOperator Operator of the condition
+type PublicTagFilterNotificationRuleAssetScopeConditionDtoOperator string
+
+// PublicTagFilterNotificationRuleAssetScopeConditionDtoType Type of the condition
+type PublicTagFilterNotificationRuleAssetScopeConditionDtoType string
+
+// PublicTagFilterNotificationRuleMonitorScopeConditionDto defines model for PublicTagFilterNotificationRuleMonitorScopeConditionDto.
+type PublicTagFilterNotificationRuleMonitorScopeConditionDto struct {
+	// Operator Operator of the condition
+	Operator PublicTagFilterNotificationRuleMonitorScopeConditionDtoOperator `json:"operator"`
+
+	// Tags List of the tag references in the condition
+	Tags []PublicExternalTagReferenceDto `json:"tags"`
+
+	// Type Type of the condition
+	Type PublicTagFilterNotificationRuleMonitorScopeConditionDtoType `json:"type"`
+}
+
+// PublicTagFilterNotificationRuleMonitorScopeConditionDtoOperator Operator of the condition
+type PublicTagFilterNotificationRuleMonitorScopeConditionDtoOperator string
+
+// PublicTagFilterNotificationRuleMonitorScopeConditionDtoType Type of the condition
+type PublicTagFilterNotificationRuleMonitorScopeConditionDtoType string
+
 // PublicTagReferenceDto Tags of the source. A tag can either be referenced by its id or its name or its name and kind.
 //
 // Example: [{"id":"02a15477-1e58-490e-aa5c-1c7388fcb136","kind":"CLASSIFICATION","name":"PII"},{"name":"tag-name"},{"kind":"CLASSIFICATION","name":"PII"}]
@@ -23979,6 +27771,285 @@ type PublicTeamPermissionAssignmentDto struct {
 // PublicTeamPermissionAssignmentDtoDomainRole Domain role assigned to the team for accessing the referenced domain
 type PublicTeamPermissionAssignmentDtoDomainRole string
 
+// PublicTestAdfSubsourceConnectionV2Dto defines model for PublicTestAdfSubsourceConnectionV2Dto.
+type PublicTestAdfSubsourceConnectionV2Dto struct {
+	// AdfInformation ADF connection settings
+	AdfInformation AdfInformation `json:"adfInformation"`
+
+	// Credentials Identifier (in the secret manager) of the credentials to use for the test
+	Credentials string `json:"credentials"`
+
+	// Type The type of subsource to test
+	Type PublicTestAdfSubsourceConnectionV2DtoType `json:"type"`
+}
+
+// PublicTestAdfSubsourceConnectionV2DtoType The type of subsource to test
+type PublicTestAdfSubsourceConnectionV2DtoType string
+
+// PublicTestAthenaSubsourceConnectionV2Dto defines model for PublicTestAthenaSubsourceConnectionV2Dto.
+type PublicTestAthenaSubsourceConnectionV2Dto struct {
+	// AthenaInformation Athena connection settings
+	AthenaInformation AthenaInformation `json:"athenaInformation"`
+
+	// Database The Athena database the subsource covers
+	Database string `json:"database"`
+
+	// Type The type of subsource to test
+	Type PublicTestAthenaSubsourceConnectionV2DtoType `json:"type"`
+}
+
+// PublicTestAthenaSubsourceConnectionV2DtoType The type of subsource to test
+type PublicTestAthenaSubsourceConnectionV2DtoType string
+
+// PublicTestBigQuerySubsourceConnectionV2Dto defines model for PublicTestBigQuerySubsourceConnectionV2Dto.
+type PublicTestBigQuerySubsourceConnectionV2Dto struct {
+	// BigQueryInformation BigQuery connection settings
+	BigQueryInformation BigQueryInformation `json:"bigQueryInformation"`
+
+	// Credentials Identifier (in the secret manager) of the credentials to use for the test
+	Credentials string `json:"credentials"`
+
+	// DatasetId The BigQuery dataset the subsource covers
+	DatasetId string `json:"datasetId"`
+
+	// Type The type of subsource to test
+	Type PublicTestBigQuerySubsourceConnectionV2DtoType `json:"type"`
+}
+
+// PublicTestBigQuerySubsourceConnectionV2DtoType The type of subsource to test
+type PublicTestBigQuerySubsourceConnectionV2DtoType string
+
+// PublicTestDatabricksSubsourceConnectionV2Dto defines model for PublicTestDatabricksSubsourceConnectionV2Dto.
+type PublicTestDatabricksSubsourceConnectionV2Dto struct {
+	// Catalog The Databricks catalog the subsource covers
+	Catalog string `json:"catalog"`
+
+	// Credentials Identifier (in the secret manager) of the credentials to use for the test
+	Credentials string `json:"credentials"`
+
+	// DatabricksInformation Databricks connection settings
+	DatabricksInformation DatabricksInformation `json:"databricksInformation"`
+
+	// Schema The Databricks schema the subsource covers
+	Schema string `json:"schema"`
+
+	// Type The type of subsource to test
+	Type PublicTestDatabricksSubsourceConnectionV2DtoType `json:"type"`
+}
+
+// PublicTestDatabricksSubsourceConnectionV2DtoType The type of subsource to test
+type PublicTestDatabricksSubsourceConnectionV2DtoType string
+
+// PublicTestDbtCloudSubsourceConnectionV2Dto defines model for PublicTestDbtCloudSubsourceConnectionV2Dto.
+type PublicTestDbtCloudSubsourceConnectionV2Dto struct {
+	// Credentials Identifier (in the secret manager) of the credentials to use for the test
+	Credentials string `json:"credentials"`
+
+	// DbtCloudInformation DBT Cloud connection settings
+	DbtCloudInformation DbtCloudInformation `json:"dbtCloudInformation"`
+
+	// EnvironmentId The dbt Cloud environment ID the subsource covers
+	EnvironmentId string `json:"environmentId"`
+
+	// ProjectId The dbt Cloud project ID the subsource covers
+	ProjectId string `json:"projectId"`
+
+	// Type The type of subsource to test
+	Type PublicTestDbtCloudSubsourceConnectionV2DtoType `json:"type"`
+}
+
+// PublicTestDbtCloudSubsourceConnectionV2DtoType The type of subsource to test
+type PublicTestDbtCloudSubsourceConnectionV2DtoType string
+
+// PublicTestMssqlSubsourceConnectionV2Dto defines model for PublicTestMssqlSubsourceConnectionV2Dto.
+type PublicTestMssqlSubsourceConnectionV2Dto struct {
+	// Credentials Identifier (in the secret manager) of the credentials to use for the test
+	Credentials string `json:"credentials"`
+
+	// MssqlInformation MSSQL connection settings
+	MssqlInformation MssqlInformation `json:"mssqlInformation"`
+
+	// Schema The MS SQL Server schema the subsource covers
+	Schema string `json:"schema"`
+
+	// Type The type of subsource to test
+	Type PublicTestMssqlSubsourceConnectionV2DtoType `json:"type"`
+}
+
+// PublicTestMssqlSubsourceConnectionV2DtoType The type of subsource to test
+type PublicTestMssqlSubsourceConnectionV2DtoType string
+
+// PublicTestOracleSubsourceConnectionV2Dto defines model for PublicTestOracleSubsourceConnectionV2Dto.
+type PublicTestOracleSubsourceConnectionV2Dto struct {
+	// Credentials Identifier (in the secret manager) of the credentials to use for the test
+	Credentials string `json:"credentials"`
+
+	// OracleInformation Oracle connection settings
+	OracleInformation OracleInformation `json:"oracleInformation"`
+
+	// Schema The Oracle schema the subsource covers
+	Schema string `json:"schema"`
+
+	// Type The type of subsource to test
+	Type PublicTestOracleSubsourceConnectionV2DtoType `json:"type"`
+}
+
+// PublicTestOracleSubsourceConnectionV2DtoType The type of subsource to test
+type PublicTestOracleSubsourceConnectionV2DtoType string
+
+// PublicTestPostgresqlSubsourceConnectionV2Dto defines model for PublicTestPostgresqlSubsourceConnectionV2Dto.
+type PublicTestPostgresqlSubsourceConnectionV2Dto struct {
+	// Credentials Identifier (in the secret manager) of the credentials to use for the test
+	Credentials string `json:"credentials"`
+
+	// PostgresqlInformation PostgreSQL connection settings
+	PostgresqlInformation PostgresqlInformation `json:"postgresqlInformation"`
+
+	// Schema The PostgreSQL schema the subsource covers
+	Schema string `json:"schema"`
+
+	// Type The type of subsource to test
+	Type PublicTestPostgresqlSubsourceConnectionV2DtoType `json:"type"`
+}
+
+// PublicTestPostgresqlSubsourceConnectionV2DtoType The type of subsource to test
+type PublicTestPostgresqlSubsourceConnectionV2DtoType string
+
+// PublicTestPowerBiSubsourceConnectionV2Dto defines model for PublicTestPowerBiSubsourceConnectionV2Dto.
+type PublicTestPowerBiSubsourceConnectionV2Dto struct {
+	// Credentials Identifier (in the secret manager) of the credentials to use for the test
+	Credentials string `json:"credentials"`
+
+	// PowerBiInformation Power BI connection settings
+	PowerBiInformation PowerBiInformation `json:"powerBiInformation"`
+
+	// Type The type of subsource to test
+	Type PublicTestPowerBiSubsourceConnectionV2DtoType `json:"type"`
+
+	// WorkspaceId The Power BI workspace ID the subsource covers
+	WorkspaceId string `json:"workspaceId"`
+}
+
+// PublicTestPowerBiSubsourceConnectionV2DtoType The type of subsource to test
+type PublicTestPowerBiSubsourceConnectionV2DtoType string
+
+// PublicTestQlikSubsourceConnectionV2Dto defines model for PublicTestQlikSubsourceConnectionV2Dto.
+type PublicTestQlikSubsourceConnectionV2Dto struct {
+	// Credentials Identifier (in the secret manager) of the credentials to use for the test
+	Credentials string `json:"credentials"`
+
+	// QlikInformation Qlik connection settings
+	QlikInformation QlikInformation `json:"qlikInformation"`
+
+	// SpaceId The Qlik Space ID the subsource covers
+	SpaceId string `json:"spaceId"`
+
+	// Type The type of subsource to test
+	Type PublicTestQlikSubsourceConnectionV2DtoType `json:"type"`
+}
+
+// PublicTestQlikSubsourceConnectionV2DtoType The type of subsource to test
+type PublicTestQlikSubsourceConnectionV2DtoType string
+
+// PublicTestRedshiftSubsourceConnectionV2Dto defines model for PublicTestRedshiftSubsourceConnectionV2Dto.
+type PublicTestRedshiftSubsourceConnectionV2Dto struct {
+	// Credentials Identifier (in the secret manager) of the credentials to use for the test. Mutually exclusive with redshiftInformation.roleArn.
+	Credentials *string `json:"credentials,omitempty"`
+
+	// Database The Redshift database the subsource covers
+	Database string `json:"database"`
+
+	// RedshiftInformation Redshift connection settings
+	RedshiftInformation RedshiftInformation `json:"redshiftInformation"`
+
+	// Schema The Redshift schema the subsource covers
+	Schema string `json:"schema"`
+
+	// Type The type of subsource to test
+	Type PublicTestRedshiftSubsourceConnectionV2DtoType `json:"type"`
+}
+
+// PublicTestRedshiftSubsourceConnectionV2DtoType The type of subsource to test
+type PublicTestRedshiftSubsourceConnectionV2DtoType string
+
+// PublicTestSnowflakeSubsourceConnectionV2Dto defines model for PublicTestSnowflakeSubsourceConnectionV2Dto.
+type PublicTestSnowflakeSubsourceConnectionV2Dto struct {
+	// Credentials Identifier (in the secret manager) of the credentials to use for the test
+	Credentials string `json:"credentials"`
+
+	// Database The Snowflake database the subsource covers
+	Database string `json:"database"`
+
+	// Schema The Snowflake schema the subsource covers
+	Schema string `json:"schema"`
+
+	// SnowflakeInformation Snowflake connection settings
+	SnowflakeInformation SnowflakeInformation `json:"snowflakeInformation"`
+
+	// Type The type of subsource to test
+	Type PublicTestSnowflakeSubsourceConnectionV2DtoType `json:"type"`
+}
+
+// PublicTestSnowflakeSubsourceConnectionV2DtoType The type of subsource to test
+type PublicTestSnowflakeSubsourceConnectionV2DtoType string
+
+// PublicTestSourceConnectionResponseV2Dto defines model for PublicTestSourceConnectionResponseV2Dto.
+type PublicTestSourceConnectionResponseV2Dto struct {
+	ErrorMessages   *[]string                                      `json:"errorMessages,omitempty"`
+	Status          *PublicTestSourceConnectionResponseV2DtoStatus `json:"status,omitempty"`
+	SuccessMessages *[]string                                      `json:"successMessages,omitempty"`
+	WarningMessages *[]string                                      `json:"warningMessages,omitempty"`
+}
+
+// PublicTestSourceConnectionResponseV2DtoStatus defines model for PublicTestSourceConnectionResponseV2Dto.Status.
+type PublicTestSourceConnectionResponseV2DtoStatus string
+
+// PublicTestSubsourceConnectionByUriV2Dto defines model for PublicTestSubsourceConnectionByUriV2Dto.
+type PublicTestSubsourceConnectionByUriV2Dto struct {
+	// Uri URI of the subsource to test. For dbt Cloud, the URI must include the environment ID: dbt://<accountId>/<projectId>.<environmentId>
+	Uri string `json:"uri"`
+}
+
+// PublicTestSubsourceConnectionV2Dto defines model for PublicTestSubsourceConnectionV2Dto.
+type PublicTestSubsourceConnectionV2Dto struct {
+	// Type The type of subsource to test
+	Type PublicTestSubsourceConnectionV2DtoType `json:"type"`
+}
+
+// PublicTestSubsourceConnectionV2DtoType The type of subsource to test
+type PublicTestSubsourceConnectionV2DtoType string
+
+// PublicTestSynapseSubsourceConnectionV2Dto defines model for PublicTestSynapseSubsourceConnectionV2Dto.
+type PublicTestSynapseSubsourceConnectionV2Dto struct {
+	// Credentials Identifier (in the secret manager) of the credentials to use for the test
+	Credentials string `json:"credentials"`
+
+	// Database The Synapse database the subsource covers
+	Database string `json:"database"`
+
+	// Schema The Synapse schema the subsource covers
+	Schema string `json:"schema"`
+
+	// SynapseInformation Synapse connection settings
+	SynapseInformation SynapseInformation `json:"synapseInformation"`
+
+	// Type The type of subsource to test
+	Type PublicTestSynapseSubsourceConnectionV2DtoType `json:"type"`
+}
+
+// PublicTestSynapseSubsourceConnectionV2DtoType The type of subsource to test
+type PublicTestSynapseSubsourceConnectionV2DtoType string
+
+// PublicTicketingDestinationParamsDto Ticketing destination of the notification rule, like Jira or ServiceNow
+type PublicTicketingDestinationParamsDto struct {
+	// TemplateName Name of the referenced template
+	TemplateName string                                  `json:"templateName"`
+	Type         PublicTicketingDestinationParamsDtoType `json:"type"`
+}
+
+// PublicTicketingDestinationParamsDtoType defines model for PublicTicketingDestinationParamsDto.Type.
+type PublicTicketingDestinationParamsDtoType string
+
 // PublicTransformationRunDto Transformation associated to the asset
 type PublicTransformationRunDto struct {
 	// LastRunDate Last run date of the transformation
@@ -23993,6 +28064,27 @@ type PublicTransformationRunDto struct {
 
 // PublicTransformationRunDtoLastRunStatus Last run status of the transformation
 type PublicTransformationRunDtoLastRunStatus string
+
+// PublicUpdateAdfSourceV2Dto defines model for PublicUpdateAdfSourceV2Dto.
+type PublicUpdateAdfSourceV2Dto struct {
+	// AdfInformation ADF connection settings
+	AdfInformation AdfInformation `json:"adfInformation"`
+
+	// Credentials Credentials of the source
+	Credentials string `json:"credentials"`
+
+	// Name Name of the source
+	Name *string `json:"name,omitempty"`
+
+	// Schedule Schedule of the source. Supports CRON syntax. If empty, the source won't be scheduled.
+	Schedule *string `json:"schedule,omitempty"`
+
+	// Type Source type
+	Type PublicUpdateAdfSourceV2DtoType `json:"type"`
+}
+
+// PublicUpdateAdfSourceV2DtoType Source type
+type PublicUpdateAdfSourceV2DtoType string
 
 // PublicUpdateAirflowSourceV2Dto defines model for PublicUpdateAirflowSourceV2Dto.
 type PublicUpdateAirflowSourceV2Dto struct {
@@ -24274,6 +28366,24 @@ type PublicUpdateMssqlSourceV2Dto struct {
 // PublicUpdateMssqlSourceV2DtoType Source type
 type PublicUpdateMssqlSourceV2DtoType string
 
+// PublicUpdateMwaaSourceV2Dto defines model for PublicUpdateMwaaSourceV2Dto.
+type PublicUpdateMwaaSourceV2Dto struct {
+	// MwaaInformation MWAA connection settings
+	MwaaInformation MwaaInformation `json:"mwaaInformation"`
+
+	// Name Name of the source
+	Name *string `json:"name,omitempty"`
+
+	// Schedule Schedule of the source. Supports CRON syntax. If empty, the source won't be scheduled.
+	Schedule *string `json:"schedule,omitempty"`
+
+	// Type Source type
+	Type PublicUpdateMwaaSourceV2DtoType `json:"type"`
+}
+
+// PublicUpdateMwaaSourceV2DtoType Source type
+type PublicUpdateMwaaSourceV2DtoType string
+
 // PublicUpdateMysqlSourceV2Dto defines model for PublicUpdateMysqlSourceV2Dto.
 type PublicUpdateMysqlSourceV2Dto struct {
 	// Credentials Credentials of the source
@@ -24294,6 +28404,37 @@ type PublicUpdateMysqlSourceV2Dto struct {
 
 // PublicUpdateMysqlSourceV2DtoType Source type
 type PublicUpdateMysqlSourceV2DtoType string
+
+// PublicUpdateNotificationRuleDto defines model for PublicUpdateNotificationRuleDto.
+type PublicUpdateNotificationRuleDto struct {
+	// Description Description of the notification rule
+	Description *string `json:"description,omitempty"`
+
+	// Name Name of the notification rule
+	Name string `json:"name"`
+
+	// NotificationDestinations Notification destination of the notification rule, like Slack or emails
+	NotificationDestinations *[]PublicUpdateNotificationRuleDto_NotificationDestinations_Item `json:"notificationDestinations,omitempty"`
+
+	// Scope Definition of the monitors bound to the notification rule
+	Scope PublicNotificationRuleScopeDto `json:"scope"`
+
+	// TicketingDestinations Ticketing destination of the notification rule, like Jira or ServiceNow
+	TicketingDestinations *[]PublicUpdateNotificationRuleDto_TicketingDestinations_Item `json:"ticketingDestinations,omitempty"`
+
+	// Triggers Statuses that trigger notifications for this rule. Defaults to both FAILING and NEEDS_ATTENTION when omitted.
+	Triggers *PublicNotificationRuleTriggersDto `json:"triggers,omitempty"`
+}
+
+// PublicUpdateNotificationRuleDto_NotificationDestinations_Item defines model for PublicUpdateNotificationRuleDto.notificationDestinations.Item.
+type PublicUpdateNotificationRuleDto_NotificationDestinations_Item struct {
+	union json.RawMessage
+}
+
+// PublicUpdateNotificationRuleDto_TicketingDestinations_Item defines model for PublicUpdateNotificationRuleDto.ticketingDestinations.Item.
+type PublicUpdateNotificationRuleDto_TicketingDestinations_Item struct {
+	union json.RawMessage
+}
 
 // PublicUpdateOracleSourceV2Dto defines model for PublicUpdateOracleSourceV2Dto.
 type PublicUpdateOracleSourceV2Dto struct {
@@ -24399,8 +28540,8 @@ type PublicUpdateQuicksightSourceV2DtoType string
 
 // PublicUpdateRedshiftSourceV2Dto defines model for PublicUpdateRedshiftSourceV2Dto.
 type PublicUpdateRedshiftSourceV2Dto struct {
-	// Credentials Credentials of the source
-	Credentials string `json:"credentials"`
+	// Credentials Credentials of the source. Mutually exclusive with redshiftInformation.roleArn. To switch from password authentication to IAM, send credentials: null together with the new roleArn; omitting credentials keeps the existing secret.
+	Credentials *string `json:"credentials,omitempty"`
 
 	// Name Name of the source
 	Name *string `json:"name,omitempty"`
@@ -24637,6 +28778,17 @@ type PublicUserUpdateDtoAuthTypes string
 // PublicUserUpdateDtoRole System role of the user
 type PublicUserUpdateDtoRole string
 
+// PublicWebhookNotificationDestinationReferenceDto defines model for PublicWebhookNotificationDestinationReferenceDto.
+type PublicWebhookNotificationDestinationReferenceDto struct {
+	Type PublicWebhookNotificationDestinationReferenceDtoType `json:"type"`
+
+	// WebhookName Name of the referenced webhook
+	WebhookName string `json:"webhookName"`
+}
+
+// PublicWebhookNotificationDestinationReferenceDtoType defines model for PublicWebhookNotificationDestinationReferenceDto.Type.
+type PublicWebhookNotificationDestinationReferenceDtoType string
+
 // QlikInformation Qlik connection settings
 type QlikInformation struct {
 	// Host Your Qlik server URL
@@ -24665,6 +28817,11 @@ type QuicksightInformation struct {
 
 // RedshiftInformation Redshift connection settings
 type RedshiftInformation struct {
+	// DefaultDatabase Name of a database of your Redshift cluster or workgroup. Sifflet connects to this database to list the other databases of the cluster or workgroup.
+	//
+	// Example: dev
+	DefaultDatabase string `json:"defaultDatabase"`
+
 	// Host Your Redshift server host
 	//
 	// Example: redshift.example.com
@@ -24675,8 +28832,23 @@ type RedshiftInformation struct {
 	// Example: 5439
 	Port int32 `json:"port"`
 
+	// Region AWS region of the Redshift Serverless workgroup. Optional; required by the IAM driver when host is not a standard Serverless hostname.
+	//
+	// Example: eu-west-1
+	Region *string `json:"region,omitempty"`
+
+	// RoleArn ARN of the IAM role to use for Redshift. Mutually exclusive with credentials.
+	//
+	// Example: arn:aws:iam::123456789012:role/sifflet-redshift-role
+	RoleArn *string `json:"roleArn,omitempty"`
+
 	// Ssl Whether to use SSL to connect to your Redshift server
 	Ssl bool `json:"ssl"`
+
+	// WorkgroupName Redshift Serverless workgroup name. Optional; required by the IAM driver when host is not a standard Serverless hostname.
+	//
+	// Example: default-workgroup
+	WorkgroupName *string `json:"workgroupName,omitempty"`
 }
 
 // RuleCatalogAssetDto defines model for RuleCatalogAssetDto.
@@ -24776,7 +28948,10 @@ type RuleInfoDto struct {
 	Mails                       *[]AlertingHookDto        `json:"mails,omitempty"`
 	MsTeams                     *[]AlertingHookDto        `json:"msTeams,omitempty"`
 	Muted                       *bool                     `json:"muted,omitempty"`
+	MutedUntil                  *int64                    `json:"mutedUntil,omitempty"`
+	MutingMode                  *RuleInfoDtoMutingMode    `json:"mutingMode,omitempty"`
 	Name                        string                    `json:"name"`
+	PendingAnomalyCount         *int32                    `json:"pendingAnomalyCount,omitempty"`
 	ReadOnly                    bool                      `json:"readOnly"`
 	RuleLabel                   string                    `json:"ruleLabel"`
 	RuleStatus                  RuleInfoDtoRuleStatus     `json:"ruleStatus"`
@@ -24795,6 +28970,9 @@ type RuleInfoDto struct {
 //
 // Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type RuleInfoDtoLastRunStatus string
+
+// RuleInfoDtoMutingMode defines model for RuleInfoDto.MutingMode.
+type RuleInfoDtoMutingMode string
 
 // RuleInfoDtoRuleStatus defines model for RuleInfoDto.RuleStatus.
 type RuleInfoDtoRuleStatus string
@@ -25012,6 +29190,18 @@ type UploadDbtMetadataFilesMultipartBody struct {
 	RunResults *openapi_types.File `json:"run_results,omitempty"`
 }
 
+// PublicGetNotificationRulesParams defines parameters for PublicGetNotificationRules.
+type PublicGetNotificationRulesParams struct {
+	// DomainId Domain of the notification rules
+	DomainId *openapi_types.UUID `form:"domainId,omitempty" json:"domainId,omitempty"`
+
+	// Page The page number to retrieve. Starts at 0.
+	Page *int32 `form:"page,omitempty" json:"page,omitempty"`
+
+	// ItemsPerPage The number of elements to be returned inside the page.
+	ItemsPerPage *int32 `form:"itemsPerPage,omitempty" json:"itemsPerPage,omitempty"`
+}
+
 // GetAllRuleParams defines parameters for GetAllRule.
 type GetAllRuleParams struct {
 	// TextSearch Global text search
@@ -25149,6 +29339,18 @@ type PublicGetUsersParams struct {
 	ItemsPerPage *int32 `form:"itemsPerPage,omitempty" json:"itemsPerPage,omitempty"`
 }
 
+// PublicGetMonitorV2DatapointsParams defines parameters for PublicGetMonitorV2Datapoints.
+type PublicGetMonitorV2DatapointsParams struct {
+	// RunId Run to scope the datapoints to. Defaults to the latest run
+	RunId *openapi_types.UUID `form:"runId,omitempty" json:"runId,omitempty"`
+}
+
+// PublicGetMonitorV2GroupDatapointsParams defines parameters for PublicGetMonitorV2GroupDatapoints.
+type PublicGetMonitorV2GroupDatapointsParams struct {
+	// RunId Run to scope the datapoints to. Defaults to the latest run
+	RunId *openapi_types.UUID `form:"runId,omitempty" json:"runId,omitempty"`
+}
+
 // PublicCreateSourceV2JSONBody defines parameters for PublicCreateSourceV2.
 type PublicCreateSourceV2JSONBody struct {
 	union json.RawMessage
@@ -25156,6 +29358,16 @@ type PublicCreateSourceV2JSONBody struct {
 
 // PublicCreateSourceV2201JSONResponseBody defines parameters for PublicCreateSourceV2.
 type PublicCreateSourceV2201JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// PublicTestSourceConnectionV2JSONBody defines parameters for PublicTestSourceConnectionV2.
+type PublicTestSourceConnectionV2JSONBody struct {
+	union json.RawMessage
+}
+
+// PublicTestSubsourceConnectionV2JSONBody defines parameters for PublicTestSubsourceConnectionV2.
+type PublicTestSubsourceConnectionV2JSONBody struct {
 	union json.RawMessage
 }
 
@@ -25204,8 +29416,17 @@ type PublicCreateDomainJSONRequestBody = PublicCreateDomainDto
 // PublicUpdateDomainJSONRequestBody defines body for PublicUpdateDomain for application/json ContentType.
 type PublicUpdateDomainJSONRequestBody = PublicUpdateDomainDto
 
+// PublicImportExternalCatalogJSONRequestBody defines body for PublicImportExternalCatalog for application/json ContentType.
+type PublicImportExternalCatalogJSONRequestBody = PublicExternalCatalogImportDto
+
 // UploadDbtMetadataFilesMultipartRequestBody defines body for UploadDbtMetadataFiles for multipart/form-data ContentType.
 type UploadDbtMetadataFilesMultipartRequestBody UploadDbtMetadataFilesMultipartBody
+
+// PublicCreateNotificationRuleJSONRequestBody defines body for PublicCreateNotificationRule for application/json ContentType.
+type PublicCreateNotificationRuleJSONRequestBody = PublicCreateNotificationRuleDto
+
+// PublicUpdateNotificationRuleJSONRequestBody defines body for PublicUpdateNotificationRule for application/json ContentType.
+type PublicUpdateNotificationRuleJSONRequestBody = PublicUpdateNotificationRuleDto
 
 // PublicCreateSourceJSONRequestBody defines body for PublicCreateSource for application/json ContentType.
 //
@@ -25241,6 +29462,18 @@ type PublicUpdateUserJSONRequestBody = PublicUserUpdateDto
 
 // PublicCreateSourceV2JSONRequestBody defines body for PublicCreateSourceV2 for application/json ContentType.
 type PublicCreateSourceV2JSONRequestBody PublicCreateSourceV2JSONBody
+
+// PublicRunSubsourceV2JSONRequestBody defines body for PublicRunSubsourceV2 for application/json ContentType.
+type PublicRunSubsourceV2JSONRequestBody = PublicRunSubsourceV2Dto
+
+// PublicTestSourceConnectionV2JSONRequestBody defines body for PublicTestSourceConnectionV2 for application/json ContentType.
+type PublicTestSourceConnectionV2JSONRequestBody PublicTestSourceConnectionV2JSONBody
+
+// PublicTestSubsourceConnectionV2JSONRequestBody defines body for PublicTestSubsourceConnectionV2 for application/json ContentType.
+type PublicTestSubsourceConnectionV2JSONRequestBody PublicTestSubsourceConnectionV2JSONBody
+
+// PublicTestSubsourceConnectionByUriV2JSONRequestBody defines body for PublicTestSubsourceConnectionByUriV2 for application/json ContentType.
+type PublicTestSubsourceConnectionByUriV2JSONRequestBody = PublicTestSubsourceConnectionByUriV2Dto
 
 // PublicEditSourceV2JSONRequestBody defines body for PublicEditSourceV2 for application/json ContentType.
 type PublicEditSourceV2JSONRequestBody PublicEditSourceV2JSONBody
@@ -25447,32 +29680,6 @@ func (t *AsCodeConditionGroupDto_Conditions_Item) MergeAsCodeDateConditionDto(v 
 	return err
 }
 
-// AsAsCodeNullCheckConditionDto returns the union data inside the AsCodeConditionGroupDto_Conditions_Item as a AsCodeNullCheckConditionDto
-func (t AsCodeConditionGroupDto_Conditions_Item) AsAsCodeNullCheckConditionDto() (AsCodeNullCheckConditionDto, error) {
-	var body AsCodeNullCheckConditionDto
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromAsCodeNullCheckConditionDto overwrites any union data inside the AsCodeConditionGroupDto_Conditions_Item as the provided AsCodeNullCheckConditionDto
-func (t *AsCodeConditionGroupDto_Conditions_Item) FromAsCodeNullCheckConditionDto(v AsCodeNullCheckConditionDto) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeAsCodeNullCheckConditionDto performs a merge with any union data inside the AsCodeConditionGroupDto_Conditions_Item, using the provided AsCodeNullCheckConditionDto
-func (t *AsCodeConditionGroupDto_Conditions_Item) MergeAsCodeNullCheckConditionDto(v AsCodeNullCheckConditionDto) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
 // AsAsCodeNumericComparisonConditionDto returns the union data inside the AsCodeConditionGroupDto_Conditions_Item as a AsCodeNumericComparisonConditionDto
 func (t AsCodeConditionGroupDto_Conditions_Item) AsAsCodeNumericComparisonConditionDto() (AsCodeNumericComparisonConditionDto, error) {
 	var body AsCodeNumericComparisonConditionDto
@@ -25515,6 +29722,32 @@ func (t *AsCodeConditionGroupDto_Conditions_Item) FromAsCodeStringConditionDto(v
 
 // MergeAsCodeStringConditionDto performs a merge with any union data inside the AsCodeConditionGroupDto_Conditions_Item, using the provided AsCodeStringConditionDto
 func (t *AsCodeConditionGroupDto_Conditions_Item) MergeAsCodeStringConditionDto(v AsCodeStringConditionDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAsCodeUnaryConditionDto returns the union data inside the AsCodeConditionGroupDto_Conditions_Item as a AsCodeUnaryConditionDto
+func (t AsCodeConditionGroupDto_Conditions_Item) AsAsCodeUnaryConditionDto() (AsCodeUnaryConditionDto, error) {
+	var body AsCodeUnaryConditionDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAsCodeUnaryConditionDto overwrites any union data inside the AsCodeConditionGroupDto_Conditions_Item as the provided AsCodeUnaryConditionDto
+func (t *AsCodeConditionGroupDto_Conditions_Item) FromAsCodeUnaryConditionDto(v AsCodeUnaryConditionDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAsCodeUnaryConditionDto performs a merge with any union data inside the AsCodeConditionGroupDto_Conditions_Item, using the provided AsCodeUnaryConditionDto
+func (t *AsCodeConditionGroupDto_Conditions_Item) MergeAsCodeUnaryConditionDto(v AsCodeUnaryConditionDto) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -25587,32 +29820,6 @@ func (t *AsCodeConditionalMonitorParamsDto_Condition) MergeAsCodeDateConditionDt
 	return err
 }
 
-// AsAsCodeNullCheckConditionDto returns the union data inside the AsCodeConditionalMonitorParamsDto_Condition as a AsCodeNullCheckConditionDto
-func (t AsCodeConditionalMonitorParamsDto_Condition) AsAsCodeNullCheckConditionDto() (AsCodeNullCheckConditionDto, error) {
-	var body AsCodeNullCheckConditionDto
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromAsCodeNullCheckConditionDto overwrites any union data inside the AsCodeConditionalMonitorParamsDto_Condition as the provided AsCodeNullCheckConditionDto
-func (t *AsCodeConditionalMonitorParamsDto_Condition) FromAsCodeNullCheckConditionDto(v AsCodeNullCheckConditionDto) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeAsCodeNullCheckConditionDto performs a merge with any union data inside the AsCodeConditionalMonitorParamsDto_Condition, using the provided AsCodeNullCheckConditionDto
-func (t *AsCodeConditionalMonitorParamsDto_Condition) MergeAsCodeNullCheckConditionDto(v AsCodeNullCheckConditionDto) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
 // AsAsCodeNumericComparisonConditionDto returns the union data inside the AsCodeConditionalMonitorParamsDto_Condition as a AsCodeNumericComparisonConditionDto
 func (t AsCodeConditionalMonitorParamsDto_Condition) AsAsCodeNumericComparisonConditionDto() (AsCodeNumericComparisonConditionDto, error) {
 	var body AsCodeNumericComparisonConditionDto
@@ -25655,6 +29862,32 @@ func (t *AsCodeConditionalMonitorParamsDto_Condition) FromAsCodeStringConditionD
 
 // MergeAsCodeStringConditionDto performs a merge with any union data inside the AsCodeConditionalMonitorParamsDto_Condition, using the provided AsCodeStringConditionDto
 func (t *AsCodeConditionalMonitorParamsDto_Condition) MergeAsCodeStringConditionDto(v AsCodeStringConditionDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAsCodeUnaryConditionDto returns the union data inside the AsCodeConditionalMonitorParamsDto_Condition as a AsCodeUnaryConditionDto
+func (t AsCodeConditionalMonitorParamsDto_Condition) AsAsCodeUnaryConditionDto() (AsCodeUnaryConditionDto, error) {
+	var body AsCodeUnaryConditionDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAsCodeUnaryConditionDto overwrites any union data inside the AsCodeConditionalMonitorParamsDto_Condition as the provided AsCodeUnaryConditionDto
+func (t *AsCodeConditionalMonitorParamsDto_Condition) FromAsCodeUnaryConditionDto(v AsCodeUnaryConditionDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAsCodeUnaryConditionDto performs a merge with any union data inside the AsCodeConditionalMonitorParamsDto_Condition, using the provided AsCodeUnaryConditionDto
+func (t *AsCodeConditionalMonitorParamsDto_Condition) MergeAsCodeUnaryConditionDto(v AsCodeUnaryConditionDto) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -31209,6 +35442,182 @@ func (t *PublicCreateDomainDto_AssetContentDefinition) UnmarshalJSON(b []byte) e
 	return err
 }
 
+// AsPublicMailNotificationDestinationReferenceDto returns the union data inside the PublicCreateNotificationRuleDto_NotificationDestinations_Item as a PublicMailNotificationDestinationReferenceDto
+func (t PublicCreateNotificationRuleDto_NotificationDestinations_Item) AsPublicMailNotificationDestinationReferenceDto() (PublicMailNotificationDestinationReferenceDto, error) {
+	var body PublicMailNotificationDestinationReferenceDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMailNotificationDestinationReferenceDto overwrites any union data inside the PublicCreateNotificationRuleDto_NotificationDestinations_Item as the provided PublicMailNotificationDestinationReferenceDto
+func (t *PublicCreateNotificationRuleDto_NotificationDestinations_Item) FromPublicMailNotificationDestinationReferenceDto(v PublicMailNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMailNotificationDestinationReferenceDto performs a merge with any union data inside the PublicCreateNotificationRuleDto_NotificationDestinations_Item, using the provided PublicMailNotificationDestinationReferenceDto
+func (t *PublicCreateNotificationRuleDto_NotificationDestinations_Item) MergePublicMailNotificationDestinationReferenceDto(v PublicMailNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMsTeamsNotificationDestinationReferenceDto returns the union data inside the PublicCreateNotificationRuleDto_NotificationDestinations_Item as a PublicMsTeamsNotificationDestinationReferenceDto
+func (t PublicCreateNotificationRuleDto_NotificationDestinations_Item) AsPublicMsTeamsNotificationDestinationReferenceDto() (PublicMsTeamsNotificationDestinationReferenceDto, error) {
+	var body PublicMsTeamsNotificationDestinationReferenceDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMsTeamsNotificationDestinationReferenceDto overwrites any union data inside the PublicCreateNotificationRuleDto_NotificationDestinations_Item as the provided PublicMsTeamsNotificationDestinationReferenceDto
+func (t *PublicCreateNotificationRuleDto_NotificationDestinations_Item) FromPublicMsTeamsNotificationDestinationReferenceDto(v PublicMsTeamsNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMsTeamsNotificationDestinationReferenceDto performs a merge with any union data inside the PublicCreateNotificationRuleDto_NotificationDestinations_Item, using the provided PublicMsTeamsNotificationDestinationReferenceDto
+func (t *PublicCreateNotificationRuleDto_NotificationDestinations_Item) MergePublicMsTeamsNotificationDestinationReferenceDto(v PublicMsTeamsNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicSlackNotificationDestinationReferenceDto returns the union data inside the PublicCreateNotificationRuleDto_NotificationDestinations_Item as a PublicSlackNotificationDestinationReferenceDto
+func (t PublicCreateNotificationRuleDto_NotificationDestinations_Item) AsPublicSlackNotificationDestinationReferenceDto() (PublicSlackNotificationDestinationReferenceDto, error) {
+	var body PublicSlackNotificationDestinationReferenceDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicSlackNotificationDestinationReferenceDto overwrites any union data inside the PublicCreateNotificationRuleDto_NotificationDestinations_Item as the provided PublicSlackNotificationDestinationReferenceDto
+func (t *PublicCreateNotificationRuleDto_NotificationDestinations_Item) FromPublicSlackNotificationDestinationReferenceDto(v PublicSlackNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicSlackNotificationDestinationReferenceDto performs a merge with any union data inside the PublicCreateNotificationRuleDto_NotificationDestinations_Item, using the provided PublicSlackNotificationDestinationReferenceDto
+func (t *PublicCreateNotificationRuleDto_NotificationDestinations_Item) MergePublicSlackNotificationDestinationReferenceDto(v PublicSlackNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicWebhookNotificationDestinationReferenceDto returns the union data inside the PublicCreateNotificationRuleDto_NotificationDestinations_Item as a PublicWebhookNotificationDestinationReferenceDto
+func (t PublicCreateNotificationRuleDto_NotificationDestinations_Item) AsPublicWebhookNotificationDestinationReferenceDto() (PublicWebhookNotificationDestinationReferenceDto, error) {
+	var body PublicWebhookNotificationDestinationReferenceDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicWebhookNotificationDestinationReferenceDto overwrites any union data inside the PublicCreateNotificationRuleDto_NotificationDestinations_Item as the provided PublicWebhookNotificationDestinationReferenceDto
+func (t *PublicCreateNotificationRuleDto_NotificationDestinations_Item) FromPublicWebhookNotificationDestinationReferenceDto(v PublicWebhookNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicWebhookNotificationDestinationReferenceDto performs a merge with any union data inside the PublicCreateNotificationRuleDto_NotificationDestinations_Item, using the provided PublicWebhookNotificationDestinationReferenceDto
+func (t *PublicCreateNotificationRuleDto_NotificationDestinations_Item) MergePublicWebhookNotificationDestinationReferenceDto(v PublicWebhookNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicCreateNotificationRuleDto_NotificationDestinations_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicCreateNotificationRuleDto_NotificationDestinations_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicJiraTicketingDestinationParamsDto returns the union data inside the PublicCreateNotificationRuleDto_TicketingDestinations_Item as a PublicJiraTicketingDestinationParamsDto
+func (t PublicCreateNotificationRuleDto_TicketingDestinations_Item) AsPublicJiraTicketingDestinationParamsDto() (PublicJiraTicketingDestinationParamsDto, error) {
+	var body PublicJiraTicketingDestinationParamsDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicJiraTicketingDestinationParamsDto overwrites any union data inside the PublicCreateNotificationRuleDto_TicketingDestinations_Item as the provided PublicJiraTicketingDestinationParamsDto
+func (t *PublicCreateNotificationRuleDto_TicketingDestinations_Item) FromPublicJiraTicketingDestinationParamsDto(v PublicJiraTicketingDestinationParamsDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicJiraTicketingDestinationParamsDto performs a merge with any union data inside the PublicCreateNotificationRuleDto_TicketingDestinations_Item, using the provided PublicJiraTicketingDestinationParamsDto
+func (t *PublicCreateNotificationRuleDto_TicketingDestinations_Item) MergePublicJiraTicketingDestinationParamsDto(v PublicJiraTicketingDestinationParamsDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicServiceNowTicketingDestinationParamsDto returns the union data inside the PublicCreateNotificationRuleDto_TicketingDestinations_Item as a PublicServiceNowTicketingDestinationParamsDto
+func (t PublicCreateNotificationRuleDto_TicketingDestinations_Item) AsPublicServiceNowTicketingDestinationParamsDto() (PublicServiceNowTicketingDestinationParamsDto, error) {
+	var body PublicServiceNowTicketingDestinationParamsDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicServiceNowTicketingDestinationParamsDto overwrites any union data inside the PublicCreateNotificationRuleDto_TicketingDestinations_Item as the provided PublicServiceNowTicketingDestinationParamsDto
+func (t *PublicCreateNotificationRuleDto_TicketingDestinations_Item) FromPublicServiceNowTicketingDestinationParamsDto(v PublicServiceNowTicketingDestinationParamsDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicServiceNowTicketingDestinationParamsDto performs a merge with any union data inside the PublicCreateNotificationRuleDto_TicketingDestinations_Item, using the provided PublicServiceNowTicketingDestinationParamsDto
+func (t *PublicCreateNotificationRuleDto_TicketingDestinations_Item) MergePublicServiceNowTicketingDestinationParamsDto(v PublicServiceNowTicketingDestinationParamsDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicCreateNotificationRuleDto_TicketingDestinations_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicCreateNotificationRuleDto_TicketingDestinations_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsPublicAirflowParametersDto returns the union data inside the PublicCreateSourceDto_Parameters as a PublicAirflowParametersDto
 func (t PublicCreateSourceDto_Parameters) AsPublicAirflowParametersDto() (PublicAirflowParametersDto, error) {
 	var body PublicAirflowParametersDto
@@ -31827,6 +36236,32 @@ func (t *PublicDeclarativeAssetDto_CustomMetadataValues_Item) UnmarshalJSON(b []
 	return err
 }
 
+// AsPublicAssetFilterDomainConditionDto returns the union data inside the PublicDynamicDomainContentDefinitionDto_Conditions_Item as a PublicAssetFilterDomainConditionDto
+func (t PublicDynamicDomainContentDefinitionDto_Conditions_Item) AsPublicAssetFilterDomainConditionDto() (PublicAssetFilterDomainConditionDto, error) {
+	var body PublicAssetFilterDomainConditionDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicAssetFilterDomainConditionDto overwrites any union data inside the PublicDynamicDomainContentDefinitionDto_Conditions_Item as the provided PublicAssetFilterDomainConditionDto
+func (t *PublicDynamicDomainContentDefinitionDto_Conditions_Item) FromPublicAssetFilterDomainConditionDto(v PublicAssetFilterDomainConditionDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicAssetFilterDomainConditionDto performs a merge with any union data inside the PublicDynamicDomainContentDefinitionDto_Conditions_Item, using the provided PublicAssetFilterDomainConditionDto
+func (t *PublicDynamicDomainContentDefinitionDto_Conditions_Item) MergePublicAssetFilterDomainConditionDto(v PublicAssetFilterDomainConditionDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsPublicSourceFilterDomainConditionDto returns the union data inside the PublicDynamicDomainContentDefinitionDto_Conditions_Item as a PublicSourceFilterDomainConditionDto
 func (t PublicDynamicDomainContentDefinitionDto_Conditions_Item) AsPublicSourceFilterDomainConditionDto() (PublicSourceFilterDomainConditionDto, error) {
 	var body PublicSourceFilterDomainConditionDto
@@ -31885,6 +36320,208 @@ func (t PublicDynamicDomainContentDefinitionDto_Conditions_Item) MarshalJSON() (
 }
 
 func (t *PublicDynamicDomainContentDefinitionDto_Conditions_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicAssetFilterNotificationRuleAssetScopeConditionDto returns the union data inside the PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item as a PublicAssetFilterNotificationRuleAssetScopeConditionDto
+func (t PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item) AsPublicAssetFilterNotificationRuleAssetScopeConditionDto() (PublicAssetFilterNotificationRuleAssetScopeConditionDto, error) {
+	var body PublicAssetFilterNotificationRuleAssetScopeConditionDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicAssetFilterNotificationRuleAssetScopeConditionDto overwrites any union data inside the PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item as the provided PublicAssetFilterNotificationRuleAssetScopeConditionDto
+func (t *PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item) FromPublicAssetFilterNotificationRuleAssetScopeConditionDto(v PublicAssetFilterNotificationRuleAssetScopeConditionDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicAssetFilterNotificationRuleAssetScopeConditionDto performs a merge with any union data inside the PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item, using the provided PublicAssetFilterNotificationRuleAssetScopeConditionDto
+func (t *PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item) MergePublicAssetFilterNotificationRuleAssetScopeConditionDto(v PublicAssetFilterNotificationRuleAssetScopeConditionDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicDataProductFilterNotificationRuleAssetScopeConditionDto returns the union data inside the PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item as a PublicDataProductFilterNotificationRuleAssetScopeConditionDto
+func (t PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item) AsPublicDataProductFilterNotificationRuleAssetScopeConditionDto() (PublicDataProductFilterNotificationRuleAssetScopeConditionDto, error) {
+	var body PublicDataProductFilterNotificationRuleAssetScopeConditionDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicDataProductFilterNotificationRuleAssetScopeConditionDto overwrites any union data inside the PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item as the provided PublicDataProductFilterNotificationRuleAssetScopeConditionDto
+func (t *PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item) FromPublicDataProductFilterNotificationRuleAssetScopeConditionDto(v PublicDataProductFilterNotificationRuleAssetScopeConditionDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicDataProductFilterNotificationRuleAssetScopeConditionDto performs a merge with any union data inside the PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item, using the provided PublicDataProductFilterNotificationRuleAssetScopeConditionDto
+func (t *PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item) MergePublicDataProductFilterNotificationRuleAssetScopeConditionDto(v PublicDataProductFilterNotificationRuleAssetScopeConditionDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicSourceFilterNotificationRuleAssetScopeConditionDto returns the union data inside the PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item as a PublicSourceFilterNotificationRuleAssetScopeConditionDto
+func (t PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item) AsPublicSourceFilterNotificationRuleAssetScopeConditionDto() (PublicSourceFilterNotificationRuleAssetScopeConditionDto, error) {
+	var body PublicSourceFilterNotificationRuleAssetScopeConditionDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicSourceFilterNotificationRuleAssetScopeConditionDto overwrites any union data inside the PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item as the provided PublicSourceFilterNotificationRuleAssetScopeConditionDto
+func (t *PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item) FromPublicSourceFilterNotificationRuleAssetScopeConditionDto(v PublicSourceFilterNotificationRuleAssetScopeConditionDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicSourceFilterNotificationRuleAssetScopeConditionDto performs a merge with any union data inside the PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item, using the provided PublicSourceFilterNotificationRuleAssetScopeConditionDto
+func (t *PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item) MergePublicSourceFilterNotificationRuleAssetScopeConditionDto(v PublicSourceFilterNotificationRuleAssetScopeConditionDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicTagFilterNotificationRuleAssetScopeConditionDto returns the union data inside the PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item as a PublicTagFilterNotificationRuleAssetScopeConditionDto
+func (t PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item) AsPublicTagFilterNotificationRuleAssetScopeConditionDto() (PublicTagFilterNotificationRuleAssetScopeConditionDto, error) {
+	var body PublicTagFilterNotificationRuleAssetScopeConditionDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicTagFilterNotificationRuleAssetScopeConditionDto overwrites any union data inside the PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item as the provided PublicTagFilterNotificationRuleAssetScopeConditionDto
+func (t *PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item) FromPublicTagFilterNotificationRuleAssetScopeConditionDto(v PublicTagFilterNotificationRuleAssetScopeConditionDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicTagFilterNotificationRuleAssetScopeConditionDto performs a merge with any union data inside the PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item, using the provided PublicTagFilterNotificationRuleAssetScopeConditionDto
+func (t *PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item) MergePublicTagFilterNotificationRuleAssetScopeConditionDto(v PublicTagFilterNotificationRuleAssetScopeConditionDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicDynamicNotificationRuleAssetScopeDto_Conditions_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDto returns the union data inside the PublicFilteredNotificationRuleMonitorScopeDto_Conditions_Item as a PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDto
+func (t PublicFilteredNotificationRuleMonitorScopeDto_Conditions_Item) AsPublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDto() (PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDto, error) {
+	var body PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDto overwrites any union data inside the PublicFilteredNotificationRuleMonitorScopeDto_Conditions_Item as the provided PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDto
+func (t *PublicFilteredNotificationRuleMonitorScopeDto_Conditions_Item) FromPublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDto(v PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDto performs a merge with any union data inside the PublicFilteredNotificationRuleMonitorScopeDto_Conditions_Item, using the provided PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDto
+func (t *PublicFilteredNotificationRuleMonitorScopeDto_Conditions_Item) MergePublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDto(v PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicSeverityFilterNotificationRuleMonitorScopeConditionDto returns the union data inside the PublicFilteredNotificationRuleMonitorScopeDto_Conditions_Item as a PublicSeverityFilterNotificationRuleMonitorScopeConditionDto
+func (t PublicFilteredNotificationRuleMonitorScopeDto_Conditions_Item) AsPublicSeverityFilterNotificationRuleMonitorScopeConditionDto() (PublicSeverityFilterNotificationRuleMonitorScopeConditionDto, error) {
+	var body PublicSeverityFilterNotificationRuleMonitorScopeConditionDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicSeverityFilterNotificationRuleMonitorScopeConditionDto overwrites any union data inside the PublicFilteredNotificationRuleMonitorScopeDto_Conditions_Item as the provided PublicSeverityFilterNotificationRuleMonitorScopeConditionDto
+func (t *PublicFilteredNotificationRuleMonitorScopeDto_Conditions_Item) FromPublicSeverityFilterNotificationRuleMonitorScopeConditionDto(v PublicSeverityFilterNotificationRuleMonitorScopeConditionDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicSeverityFilterNotificationRuleMonitorScopeConditionDto performs a merge with any union data inside the PublicFilteredNotificationRuleMonitorScopeDto_Conditions_Item, using the provided PublicSeverityFilterNotificationRuleMonitorScopeConditionDto
+func (t *PublicFilteredNotificationRuleMonitorScopeDto_Conditions_Item) MergePublicSeverityFilterNotificationRuleMonitorScopeConditionDto(v PublicSeverityFilterNotificationRuleMonitorScopeConditionDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicTagFilterNotificationRuleMonitorScopeConditionDto returns the union data inside the PublicFilteredNotificationRuleMonitorScopeDto_Conditions_Item as a PublicTagFilterNotificationRuleMonitorScopeConditionDto
+func (t PublicFilteredNotificationRuleMonitorScopeDto_Conditions_Item) AsPublicTagFilterNotificationRuleMonitorScopeConditionDto() (PublicTagFilterNotificationRuleMonitorScopeConditionDto, error) {
+	var body PublicTagFilterNotificationRuleMonitorScopeConditionDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicTagFilterNotificationRuleMonitorScopeConditionDto overwrites any union data inside the PublicFilteredNotificationRuleMonitorScopeDto_Conditions_Item as the provided PublicTagFilterNotificationRuleMonitorScopeConditionDto
+func (t *PublicFilteredNotificationRuleMonitorScopeDto_Conditions_Item) FromPublicTagFilterNotificationRuleMonitorScopeConditionDto(v PublicTagFilterNotificationRuleMonitorScopeConditionDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicTagFilterNotificationRuleMonitorScopeConditionDto performs a merge with any union data inside the PublicFilteredNotificationRuleMonitorScopeDto_Conditions_Item, using the provided PublicTagFilterNotificationRuleMonitorScopeConditionDto
+func (t *PublicFilteredNotificationRuleMonitorScopeDto_Conditions_Item) MergePublicTagFilterNotificationRuleMonitorScopeConditionDto(v PublicTagFilterNotificationRuleMonitorScopeConditionDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicFilteredNotificationRuleMonitorScopeDto_Conditions_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicFilteredNotificationRuleMonitorScopeDto_Conditions_Item) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -32061,6 +36698,182 @@ func (t PublicGetDomainDto_AssetContentDefinition) MarshalJSON() ([]byte, error)
 }
 
 func (t *PublicGetDomainDto_AssetContentDefinition) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMailNotificationDestinationReferenceDto returns the union data inside the PublicGetNotificationRuleDto_NotificationDestinations_Item as a PublicMailNotificationDestinationReferenceDto
+func (t PublicGetNotificationRuleDto_NotificationDestinations_Item) AsPublicMailNotificationDestinationReferenceDto() (PublicMailNotificationDestinationReferenceDto, error) {
+	var body PublicMailNotificationDestinationReferenceDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMailNotificationDestinationReferenceDto overwrites any union data inside the PublicGetNotificationRuleDto_NotificationDestinations_Item as the provided PublicMailNotificationDestinationReferenceDto
+func (t *PublicGetNotificationRuleDto_NotificationDestinations_Item) FromPublicMailNotificationDestinationReferenceDto(v PublicMailNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMailNotificationDestinationReferenceDto performs a merge with any union data inside the PublicGetNotificationRuleDto_NotificationDestinations_Item, using the provided PublicMailNotificationDestinationReferenceDto
+func (t *PublicGetNotificationRuleDto_NotificationDestinations_Item) MergePublicMailNotificationDestinationReferenceDto(v PublicMailNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMsTeamsNotificationDestinationReferenceDto returns the union data inside the PublicGetNotificationRuleDto_NotificationDestinations_Item as a PublicMsTeamsNotificationDestinationReferenceDto
+func (t PublicGetNotificationRuleDto_NotificationDestinations_Item) AsPublicMsTeamsNotificationDestinationReferenceDto() (PublicMsTeamsNotificationDestinationReferenceDto, error) {
+	var body PublicMsTeamsNotificationDestinationReferenceDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMsTeamsNotificationDestinationReferenceDto overwrites any union data inside the PublicGetNotificationRuleDto_NotificationDestinations_Item as the provided PublicMsTeamsNotificationDestinationReferenceDto
+func (t *PublicGetNotificationRuleDto_NotificationDestinations_Item) FromPublicMsTeamsNotificationDestinationReferenceDto(v PublicMsTeamsNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMsTeamsNotificationDestinationReferenceDto performs a merge with any union data inside the PublicGetNotificationRuleDto_NotificationDestinations_Item, using the provided PublicMsTeamsNotificationDestinationReferenceDto
+func (t *PublicGetNotificationRuleDto_NotificationDestinations_Item) MergePublicMsTeamsNotificationDestinationReferenceDto(v PublicMsTeamsNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicSlackNotificationDestinationReferenceDto returns the union data inside the PublicGetNotificationRuleDto_NotificationDestinations_Item as a PublicSlackNotificationDestinationReferenceDto
+func (t PublicGetNotificationRuleDto_NotificationDestinations_Item) AsPublicSlackNotificationDestinationReferenceDto() (PublicSlackNotificationDestinationReferenceDto, error) {
+	var body PublicSlackNotificationDestinationReferenceDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicSlackNotificationDestinationReferenceDto overwrites any union data inside the PublicGetNotificationRuleDto_NotificationDestinations_Item as the provided PublicSlackNotificationDestinationReferenceDto
+func (t *PublicGetNotificationRuleDto_NotificationDestinations_Item) FromPublicSlackNotificationDestinationReferenceDto(v PublicSlackNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicSlackNotificationDestinationReferenceDto performs a merge with any union data inside the PublicGetNotificationRuleDto_NotificationDestinations_Item, using the provided PublicSlackNotificationDestinationReferenceDto
+func (t *PublicGetNotificationRuleDto_NotificationDestinations_Item) MergePublicSlackNotificationDestinationReferenceDto(v PublicSlackNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicWebhookNotificationDestinationReferenceDto returns the union data inside the PublicGetNotificationRuleDto_NotificationDestinations_Item as a PublicWebhookNotificationDestinationReferenceDto
+func (t PublicGetNotificationRuleDto_NotificationDestinations_Item) AsPublicWebhookNotificationDestinationReferenceDto() (PublicWebhookNotificationDestinationReferenceDto, error) {
+	var body PublicWebhookNotificationDestinationReferenceDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicWebhookNotificationDestinationReferenceDto overwrites any union data inside the PublicGetNotificationRuleDto_NotificationDestinations_Item as the provided PublicWebhookNotificationDestinationReferenceDto
+func (t *PublicGetNotificationRuleDto_NotificationDestinations_Item) FromPublicWebhookNotificationDestinationReferenceDto(v PublicWebhookNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicWebhookNotificationDestinationReferenceDto performs a merge with any union data inside the PublicGetNotificationRuleDto_NotificationDestinations_Item, using the provided PublicWebhookNotificationDestinationReferenceDto
+func (t *PublicGetNotificationRuleDto_NotificationDestinations_Item) MergePublicWebhookNotificationDestinationReferenceDto(v PublicWebhookNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicGetNotificationRuleDto_NotificationDestinations_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicGetNotificationRuleDto_NotificationDestinations_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicJiraTicketingDestinationParamsDto returns the union data inside the PublicGetNotificationRuleDto_TicketingDestinations_Item as a PublicJiraTicketingDestinationParamsDto
+func (t PublicGetNotificationRuleDto_TicketingDestinations_Item) AsPublicJiraTicketingDestinationParamsDto() (PublicJiraTicketingDestinationParamsDto, error) {
+	var body PublicJiraTicketingDestinationParamsDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicJiraTicketingDestinationParamsDto overwrites any union data inside the PublicGetNotificationRuleDto_TicketingDestinations_Item as the provided PublicJiraTicketingDestinationParamsDto
+func (t *PublicGetNotificationRuleDto_TicketingDestinations_Item) FromPublicJiraTicketingDestinationParamsDto(v PublicJiraTicketingDestinationParamsDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicJiraTicketingDestinationParamsDto performs a merge with any union data inside the PublicGetNotificationRuleDto_TicketingDestinations_Item, using the provided PublicJiraTicketingDestinationParamsDto
+func (t *PublicGetNotificationRuleDto_TicketingDestinations_Item) MergePublicJiraTicketingDestinationParamsDto(v PublicJiraTicketingDestinationParamsDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicServiceNowTicketingDestinationParamsDto returns the union data inside the PublicGetNotificationRuleDto_TicketingDestinations_Item as a PublicServiceNowTicketingDestinationParamsDto
+func (t PublicGetNotificationRuleDto_TicketingDestinations_Item) AsPublicServiceNowTicketingDestinationParamsDto() (PublicServiceNowTicketingDestinationParamsDto, error) {
+	var body PublicServiceNowTicketingDestinationParamsDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicServiceNowTicketingDestinationParamsDto overwrites any union data inside the PublicGetNotificationRuleDto_TicketingDestinations_Item as the provided PublicServiceNowTicketingDestinationParamsDto
+func (t *PublicGetNotificationRuleDto_TicketingDestinations_Item) FromPublicServiceNowTicketingDestinationParamsDto(v PublicServiceNowTicketingDestinationParamsDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicServiceNowTicketingDestinationParamsDto performs a merge with any union data inside the PublicGetNotificationRuleDto_TicketingDestinations_Item, using the provided PublicServiceNowTicketingDestinationParamsDto
+func (t *PublicGetNotificationRuleDto_TicketingDestinations_Item) MergePublicServiceNowTicketingDestinationParamsDto(v PublicServiceNowTicketingDestinationParamsDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicGetNotificationRuleDto_TicketingDestinations_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicGetNotificationRuleDto_TicketingDestinations_Item) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -32569,6 +37382,156 @@ func (t *PublicGetSourceDto_Parameters) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsPublicAllNotificationRuleAssetScopeDto returns the union data inside the PublicNotificationRuleScopeDto_AssetScope as a PublicAllNotificationRuleAssetScopeDto
+func (t PublicNotificationRuleScopeDto_AssetScope) AsPublicAllNotificationRuleAssetScopeDto() (PublicAllNotificationRuleAssetScopeDto, error) {
+	var body PublicAllNotificationRuleAssetScopeDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicAllNotificationRuleAssetScopeDto overwrites any union data inside the PublicNotificationRuleScopeDto_AssetScope as the provided PublicAllNotificationRuleAssetScopeDto
+func (t *PublicNotificationRuleScopeDto_AssetScope) FromPublicAllNotificationRuleAssetScopeDto(v PublicAllNotificationRuleAssetScopeDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicAllNotificationRuleAssetScopeDto performs a merge with any union data inside the PublicNotificationRuleScopeDto_AssetScope, using the provided PublicAllNotificationRuleAssetScopeDto
+func (t *PublicNotificationRuleScopeDto_AssetScope) MergePublicAllNotificationRuleAssetScopeDto(v PublicAllNotificationRuleAssetScopeDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicDynamicNotificationRuleAssetScopeDto returns the union data inside the PublicNotificationRuleScopeDto_AssetScope as a PublicDynamicNotificationRuleAssetScopeDto
+func (t PublicNotificationRuleScopeDto_AssetScope) AsPublicDynamicNotificationRuleAssetScopeDto() (PublicDynamicNotificationRuleAssetScopeDto, error) {
+	var body PublicDynamicNotificationRuleAssetScopeDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicDynamicNotificationRuleAssetScopeDto overwrites any union data inside the PublicNotificationRuleScopeDto_AssetScope as the provided PublicDynamicNotificationRuleAssetScopeDto
+func (t *PublicNotificationRuleScopeDto_AssetScope) FromPublicDynamicNotificationRuleAssetScopeDto(v PublicDynamicNotificationRuleAssetScopeDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicDynamicNotificationRuleAssetScopeDto performs a merge with any union data inside the PublicNotificationRuleScopeDto_AssetScope, using the provided PublicDynamicNotificationRuleAssetScopeDto
+func (t *PublicNotificationRuleScopeDto_AssetScope) MergePublicDynamicNotificationRuleAssetScopeDto(v PublicDynamicNotificationRuleAssetScopeDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicStaticNotificationRuleAssetScopeDto returns the union data inside the PublicNotificationRuleScopeDto_AssetScope as a PublicStaticNotificationRuleAssetScopeDto
+func (t PublicNotificationRuleScopeDto_AssetScope) AsPublicStaticNotificationRuleAssetScopeDto() (PublicStaticNotificationRuleAssetScopeDto, error) {
+	var body PublicStaticNotificationRuleAssetScopeDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicStaticNotificationRuleAssetScopeDto overwrites any union data inside the PublicNotificationRuleScopeDto_AssetScope as the provided PublicStaticNotificationRuleAssetScopeDto
+func (t *PublicNotificationRuleScopeDto_AssetScope) FromPublicStaticNotificationRuleAssetScopeDto(v PublicStaticNotificationRuleAssetScopeDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicStaticNotificationRuleAssetScopeDto performs a merge with any union data inside the PublicNotificationRuleScopeDto_AssetScope, using the provided PublicStaticNotificationRuleAssetScopeDto
+func (t *PublicNotificationRuleScopeDto_AssetScope) MergePublicStaticNotificationRuleAssetScopeDto(v PublicStaticNotificationRuleAssetScopeDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicNotificationRuleScopeDto_AssetScope) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicNotificationRuleScopeDto_AssetScope) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicAllNotificationRuleMonitorScopeDto returns the union data inside the PublicNotificationRuleScopeDto_MonitorScope as a PublicAllNotificationRuleMonitorScopeDto
+func (t PublicNotificationRuleScopeDto_MonitorScope) AsPublicAllNotificationRuleMonitorScopeDto() (PublicAllNotificationRuleMonitorScopeDto, error) {
+	var body PublicAllNotificationRuleMonitorScopeDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicAllNotificationRuleMonitorScopeDto overwrites any union data inside the PublicNotificationRuleScopeDto_MonitorScope as the provided PublicAllNotificationRuleMonitorScopeDto
+func (t *PublicNotificationRuleScopeDto_MonitorScope) FromPublicAllNotificationRuleMonitorScopeDto(v PublicAllNotificationRuleMonitorScopeDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicAllNotificationRuleMonitorScopeDto performs a merge with any union data inside the PublicNotificationRuleScopeDto_MonitorScope, using the provided PublicAllNotificationRuleMonitorScopeDto
+func (t *PublicNotificationRuleScopeDto_MonitorScope) MergePublicAllNotificationRuleMonitorScopeDto(v PublicAllNotificationRuleMonitorScopeDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicFilteredNotificationRuleMonitorScopeDto returns the union data inside the PublicNotificationRuleScopeDto_MonitorScope as a PublicFilteredNotificationRuleMonitorScopeDto
+func (t PublicNotificationRuleScopeDto_MonitorScope) AsPublicFilteredNotificationRuleMonitorScopeDto() (PublicFilteredNotificationRuleMonitorScopeDto, error) {
+	var body PublicFilteredNotificationRuleMonitorScopeDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicFilteredNotificationRuleMonitorScopeDto overwrites any union data inside the PublicNotificationRuleScopeDto_MonitorScope as the provided PublicFilteredNotificationRuleMonitorScopeDto
+func (t *PublicNotificationRuleScopeDto_MonitorScope) FromPublicFilteredNotificationRuleMonitorScopeDto(v PublicFilteredNotificationRuleMonitorScopeDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicFilteredNotificationRuleMonitorScopeDto performs a merge with any union data inside the PublicNotificationRuleScopeDto_MonitorScope, using the provided PublicFilteredNotificationRuleMonitorScopeDto
+func (t *PublicNotificationRuleScopeDto_MonitorScope) MergePublicFilteredNotificationRuleMonitorScopeDto(v PublicFilteredNotificationRuleMonitorScopeDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicNotificationRuleScopeDto_MonitorScope) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicNotificationRuleScopeDto_MonitorScope) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsPublicGetAdfSourceV2Dto returns the union data inside the PublicPageDtoPublicGetSourceV2Dto_Data_Item as a PublicGetAdfSourceV2Dto
 func (t PublicPageDtoPublicGetSourceV2Dto_Data_Item) AsPublicGetAdfSourceV2Dto() (PublicGetAdfSourceV2Dto, error) {
 	var body PublicGetAdfSourceV2Dto
@@ -32871,6 +37834,32 @@ func (t *PublicPageDtoPublicGetSourceV2Dto_Data_Item) FromPublicGetMssqlSourceV2
 
 // MergePublicGetMssqlSourceV2Dto performs a merge with any union data inside the PublicPageDtoPublicGetSourceV2Dto_Data_Item, using the provided PublicGetMssqlSourceV2Dto
 func (t *PublicPageDtoPublicGetSourceV2Dto_Data_Item) MergePublicGetMssqlSourceV2Dto(v PublicGetMssqlSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicGetMwaaSourceV2Dto returns the union data inside the PublicPageDtoPublicGetSourceV2Dto_Data_Item as a PublicGetMwaaSourceV2Dto
+func (t PublicPageDtoPublicGetSourceV2Dto_Data_Item) AsPublicGetMwaaSourceV2Dto() (PublicGetMwaaSourceV2Dto, error) {
+	var body PublicGetMwaaSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicGetMwaaSourceV2Dto overwrites any union data inside the PublicPageDtoPublicGetSourceV2Dto_Data_Item as the provided PublicGetMwaaSourceV2Dto
+func (t *PublicPageDtoPublicGetSourceV2Dto_Data_Item) FromPublicGetMwaaSourceV2Dto(v PublicGetMwaaSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicGetMwaaSourceV2Dto performs a merge with any union data inside the PublicPageDtoPublicGetSourceV2Dto_Data_Item, using the provided PublicGetMwaaSourceV2Dto
+func (t *PublicPageDtoPublicGetSourceV2Dto_Data_Item) MergePublicGetMwaaSourceV2Dto(v PublicGetMwaaSourceV2Dto) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -33323,6 +38312,182 @@ func (t PublicUpdateDomainDto_AssetContentDefinition) MarshalJSON() ([]byte, err
 }
 
 func (t *PublicUpdateDomainDto_AssetContentDefinition) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMailNotificationDestinationReferenceDto returns the union data inside the PublicUpdateNotificationRuleDto_NotificationDestinations_Item as a PublicMailNotificationDestinationReferenceDto
+func (t PublicUpdateNotificationRuleDto_NotificationDestinations_Item) AsPublicMailNotificationDestinationReferenceDto() (PublicMailNotificationDestinationReferenceDto, error) {
+	var body PublicMailNotificationDestinationReferenceDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMailNotificationDestinationReferenceDto overwrites any union data inside the PublicUpdateNotificationRuleDto_NotificationDestinations_Item as the provided PublicMailNotificationDestinationReferenceDto
+func (t *PublicUpdateNotificationRuleDto_NotificationDestinations_Item) FromPublicMailNotificationDestinationReferenceDto(v PublicMailNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMailNotificationDestinationReferenceDto performs a merge with any union data inside the PublicUpdateNotificationRuleDto_NotificationDestinations_Item, using the provided PublicMailNotificationDestinationReferenceDto
+func (t *PublicUpdateNotificationRuleDto_NotificationDestinations_Item) MergePublicMailNotificationDestinationReferenceDto(v PublicMailNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMsTeamsNotificationDestinationReferenceDto returns the union data inside the PublicUpdateNotificationRuleDto_NotificationDestinations_Item as a PublicMsTeamsNotificationDestinationReferenceDto
+func (t PublicUpdateNotificationRuleDto_NotificationDestinations_Item) AsPublicMsTeamsNotificationDestinationReferenceDto() (PublicMsTeamsNotificationDestinationReferenceDto, error) {
+	var body PublicMsTeamsNotificationDestinationReferenceDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMsTeamsNotificationDestinationReferenceDto overwrites any union data inside the PublicUpdateNotificationRuleDto_NotificationDestinations_Item as the provided PublicMsTeamsNotificationDestinationReferenceDto
+func (t *PublicUpdateNotificationRuleDto_NotificationDestinations_Item) FromPublicMsTeamsNotificationDestinationReferenceDto(v PublicMsTeamsNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMsTeamsNotificationDestinationReferenceDto performs a merge with any union data inside the PublicUpdateNotificationRuleDto_NotificationDestinations_Item, using the provided PublicMsTeamsNotificationDestinationReferenceDto
+func (t *PublicUpdateNotificationRuleDto_NotificationDestinations_Item) MergePublicMsTeamsNotificationDestinationReferenceDto(v PublicMsTeamsNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicSlackNotificationDestinationReferenceDto returns the union data inside the PublicUpdateNotificationRuleDto_NotificationDestinations_Item as a PublicSlackNotificationDestinationReferenceDto
+func (t PublicUpdateNotificationRuleDto_NotificationDestinations_Item) AsPublicSlackNotificationDestinationReferenceDto() (PublicSlackNotificationDestinationReferenceDto, error) {
+	var body PublicSlackNotificationDestinationReferenceDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicSlackNotificationDestinationReferenceDto overwrites any union data inside the PublicUpdateNotificationRuleDto_NotificationDestinations_Item as the provided PublicSlackNotificationDestinationReferenceDto
+func (t *PublicUpdateNotificationRuleDto_NotificationDestinations_Item) FromPublicSlackNotificationDestinationReferenceDto(v PublicSlackNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicSlackNotificationDestinationReferenceDto performs a merge with any union data inside the PublicUpdateNotificationRuleDto_NotificationDestinations_Item, using the provided PublicSlackNotificationDestinationReferenceDto
+func (t *PublicUpdateNotificationRuleDto_NotificationDestinations_Item) MergePublicSlackNotificationDestinationReferenceDto(v PublicSlackNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicWebhookNotificationDestinationReferenceDto returns the union data inside the PublicUpdateNotificationRuleDto_NotificationDestinations_Item as a PublicWebhookNotificationDestinationReferenceDto
+func (t PublicUpdateNotificationRuleDto_NotificationDestinations_Item) AsPublicWebhookNotificationDestinationReferenceDto() (PublicWebhookNotificationDestinationReferenceDto, error) {
+	var body PublicWebhookNotificationDestinationReferenceDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicWebhookNotificationDestinationReferenceDto overwrites any union data inside the PublicUpdateNotificationRuleDto_NotificationDestinations_Item as the provided PublicWebhookNotificationDestinationReferenceDto
+func (t *PublicUpdateNotificationRuleDto_NotificationDestinations_Item) FromPublicWebhookNotificationDestinationReferenceDto(v PublicWebhookNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicWebhookNotificationDestinationReferenceDto performs a merge with any union data inside the PublicUpdateNotificationRuleDto_NotificationDestinations_Item, using the provided PublicWebhookNotificationDestinationReferenceDto
+func (t *PublicUpdateNotificationRuleDto_NotificationDestinations_Item) MergePublicWebhookNotificationDestinationReferenceDto(v PublicWebhookNotificationDestinationReferenceDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicUpdateNotificationRuleDto_NotificationDestinations_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicUpdateNotificationRuleDto_NotificationDestinations_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicJiraTicketingDestinationParamsDto returns the union data inside the PublicUpdateNotificationRuleDto_TicketingDestinations_Item as a PublicJiraTicketingDestinationParamsDto
+func (t PublicUpdateNotificationRuleDto_TicketingDestinations_Item) AsPublicJiraTicketingDestinationParamsDto() (PublicJiraTicketingDestinationParamsDto, error) {
+	var body PublicJiraTicketingDestinationParamsDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicJiraTicketingDestinationParamsDto overwrites any union data inside the PublicUpdateNotificationRuleDto_TicketingDestinations_Item as the provided PublicJiraTicketingDestinationParamsDto
+func (t *PublicUpdateNotificationRuleDto_TicketingDestinations_Item) FromPublicJiraTicketingDestinationParamsDto(v PublicJiraTicketingDestinationParamsDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicJiraTicketingDestinationParamsDto performs a merge with any union data inside the PublicUpdateNotificationRuleDto_TicketingDestinations_Item, using the provided PublicJiraTicketingDestinationParamsDto
+func (t *PublicUpdateNotificationRuleDto_TicketingDestinations_Item) MergePublicJiraTicketingDestinationParamsDto(v PublicJiraTicketingDestinationParamsDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicServiceNowTicketingDestinationParamsDto returns the union data inside the PublicUpdateNotificationRuleDto_TicketingDestinations_Item as a PublicServiceNowTicketingDestinationParamsDto
+func (t PublicUpdateNotificationRuleDto_TicketingDestinations_Item) AsPublicServiceNowTicketingDestinationParamsDto() (PublicServiceNowTicketingDestinationParamsDto, error) {
+	var body PublicServiceNowTicketingDestinationParamsDto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicServiceNowTicketingDestinationParamsDto overwrites any union data inside the PublicUpdateNotificationRuleDto_TicketingDestinations_Item as the provided PublicServiceNowTicketingDestinationParamsDto
+func (t *PublicUpdateNotificationRuleDto_TicketingDestinations_Item) FromPublicServiceNowTicketingDestinationParamsDto(v PublicServiceNowTicketingDestinationParamsDto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicServiceNowTicketingDestinationParamsDto performs a merge with any union data inside the PublicUpdateNotificationRuleDto_TicketingDestinations_Item, using the provided PublicServiceNowTicketingDestinationParamsDto
+func (t *PublicUpdateNotificationRuleDto_TicketingDestinations_Item) MergePublicServiceNowTicketingDestinationParamsDto(v PublicServiceNowTicketingDestinationParamsDto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicUpdateNotificationRuleDto_TicketingDestinations_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicUpdateNotificationRuleDto_TicketingDestinations_Item) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -34599,6 +39764,32 @@ func (t *PublicCreateSourceV2JSONBody) MergePublicCreateMssqlSourceV2Dto(v Publi
 	return err
 }
 
+// AsPublicCreateMwaaSourceV2Dto returns the union data inside the PublicCreateSourceV2JSONBody as a PublicCreateMwaaSourceV2Dto
+func (t PublicCreateSourceV2JSONBody) AsPublicCreateMwaaSourceV2Dto() (PublicCreateMwaaSourceV2Dto, error) {
+	var body PublicCreateMwaaSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreateMwaaSourceV2Dto overwrites any union data inside the PublicCreateSourceV2JSONBody as the provided PublicCreateMwaaSourceV2Dto
+func (t *PublicCreateSourceV2JSONBody) FromPublicCreateMwaaSourceV2Dto(v PublicCreateMwaaSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreateMwaaSourceV2Dto performs a merge with any union data inside the PublicCreateSourceV2JSONBody, using the provided PublicCreateMwaaSourceV2Dto
+func (t *PublicCreateSourceV2JSONBody) MergePublicCreateMwaaSourceV2Dto(v PublicCreateMwaaSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsPublicCreateMysqlSourceV2Dto returns the union data inside the PublicCreateSourceV2JSONBody as a PublicCreateMysqlSourceV2Dto
 func (t PublicCreateSourceV2JSONBody) AsPublicCreateMysqlSourceV2Dto() (PublicCreateMysqlSourceV2Dto, error) {
 	var body PublicCreateMysqlSourceV2Dto
@@ -35181,6 +40372,32 @@ func (t *PublicCreateSourceV2201JSONResponseBody) MergePublicGetMssqlSourceV2Dto
 	return err
 }
 
+// AsPublicGetMwaaSourceV2Dto returns the union data inside the PublicCreateSourceV2201JSONResponseBody as a PublicGetMwaaSourceV2Dto
+func (t PublicCreateSourceV2201JSONResponseBody) AsPublicGetMwaaSourceV2Dto() (PublicGetMwaaSourceV2Dto, error) {
+	var body PublicGetMwaaSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicGetMwaaSourceV2Dto overwrites any union data inside the PublicCreateSourceV2201JSONResponseBody as the provided PublicGetMwaaSourceV2Dto
+func (t *PublicCreateSourceV2201JSONResponseBody) FromPublicGetMwaaSourceV2Dto(v PublicGetMwaaSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicGetMwaaSourceV2Dto performs a merge with any union data inside the PublicCreateSourceV2201JSONResponseBody, using the provided PublicGetMwaaSourceV2Dto
+func (t *PublicCreateSourceV2201JSONResponseBody) MergePublicGetMwaaSourceV2Dto(v PublicGetMwaaSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsPublicGetMysqlSourceV2Dto returns the union data inside the PublicCreateSourceV2201JSONResponseBody as a PublicGetMysqlSourceV2Dto
 func (t PublicCreateSourceV2201JSONResponseBody) AsPublicGetMysqlSourceV2Dto() (PublicGetMysqlSourceV2Dto, error) {
 	var body PublicGetMysqlSourceV2Dto
@@ -35447,6 +40664,962 @@ func (t PublicCreateSourceV2201JSONResponseBody) MarshalJSON() ([]byte, error) {
 }
 
 func (t *PublicCreateSourceV2201JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicCreateAdfSourceV2Dto returns the union data inside the PublicTestSourceConnectionV2JSONBody as a PublicCreateAdfSourceV2Dto
+func (t PublicTestSourceConnectionV2JSONBody) AsPublicCreateAdfSourceV2Dto() (PublicCreateAdfSourceV2Dto, error) {
+	var body PublicCreateAdfSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreateAdfSourceV2Dto overwrites any union data inside the PublicTestSourceConnectionV2JSONBody as the provided PublicCreateAdfSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) FromPublicCreateAdfSourceV2Dto(v PublicCreateAdfSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreateAdfSourceV2Dto performs a merge with any union data inside the PublicTestSourceConnectionV2JSONBody, using the provided PublicCreateAdfSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) MergePublicCreateAdfSourceV2Dto(v PublicCreateAdfSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCreateAirflowSourceV2Dto returns the union data inside the PublicTestSourceConnectionV2JSONBody as a PublicCreateAirflowSourceV2Dto
+func (t PublicTestSourceConnectionV2JSONBody) AsPublicCreateAirflowSourceV2Dto() (PublicCreateAirflowSourceV2Dto, error) {
+	var body PublicCreateAirflowSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreateAirflowSourceV2Dto overwrites any union data inside the PublicTestSourceConnectionV2JSONBody as the provided PublicCreateAirflowSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) FromPublicCreateAirflowSourceV2Dto(v PublicCreateAirflowSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreateAirflowSourceV2Dto performs a merge with any union data inside the PublicTestSourceConnectionV2JSONBody, using the provided PublicCreateAirflowSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) MergePublicCreateAirflowSourceV2Dto(v PublicCreateAirflowSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCreateAthenaSourceV2Dto returns the union data inside the PublicTestSourceConnectionV2JSONBody as a PublicCreateAthenaSourceV2Dto
+func (t PublicTestSourceConnectionV2JSONBody) AsPublicCreateAthenaSourceV2Dto() (PublicCreateAthenaSourceV2Dto, error) {
+	var body PublicCreateAthenaSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreateAthenaSourceV2Dto overwrites any union data inside the PublicTestSourceConnectionV2JSONBody as the provided PublicCreateAthenaSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) FromPublicCreateAthenaSourceV2Dto(v PublicCreateAthenaSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreateAthenaSourceV2Dto performs a merge with any union data inside the PublicTestSourceConnectionV2JSONBody, using the provided PublicCreateAthenaSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) MergePublicCreateAthenaSourceV2Dto(v PublicCreateAthenaSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCreateBigQuerySourceV2Dto returns the union data inside the PublicTestSourceConnectionV2JSONBody as a PublicCreateBigQuerySourceV2Dto
+func (t PublicTestSourceConnectionV2JSONBody) AsPublicCreateBigQuerySourceV2Dto() (PublicCreateBigQuerySourceV2Dto, error) {
+	var body PublicCreateBigQuerySourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreateBigQuerySourceV2Dto overwrites any union data inside the PublicTestSourceConnectionV2JSONBody as the provided PublicCreateBigQuerySourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) FromPublicCreateBigQuerySourceV2Dto(v PublicCreateBigQuerySourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreateBigQuerySourceV2Dto performs a merge with any union data inside the PublicTestSourceConnectionV2JSONBody, using the provided PublicCreateBigQuerySourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) MergePublicCreateBigQuerySourceV2Dto(v PublicCreateBigQuerySourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCreateDatabricksJobsSourceV2Dto returns the union data inside the PublicTestSourceConnectionV2JSONBody as a PublicCreateDatabricksJobsSourceV2Dto
+func (t PublicTestSourceConnectionV2JSONBody) AsPublicCreateDatabricksJobsSourceV2Dto() (PublicCreateDatabricksJobsSourceV2Dto, error) {
+	var body PublicCreateDatabricksJobsSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreateDatabricksJobsSourceV2Dto overwrites any union data inside the PublicTestSourceConnectionV2JSONBody as the provided PublicCreateDatabricksJobsSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) FromPublicCreateDatabricksJobsSourceV2Dto(v PublicCreateDatabricksJobsSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreateDatabricksJobsSourceV2Dto performs a merge with any union data inside the PublicTestSourceConnectionV2JSONBody, using the provided PublicCreateDatabricksJobsSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) MergePublicCreateDatabricksJobsSourceV2Dto(v PublicCreateDatabricksJobsSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCreateDatabricksSourceV2Dto returns the union data inside the PublicTestSourceConnectionV2JSONBody as a PublicCreateDatabricksSourceV2Dto
+func (t PublicTestSourceConnectionV2JSONBody) AsPublicCreateDatabricksSourceV2Dto() (PublicCreateDatabricksSourceV2Dto, error) {
+	var body PublicCreateDatabricksSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreateDatabricksSourceV2Dto overwrites any union data inside the PublicTestSourceConnectionV2JSONBody as the provided PublicCreateDatabricksSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) FromPublicCreateDatabricksSourceV2Dto(v PublicCreateDatabricksSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreateDatabricksSourceV2Dto performs a merge with any union data inside the PublicTestSourceConnectionV2JSONBody, using the provided PublicCreateDatabricksSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) MergePublicCreateDatabricksSourceV2Dto(v PublicCreateDatabricksSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCreateDbtCloudSourceV2Dto returns the union data inside the PublicTestSourceConnectionV2JSONBody as a PublicCreateDbtCloudSourceV2Dto
+func (t PublicTestSourceConnectionV2JSONBody) AsPublicCreateDbtCloudSourceV2Dto() (PublicCreateDbtCloudSourceV2Dto, error) {
+	var body PublicCreateDbtCloudSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreateDbtCloudSourceV2Dto overwrites any union data inside the PublicTestSourceConnectionV2JSONBody as the provided PublicCreateDbtCloudSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) FromPublicCreateDbtCloudSourceV2Dto(v PublicCreateDbtCloudSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreateDbtCloudSourceV2Dto performs a merge with any union data inside the PublicTestSourceConnectionV2JSONBody, using the provided PublicCreateDbtCloudSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) MergePublicCreateDbtCloudSourceV2Dto(v PublicCreateDbtCloudSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCreateDbtSourceV2Dto returns the union data inside the PublicTestSourceConnectionV2JSONBody as a PublicCreateDbtSourceV2Dto
+func (t PublicTestSourceConnectionV2JSONBody) AsPublicCreateDbtSourceV2Dto() (PublicCreateDbtSourceV2Dto, error) {
+	var body PublicCreateDbtSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreateDbtSourceV2Dto overwrites any union data inside the PublicTestSourceConnectionV2JSONBody as the provided PublicCreateDbtSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) FromPublicCreateDbtSourceV2Dto(v PublicCreateDbtSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreateDbtSourceV2Dto performs a merge with any union data inside the PublicTestSourceConnectionV2JSONBody, using the provided PublicCreateDbtSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) MergePublicCreateDbtSourceV2Dto(v PublicCreateDbtSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCreateFivetranSourceV2Dto returns the union data inside the PublicTestSourceConnectionV2JSONBody as a PublicCreateFivetranSourceV2Dto
+func (t PublicTestSourceConnectionV2JSONBody) AsPublicCreateFivetranSourceV2Dto() (PublicCreateFivetranSourceV2Dto, error) {
+	var body PublicCreateFivetranSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreateFivetranSourceV2Dto overwrites any union data inside the PublicTestSourceConnectionV2JSONBody as the provided PublicCreateFivetranSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) FromPublicCreateFivetranSourceV2Dto(v PublicCreateFivetranSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreateFivetranSourceV2Dto performs a merge with any union data inside the PublicTestSourceConnectionV2JSONBody, using the provided PublicCreateFivetranSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) MergePublicCreateFivetranSourceV2Dto(v PublicCreateFivetranSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCreateLookerSourceV2Dto returns the union data inside the PublicTestSourceConnectionV2JSONBody as a PublicCreateLookerSourceV2Dto
+func (t PublicTestSourceConnectionV2JSONBody) AsPublicCreateLookerSourceV2Dto() (PublicCreateLookerSourceV2Dto, error) {
+	var body PublicCreateLookerSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreateLookerSourceV2Dto overwrites any union data inside the PublicTestSourceConnectionV2JSONBody as the provided PublicCreateLookerSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) FromPublicCreateLookerSourceV2Dto(v PublicCreateLookerSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreateLookerSourceV2Dto performs a merge with any union data inside the PublicTestSourceConnectionV2JSONBody, using the provided PublicCreateLookerSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) MergePublicCreateLookerSourceV2Dto(v PublicCreateLookerSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCreateMicrostrategySourceV2Dto returns the union data inside the PublicTestSourceConnectionV2JSONBody as a PublicCreateMicrostrategySourceV2Dto
+func (t PublicTestSourceConnectionV2JSONBody) AsPublicCreateMicrostrategySourceV2Dto() (PublicCreateMicrostrategySourceV2Dto, error) {
+	var body PublicCreateMicrostrategySourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreateMicrostrategySourceV2Dto overwrites any union data inside the PublicTestSourceConnectionV2JSONBody as the provided PublicCreateMicrostrategySourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) FromPublicCreateMicrostrategySourceV2Dto(v PublicCreateMicrostrategySourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreateMicrostrategySourceV2Dto performs a merge with any union data inside the PublicTestSourceConnectionV2JSONBody, using the provided PublicCreateMicrostrategySourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) MergePublicCreateMicrostrategySourceV2Dto(v PublicCreateMicrostrategySourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCreateMssqlSourceV2Dto returns the union data inside the PublicTestSourceConnectionV2JSONBody as a PublicCreateMssqlSourceV2Dto
+func (t PublicTestSourceConnectionV2JSONBody) AsPublicCreateMssqlSourceV2Dto() (PublicCreateMssqlSourceV2Dto, error) {
+	var body PublicCreateMssqlSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreateMssqlSourceV2Dto overwrites any union data inside the PublicTestSourceConnectionV2JSONBody as the provided PublicCreateMssqlSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) FromPublicCreateMssqlSourceV2Dto(v PublicCreateMssqlSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreateMssqlSourceV2Dto performs a merge with any union data inside the PublicTestSourceConnectionV2JSONBody, using the provided PublicCreateMssqlSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) MergePublicCreateMssqlSourceV2Dto(v PublicCreateMssqlSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCreateMwaaSourceV2Dto returns the union data inside the PublicTestSourceConnectionV2JSONBody as a PublicCreateMwaaSourceV2Dto
+func (t PublicTestSourceConnectionV2JSONBody) AsPublicCreateMwaaSourceV2Dto() (PublicCreateMwaaSourceV2Dto, error) {
+	var body PublicCreateMwaaSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreateMwaaSourceV2Dto overwrites any union data inside the PublicTestSourceConnectionV2JSONBody as the provided PublicCreateMwaaSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) FromPublicCreateMwaaSourceV2Dto(v PublicCreateMwaaSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreateMwaaSourceV2Dto performs a merge with any union data inside the PublicTestSourceConnectionV2JSONBody, using the provided PublicCreateMwaaSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) MergePublicCreateMwaaSourceV2Dto(v PublicCreateMwaaSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCreateMysqlSourceV2Dto returns the union data inside the PublicTestSourceConnectionV2JSONBody as a PublicCreateMysqlSourceV2Dto
+func (t PublicTestSourceConnectionV2JSONBody) AsPublicCreateMysqlSourceV2Dto() (PublicCreateMysqlSourceV2Dto, error) {
+	var body PublicCreateMysqlSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreateMysqlSourceV2Dto overwrites any union data inside the PublicTestSourceConnectionV2JSONBody as the provided PublicCreateMysqlSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) FromPublicCreateMysqlSourceV2Dto(v PublicCreateMysqlSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreateMysqlSourceV2Dto performs a merge with any union data inside the PublicTestSourceConnectionV2JSONBody, using the provided PublicCreateMysqlSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) MergePublicCreateMysqlSourceV2Dto(v PublicCreateMysqlSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCreateOracleSourceV2Dto returns the union data inside the PublicTestSourceConnectionV2JSONBody as a PublicCreateOracleSourceV2Dto
+func (t PublicTestSourceConnectionV2JSONBody) AsPublicCreateOracleSourceV2Dto() (PublicCreateOracleSourceV2Dto, error) {
+	var body PublicCreateOracleSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreateOracleSourceV2Dto overwrites any union data inside the PublicTestSourceConnectionV2JSONBody as the provided PublicCreateOracleSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) FromPublicCreateOracleSourceV2Dto(v PublicCreateOracleSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreateOracleSourceV2Dto performs a merge with any union data inside the PublicTestSourceConnectionV2JSONBody, using the provided PublicCreateOracleSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) MergePublicCreateOracleSourceV2Dto(v PublicCreateOracleSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCreatePostgresqlSourceV2Dto returns the union data inside the PublicTestSourceConnectionV2JSONBody as a PublicCreatePostgresqlSourceV2Dto
+func (t PublicTestSourceConnectionV2JSONBody) AsPublicCreatePostgresqlSourceV2Dto() (PublicCreatePostgresqlSourceV2Dto, error) {
+	var body PublicCreatePostgresqlSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreatePostgresqlSourceV2Dto overwrites any union data inside the PublicTestSourceConnectionV2JSONBody as the provided PublicCreatePostgresqlSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) FromPublicCreatePostgresqlSourceV2Dto(v PublicCreatePostgresqlSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreatePostgresqlSourceV2Dto performs a merge with any union data inside the PublicTestSourceConnectionV2JSONBody, using the provided PublicCreatePostgresqlSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) MergePublicCreatePostgresqlSourceV2Dto(v PublicCreatePostgresqlSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCreatePowerBiSourceV2Dto returns the union data inside the PublicTestSourceConnectionV2JSONBody as a PublicCreatePowerBiSourceV2Dto
+func (t PublicTestSourceConnectionV2JSONBody) AsPublicCreatePowerBiSourceV2Dto() (PublicCreatePowerBiSourceV2Dto, error) {
+	var body PublicCreatePowerBiSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreatePowerBiSourceV2Dto overwrites any union data inside the PublicTestSourceConnectionV2JSONBody as the provided PublicCreatePowerBiSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) FromPublicCreatePowerBiSourceV2Dto(v PublicCreatePowerBiSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreatePowerBiSourceV2Dto performs a merge with any union data inside the PublicTestSourceConnectionV2JSONBody, using the provided PublicCreatePowerBiSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) MergePublicCreatePowerBiSourceV2Dto(v PublicCreatePowerBiSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCreateQlikSourceV2Dto returns the union data inside the PublicTestSourceConnectionV2JSONBody as a PublicCreateQlikSourceV2Dto
+func (t PublicTestSourceConnectionV2JSONBody) AsPublicCreateQlikSourceV2Dto() (PublicCreateQlikSourceV2Dto, error) {
+	var body PublicCreateQlikSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreateQlikSourceV2Dto overwrites any union data inside the PublicTestSourceConnectionV2JSONBody as the provided PublicCreateQlikSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) FromPublicCreateQlikSourceV2Dto(v PublicCreateQlikSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreateQlikSourceV2Dto performs a merge with any union data inside the PublicTestSourceConnectionV2JSONBody, using the provided PublicCreateQlikSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) MergePublicCreateQlikSourceV2Dto(v PublicCreateQlikSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCreateQuicksightSourceV2Dto returns the union data inside the PublicTestSourceConnectionV2JSONBody as a PublicCreateQuicksightSourceV2Dto
+func (t PublicTestSourceConnectionV2JSONBody) AsPublicCreateQuicksightSourceV2Dto() (PublicCreateQuicksightSourceV2Dto, error) {
+	var body PublicCreateQuicksightSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreateQuicksightSourceV2Dto overwrites any union data inside the PublicTestSourceConnectionV2JSONBody as the provided PublicCreateQuicksightSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) FromPublicCreateQuicksightSourceV2Dto(v PublicCreateQuicksightSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreateQuicksightSourceV2Dto performs a merge with any union data inside the PublicTestSourceConnectionV2JSONBody, using the provided PublicCreateQuicksightSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) MergePublicCreateQuicksightSourceV2Dto(v PublicCreateQuicksightSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCreateRedshiftSourceV2Dto returns the union data inside the PublicTestSourceConnectionV2JSONBody as a PublicCreateRedshiftSourceV2Dto
+func (t PublicTestSourceConnectionV2JSONBody) AsPublicCreateRedshiftSourceV2Dto() (PublicCreateRedshiftSourceV2Dto, error) {
+	var body PublicCreateRedshiftSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreateRedshiftSourceV2Dto overwrites any union data inside the PublicTestSourceConnectionV2JSONBody as the provided PublicCreateRedshiftSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) FromPublicCreateRedshiftSourceV2Dto(v PublicCreateRedshiftSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreateRedshiftSourceV2Dto performs a merge with any union data inside the PublicTestSourceConnectionV2JSONBody, using the provided PublicCreateRedshiftSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) MergePublicCreateRedshiftSourceV2Dto(v PublicCreateRedshiftSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCreateSnowflakeSourceV2Dto returns the union data inside the PublicTestSourceConnectionV2JSONBody as a PublicCreateSnowflakeSourceV2Dto
+func (t PublicTestSourceConnectionV2JSONBody) AsPublicCreateSnowflakeSourceV2Dto() (PublicCreateSnowflakeSourceV2Dto, error) {
+	var body PublicCreateSnowflakeSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreateSnowflakeSourceV2Dto overwrites any union data inside the PublicTestSourceConnectionV2JSONBody as the provided PublicCreateSnowflakeSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) FromPublicCreateSnowflakeSourceV2Dto(v PublicCreateSnowflakeSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreateSnowflakeSourceV2Dto performs a merge with any union data inside the PublicTestSourceConnectionV2JSONBody, using the provided PublicCreateSnowflakeSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) MergePublicCreateSnowflakeSourceV2Dto(v PublicCreateSnowflakeSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCreateSynapseSourceV2Dto returns the union data inside the PublicTestSourceConnectionV2JSONBody as a PublicCreateSynapseSourceV2Dto
+func (t PublicTestSourceConnectionV2JSONBody) AsPublicCreateSynapseSourceV2Dto() (PublicCreateSynapseSourceV2Dto, error) {
+	var body PublicCreateSynapseSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreateSynapseSourceV2Dto overwrites any union data inside the PublicTestSourceConnectionV2JSONBody as the provided PublicCreateSynapseSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) FromPublicCreateSynapseSourceV2Dto(v PublicCreateSynapseSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreateSynapseSourceV2Dto performs a merge with any union data inside the PublicTestSourceConnectionV2JSONBody, using the provided PublicCreateSynapseSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) MergePublicCreateSynapseSourceV2Dto(v PublicCreateSynapseSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCreateTableauSourceV2Dto returns the union data inside the PublicTestSourceConnectionV2JSONBody as a PublicCreateTableauSourceV2Dto
+func (t PublicTestSourceConnectionV2JSONBody) AsPublicCreateTableauSourceV2Dto() (PublicCreateTableauSourceV2Dto, error) {
+	var body PublicCreateTableauSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCreateTableauSourceV2Dto overwrites any union data inside the PublicTestSourceConnectionV2JSONBody as the provided PublicCreateTableauSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) FromPublicCreateTableauSourceV2Dto(v PublicCreateTableauSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCreateTableauSourceV2Dto performs a merge with any union data inside the PublicTestSourceConnectionV2JSONBody, using the provided PublicCreateTableauSourceV2Dto
+func (t *PublicTestSourceConnectionV2JSONBody) MergePublicCreateTableauSourceV2Dto(v PublicCreateTableauSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicTestSourceConnectionV2JSONBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicTestSourceConnectionV2JSONBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicTestAdfSubsourceConnectionV2Dto returns the union data inside the PublicTestSubsourceConnectionV2JSONBody as a PublicTestAdfSubsourceConnectionV2Dto
+func (t PublicTestSubsourceConnectionV2JSONBody) AsPublicTestAdfSubsourceConnectionV2Dto() (PublicTestAdfSubsourceConnectionV2Dto, error) {
+	var body PublicTestAdfSubsourceConnectionV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicTestAdfSubsourceConnectionV2Dto overwrites any union data inside the PublicTestSubsourceConnectionV2JSONBody as the provided PublicTestAdfSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) FromPublicTestAdfSubsourceConnectionV2Dto(v PublicTestAdfSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicTestAdfSubsourceConnectionV2Dto performs a merge with any union data inside the PublicTestSubsourceConnectionV2JSONBody, using the provided PublicTestAdfSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) MergePublicTestAdfSubsourceConnectionV2Dto(v PublicTestAdfSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicTestAthenaSubsourceConnectionV2Dto returns the union data inside the PublicTestSubsourceConnectionV2JSONBody as a PublicTestAthenaSubsourceConnectionV2Dto
+func (t PublicTestSubsourceConnectionV2JSONBody) AsPublicTestAthenaSubsourceConnectionV2Dto() (PublicTestAthenaSubsourceConnectionV2Dto, error) {
+	var body PublicTestAthenaSubsourceConnectionV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicTestAthenaSubsourceConnectionV2Dto overwrites any union data inside the PublicTestSubsourceConnectionV2JSONBody as the provided PublicTestAthenaSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) FromPublicTestAthenaSubsourceConnectionV2Dto(v PublicTestAthenaSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicTestAthenaSubsourceConnectionV2Dto performs a merge with any union data inside the PublicTestSubsourceConnectionV2JSONBody, using the provided PublicTestAthenaSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) MergePublicTestAthenaSubsourceConnectionV2Dto(v PublicTestAthenaSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicTestBigQuerySubsourceConnectionV2Dto returns the union data inside the PublicTestSubsourceConnectionV2JSONBody as a PublicTestBigQuerySubsourceConnectionV2Dto
+func (t PublicTestSubsourceConnectionV2JSONBody) AsPublicTestBigQuerySubsourceConnectionV2Dto() (PublicTestBigQuerySubsourceConnectionV2Dto, error) {
+	var body PublicTestBigQuerySubsourceConnectionV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicTestBigQuerySubsourceConnectionV2Dto overwrites any union data inside the PublicTestSubsourceConnectionV2JSONBody as the provided PublicTestBigQuerySubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) FromPublicTestBigQuerySubsourceConnectionV2Dto(v PublicTestBigQuerySubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicTestBigQuerySubsourceConnectionV2Dto performs a merge with any union data inside the PublicTestSubsourceConnectionV2JSONBody, using the provided PublicTestBigQuerySubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) MergePublicTestBigQuerySubsourceConnectionV2Dto(v PublicTestBigQuerySubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicTestDatabricksSubsourceConnectionV2Dto returns the union data inside the PublicTestSubsourceConnectionV2JSONBody as a PublicTestDatabricksSubsourceConnectionV2Dto
+func (t PublicTestSubsourceConnectionV2JSONBody) AsPublicTestDatabricksSubsourceConnectionV2Dto() (PublicTestDatabricksSubsourceConnectionV2Dto, error) {
+	var body PublicTestDatabricksSubsourceConnectionV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicTestDatabricksSubsourceConnectionV2Dto overwrites any union data inside the PublicTestSubsourceConnectionV2JSONBody as the provided PublicTestDatabricksSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) FromPublicTestDatabricksSubsourceConnectionV2Dto(v PublicTestDatabricksSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicTestDatabricksSubsourceConnectionV2Dto performs a merge with any union data inside the PublicTestSubsourceConnectionV2JSONBody, using the provided PublicTestDatabricksSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) MergePublicTestDatabricksSubsourceConnectionV2Dto(v PublicTestDatabricksSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicTestDbtCloudSubsourceConnectionV2Dto returns the union data inside the PublicTestSubsourceConnectionV2JSONBody as a PublicTestDbtCloudSubsourceConnectionV2Dto
+func (t PublicTestSubsourceConnectionV2JSONBody) AsPublicTestDbtCloudSubsourceConnectionV2Dto() (PublicTestDbtCloudSubsourceConnectionV2Dto, error) {
+	var body PublicTestDbtCloudSubsourceConnectionV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicTestDbtCloudSubsourceConnectionV2Dto overwrites any union data inside the PublicTestSubsourceConnectionV2JSONBody as the provided PublicTestDbtCloudSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) FromPublicTestDbtCloudSubsourceConnectionV2Dto(v PublicTestDbtCloudSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicTestDbtCloudSubsourceConnectionV2Dto performs a merge with any union data inside the PublicTestSubsourceConnectionV2JSONBody, using the provided PublicTestDbtCloudSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) MergePublicTestDbtCloudSubsourceConnectionV2Dto(v PublicTestDbtCloudSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicTestMssqlSubsourceConnectionV2Dto returns the union data inside the PublicTestSubsourceConnectionV2JSONBody as a PublicTestMssqlSubsourceConnectionV2Dto
+func (t PublicTestSubsourceConnectionV2JSONBody) AsPublicTestMssqlSubsourceConnectionV2Dto() (PublicTestMssqlSubsourceConnectionV2Dto, error) {
+	var body PublicTestMssqlSubsourceConnectionV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicTestMssqlSubsourceConnectionV2Dto overwrites any union data inside the PublicTestSubsourceConnectionV2JSONBody as the provided PublicTestMssqlSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) FromPublicTestMssqlSubsourceConnectionV2Dto(v PublicTestMssqlSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicTestMssqlSubsourceConnectionV2Dto performs a merge with any union data inside the PublicTestSubsourceConnectionV2JSONBody, using the provided PublicTestMssqlSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) MergePublicTestMssqlSubsourceConnectionV2Dto(v PublicTestMssqlSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicTestOracleSubsourceConnectionV2Dto returns the union data inside the PublicTestSubsourceConnectionV2JSONBody as a PublicTestOracleSubsourceConnectionV2Dto
+func (t PublicTestSubsourceConnectionV2JSONBody) AsPublicTestOracleSubsourceConnectionV2Dto() (PublicTestOracleSubsourceConnectionV2Dto, error) {
+	var body PublicTestOracleSubsourceConnectionV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicTestOracleSubsourceConnectionV2Dto overwrites any union data inside the PublicTestSubsourceConnectionV2JSONBody as the provided PublicTestOracleSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) FromPublicTestOracleSubsourceConnectionV2Dto(v PublicTestOracleSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicTestOracleSubsourceConnectionV2Dto performs a merge with any union data inside the PublicTestSubsourceConnectionV2JSONBody, using the provided PublicTestOracleSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) MergePublicTestOracleSubsourceConnectionV2Dto(v PublicTestOracleSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicTestPostgresqlSubsourceConnectionV2Dto returns the union data inside the PublicTestSubsourceConnectionV2JSONBody as a PublicTestPostgresqlSubsourceConnectionV2Dto
+func (t PublicTestSubsourceConnectionV2JSONBody) AsPublicTestPostgresqlSubsourceConnectionV2Dto() (PublicTestPostgresqlSubsourceConnectionV2Dto, error) {
+	var body PublicTestPostgresqlSubsourceConnectionV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicTestPostgresqlSubsourceConnectionV2Dto overwrites any union data inside the PublicTestSubsourceConnectionV2JSONBody as the provided PublicTestPostgresqlSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) FromPublicTestPostgresqlSubsourceConnectionV2Dto(v PublicTestPostgresqlSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicTestPostgresqlSubsourceConnectionV2Dto performs a merge with any union data inside the PublicTestSubsourceConnectionV2JSONBody, using the provided PublicTestPostgresqlSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) MergePublicTestPostgresqlSubsourceConnectionV2Dto(v PublicTestPostgresqlSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicTestPowerBiSubsourceConnectionV2Dto returns the union data inside the PublicTestSubsourceConnectionV2JSONBody as a PublicTestPowerBiSubsourceConnectionV2Dto
+func (t PublicTestSubsourceConnectionV2JSONBody) AsPublicTestPowerBiSubsourceConnectionV2Dto() (PublicTestPowerBiSubsourceConnectionV2Dto, error) {
+	var body PublicTestPowerBiSubsourceConnectionV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicTestPowerBiSubsourceConnectionV2Dto overwrites any union data inside the PublicTestSubsourceConnectionV2JSONBody as the provided PublicTestPowerBiSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) FromPublicTestPowerBiSubsourceConnectionV2Dto(v PublicTestPowerBiSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicTestPowerBiSubsourceConnectionV2Dto performs a merge with any union data inside the PublicTestSubsourceConnectionV2JSONBody, using the provided PublicTestPowerBiSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) MergePublicTestPowerBiSubsourceConnectionV2Dto(v PublicTestPowerBiSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicTestQlikSubsourceConnectionV2Dto returns the union data inside the PublicTestSubsourceConnectionV2JSONBody as a PublicTestQlikSubsourceConnectionV2Dto
+func (t PublicTestSubsourceConnectionV2JSONBody) AsPublicTestQlikSubsourceConnectionV2Dto() (PublicTestQlikSubsourceConnectionV2Dto, error) {
+	var body PublicTestQlikSubsourceConnectionV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicTestQlikSubsourceConnectionV2Dto overwrites any union data inside the PublicTestSubsourceConnectionV2JSONBody as the provided PublicTestQlikSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) FromPublicTestQlikSubsourceConnectionV2Dto(v PublicTestQlikSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicTestQlikSubsourceConnectionV2Dto performs a merge with any union data inside the PublicTestSubsourceConnectionV2JSONBody, using the provided PublicTestQlikSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) MergePublicTestQlikSubsourceConnectionV2Dto(v PublicTestQlikSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicTestRedshiftSubsourceConnectionV2Dto returns the union data inside the PublicTestSubsourceConnectionV2JSONBody as a PublicTestRedshiftSubsourceConnectionV2Dto
+func (t PublicTestSubsourceConnectionV2JSONBody) AsPublicTestRedshiftSubsourceConnectionV2Dto() (PublicTestRedshiftSubsourceConnectionV2Dto, error) {
+	var body PublicTestRedshiftSubsourceConnectionV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicTestRedshiftSubsourceConnectionV2Dto overwrites any union data inside the PublicTestSubsourceConnectionV2JSONBody as the provided PublicTestRedshiftSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) FromPublicTestRedshiftSubsourceConnectionV2Dto(v PublicTestRedshiftSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicTestRedshiftSubsourceConnectionV2Dto performs a merge with any union data inside the PublicTestSubsourceConnectionV2JSONBody, using the provided PublicTestRedshiftSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) MergePublicTestRedshiftSubsourceConnectionV2Dto(v PublicTestRedshiftSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicTestSnowflakeSubsourceConnectionV2Dto returns the union data inside the PublicTestSubsourceConnectionV2JSONBody as a PublicTestSnowflakeSubsourceConnectionV2Dto
+func (t PublicTestSubsourceConnectionV2JSONBody) AsPublicTestSnowflakeSubsourceConnectionV2Dto() (PublicTestSnowflakeSubsourceConnectionV2Dto, error) {
+	var body PublicTestSnowflakeSubsourceConnectionV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicTestSnowflakeSubsourceConnectionV2Dto overwrites any union data inside the PublicTestSubsourceConnectionV2JSONBody as the provided PublicTestSnowflakeSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) FromPublicTestSnowflakeSubsourceConnectionV2Dto(v PublicTestSnowflakeSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicTestSnowflakeSubsourceConnectionV2Dto performs a merge with any union data inside the PublicTestSubsourceConnectionV2JSONBody, using the provided PublicTestSnowflakeSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) MergePublicTestSnowflakeSubsourceConnectionV2Dto(v PublicTestSnowflakeSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicTestSynapseSubsourceConnectionV2Dto returns the union data inside the PublicTestSubsourceConnectionV2JSONBody as a PublicTestSynapseSubsourceConnectionV2Dto
+func (t PublicTestSubsourceConnectionV2JSONBody) AsPublicTestSynapseSubsourceConnectionV2Dto() (PublicTestSynapseSubsourceConnectionV2Dto, error) {
+	var body PublicTestSynapseSubsourceConnectionV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicTestSynapseSubsourceConnectionV2Dto overwrites any union data inside the PublicTestSubsourceConnectionV2JSONBody as the provided PublicTestSynapseSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) FromPublicTestSynapseSubsourceConnectionV2Dto(v PublicTestSynapseSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicTestSynapseSubsourceConnectionV2Dto performs a merge with any union data inside the PublicTestSubsourceConnectionV2JSONBody, using the provided PublicTestSynapseSubsourceConnectionV2Dto
+func (t *PublicTestSubsourceConnectionV2JSONBody) MergePublicTestSynapseSubsourceConnectionV2Dto(v PublicTestSynapseSubsourceConnectionV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicTestSubsourceConnectionV2JSONBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicTestSubsourceConnectionV2JSONBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -35763,6 +41936,32 @@ func (t *PublicGetSourceV2200JSONResponseBody) MergePublicGetMssqlSourceV2Dto(v 
 	return err
 }
 
+// AsPublicGetMwaaSourceV2Dto returns the union data inside the PublicGetSourceV2200JSONResponseBody as a PublicGetMwaaSourceV2Dto
+func (t PublicGetSourceV2200JSONResponseBody) AsPublicGetMwaaSourceV2Dto() (PublicGetMwaaSourceV2Dto, error) {
+	var body PublicGetMwaaSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicGetMwaaSourceV2Dto overwrites any union data inside the PublicGetSourceV2200JSONResponseBody as the provided PublicGetMwaaSourceV2Dto
+func (t *PublicGetSourceV2200JSONResponseBody) FromPublicGetMwaaSourceV2Dto(v PublicGetMwaaSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicGetMwaaSourceV2Dto performs a merge with any union data inside the PublicGetSourceV2200JSONResponseBody, using the provided PublicGetMwaaSourceV2Dto
+func (t *PublicGetSourceV2200JSONResponseBody) MergePublicGetMwaaSourceV2Dto(v PublicGetMwaaSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsPublicGetMysqlSourceV2Dto returns the union data inside the PublicGetSourceV2200JSONResponseBody as a PublicGetMysqlSourceV2Dto
 func (t PublicGetSourceV2200JSONResponseBody) AsPublicGetMysqlSourceV2Dto() (PublicGetMysqlSourceV2Dto, error) {
 	var body PublicGetMysqlSourceV2Dto
@@ -36033,22 +42232,22 @@ func (t *PublicGetSourceV2200JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsPublicUpdateSnowflakeSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdateSnowflakeSourceV2Dto
-func (t PublicEditSourceV2JSONBody) AsPublicUpdateSnowflakeSourceV2Dto() (PublicUpdateSnowflakeSourceV2Dto, error) {
-	var body PublicUpdateSnowflakeSourceV2Dto
+// AsPublicUpdateAdfSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdateAdfSourceV2Dto
+func (t PublicEditSourceV2JSONBody) AsPublicUpdateAdfSourceV2Dto() (PublicUpdateAdfSourceV2Dto, error) {
+	var body PublicUpdateAdfSourceV2Dto
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromPublicUpdateSnowflakeSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdateSnowflakeSourceV2Dto
-func (t *PublicEditSourceV2JSONBody) FromPublicUpdateSnowflakeSourceV2Dto(v PublicUpdateSnowflakeSourceV2Dto) error {
+// FromPublicUpdateAdfSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdateAdfSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) FromPublicUpdateAdfSourceV2Dto(v PublicUpdateAdfSourceV2Dto) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergePublicUpdateSnowflakeSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateSnowflakeSourceV2Dto
-func (t *PublicEditSourceV2JSONBody) MergePublicUpdateSnowflakeSourceV2Dto(v PublicUpdateSnowflakeSourceV2Dto) error {
+// MergePublicUpdateAdfSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateAdfSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) MergePublicUpdateAdfSourceV2Dto(v PublicUpdateAdfSourceV2Dto) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -36085,178 +42284,22 @@ func (t *PublicEditSourceV2JSONBody) MergePublicUpdateAirflowSourceV2Dto(v Publi
 	return err
 }
 
-// AsPublicUpdateMysqlSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdateMysqlSourceV2Dto
-func (t PublicEditSourceV2JSONBody) AsPublicUpdateMysqlSourceV2Dto() (PublicUpdateMysqlSourceV2Dto, error) {
-	var body PublicUpdateMysqlSourceV2Dto
+// AsPublicUpdateAthenaSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdateAthenaSourceV2Dto
+func (t PublicEditSourceV2JSONBody) AsPublicUpdateAthenaSourceV2Dto() (PublicUpdateAthenaSourceV2Dto, error) {
+	var body PublicUpdateAthenaSourceV2Dto
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromPublicUpdateMysqlSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdateMysqlSourceV2Dto
-func (t *PublicEditSourceV2JSONBody) FromPublicUpdateMysqlSourceV2Dto(v PublicUpdateMysqlSourceV2Dto) error {
+// FromPublicUpdateAthenaSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdateAthenaSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) FromPublicUpdateAthenaSourceV2Dto(v PublicUpdateAthenaSourceV2Dto) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergePublicUpdateMysqlSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateMysqlSourceV2Dto
-func (t *PublicEditSourceV2JSONBody) MergePublicUpdateMysqlSourceV2Dto(v PublicUpdateMysqlSourceV2Dto) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsPublicUpdateOracleSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdateOracleSourceV2Dto
-func (t PublicEditSourceV2JSONBody) AsPublicUpdateOracleSourceV2Dto() (PublicUpdateOracleSourceV2Dto, error) {
-	var body PublicUpdateOracleSourceV2Dto
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromPublicUpdateOracleSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdateOracleSourceV2Dto
-func (t *PublicEditSourceV2JSONBody) FromPublicUpdateOracleSourceV2Dto(v PublicUpdateOracleSourceV2Dto) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergePublicUpdateOracleSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateOracleSourceV2Dto
-func (t *PublicEditSourceV2JSONBody) MergePublicUpdateOracleSourceV2Dto(v PublicUpdateOracleSourceV2Dto) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsPublicUpdatePostgresqlSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdatePostgresqlSourceV2Dto
-func (t PublicEditSourceV2JSONBody) AsPublicUpdatePostgresqlSourceV2Dto() (PublicUpdatePostgresqlSourceV2Dto, error) {
-	var body PublicUpdatePostgresqlSourceV2Dto
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromPublicUpdatePostgresqlSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdatePostgresqlSourceV2Dto
-func (t *PublicEditSourceV2JSONBody) FromPublicUpdatePostgresqlSourceV2Dto(v PublicUpdatePostgresqlSourceV2Dto) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergePublicUpdatePostgresqlSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdatePostgresqlSourceV2Dto
-func (t *PublicEditSourceV2JSONBody) MergePublicUpdatePostgresqlSourceV2Dto(v PublicUpdatePostgresqlSourceV2Dto) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsPublicUpdateMssqlSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdateMssqlSourceV2Dto
-func (t PublicEditSourceV2JSONBody) AsPublicUpdateMssqlSourceV2Dto() (PublicUpdateMssqlSourceV2Dto, error) {
-	var body PublicUpdateMssqlSourceV2Dto
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromPublicUpdateMssqlSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdateMssqlSourceV2Dto
-func (t *PublicEditSourceV2JSONBody) FromPublicUpdateMssqlSourceV2Dto(v PublicUpdateMssqlSourceV2Dto) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergePublicUpdateMssqlSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateMssqlSourceV2Dto
-func (t *PublicEditSourceV2JSONBody) MergePublicUpdateMssqlSourceV2Dto(v PublicUpdateMssqlSourceV2Dto) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsPublicUpdateTableauSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdateTableauSourceV2Dto
-func (t PublicEditSourceV2JSONBody) AsPublicUpdateTableauSourceV2Dto() (PublicUpdateTableauSourceV2Dto, error) {
-	var body PublicUpdateTableauSourceV2Dto
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromPublicUpdateTableauSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdateTableauSourceV2Dto
-func (t *PublicEditSourceV2JSONBody) FromPublicUpdateTableauSourceV2Dto(v PublicUpdateTableauSourceV2Dto) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergePublicUpdateTableauSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateTableauSourceV2Dto
-func (t *PublicEditSourceV2JSONBody) MergePublicUpdateTableauSourceV2Dto(v PublicUpdateTableauSourceV2Dto) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsPublicUpdateSynapseSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdateSynapseSourceV2Dto
-func (t PublicEditSourceV2JSONBody) AsPublicUpdateSynapseSourceV2Dto() (PublicUpdateSynapseSourceV2Dto, error) {
-	var body PublicUpdateSynapseSourceV2Dto
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromPublicUpdateSynapseSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdateSynapseSourceV2Dto
-func (t *PublicEditSourceV2JSONBody) FromPublicUpdateSynapseSourceV2Dto(v PublicUpdateSynapseSourceV2Dto) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergePublicUpdateSynapseSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateSynapseSourceV2Dto
-func (t *PublicEditSourceV2JSONBody) MergePublicUpdateSynapseSourceV2Dto(v PublicUpdateSynapseSourceV2Dto) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsPublicUpdateRedshiftSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdateRedshiftSourceV2Dto
-func (t PublicEditSourceV2JSONBody) AsPublicUpdateRedshiftSourceV2Dto() (PublicUpdateRedshiftSourceV2Dto, error) {
-	var body PublicUpdateRedshiftSourceV2Dto
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromPublicUpdateRedshiftSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdateRedshiftSourceV2Dto
-func (t *PublicEditSourceV2JSONBody) FromPublicUpdateRedshiftSourceV2Dto(v PublicUpdateRedshiftSourceV2Dto) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergePublicUpdateRedshiftSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateRedshiftSourceV2Dto
-func (t *PublicEditSourceV2JSONBody) MergePublicUpdateRedshiftSourceV2Dto(v PublicUpdateRedshiftSourceV2Dto) error {
+// MergePublicUpdateAthenaSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateAthenaSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) MergePublicUpdateAthenaSourceV2Dto(v PublicUpdateAthenaSourceV2Dto) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -36293,32 +42336,6 @@ func (t *PublicEditSourceV2JSONBody) MergePublicUpdateBigQuerySourceV2Dto(v Publ
 	return err
 }
 
-// AsPublicUpdateDatabricksSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdateDatabricksSourceV2Dto
-func (t PublicEditSourceV2JSONBody) AsPublicUpdateDatabricksSourceV2Dto() (PublicUpdateDatabricksSourceV2Dto, error) {
-	var body PublicUpdateDatabricksSourceV2Dto
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromPublicUpdateDatabricksSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdateDatabricksSourceV2Dto
-func (t *PublicEditSourceV2JSONBody) FromPublicUpdateDatabricksSourceV2Dto(v PublicUpdateDatabricksSourceV2Dto) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergePublicUpdateDatabricksSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateDatabricksSourceV2Dto
-func (t *PublicEditSourceV2JSONBody) MergePublicUpdateDatabricksSourceV2Dto(v PublicUpdateDatabricksSourceV2Dto) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
 // AsPublicUpdateDatabricksJobsSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdateDatabricksJobsSourceV2Dto
 func (t PublicEditSourceV2JSONBody) AsPublicUpdateDatabricksJobsSourceV2Dto() (PublicUpdateDatabricksJobsSourceV2Dto, error) {
 	var body PublicUpdateDatabricksJobsSourceV2Dto
@@ -36345,48 +42362,22 @@ func (t *PublicEditSourceV2JSONBody) MergePublicUpdateDatabricksJobsSourceV2Dto(
 	return err
 }
 
-// AsPublicUpdateDbtSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdateDbtSourceV2Dto
-func (t PublicEditSourceV2JSONBody) AsPublicUpdateDbtSourceV2Dto() (PublicUpdateDbtSourceV2Dto, error) {
-	var body PublicUpdateDbtSourceV2Dto
+// AsPublicUpdateDatabricksSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdateDatabricksSourceV2Dto
+func (t PublicEditSourceV2JSONBody) AsPublicUpdateDatabricksSourceV2Dto() (PublicUpdateDatabricksSourceV2Dto, error) {
+	var body PublicUpdateDatabricksSourceV2Dto
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromPublicUpdateDbtSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdateDbtSourceV2Dto
-func (t *PublicEditSourceV2JSONBody) FromPublicUpdateDbtSourceV2Dto(v PublicUpdateDbtSourceV2Dto) error {
+// FromPublicUpdateDatabricksSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdateDatabricksSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) FromPublicUpdateDatabricksSourceV2Dto(v PublicUpdateDatabricksSourceV2Dto) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergePublicUpdateDbtSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateDbtSourceV2Dto
-func (t *PublicEditSourceV2JSONBody) MergePublicUpdateDbtSourceV2Dto(v PublicUpdateDbtSourceV2Dto) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsPublicUpdateAthenaSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdateAthenaSourceV2Dto
-func (t PublicEditSourceV2JSONBody) AsPublicUpdateAthenaSourceV2Dto() (PublicUpdateAthenaSourceV2Dto, error) {
-	var body PublicUpdateAthenaSourceV2Dto
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromPublicUpdateAthenaSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdateAthenaSourceV2Dto
-func (t *PublicEditSourceV2JSONBody) FromPublicUpdateAthenaSourceV2Dto(v PublicUpdateAthenaSourceV2Dto) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergePublicUpdateAthenaSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateAthenaSourceV2Dto
-func (t *PublicEditSourceV2JSONBody) MergePublicUpdateAthenaSourceV2Dto(v PublicUpdateAthenaSourceV2Dto) error {
+// MergePublicUpdateDatabricksSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateDatabricksSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) MergePublicUpdateDatabricksSourceV2Dto(v PublicUpdateDatabricksSourceV2Dto) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -36413,6 +42404,32 @@ func (t *PublicEditSourceV2JSONBody) FromPublicUpdateDbtCloudSourceV2Dto(v Publi
 
 // MergePublicUpdateDbtCloudSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateDbtCloudSourceV2Dto
 func (t *PublicEditSourceV2JSONBody) MergePublicUpdateDbtCloudSourceV2Dto(v PublicUpdateDbtCloudSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicUpdateDbtSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdateDbtSourceV2Dto
+func (t PublicEditSourceV2JSONBody) AsPublicUpdateDbtSourceV2Dto() (PublicUpdateDbtSourceV2Dto, error) {
+	var body PublicUpdateDbtSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicUpdateDbtSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdateDbtSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) FromPublicUpdateDbtSourceV2Dto(v PublicUpdateDbtSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicUpdateDbtSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateDbtSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) MergePublicUpdateDbtSourceV2Dto(v PublicUpdateDbtSourceV2Dto) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -36501,6 +42518,136 @@ func (t *PublicEditSourceV2JSONBody) MergePublicUpdateMicrostrategySourceV2Dto(v
 	return err
 }
 
+// AsPublicUpdateMssqlSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdateMssqlSourceV2Dto
+func (t PublicEditSourceV2JSONBody) AsPublicUpdateMssqlSourceV2Dto() (PublicUpdateMssqlSourceV2Dto, error) {
+	var body PublicUpdateMssqlSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicUpdateMssqlSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdateMssqlSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) FromPublicUpdateMssqlSourceV2Dto(v PublicUpdateMssqlSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicUpdateMssqlSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateMssqlSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) MergePublicUpdateMssqlSourceV2Dto(v PublicUpdateMssqlSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicUpdateMwaaSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdateMwaaSourceV2Dto
+func (t PublicEditSourceV2JSONBody) AsPublicUpdateMwaaSourceV2Dto() (PublicUpdateMwaaSourceV2Dto, error) {
+	var body PublicUpdateMwaaSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicUpdateMwaaSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdateMwaaSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) FromPublicUpdateMwaaSourceV2Dto(v PublicUpdateMwaaSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicUpdateMwaaSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateMwaaSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) MergePublicUpdateMwaaSourceV2Dto(v PublicUpdateMwaaSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicUpdateMysqlSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdateMysqlSourceV2Dto
+func (t PublicEditSourceV2JSONBody) AsPublicUpdateMysqlSourceV2Dto() (PublicUpdateMysqlSourceV2Dto, error) {
+	var body PublicUpdateMysqlSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicUpdateMysqlSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdateMysqlSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) FromPublicUpdateMysqlSourceV2Dto(v PublicUpdateMysqlSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicUpdateMysqlSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateMysqlSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) MergePublicUpdateMysqlSourceV2Dto(v PublicUpdateMysqlSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicUpdateOracleSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdateOracleSourceV2Dto
+func (t PublicEditSourceV2JSONBody) AsPublicUpdateOracleSourceV2Dto() (PublicUpdateOracleSourceV2Dto, error) {
+	var body PublicUpdateOracleSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicUpdateOracleSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdateOracleSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) FromPublicUpdateOracleSourceV2Dto(v PublicUpdateOracleSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicUpdateOracleSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateOracleSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) MergePublicUpdateOracleSourceV2Dto(v PublicUpdateOracleSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicUpdatePostgresqlSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdatePostgresqlSourceV2Dto
+func (t PublicEditSourceV2JSONBody) AsPublicUpdatePostgresqlSourceV2Dto() (PublicUpdatePostgresqlSourceV2Dto, error) {
+	var body PublicUpdatePostgresqlSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicUpdatePostgresqlSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdatePostgresqlSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) FromPublicUpdatePostgresqlSourceV2Dto(v PublicUpdatePostgresqlSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicUpdatePostgresqlSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdatePostgresqlSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) MergePublicUpdatePostgresqlSourceV2Dto(v PublicUpdatePostgresqlSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsPublicUpdatePowerBiSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdatePowerBiSourceV2Dto
 func (t PublicEditSourceV2JSONBody) AsPublicUpdatePowerBiSourceV2Dto() (PublicUpdatePowerBiSourceV2Dto, error) {
 	var body PublicUpdatePowerBiSourceV2Dto
@@ -36569,6 +42716,110 @@ func (t *PublicEditSourceV2JSONBody) FromPublicUpdateQuicksightSourceV2Dto(v Pub
 
 // MergePublicUpdateQuicksightSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateQuicksightSourceV2Dto
 func (t *PublicEditSourceV2JSONBody) MergePublicUpdateQuicksightSourceV2Dto(v PublicUpdateQuicksightSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicUpdateRedshiftSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdateRedshiftSourceV2Dto
+func (t PublicEditSourceV2JSONBody) AsPublicUpdateRedshiftSourceV2Dto() (PublicUpdateRedshiftSourceV2Dto, error) {
+	var body PublicUpdateRedshiftSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicUpdateRedshiftSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdateRedshiftSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) FromPublicUpdateRedshiftSourceV2Dto(v PublicUpdateRedshiftSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicUpdateRedshiftSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateRedshiftSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) MergePublicUpdateRedshiftSourceV2Dto(v PublicUpdateRedshiftSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicUpdateSnowflakeSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdateSnowflakeSourceV2Dto
+func (t PublicEditSourceV2JSONBody) AsPublicUpdateSnowflakeSourceV2Dto() (PublicUpdateSnowflakeSourceV2Dto, error) {
+	var body PublicUpdateSnowflakeSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicUpdateSnowflakeSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdateSnowflakeSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) FromPublicUpdateSnowflakeSourceV2Dto(v PublicUpdateSnowflakeSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicUpdateSnowflakeSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateSnowflakeSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) MergePublicUpdateSnowflakeSourceV2Dto(v PublicUpdateSnowflakeSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicUpdateSynapseSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdateSynapseSourceV2Dto
+func (t PublicEditSourceV2JSONBody) AsPublicUpdateSynapseSourceV2Dto() (PublicUpdateSynapseSourceV2Dto, error) {
+	var body PublicUpdateSynapseSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicUpdateSynapseSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdateSynapseSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) FromPublicUpdateSynapseSourceV2Dto(v PublicUpdateSynapseSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicUpdateSynapseSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateSynapseSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) MergePublicUpdateSynapseSourceV2Dto(v PublicUpdateSynapseSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicUpdateTableauSourceV2Dto returns the union data inside the PublicEditSourceV2JSONBody as a PublicUpdateTableauSourceV2Dto
+func (t PublicEditSourceV2JSONBody) AsPublicUpdateTableauSourceV2Dto() (PublicUpdateTableauSourceV2Dto, error) {
+	var body PublicUpdateTableauSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicUpdateTableauSourceV2Dto overwrites any union data inside the PublicEditSourceV2JSONBody as the provided PublicUpdateTableauSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) FromPublicUpdateTableauSourceV2Dto(v PublicUpdateTableauSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicUpdateTableauSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2JSONBody, using the provided PublicUpdateTableauSourceV2Dto
+func (t *PublicEditSourceV2JSONBody) MergePublicUpdateTableauSourceV2Dto(v PublicUpdateTableauSourceV2Dto) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -36891,6 +43142,32 @@ func (t *PublicEditSourceV2200JSONResponseBody) FromPublicGetMssqlSourceV2Dto(v 
 
 // MergePublicGetMssqlSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2200JSONResponseBody, using the provided PublicGetMssqlSourceV2Dto
 func (t *PublicEditSourceV2200JSONResponseBody) MergePublicGetMssqlSourceV2Dto(v PublicGetMssqlSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicGetMwaaSourceV2Dto returns the union data inside the PublicEditSourceV2200JSONResponseBody as a PublicGetMwaaSourceV2Dto
+func (t PublicEditSourceV2200JSONResponseBody) AsPublicGetMwaaSourceV2Dto() (PublicGetMwaaSourceV2Dto, error) {
+	var body PublicGetMwaaSourceV2Dto
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicGetMwaaSourceV2Dto overwrites any union data inside the PublicEditSourceV2200JSONResponseBody as the provided PublicGetMwaaSourceV2Dto
+func (t *PublicEditSourceV2200JSONResponseBody) FromPublicGetMwaaSourceV2Dto(v PublicGetMwaaSourceV2Dto) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicGetMwaaSourceV2Dto performs a merge with any union data inside the PublicEditSourceV2200JSONResponseBody, using the provided PublicGetMwaaSourceV2Dto
+func (t *PublicEditSourceV2200JSONResponseBody) MergePublicGetMwaaSourceV2Dto(v PublicGetMwaaSourceV2Dto) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -37439,12 +43716,77 @@ type ClientInterface interface {
 	// Corresponds with PATCH /v1/domains/{id} (the `PublicUpdateDomain` operationId).
 	PublicUpdateDomain(ctx context.Context, id openapi_types.UUID, body PublicUpdateDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// PublicImportExternalCatalogWithBody Push external catalog metadata to Sifflet assets
+	//
+	// Enriches existing Sifflet assets with metadata imported from an external data catalog. Each asset is processed independently. The caller must have "Catalog Editor" or "Domain Editor" permission on each asset's domain.
+	//
+	// The HTTP status reflects the aggregate outcome: 200 when every asset succeeds, 207 when some succeed and some fail, 400 when all assets fail.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/external-catalog/import (the `PublicImportExternalCatalog` operationId).
+	PublicImportExternalCatalogWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicImportExternalCatalog Push external catalog metadata to Sifflet assets
+	//
+	// Enriches existing Sifflet assets with metadata imported from an external data catalog. Each asset is processed independently. The caller must have "Catalog Editor" or "Domain Editor" permission on each asset's domain.
+	//
+	// The HTTP status reflects the aggregate outcome: 200 when every asset succeeds, 207 when some succeed and some fail, 400 when all assets fail.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/external-catalog/import (the `PublicImportExternalCatalog` operationId).
+	PublicImportExternalCatalog(ctx context.Context, body PublicImportExternalCatalogJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// UploadDbtMetadataFilesWithBody Submit dbt metadata files and trigger the related datasource refresh
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/metadata/dbt/{projectName}/{target} (the `UploadDbtMetadataFiles` operationId).
 	UploadDbtMetadataFilesWithBody(ctx context.Context, projectName string, target string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicGetNotificationRules Get list of notification rules
+	//
+	// Corresponds with GET /v1/notification-rules (the `PublicGetNotificationRules` operationId).
+	PublicGetNotificationRules(ctx context.Context, params *PublicGetNotificationRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicCreateNotificationRuleWithBody Create a notification rule
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/notification-rules (the `PublicCreateNotificationRule` operationId).
+	PublicCreateNotificationRuleWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicCreateNotificationRule Create a notification rule
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/notification-rules (the `PublicCreateNotificationRule` operationId).
+	PublicCreateNotificationRule(ctx context.Context, body PublicCreateNotificationRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicDeleteNotificationRule Delete a notification rule
+	//
+	// Corresponds with DELETE /v1/notification-rules/{id} (the `PublicDeleteNotificationRule` operationId).
+	PublicDeleteNotificationRule(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicGetNotificationRule Get a notification rule by id
+	//
+	// Corresponds with GET /v1/notification-rules/{id} (the `PublicGetNotificationRule` operationId).
+	PublicGetNotificationRule(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicUpdateNotificationRuleWithBody Update a notification rule
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/notification-rules/{id} (the `PublicUpdateNotificationRule` operationId).
+	PublicUpdateNotificationRuleWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicUpdateNotificationRule Update a notification rule
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/notification-rules/{id} (the `PublicUpdateNotificationRule` operationId).
+	PublicUpdateNotificationRule(ctx context.Context, id openapi_types.UUID, body PublicUpdateNotificationRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAllRule Get all Sifflet rules
 	//
@@ -37606,7 +43948,7 @@ type ClientInterface interface {
 
 	// PublicSourceIngestionManualRun Manually trigger a source metadata ingestion job
 	//
-	// This endpoint is deprecated and will be removed soon.
+	// This endpoint is deprecated and will be removed soon. Please use the Sources V2 endpoint instead - POST /api/v2/sources/run-subsource.
 	//
 	// Corresponds with POST /v1/sources/{id}/run (the `PublicSourceIngestionManualRun` operationId).
 	//
@@ -37704,6 +44046,20 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/users/{id}/reset-password (the `PublicResetUserPassword` operationId).
 	PublicResetUserPassword(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// PublicGetMonitorV2Datapoints Get the datapoints of a monitor
+	//
+	// Returns the datapoints of a monitor for a monitor run. Monitors with a group by and distribution monitors must be fetched by group with /v2/monitors/{id}/groups/{groupValuesHash}/datapoints
+	//
+	// Corresponds with GET /v2/monitors/{id}/datapoints (the `PublicGetMonitorV2Datapoints` operationId).
+	PublicGetMonitorV2Datapoints(ctx context.Context, id openapi_types.UUID, params *PublicGetMonitorV2DatapointsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicGetMonitorV2GroupDatapoints Get the datapoints of a monitor group
+	//
+	// Returns the datapoints of one group for a monitor run of a monitor with a group by, or of a distribution monitor. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
+	//
+	// Corresponds with GET /v2/monitors/{id}/groups/{groupValuesHash}/datapoints (the `PublicGetMonitorV2GroupDatapoints` operationId).
+	PublicGetMonitorV2GroupDatapoints(ctx context.Context, id openapi_types.UUID, groupValuesHash string, params *PublicGetMonitorV2GroupDatapointsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// PublicGetSourcesV2 Get list of sources
 	//
 	// Corresponds with GET /v2/sources (the `PublicGetSourcesV2` operationId).
@@ -37722,6 +44078,62 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v2/sources (the `PublicCreateSourceV2` operationId).
 	PublicCreateSourceV2(ctx context.Context, body PublicCreateSourceV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicRunSubsourceV2WithBody Manually trigger a subsource metadata ingestion job
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v2/sources/run-subsource (the `PublicRunSubsourceV2` operationId).
+	PublicRunSubsourceV2WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicRunSubsourceV2 Manually trigger a subsource metadata ingestion job
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v2/sources/run-subsource (the `PublicRunSubsourceV2` operationId).
+	PublicRunSubsourceV2(ctx context.Context, body PublicRunSubsourceV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicTestSourceConnectionV2WithBody Test connection with given source params
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v2/sources/test-connection (the `PublicTestSourceConnectionV2` operationId).
+	PublicTestSourceConnectionV2WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicTestSourceConnectionV2 Test connection with given source params
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v2/sources/test-connection (the `PublicTestSourceConnectionV2` operationId).
+	PublicTestSourceConnectionV2(ctx context.Context, body PublicTestSourceConnectionV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicTestSubsourceConnectionV2WithBody Test connection with given subsource params
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v2/sources/test-subsource-connection (the `PublicTestSubsourceConnectionV2` operationId).
+	PublicTestSubsourceConnectionV2WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicTestSubsourceConnectionV2 Test connection with given subsource params
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v2/sources/test-subsource-connection (the `PublicTestSubsourceConnectionV2` operationId).
+	PublicTestSubsourceConnectionV2(ctx context.Context, body PublicTestSubsourceConnectionV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicTestSubsourceConnectionByUriV2WithBody Test connection for an existing subsource identified by its URI
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v2/sources/test-subsource-connection-by-uri (the `PublicTestSubsourceConnectionByUriV2` operationId).
+	PublicTestSubsourceConnectionByUriV2WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicTestSubsourceConnectionByUriV2 Test connection for an existing subsource identified by its URI
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v2/sources/test-subsource-connection-by-uri (the `PublicTestSubsourceConnectionByUriV2` operationId).
+	PublicTestSubsourceConnectionByUriV2(ctx context.Context, body PublicTestSubsourceConnectionByUriV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PublicDeleteSourceV2 Delete a source
 	//
@@ -37747,10 +44159,20 @@ type ClientInterface interface {
 	// Corresponds with PATCH /v2/sources/{id} (the `PublicEditSourceV2` operationId).
 	PublicEditSourceV2(ctx context.Context, id openapi_types.UUID, body PublicEditSourceV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// PublicRunSourceV2 Manually trigger an integration ingestion job
+	//
+	// Corresponds with POST /v2/sources/{id}/run (the `PublicRunSourceV2` operationId).
+	PublicRunSourceV2(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// PublicGetSourceSchemaList Get all schemas for a given source id
 	//
 	// Corresponds with GET /v2/sources/{id}/schemas (the `PublicGetSourceSchemaList` operationId).
 	PublicGetSourceSchemaList(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicTestExistingSourceConnectionV2 Test connection for an existing source
+	//
+	// Corresponds with POST /v2/sources/{id}/test-connection (the `PublicTestExistingSourceConnectionV2` operationId).
+	PublicTestExistingSourceConnectionV2(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 // PublicEditAssetWithBody Edit an asset
@@ -38247,6 +44669,48 @@ func (c *Client) PublicUpdateDomain(ctx context.Context, id openapi_types.UUID, 
 	return c.Client.Do(req)
 }
 
+// PublicImportExternalCatalogWithBody Push external catalog metadata to Sifflet assets
+//
+// Enriches existing Sifflet assets with metadata imported from an external data catalog. Each asset is processed independently. The caller must have "Catalog Editor" or "Domain Editor" permission on each asset's domain.
+//
+// The HTTP status reflects the aggregate outcome: 200 when every asset succeeds, 207 when some succeed and some fail, 400 when all assets fail.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/external-catalog/import (the `PublicImportExternalCatalog` operationId).
+func (c *Client) PublicImportExternalCatalogWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicImportExternalCatalogRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicImportExternalCatalog Push external catalog metadata to Sifflet assets
+//
+// Enriches existing Sifflet assets with metadata imported from an external data catalog. Each asset is processed independently. The caller must have "Catalog Editor" or "Domain Editor" permission on each asset's domain.
+//
+// The HTTP status reflects the aggregate outcome: 200 when every asset succeeds, 207 when some succeed and some fail, 400 when all assets fail.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/external-catalog/import (the `PublicImportExternalCatalog` operationId).
+func (c *Client) PublicImportExternalCatalog(ctx context.Context, body PublicImportExternalCatalogJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicImportExternalCatalogRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // UploadDbtMetadataFilesWithBody Submit dbt metadata files and trigger the related datasource refresh
 //
 // Takes any type of body and a specified content type.
@@ -38254,6 +44718,119 @@ func (c *Client) PublicUpdateDomain(ctx context.Context, id openapi_types.UUID, 
 // Corresponds with POST /v1/metadata/dbt/{projectName}/{target} (the `UploadDbtMetadataFiles` operationId).
 func (c *Client) UploadDbtMetadataFilesWithBody(ctx context.Context, projectName string, target string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUploadDbtMetadataFilesRequestWithBody(c.Server, projectName, target, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicGetNotificationRules Get list of notification rules
+//
+// Corresponds with GET /v1/notification-rules (the `PublicGetNotificationRules` operationId).
+func (c *Client) PublicGetNotificationRules(ctx context.Context, params *PublicGetNotificationRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicGetNotificationRulesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicCreateNotificationRuleWithBody Create a notification rule
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/notification-rules (the `PublicCreateNotificationRule` operationId).
+func (c *Client) PublicCreateNotificationRuleWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicCreateNotificationRuleRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicCreateNotificationRule Create a notification rule
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/notification-rules (the `PublicCreateNotificationRule` operationId).
+func (c *Client) PublicCreateNotificationRule(ctx context.Context, body PublicCreateNotificationRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicCreateNotificationRuleRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicDeleteNotificationRule Delete a notification rule
+//
+// Corresponds with DELETE /v1/notification-rules/{id} (the `PublicDeleteNotificationRule` operationId).
+func (c *Client) PublicDeleteNotificationRule(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicDeleteNotificationRuleRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicGetNotificationRule Get a notification rule by id
+//
+// Corresponds with GET /v1/notification-rules/{id} (the `PublicGetNotificationRule` operationId).
+func (c *Client) PublicGetNotificationRule(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicGetNotificationRuleRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicUpdateNotificationRuleWithBody Update a notification rule
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/notification-rules/{id} (the `PublicUpdateNotificationRule` operationId).
+func (c *Client) PublicUpdateNotificationRuleWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicUpdateNotificationRuleRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicUpdateNotificationRule Update a notification rule
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/notification-rules/{id} (the `PublicUpdateNotificationRule` operationId).
+func (c *Client) PublicUpdateNotificationRule(ctx context.Context, id openapi_types.UUID, body PublicUpdateNotificationRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicUpdateNotificationRuleRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -38614,7 +45191,7 @@ func (c *Client) PublicEditSource(ctx context.Context, id openapi_types.UUID, bo
 
 // PublicSourceIngestionManualRun Manually trigger a source metadata ingestion job
 //
-// This endpoint is deprecated and will be removed soon.
+// This endpoint is deprecated and will be removed soon. Please use the Sources V2 endpoint instead - POST /api/v2/sources/run-subsource.
 //
 // Corresponds with POST /v1/sources/{id}/run (the `PublicSourceIngestionManualRun` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -38871,6 +45448,40 @@ func (c *Client) PublicResetUserPassword(ctx context.Context, id openapi_types.U
 	return c.Client.Do(req)
 }
 
+// PublicGetMonitorV2Datapoints Get the datapoints of a monitor
+//
+// Returns the datapoints of a monitor for a monitor run. Monitors with a group by and distribution monitors must be fetched by group with /v2/monitors/{id}/groups/{groupValuesHash}/datapoints
+//
+// Corresponds with GET /v2/monitors/{id}/datapoints (the `PublicGetMonitorV2Datapoints` operationId).
+func (c *Client) PublicGetMonitorV2Datapoints(ctx context.Context, id openapi_types.UUID, params *PublicGetMonitorV2DatapointsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicGetMonitorV2DatapointsRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicGetMonitorV2GroupDatapoints Get the datapoints of a monitor group
+//
+// Returns the datapoints of one group for a monitor run of a monitor with a group by, or of a distribution monitor. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
+//
+// Corresponds with GET /v2/monitors/{id}/groups/{groupValuesHash}/datapoints (the `PublicGetMonitorV2GroupDatapoints` operationId).
+func (c *Client) PublicGetMonitorV2GroupDatapoints(ctx context.Context, id openapi_types.UUID, groupValuesHash string, params *PublicGetMonitorV2GroupDatapointsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicGetMonitorV2GroupDatapointsRequest(c.Server, id, groupValuesHash, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // PublicGetSourcesV2 Get list of sources
 //
 // Corresponds with GET /v2/sources (the `PublicGetSourcesV2` operationId).
@@ -38910,6 +45521,142 @@ func (c *Client) PublicCreateSourceV2WithBody(ctx context.Context, contentType s
 // Corresponds with POST /v2/sources (the `PublicCreateSourceV2` operationId).
 func (c *Client) PublicCreateSourceV2(ctx context.Context, body PublicCreateSourceV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPublicCreateSourceV2Request(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicRunSubsourceV2WithBody Manually trigger a subsource metadata ingestion job
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v2/sources/run-subsource (the `PublicRunSubsourceV2` operationId).
+func (c *Client) PublicRunSubsourceV2WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicRunSubsourceV2RequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicRunSubsourceV2 Manually trigger a subsource metadata ingestion job
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v2/sources/run-subsource (the `PublicRunSubsourceV2` operationId).
+func (c *Client) PublicRunSubsourceV2(ctx context.Context, body PublicRunSubsourceV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicRunSubsourceV2Request(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicTestSourceConnectionV2WithBody Test connection with given source params
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v2/sources/test-connection (the `PublicTestSourceConnectionV2` operationId).
+func (c *Client) PublicTestSourceConnectionV2WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicTestSourceConnectionV2RequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicTestSourceConnectionV2 Test connection with given source params
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v2/sources/test-connection (the `PublicTestSourceConnectionV2` operationId).
+func (c *Client) PublicTestSourceConnectionV2(ctx context.Context, body PublicTestSourceConnectionV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicTestSourceConnectionV2Request(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicTestSubsourceConnectionV2WithBody Test connection with given subsource params
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v2/sources/test-subsource-connection (the `PublicTestSubsourceConnectionV2` operationId).
+func (c *Client) PublicTestSubsourceConnectionV2WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicTestSubsourceConnectionV2RequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicTestSubsourceConnectionV2 Test connection with given subsource params
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v2/sources/test-subsource-connection (the `PublicTestSubsourceConnectionV2` operationId).
+func (c *Client) PublicTestSubsourceConnectionV2(ctx context.Context, body PublicTestSubsourceConnectionV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicTestSubsourceConnectionV2Request(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicTestSubsourceConnectionByUriV2WithBody Test connection for an existing subsource identified by its URI
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v2/sources/test-subsource-connection-by-uri (the `PublicTestSubsourceConnectionByUriV2` operationId).
+func (c *Client) PublicTestSubsourceConnectionByUriV2WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicTestSubsourceConnectionByUriV2RequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicTestSubsourceConnectionByUriV2 Test connection for an existing subsource identified by its URI
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v2/sources/test-subsource-connection-by-uri (the `PublicTestSubsourceConnectionByUriV2` operationId).
+func (c *Client) PublicTestSubsourceConnectionByUriV2(ctx context.Context, body PublicTestSubsourceConnectionByUriV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicTestSubsourceConnectionByUriV2Request(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -38984,11 +45731,41 @@ func (c *Client) PublicEditSourceV2(ctx context.Context, id openapi_types.UUID, 
 	return c.Client.Do(req)
 }
 
+// PublicRunSourceV2 Manually trigger an integration ingestion job
+//
+// Corresponds with POST /v2/sources/{id}/run (the `PublicRunSourceV2` operationId).
+func (c *Client) PublicRunSourceV2(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicRunSourceV2Request(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // PublicGetSourceSchemaList Get all schemas for a given source id
 //
 // Corresponds with GET /v2/sources/{id}/schemas (the `PublicGetSourceSchemaList` operationId).
 func (c *Client) PublicGetSourceSchemaList(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPublicGetSourceSchemaListRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicTestExistingSourceConnectionV2 Test connection for an existing source
+//
+// Corresponds with POST /v2/sources/{id}/test-connection (the `PublicTestExistingSourceConnectionV2` operationId).
+func (c *Client) PublicTestExistingSourceConnectionV2(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicTestExistingSourceConnectionV2Request(c.Server, id)
 	if err != nil {
 		return nil, err
 	}
@@ -39832,6 +46609,46 @@ func NewPublicUpdateDomainRequestWithBody(server string, id openapi_types.UUID, 
 	return req, nil
 }
 
+// NewPublicImportExternalCatalogRequest calls the generic PublicImportExternalCatalog builder with application/json body
+func NewPublicImportExternalCatalogRequest(server string, body PublicImportExternalCatalogJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPublicImportExternalCatalogRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPublicImportExternalCatalogRequestWithBody constructs an http.Request for the PublicImportExternalCatalog method, with any body, and a specified content type
+func NewPublicImportExternalCatalogRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/external-catalog/import")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewUploadDbtMetadataFilesRequestWithBody constructs an http.Request for the UploadDbtMetadataFiles method, with any body, and a specified content type
 func NewUploadDbtMetadataFilesRequestWithBody(server string, projectName string, target string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
@@ -39866,6 +46683,239 @@ func NewUploadDbtMetadataFilesRequestWithBody(server string, projectName string,
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPublicGetNotificationRulesRequest constructs an http.Request for the PublicGetNotificationRules method
+func NewPublicGetNotificationRulesRequest(server string, params *PublicGetNotificationRulesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/notification-rules")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.DomainId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "domainId", *params.DomainId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ItemsPerPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "itemsPerPage", *params.ItemsPerPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPublicCreateNotificationRuleRequest calls the generic PublicCreateNotificationRule builder with application/json body
+func NewPublicCreateNotificationRuleRequest(server string, body PublicCreateNotificationRuleJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPublicCreateNotificationRuleRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPublicCreateNotificationRuleRequestWithBody constructs an http.Request for the PublicCreateNotificationRule method, with any body, and a specified content type
+func NewPublicCreateNotificationRuleRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/notification-rules")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPublicDeleteNotificationRuleRequest constructs an http.Request for the PublicDeleteNotificationRule method
+func NewPublicDeleteNotificationRuleRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/notification-rules/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPublicGetNotificationRuleRequest constructs an http.Request for the PublicGetNotificationRule method
+func NewPublicGetNotificationRuleRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/notification-rules/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPublicUpdateNotificationRuleRequest calls the generic PublicUpdateNotificationRule builder with application/json body
+func NewPublicUpdateNotificationRuleRequest(server string, id openapi_types.UUID, body PublicUpdateNotificationRuleJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPublicUpdateNotificationRuleRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewPublicUpdateNotificationRuleRequestWithBody constructs an http.Request for the PublicUpdateNotificationRule method, with any body, and a specified content type
+func NewPublicUpdateNotificationRuleRequestWithBody(server string, id openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/notification-rules/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -41373,6 +48423,135 @@ func NewPublicResetUserPasswordRequest(server string, id openapi_types.UUID) (*h
 	return req, nil
 }
 
+// NewPublicGetMonitorV2DatapointsRequest constructs an http.Request for the PublicGetMonitorV2Datapoints method
+func NewPublicGetMonitorV2DatapointsRequest(server string, id openapi_types.UUID, params *PublicGetMonitorV2DatapointsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/monitors/%s/datapoints", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.RunId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "runId", *params.RunId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPublicGetMonitorV2GroupDatapointsRequest constructs an http.Request for the PublicGetMonitorV2GroupDatapoints method
+func NewPublicGetMonitorV2GroupDatapointsRequest(server string, id openapi_types.UUID, groupValuesHash string, params *PublicGetMonitorV2GroupDatapointsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "groupValuesHash", groupValuesHash, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/monitors/%s/groups/%s/datapoints", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.RunId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "runId", *params.RunId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewPublicGetSourcesV2Request constructs an http.Request for the PublicGetSourcesV2 method
 func NewPublicGetSourcesV2Request(server string) (*http.Request, error) {
 	var err error
@@ -41421,6 +48600,166 @@ func NewPublicCreateSourceV2RequestWithBody(server string, contentType string, b
 	}
 
 	operationPath := fmt.Sprintf("/v2/sources")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPublicRunSubsourceV2Request calls the generic PublicRunSubsourceV2 builder with application/json body
+func NewPublicRunSubsourceV2Request(server string, body PublicRunSubsourceV2JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPublicRunSubsourceV2RequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPublicRunSubsourceV2RequestWithBody constructs an http.Request for the PublicRunSubsourceV2 method, with any body, and a specified content type
+func NewPublicRunSubsourceV2RequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/sources/run-subsource")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPublicTestSourceConnectionV2Request calls the generic PublicTestSourceConnectionV2 builder with application/json body
+func NewPublicTestSourceConnectionV2Request(server string, body PublicTestSourceConnectionV2JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPublicTestSourceConnectionV2RequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPublicTestSourceConnectionV2RequestWithBody constructs an http.Request for the PublicTestSourceConnectionV2 method, with any body, and a specified content type
+func NewPublicTestSourceConnectionV2RequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/sources/test-connection")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPublicTestSubsourceConnectionV2Request calls the generic PublicTestSubsourceConnectionV2 builder with application/json body
+func NewPublicTestSubsourceConnectionV2Request(server string, body PublicTestSubsourceConnectionV2JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPublicTestSubsourceConnectionV2RequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPublicTestSubsourceConnectionV2RequestWithBody constructs an http.Request for the PublicTestSubsourceConnectionV2 method, with any body, and a specified content type
+func NewPublicTestSubsourceConnectionV2RequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/sources/test-subsource-connection")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPublicTestSubsourceConnectionByUriV2Request calls the generic PublicTestSubsourceConnectionByUriV2 builder with application/json body
+func NewPublicTestSubsourceConnectionByUriV2Request(server string, body PublicTestSubsourceConnectionByUriV2JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPublicTestSubsourceConnectionByUriV2RequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPublicTestSubsourceConnectionByUriV2RequestWithBody constructs an http.Request for the PublicTestSubsourceConnectionByUriV2 method, with any body, and a specified content type
+func NewPublicTestSubsourceConnectionByUriV2RequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/sources/test-subsource-connection-by-uri")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -41555,6 +48894,40 @@ func NewPublicEditSourceV2RequestWithBody(server string, id openapi_types.UUID, 
 	return req, nil
 }
 
+// NewPublicRunSourceV2Request constructs an http.Request for the PublicRunSourceV2 method
+func NewPublicRunSourceV2Request(server string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/sources/%s/run", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewPublicGetSourceSchemaListRequest constructs an http.Request for the PublicGetSourceSchemaList method
 func NewPublicGetSourceSchemaListRequest(server string, id openapi_types.UUID) (*http.Request, error) {
 	var err error
@@ -41582,6 +48955,40 @@ func NewPublicGetSourceSchemaListRequest(server string, id openapi_types.UUID) (
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPublicTestExistingSourceConnectionV2Request constructs an http.Request for the PublicTestExistingSourceConnectionV2 method
+func NewPublicTestExistingSourceConnectionV2Request(server string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/sources/%s/test-connection", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -41847,12 +49254,83 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /v1/domains/{id} (the `PublicUpdateDomain` operationId).
 	PublicUpdateDomainWithResponse(ctx context.Context, id openapi_types.UUID, body PublicUpdateDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*PublicUpdateDomainResponse, error)
 
+	// PublicImportExternalCatalogWithBodyWithResponse Push external catalog metadata to Sifflet assets
+	//
+	// Enriches existing Sifflet assets with metadata imported from an external data catalog. Each asset is processed independently. The caller must have "Catalog Editor" or "Domain Editor" permission on each asset's domain.
+	//
+	// The HTTP status reflects the aggregate outcome: 200 when every asset succeeds, 207 when some succeed and some fail, 400 when all assets fail.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/external-catalog/import (the `PublicImportExternalCatalog` operationId).
+	PublicImportExternalCatalogWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicImportExternalCatalogResponse, error)
+
+	// PublicImportExternalCatalogWithResponse Push external catalog metadata to Sifflet assets
+	//
+	// Enriches existing Sifflet assets with metadata imported from an external data catalog. Each asset is processed independently. The caller must have "Catalog Editor" or "Domain Editor" permission on each asset's domain.
+	//
+	// The HTTP status reflects the aggregate outcome: 200 when every asset succeeds, 207 when some succeed and some fail, 400 when all assets fail.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/external-catalog/import (the `PublicImportExternalCatalog` operationId).
+	PublicImportExternalCatalogWithResponse(ctx context.Context, body PublicImportExternalCatalogJSONRequestBody, reqEditors ...RequestEditorFn) (*PublicImportExternalCatalogResponse, error)
+
 	// UploadDbtMetadataFilesWithBodyWithResponse Submit dbt metadata files and trigger the related datasource refresh
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/metadata/dbt/{projectName}/{target} (the `UploadDbtMetadataFiles` operationId).
 	UploadDbtMetadataFilesWithBodyWithResponse(ctx context.Context, projectName string, target string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UploadDbtMetadataFilesResponse, error)
+
+	// PublicGetNotificationRulesWithResponse Get list of notification rules
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/notification-rules (the `PublicGetNotificationRules` operationId).
+	PublicGetNotificationRulesWithResponse(ctx context.Context, params *PublicGetNotificationRulesParams, reqEditors ...RequestEditorFn) (*PublicGetNotificationRulesResponse, error)
+
+	// PublicCreateNotificationRuleWithBodyWithResponse Create a notification rule
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/notification-rules (the `PublicCreateNotificationRule` operationId).
+	PublicCreateNotificationRuleWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicCreateNotificationRuleResponse, error)
+
+	// PublicCreateNotificationRuleWithResponse Create a notification rule
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/notification-rules (the `PublicCreateNotificationRule` operationId).
+	PublicCreateNotificationRuleWithResponse(ctx context.Context, body PublicCreateNotificationRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*PublicCreateNotificationRuleResponse, error)
+
+	// PublicDeleteNotificationRuleWithResponse Delete a notification rule
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/notification-rules/{id} (the `PublicDeleteNotificationRule` operationId).
+	PublicDeleteNotificationRuleWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*PublicDeleteNotificationRuleResponse, error)
+
+	// PublicGetNotificationRuleWithResponse Get a notification rule by id
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/notification-rules/{id} (the `PublicGetNotificationRule` operationId).
+	PublicGetNotificationRuleWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*PublicGetNotificationRuleResponse, error)
+
+	// PublicUpdateNotificationRuleWithBodyWithResponse Update a notification rule
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/notification-rules/{id} (the `PublicUpdateNotificationRule` operationId).
+	PublicUpdateNotificationRuleWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicUpdateNotificationRuleResponse, error)
+
+	// PublicUpdateNotificationRuleWithResponse Update a notification rule
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/notification-rules/{id} (the `PublicUpdateNotificationRule` operationId).
+	PublicUpdateNotificationRuleWithResponse(ctx context.Context, id openapi_types.UUID, body PublicUpdateNotificationRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*PublicUpdateNotificationRuleResponse, error)
 
 	// GetAllRuleWithResponse Get all Sifflet rules
 	//
@@ -42038,7 +49516,7 @@ type ClientWithResponsesInterface interface {
 
 	// PublicSourceIngestionManualRunWithResponse Manually trigger a source metadata ingestion job
 	//
-	// This endpoint is deprecated and will be removed soon.
+	// This endpoint is deprecated and will be removed soon. Please use the Sources V2 endpoint instead - POST /api/v2/sources/run-subsource.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -42152,6 +49630,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/users/{id}/reset-password (the `PublicResetUserPassword` operationId).
 	PublicResetUserPasswordWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*PublicResetUserPasswordResponse, error)
 
+	// PublicGetMonitorV2DatapointsWithResponse Get the datapoints of a monitor
+	//
+	// Returns the datapoints of a monitor for a monitor run. Monitors with a group by and distribution monitors must be fetched by group with /v2/monitors/{id}/groups/{groupValuesHash}/datapoints
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v2/monitors/{id}/datapoints (the `PublicGetMonitorV2Datapoints` operationId).
+	PublicGetMonitorV2DatapointsWithResponse(ctx context.Context, id openapi_types.UUID, params *PublicGetMonitorV2DatapointsParams, reqEditors ...RequestEditorFn) (*PublicGetMonitorV2DatapointsResponse, error)
+
+	// PublicGetMonitorV2GroupDatapointsWithResponse Get the datapoints of a monitor group
+	//
+	// Returns the datapoints of one group for a monitor run of a monitor with a group by, or of a distribution monitor. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v2/monitors/{id}/groups/{groupValuesHash}/datapoints (the `PublicGetMonitorV2GroupDatapoints` operationId).
+	PublicGetMonitorV2GroupDatapointsWithResponse(ctx context.Context, id openapi_types.UUID, groupValuesHash string, params *PublicGetMonitorV2GroupDatapointsParams, reqEditors ...RequestEditorFn) (*PublicGetMonitorV2GroupDatapointsResponse, error)
+
 	// PublicGetSourcesV2WithResponse Get list of sources
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -42172,6 +49668,62 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v2/sources (the `PublicCreateSourceV2` operationId).
 	PublicCreateSourceV2WithResponse(ctx context.Context, body PublicCreateSourceV2JSONRequestBody, reqEditors ...RequestEditorFn) (*PublicCreateSourceV2Response, error)
+
+	// PublicRunSubsourceV2WithBodyWithResponse Manually trigger a subsource metadata ingestion job
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/sources/run-subsource (the `PublicRunSubsourceV2` operationId).
+	PublicRunSubsourceV2WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicRunSubsourceV2Response, error)
+
+	// PublicRunSubsourceV2WithResponse Manually trigger a subsource metadata ingestion job
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/sources/run-subsource (the `PublicRunSubsourceV2` operationId).
+	PublicRunSubsourceV2WithResponse(ctx context.Context, body PublicRunSubsourceV2JSONRequestBody, reqEditors ...RequestEditorFn) (*PublicRunSubsourceV2Response, error)
+
+	// PublicTestSourceConnectionV2WithBodyWithResponse Test connection with given source params
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/sources/test-connection (the `PublicTestSourceConnectionV2` operationId).
+	PublicTestSourceConnectionV2WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicTestSourceConnectionV2Response, error)
+
+	// PublicTestSourceConnectionV2WithResponse Test connection with given source params
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/sources/test-connection (the `PublicTestSourceConnectionV2` operationId).
+	PublicTestSourceConnectionV2WithResponse(ctx context.Context, body PublicTestSourceConnectionV2JSONRequestBody, reqEditors ...RequestEditorFn) (*PublicTestSourceConnectionV2Response, error)
+
+	// PublicTestSubsourceConnectionV2WithBodyWithResponse Test connection with given subsource params
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/sources/test-subsource-connection (the `PublicTestSubsourceConnectionV2` operationId).
+	PublicTestSubsourceConnectionV2WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicTestSubsourceConnectionV2Response, error)
+
+	// PublicTestSubsourceConnectionV2WithResponse Test connection with given subsource params
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/sources/test-subsource-connection (the `PublicTestSubsourceConnectionV2` operationId).
+	PublicTestSubsourceConnectionV2WithResponse(ctx context.Context, body PublicTestSubsourceConnectionV2JSONRequestBody, reqEditors ...RequestEditorFn) (*PublicTestSubsourceConnectionV2Response, error)
+
+	// PublicTestSubsourceConnectionByUriV2WithBodyWithResponse Test connection for an existing subsource identified by its URI
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/sources/test-subsource-connection-by-uri (the `PublicTestSubsourceConnectionByUriV2` operationId).
+	PublicTestSubsourceConnectionByUriV2WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicTestSubsourceConnectionByUriV2Response, error)
+
+	// PublicTestSubsourceConnectionByUriV2WithResponse Test connection for an existing subsource identified by its URI
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/sources/test-subsource-connection-by-uri (the `PublicTestSubsourceConnectionByUriV2` operationId).
+	PublicTestSubsourceConnectionByUriV2WithResponse(ctx context.Context, body PublicTestSubsourceConnectionByUriV2JSONRequestBody, reqEditors ...RequestEditorFn) (*PublicTestSubsourceConnectionByUriV2Response, error)
 
 	// PublicDeleteSourceV2WithResponse Delete a source
 	//
@@ -42201,12 +49753,26 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /v2/sources/{id} (the `PublicEditSourceV2` operationId).
 	PublicEditSourceV2WithResponse(ctx context.Context, id openapi_types.UUID, body PublicEditSourceV2JSONRequestBody, reqEditors ...RequestEditorFn) (*PublicEditSourceV2Response, error)
 
+	// PublicRunSourceV2WithResponse Manually trigger an integration ingestion job
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/sources/{id}/run (the `PublicRunSourceV2` operationId).
+	PublicRunSourceV2WithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*PublicRunSourceV2Response, error)
+
 	// PublicGetSourceSchemaListWithResponse Get all schemas for a given source id
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v2/sources/{id}/schemas (the `PublicGetSourceSchemaList` operationId).
 	PublicGetSourceSchemaListWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*PublicGetSourceSchemaListResponse, error)
+
+	// PublicTestExistingSourceConnectionV2WithResponse Test connection for an existing source
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/sources/{id}/test-connection (the `PublicTestExistingSourceConnectionV2` operationId).
+	PublicTestExistingSourceConnectionV2WithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*PublicTestExistingSourceConnectionV2Response, error)
 }
 
 type PublicEditAssetResponse struct {
@@ -43638,6 +51204,89 @@ func (r PublicUpdateDomainResponse) ContentType() string {
 	return ""
 }
 
+type PublicImportExternalCatalogResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PublicExternalCatalogImportResponseDto
+	// JSON207 the response for an HTTP 207 `application/json` response
+	JSON207 *PublicExternalCatalogImportResponseDto
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *PublicExternalCatalogImportResponseDto
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ApiProblemSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PublicImportExternalCatalogResponse) GetJSON200() *PublicExternalCatalogImportResponseDto {
+	return r.JSON200
+}
+
+// GetJSON207 returns the response for an HTTP 207 `application/json` response
+func (r PublicImportExternalCatalogResponse) GetJSON207() *PublicExternalCatalogImportResponseDto {
+	return r.JSON207
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PublicImportExternalCatalogResponse) GetJSON400() *PublicExternalCatalogImportResponseDto {
+	return r.JSON400
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r PublicImportExternalCatalogResponse) GetApplicationproblemJSON400() *ApiProblemSchema {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicImportExternalCatalogResponse) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicImportExternalCatalogResponse) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicImportExternalCatalogResponse) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicImportExternalCatalogResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicImportExternalCatalogResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicImportExternalCatalogResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicImportExternalCatalogResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type UploadDbtMetadataFilesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -43701,6 +51350,344 @@ func (r UploadDbtMetadataFilesResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UploadDbtMetadataFilesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PublicGetNotificationRulesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PublicPageDtoPublicGetNotificationRuleDto
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PublicGetNotificationRulesResponse) GetJSON200() *PublicPageDtoPublicGetNotificationRuleDto {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicGetNotificationRulesResponse) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicGetNotificationRulesResponse) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicGetNotificationRulesResponse) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicGetNotificationRulesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicGetNotificationRulesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicGetNotificationRulesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicGetNotificationRulesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PublicCreateNotificationRuleResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *PublicGetNotificationRuleDto
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ApiProblemSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r PublicCreateNotificationRuleResponse) GetJSON201() *PublicGetNotificationRuleDto {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r PublicCreateNotificationRuleResponse) GetApplicationproblemJSON400() *ApiProblemSchema {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicCreateNotificationRuleResponse) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicCreateNotificationRuleResponse) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicCreateNotificationRuleResponse) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicCreateNotificationRuleResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicCreateNotificationRuleResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicCreateNotificationRuleResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicCreateNotificationRuleResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PublicDeleteNotificationRuleResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicDeleteNotificationRuleResponse) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicDeleteNotificationRuleResponse) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r PublicDeleteNotificationRuleResponse) GetApplicationproblemJSON404() *ApiProblemSchema {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicDeleteNotificationRuleResponse) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicDeleteNotificationRuleResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicDeleteNotificationRuleResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicDeleteNotificationRuleResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicDeleteNotificationRuleResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PublicGetNotificationRuleResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PublicGetNotificationRuleDto
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PublicGetNotificationRuleResponse) GetJSON200() *PublicGetNotificationRuleDto {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicGetNotificationRuleResponse) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicGetNotificationRuleResponse) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r PublicGetNotificationRuleResponse) GetApplicationproblemJSON404() *ApiProblemSchema {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicGetNotificationRuleResponse) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicGetNotificationRuleResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicGetNotificationRuleResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicGetNotificationRuleResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicGetNotificationRuleResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PublicUpdateNotificationRuleResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PublicGetNotificationRuleDto
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ApiProblemSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PublicUpdateNotificationRuleResponse) GetJSON200() *PublicGetNotificationRuleDto {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r PublicUpdateNotificationRuleResponse) GetApplicationproblemJSON400() *ApiProblemSchema {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicUpdateNotificationRuleResponse) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicUpdateNotificationRuleResponse) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r PublicUpdateNotificationRuleResponse) GetApplicationproblemJSON404() *ApiProblemSchema {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicUpdateNotificationRuleResponse) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicUpdateNotificationRuleResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicUpdateNotificationRuleResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicUpdateNotificationRuleResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicUpdateNotificationRuleResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -45772,6 +53759,172 @@ func (r PublicResetUserPasswordResponse) ContentType() string {
 	return ""
 }
 
+type PublicGetMonitorV2DatapointsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PublicGetMonitorV2DatapointsDto
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ApiProblemSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ApiProblemSchema
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PublicGetMonitorV2DatapointsResponse) GetJSON200() *PublicGetMonitorV2DatapointsDto {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r PublicGetMonitorV2DatapointsResponse) GetApplicationproblemJSON400() *ApiProblemSchema {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicGetMonitorV2DatapointsResponse) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicGetMonitorV2DatapointsResponse) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r PublicGetMonitorV2DatapointsResponse) GetApplicationproblemJSON404() *ApiProblemSchema {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r PublicGetMonitorV2DatapointsResponse) GetApplicationproblemJSON409() *ApiProblemSchema {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicGetMonitorV2DatapointsResponse) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicGetMonitorV2DatapointsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicGetMonitorV2DatapointsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicGetMonitorV2DatapointsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicGetMonitorV2DatapointsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PublicGetMonitorV2GroupDatapointsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PublicGetMonitorV2GroupDatapointsDto
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ApiProblemSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ApiProblemSchema
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PublicGetMonitorV2GroupDatapointsResponse) GetJSON200() *PublicGetMonitorV2GroupDatapointsDto {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r PublicGetMonitorV2GroupDatapointsResponse) GetApplicationproblemJSON400() *ApiProblemSchema {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicGetMonitorV2GroupDatapointsResponse) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicGetMonitorV2GroupDatapointsResponse) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r PublicGetMonitorV2GroupDatapointsResponse) GetApplicationproblemJSON404() *ApiProblemSchema {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r PublicGetMonitorV2GroupDatapointsResponse) GetApplicationproblemJSON409() *ApiProblemSchema {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicGetMonitorV2GroupDatapointsResponse) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicGetMonitorV2GroupDatapointsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicGetMonitorV2GroupDatapointsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicGetMonitorV2GroupDatapointsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicGetMonitorV2GroupDatapointsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type PublicGetSourcesV2Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -45925,6 +54078,317 @@ func (r PublicCreateSourceV2Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PublicCreateSourceV2Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PublicRunSubsourceV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ApiProblemSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ApiProblemSchema
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r PublicRunSubsourceV2Response) GetApplicationproblemJSON400() *ApiProblemSchema {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicRunSubsourceV2Response) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicRunSubsourceV2Response) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r PublicRunSubsourceV2Response) GetApplicationproblemJSON404() *ApiProblemSchema {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r PublicRunSubsourceV2Response) GetApplicationproblemJSON409() *ApiProblemSchema {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicRunSubsourceV2Response) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicRunSubsourceV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicRunSubsourceV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicRunSubsourceV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicRunSubsourceV2Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PublicTestSourceConnectionV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PublicTestSourceConnectionResponseV2Dto
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ApiProblemSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PublicTestSourceConnectionV2Response) GetJSON200() *PublicTestSourceConnectionResponseV2Dto {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r PublicTestSourceConnectionV2Response) GetApplicationproblemJSON400() *ApiProblemSchema {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicTestSourceConnectionV2Response) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicTestSourceConnectionV2Response) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r PublicTestSourceConnectionV2Response) GetApplicationproblemJSON409() *ApiProblemSchema {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicTestSourceConnectionV2Response) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicTestSourceConnectionV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicTestSourceConnectionV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicTestSourceConnectionV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicTestSourceConnectionV2Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PublicTestSubsourceConnectionV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PublicTestSourceConnectionResponseV2Dto
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ApiProblemSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PublicTestSubsourceConnectionV2Response) GetJSON200() *PublicTestSourceConnectionResponseV2Dto {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r PublicTestSubsourceConnectionV2Response) GetApplicationproblemJSON400() *ApiProblemSchema {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicTestSubsourceConnectionV2Response) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicTestSubsourceConnectionV2Response) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r PublicTestSubsourceConnectionV2Response) GetApplicationproblemJSON409() *ApiProblemSchema {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicTestSubsourceConnectionV2Response) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicTestSubsourceConnectionV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicTestSubsourceConnectionV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicTestSubsourceConnectionV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicTestSubsourceConnectionV2Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PublicTestSubsourceConnectionByUriV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PublicTestSourceConnectionResponseV2Dto
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ApiProblemSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ApiProblemSchema
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PublicTestSubsourceConnectionByUriV2Response) GetJSON200() *PublicTestSourceConnectionResponseV2Dto {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r PublicTestSubsourceConnectionByUriV2Response) GetApplicationproblemJSON400() *ApiProblemSchema {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicTestSubsourceConnectionByUriV2Response) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicTestSubsourceConnectionByUriV2Response) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r PublicTestSubsourceConnectionByUriV2Response) GetApplicationproblemJSON404() *ApiProblemSchema {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r PublicTestSubsourceConnectionByUriV2Response) GetApplicationproblemJSON409() *ApiProblemSchema {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicTestSubsourceConnectionByUriV2Response) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicTestSubsourceConnectionByUriV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicTestSubsourceConnectionByUriV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicTestSubsourceConnectionByUriV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicTestSubsourceConnectionByUriV2Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -46173,6 +54637,82 @@ func (r PublicEditSourceV2Response) ContentType() string {
 	return ""
 }
 
+type PublicRunSourceV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ApiProblemSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ApiProblemSchema
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r PublicRunSourceV2Response) GetApplicationproblemJSON400() *ApiProblemSchema {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicRunSourceV2Response) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicRunSourceV2Response) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r PublicRunSourceV2Response) GetApplicationproblemJSON404() *ApiProblemSchema {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r PublicRunSourceV2Response) GetApplicationproblemJSON409() *ApiProblemSchema {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicRunSourceV2Response) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicRunSourceV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicRunSourceV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicRunSourceV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicRunSourceV2Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type PublicGetSourceSchemaListResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -46250,6 +54790,89 @@ func (r PublicGetSourceSchemaListResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PublicGetSourceSchemaListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PublicTestExistingSourceConnectionV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PublicTestSourceConnectionResponseV2Dto
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ApiProblemSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ApiProblemSchema
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PublicTestExistingSourceConnectionV2Response) GetJSON200() *PublicTestSourceConnectionResponseV2Dto {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r PublicTestExistingSourceConnectionV2Response) GetApplicationproblemJSON400() *ApiProblemSchema {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicTestExistingSourceConnectionV2Response) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicTestExistingSourceConnectionV2Response) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r PublicTestExistingSourceConnectionV2Response) GetApplicationproblemJSON404() *ApiProblemSchema {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r PublicTestExistingSourceConnectionV2Response) GetApplicationproblemJSON409() *ApiProblemSchema {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicTestExistingSourceConnectionV2Response) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicTestExistingSourceConnectionV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicTestExistingSourceConnectionV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicTestExistingSourceConnectionV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicTestExistingSourceConnectionV2Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -46650,6 +55273,40 @@ func (c *ClientWithResponses) PublicUpdateDomainWithResponse(ctx context.Context
 	return ParsePublicUpdateDomainResponse(rsp)
 }
 
+// PublicImportExternalCatalogWithBodyWithResponse Push external catalog metadata to Sifflet assets
+//
+// Enriches existing Sifflet assets with metadata imported from an external data catalog. Each asset is processed independently. The caller must have "Catalog Editor" or "Domain Editor" permission on each asset's domain.
+//
+// The HTTP status reflects the aggregate outcome: 200 when every asset succeeds, 207 when some succeed and some fail, 400 when all assets fail.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/external-catalog/import (the `PublicImportExternalCatalog` operationId).
+func (c *ClientWithResponses) PublicImportExternalCatalogWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicImportExternalCatalogResponse, error) {
+	rsp, err := c.PublicImportExternalCatalogWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicImportExternalCatalogResponse(rsp)
+}
+
+// PublicImportExternalCatalogWithResponse Push external catalog metadata to Sifflet assets
+//
+// Enriches existing Sifflet assets with metadata imported from an external data catalog. Each asset is processed independently. The caller must have "Catalog Editor" or "Domain Editor" permission on each asset's domain.
+//
+// The HTTP status reflects the aggregate outcome: 200 when every asset succeeds, 207 when some succeed and some fail, 400 when all assets fail.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/external-catalog/import (the `PublicImportExternalCatalog` operationId).
+func (c *ClientWithResponses) PublicImportExternalCatalogWithResponse(ctx context.Context, body PublicImportExternalCatalogJSONRequestBody, reqEditors ...RequestEditorFn) (*PublicImportExternalCatalogResponse, error) {
+	rsp, err := c.PublicImportExternalCatalog(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicImportExternalCatalogResponse(rsp)
+}
+
 // UploadDbtMetadataFilesWithBodyWithResponse Submit dbt metadata files and trigger the related datasource refresh
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -46661,6 +55318,97 @@ func (c *ClientWithResponses) UploadDbtMetadataFilesWithBodyWithResponse(ctx con
 		return nil, err
 	}
 	return ParseUploadDbtMetadataFilesResponse(rsp)
+}
+
+// PublicGetNotificationRulesWithResponse Get list of notification rules
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/notification-rules (the `PublicGetNotificationRules` operationId).
+func (c *ClientWithResponses) PublicGetNotificationRulesWithResponse(ctx context.Context, params *PublicGetNotificationRulesParams, reqEditors ...RequestEditorFn) (*PublicGetNotificationRulesResponse, error) {
+	rsp, err := c.PublicGetNotificationRules(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicGetNotificationRulesResponse(rsp)
+}
+
+// PublicCreateNotificationRuleWithBodyWithResponse Create a notification rule
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/notification-rules (the `PublicCreateNotificationRule` operationId).
+func (c *ClientWithResponses) PublicCreateNotificationRuleWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicCreateNotificationRuleResponse, error) {
+	rsp, err := c.PublicCreateNotificationRuleWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicCreateNotificationRuleResponse(rsp)
+}
+
+// PublicCreateNotificationRuleWithResponse Create a notification rule
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/notification-rules (the `PublicCreateNotificationRule` operationId).
+func (c *ClientWithResponses) PublicCreateNotificationRuleWithResponse(ctx context.Context, body PublicCreateNotificationRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*PublicCreateNotificationRuleResponse, error) {
+	rsp, err := c.PublicCreateNotificationRule(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicCreateNotificationRuleResponse(rsp)
+}
+
+// PublicDeleteNotificationRuleWithResponse Delete a notification rule
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/notification-rules/{id} (the `PublicDeleteNotificationRule` operationId).
+func (c *ClientWithResponses) PublicDeleteNotificationRuleWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*PublicDeleteNotificationRuleResponse, error) {
+	rsp, err := c.PublicDeleteNotificationRule(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicDeleteNotificationRuleResponse(rsp)
+}
+
+// PublicGetNotificationRuleWithResponse Get a notification rule by id
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/notification-rules/{id} (the `PublicGetNotificationRule` operationId).
+func (c *ClientWithResponses) PublicGetNotificationRuleWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*PublicGetNotificationRuleResponse, error) {
+	rsp, err := c.PublicGetNotificationRule(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicGetNotificationRuleResponse(rsp)
+}
+
+// PublicUpdateNotificationRuleWithBodyWithResponse Update a notification rule
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/notification-rules/{id} (the `PublicUpdateNotificationRule` operationId).
+func (c *ClientWithResponses) PublicUpdateNotificationRuleWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicUpdateNotificationRuleResponse, error) {
+	rsp, err := c.PublicUpdateNotificationRuleWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicUpdateNotificationRuleResponse(rsp)
+}
+
+// PublicUpdateNotificationRuleWithResponse Update a notification rule
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/notification-rules/{id} (the `PublicUpdateNotificationRule` operationId).
+func (c *ClientWithResponses) PublicUpdateNotificationRuleWithResponse(ctx context.Context, id openapi_types.UUID, body PublicUpdateNotificationRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*PublicUpdateNotificationRuleResponse, error) {
+	rsp, err := c.PublicUpdateNotificationRule(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicUpdateNotificationRuleResponse(rsp)
 }
 
 // GetAllRuleWithResponse Get all Sifflet rules
@@ -46963,7 +55711,7 @@ func (c *ClientWithResponses) PublicEditSourceWithResponse(ctx context.Context, 
 
 // PublicSourceIngestionManualRunWithResponse Manually trigger a source metadata ingestion job
 //
-// This endpoint is deprecated and will be removed soon.
+// This endpoint is deprecated and will be removed soon. Please use the Sources V2 endpoint instead - POST /api/v2/sources/run-subsource.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -47173,6 +55921,36 @@ func (c *ClientWithResponses) PublicResetUserPasswordWithResponse(ctx context.Co
 	return ParsePublicResetUserPasswordResponse(rsp)
 }
 
+// PublicGetMonitorV2DatapointsWithResponse Get the datapoints of a monitor
+//
+// Returns the datapoints of a monitor for a monitor run. Monitors with a group by and distribution monitors must be fetched by group with /v2/monitors/{id}/groups/{groupValuesHash}/datapoints
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/monitors/{id}/datapoints (the `PublicGetMonitorV2Datapoints` operationId).
+func (c *ClientWithResponses) PublicGetMonitorV2DatapointsWithResponse(ctx context.Context, id openapi_types.UUID, params *PublicGetMonitorV2DatapointsParams, reqEditors ...RequestEditorFn) (*PublicGetMonitorV2DatapointsResponse, error) {
+	rsp, err := c.PublicGetMonitorV2Datapoints(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicGetMonitorV2DatapointsResponse(rsp)
+}
+
+// PublicGetMonitorV2GroupDatapointsWithResponse Get the datapoints of a monitor group
+//
+// Returns the datapoints of one group for a monitor run of a monitor with a group by, or of a distribution monitor. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/monitors/{id}/groups/{groupValuesHash}/datapoints (the `PublicGetMonitorV2GroupDatapoints` operationId).
+func (c *ClientWithResponses) PublicGetMonitorV2GroupDatapointsWithResponse(ctx context.Context, id openapi_types.UUID, groupValuesHash string, params *PublicGetMonitorV2GroupDatapointsParams, reqEditors ...RequestEditorFn) (*PublicGetMonitorV2GroupDatapointsResponse, error) {
+	rsp, err := c.PublicGetMonitorV2GroupDatapoints(ctx, id, groupValuesHash, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicGetMonitorV2GroupDatapointsResponse(rsp)
+}
+
 // PublicGetSourcesV2WithResponse Get list of sources
 //
 // Returns a wrapper object for the known response body format(s).
@@ -47210,6 +55988,110 @@ func (c *ClientWithResponses) PublicCreateSourceV2WithResponse(ctx context.Conte
 		return nil, err
 	}
 	return ParsePublicCreateSourceV2Response(rsp)
+}
+
+// PublicRunSubsourceV2WithBodyWithResponse Manually trigger a subsource metadata ingestion job
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sources/run-subsource (the `PublicRunSubsourceV2` operationId).
+func (c *ClientWithResponses) PublicRunSubsourceV2WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicRunSubsourceV2Response, error) {
+	rsp, err := c.PublicRunSubsourceV2WithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicRunSubsourceV2Response(rsp)
+}
+
+// PublicRunSubsourceV2WithResponse Manually trigger a subsource metadata ingestion job
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sources/run-subsource (the `PublicRunSubsourceV2` operationId).
+func (c *ClientWithResponses) PublicRunSubsourceV2WithResponse(ctx context.Context, body PublicRunSubsourceV2JSONRequestBody, reqEditors ...RequestEditorFn) (*PublicRunSubsourceV2Response, error) {
+	rsp, err := c.PublicRunSubsourceV2(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicRunSubsourceV2Response(rsp)
+}
+
+// PublicTestSourceConnectionV2WithBodyWithResponse Test connection with given source params
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sources/test-connection (the `PublicTestSourceConnectionV2` operationId).
+func (c *ClientWithResponses) PublicTestSourceConnectionV2WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicTestSourceConnectionV2Response, error) {
+	rsp, err := c.PublicTestSourceConnectionV2WithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicTestSourceConnectionV2Response(rsp)
+}
+
+// PublicTestSourceConnectionV2WithResponse Test connection with given source params
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sources/test-connection (the `PublicTestSourceConnectionV2` operationId).
+func (c *ClientWithResponses) PublicTestSourceConnectionV2WithResponse(ctx context.Context, body PublicTestSourceConnectionV2JSONRequestBody, reqEditors ...RequestEditorFn) (*PublicTestSourceConnectionV2Response, error) {
+	rsp, err := c.PublicTestSourceConnectionV2(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicTestSourceConnectionV2Response(rsp)
+}
+
+// PublicTestSubsourceConnectionV2WithBodyWithResponse Test connection with given subsource params
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sources/test-subsource-connection (the `PublicTestSubsourceConnectionV2` operationId).
+func (c *ClientWithResponses) PublicTestSubsourceConnectionV2WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicTestSubsourceConnectionV2Response, error) {
+	rsp, err := c.PublicTestSubsourceConnectionV2WithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicTestSubsourceConnectionV2Response(rsp)
+}
+
+// PublicTestSubsourceConnectionV2WithResponse Test connection with given subsource params
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sources/test-subsource-connection (the `PublicTestSubsourceConnectionV2` operationId).
+func (c *ClientWithResponses) PublicTestSubsourceConnectionV2WithResponse(ctx context.Context, body PublicTestSubsourceConnectionV2JSONRequestBody, reqEditors ...RequestEditorFn) (*PublicTestSubsourceConnectionV2Response, error) {
+	rsp, err := c.PublicTestSubsourceConnectionV2(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicTestSubsourceConnectionV2Response(rsp)
+}
+
+// PublicTestSubsourceConnectionByUriV2WithBodyWithResponse Test connection for an existing subsource identified by its URI
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sources/test-subsource-connection-by-uri (the `PublicTestSubsourceConnectionByUriV2` operationId).
+func (c *ClientWithResponses) PublicTestSubsourceConnectionByUriV2WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicTestSubsourceConnectionByUriV2Response, error) {
+	rsp, err := c.PublicTestSubsourceConnectionByUriV2WithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicTestSubsourceConnectionByUriV2Response(rsp)
+}
+
+// PublicTestSubsourceConnectionByUriV2WithResponse Test connection for an existing subsource identified by its URI
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sources/test-subsource-connection-by-uri (the `PublicTestSubsourceConnectionByUriV2` operationId).
+func (c *ClientWithResponses) PublicTestSubsourceConnectionByUriV2WithResponse(ctx context.Context, body PublicTestSubsourceConnectionByUriV2JSONRequestBody, reqEditors ...RequestEditorFn) (*PublicTestSubsourceConnectionByUriV2Response, error) {
+	rsp, err := c.PublicTestSubsourceConnectionByUriV2(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicTestSubsourceConnectionByUriV2Response(rsp)
 }
 
 // PublicDeleteSourceV2WithResponse Delete a source
@@ -47264,6 +56146,19 @@ func (c *ClientWithResponses) PublicEditSourceV2WithResponse(ctx context.Context
 	return ParsePublicEditSourceV2Response(rsp)
 }
 
+// PublicRunSourceV2WithResponse Manually trigger an integration ingestion job
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sources/{id}/run (the `PublicRunSourceV2` operationId).
+func (c *ClientWithResponses) PublicRunSourceV2WithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*PublicRunSourceV2Response, error) {
+	rsp, err := c.PublicRunSourceV2(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicRunSourceV2Response(rsp)
+}
+
 // PublicGetSourceSchemaListWithResponse Get all schemas for a given source id
 //
 // Returns a wrapper object for the known response body format(s).
@@ -47275,6 +56170,19 @@ func (c *ClientWithResponses) PublicGetSourceSchemaListWithResponse(ctx context.
 		return nil, err
 	}
 	return ParsePublicGetSourceSchemaListResponse(rsp)
+}
+
+// PublicTestExistingSourceConnectionV2WithResponse Test connection for an existing source
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sources/{id}/test-connection (the `PublicTestExistingSourceConnectionV2` operationId).
+func (c *ClientWithResponses) PublicTestExistingSourceConnectionV2WithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*PublicTestExistingSourceConnectionV2Response, error) {
+	rsp, err := c.PublicTestExistingSourceConnectionV2(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicTestExistingSourceConnectionV2Response(rsp)
 }
 
 // ParsePublicEditAssetResponse parses an HTTP response from a PublicEditAssetWithResponse call
@@ -48421,6 +57329,74 @@ func ParsePublicUpdateDomainResponse(rsp *http.Response) (*PublicUpdateDomainRes
 	return response, nil
 }
 
+// ParsePublicImportExternalCatalogResponse parses an HTTP response from a PublicImportExternalCatalogWithResponse call
+func ParsePublicImportExternalCatalogResponse(rsp *http.Response) (*PublicImportExternalCatalogResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicImportExternalCatalogResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicExternalCatalogImportResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 207:
+		var dest PublicExternalCatalogImportResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON207 = &dest
+
+	case rsp.Header.Get("Content-Type") == "application/json" && rsp.StatusCode == 400:
+		var dest PublicExternalCatalogImportResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case rsp.Header.Get("Content-Type") == "application/problem+json" && rsp.StatusCode == 400:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseUploadDbtMetadataFilesResponse parses an HTTP response from a UploadDbtMetadataFilesWithResponse call
 func ParseUploadDbtMetadataFilesResponse(rsp *http.Response) (*UploadDbtMetadataFilesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -48465,6 +57441,272 @@ func ParseUploadDbtMetadataFilesResponse(rsp *http.Response) (*UploadDbtMetadata
 			return nil, err
 		}
 		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePublicGetNotificationRulesResponse parses an HTTP response from a PublicGetNotificationRulesWithResponse call
+func ParsePublicGetNotificationRulesResponse(rsp *http.Response) (*PublicGetNotificationRulesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicGetNotificationRulesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicPageDtoPublicGetNotificationRuleDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePublicCreateNotificationRuleResponse parses an HTTP response from a PublicCreateNotificationRuleWithResponse call
+func ParsePublicCreateNotificationRuleResponse(rsp *http.Response) (*PublicCreateNotificationRuleResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicCreateNotificationRuleResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest PublicGetNotificationRuleDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePublicDeleteNotificationRuleResponse parses an HTTP response from a PublicDeleteNotificationRuleWithResponse call
+func ParsePublicDeleteNotificationRuleResponse(rsp *http.Response) (*PublicDeleteNotificationRuleResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicDeleteNotificationRuleResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePublicGetNotificationRuleResponse parses an HTTP response from a PublicGetNotificationRuleWithResponse call
+func ParsePublicGetNotificationRuleResponse(rsp *http.Response) (*PublicGetNotificationRuleResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicGetNotificationRuleResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicGetNotificationRuleDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePublicUpdateNotificationRuleResponse parses an HTTP response from a PublicUpdateNotificationRuleWithResponse call
+func ParsePublicUpdateNotificationRuleResponse(rsp *http.Response) (*PublicUpdateNotificationRuleResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicUpdateNotificationRuleResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicGetNotificationRuleDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ApiProblemSchema
@@ -50138,6 +59380,142 @@ func ParsePublicResetUserPasswordResponse(rsp *http.Response) (*PublicResetUserP
 	return response, nil
 }
 
+// ParsePublicGetMonitorV2DatapointsResponse parses an HTTP response from a PublicGetMonitorV2DatapointsWithResponse call
+func ParsePublicGetMonitorV2DatapointsResponse(rsp *http.Response) (*PublicGetMonitorV2DatapointsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicGetMonitorV2DatapointsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicGetMonitorV2DatapointsDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePublicGetMonitorV2GroupDatapointsResponse parses an HTTP response from a PublicGetMonitorV2GroupDatapointsWithResponse call
+func ParsePublicGetMonitorV2GroupDatapointsResponse(rsp *http.Response) (*PublicGetMonitorV2GroupDatapointsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicGetMonitorV2GroupDatapointsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicGetMonitorV2GroupDatapointsDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParsePublicGetSourcesV2Response parses an HTTP response from a PublicGetSourcesV2WithResponse call
 func ParsePublicGetSourcesV2Response(rsp *http.Response) (*PublicGetSourcesV2Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -50247,6 +59625,260 @@ func ParsePublicCreateSourceV2Response(rsp *http.Response) (*PublicCreateSourceV
 			return nil, err
 		}
 		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePublicRunSubsourceV2Response parses an HTTP response from a PublicRunSubsourceV2WithResponse call
+func ParsePublicRunSubsourceV2Response(rsp *http.Response) (*PublicRunSubsourceV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicRunSubsourceV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePublicTestSourceConnectionV2Response parses an HTTP response from a PublicTestSourceConnectionV2WithResponse call
+func ParsePublicTestSourceConnectionV2Response(rsp *http.Response) (*PublicTestSourceConnectionV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicTestSourceConnectionV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicTestSourceConnectionResponseV2Dto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePublicTestSubsourceConnectionV2Response parses an HTTP response from a PublicTestSubsourceConnectionV2WithResponse call
+func ParsePublicTestSubsourceConnectionV2Response(rsp *http.Response) (*PublicTestSubsourceConnectionV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicTestSubsourceConnectionV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicTestSourceConnectionResponseV2Dto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePublicTestSubsourceConnectionByUriV2Response parses an HTTP response from a PublicTestSubsourceConnectionByUriV2WithResponse call
+func ParsePublicTestSubsourceConnectionByUriV2Response(rsp *http.Response) (*PublicTestSubsourceConnectionByUriV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicTestSubsourceConnectionByUriV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicTestSourceConnectionResponseV2Dto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest ApiProblemSchema
@@ -50467,6 +60099,70 @@ func ParsePublicEditSourceV2Response(rsp *http.Response) (*PublicEditSourceV2Res
 	return response, nil
 }
 
+// ParsePublicRunSourceV2Response parses an HTTP response from a PublicRunSourceV2WithResponse call
+func ParsePublicRunSourceV2Response(rsp *http.Response) (*PublicRunSourceV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicRunSourceV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParsePublicGetSourceSchemaListResponse parses an HTTP response from a PublicGetSourceSchemaListWithResponse call
 func ParsePublicGetSourceSchemaListResponse(rsp *http.Response) (*PublicGetSourceSchemaListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -50483,6 +60179,74 @@ func ParsePublicGetSourceSchemaListResponse(rsp *http.Response) (*PublicGetSourc
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest PublicGetSourceSchemaListDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePublicTestExistingSourceConnectionV2Response parses an HTTP response from a PublicTestExistingSourceConnectionV2WithResponse call
+func ParsePublicTestExistingSourceConnectionV2Response(rsp *http.Response) (*PublicTestExistingSourceConnectionV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicTestExistingSourceConnectionV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicTestSourceConnectionResponseV2Dto
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

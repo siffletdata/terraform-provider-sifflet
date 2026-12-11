@@ -42,8 +42,8 @@ func (m AthenaParametersModel) TerraformSchema() schema.SingleNestedAttribute {
 				Required:    true,
 			},
 			"s3_output_location": schema.StringAttribute{
-				Description: "The S3 location where Athena query results are stored",
-				Required:    true,
+				Description: "The S3 location where Athena query results are stored. Leave it empty to use the workgroup's settings, for instance with Athena managed query results.",
+				Optional:    true,
 			},
 			"vpc_url": schema.StringAttribute{
 				Description: "VPC URL for Athena connection",
@@ -88,7 +88,7 @@ func (m AthenaParametersModel) ToCreateDto(ctx context.Context, name string) (si
 		Datasource:       m.Datasource.ValueString(),
 		Region:           m.Region.ValueString(),
 		RoleArn:          m.RoleArn.ValueString(),
-		S3OutputLocation: m.S3OutputLocation.ValueString(),
+		S3OutputLocation: m.S3OutputLocation.ValueStringPointer(),
 		VpcUrl:           m.VpcUrl.ValueStringPointer(),
 		Workgroup:        m.Workgroup.ValueString(),
 	}
@@ -114,7 +114,7 @@ func (m AthenaParametersModel) ToUpdateDto(ctx context.Context, name string) (si
 		Datasource:       m.Datasource.ValueString(),
 		Region:           m.Region.ValueString(),
 		RoleArn:          m.RoleArn.ValueString(),
-		S3OutputLocation: m.S3OutputLocation.ValueString(),
+		S3OutputLocation: m.S3OutputLocation.ValueStringPointer(),
 		VpcUrl:           m.VpcUrl.ValueStringPointer(),
 		Workgroup:        m.Workgroup.ValueString(),
 	}
@@ -144,7 +144,7 @@ func (m *AthenaParametersModel) ModelFromDto(ctx context.Context, d sifflet.Siff
 	m.Datasource = types.StringValue(athenaDto.AthenaInformation.Datasource)
 	m.Region = types.StringValue(athenaDto.AthenaInformation.Region)
 	m.RoleArn = types.StringValue(athenaDto.AthenaInformation.RoleArn)
-	m.S3OutputLocation = types.StringValue(athenaDto.AthenaInformation.S3OutputLocation)
+	m.S3OutputLocation = types.StringPointerValue(athenaDto.AthenaInformation.S3OutputLocation)
 	m.VpcUrl = types.StringPointerValue(athenaDto.AthenaInformation.VpcUrl)
 	m.Workgroup = types.StringValue(athenaDto.AthenaInformation.Workgroup)
 	m.Schedule = types.StringPointerValue(athenaDto.Schedule)

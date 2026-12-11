@@ -12,10 +12,10 @@ import (
 )
 
 type DbtCloudParametersModel struct {
-	AccountID       types.String `tfsdk:"account_id"`
-	BaseUrl         types.String `tfsdk:"base_url"`
-	JobDefinitionID types.String `tfsdk:"job_definition_id"`
-	ProjectID       types.String `tfsdk:"project_id"`
+	AccountID     types.String `tfsdk:"account_id"`
+	BaseUrl       types.String `tfsdk:"base_url"`
+	EnvironmentID types.String `tfsdk:"environment_id"`
+	ProjectID     types.String `tfsdk:"project_id"`
 }
 
 func (m DbtCloudParametersModel) SchemaSourceType() string {
@@ -38,9 +38,9 @@ func (m DbtCloudParametersModel) TerraformSchema() schema.SingleNestedAttribute 
 				Description: "dbt Cloud project ID",
 				Required:    true,
 			},
-			"job_definition_id": schema.StringAttribute{
-				Description: "dbt Cloud job definition ID",
-				Optional:    true,
+			"environment_id": schema.StringAttribute{
+				Description: "dbt Cloud environment ID",
+				Required:    true,
 			},
 		},
 	}
@@ -48,10 +48,10 @@ func (m DbtCloudParametersModel) TerraformSchema() schema.SingleNestedAttribute 
 
 func (m DbtCloudParametersModel) AttributeTypes() map[string]attr.Type {
 	return map[string]attr.Type{
-		"account_id":        types.StringType,
-		"base_url":          types.StringType,
-		"project_id":        types.StringType,
-		"job_definition_id": types.StringType,
+		"account_id":     types.StringType,
+		"base_url":       types.StringType,
+		"project_id":     types.StringType,
+		"environment_id": types.StringType,
 	}
 }
 
@@ -76,11 +76,11 @@ func (m *DbtCloudParametersModel) CreateSourceDtoFromModel(ctx context.Context, 
 		return sifflet.PublicCreateSourceDto_Parameters{}, diags
 	}
 	dto := sifflet.PublicDbtCloudParametersDto{
-		Type:            sifflet.PublicDbtCloudParametersDtoTypeDBTCLOUD,
-		AccountId:       m.AccountID.ValueString(),
-		BaseUrl:         m.BaseUrl.ValueString(),
-		ProjectId:       m.ProjectID.ValueString(),
-		JobDefinitionId: m.JobDefinitionID.ValueStringPointer(),
+		Type:          sifflet.PublicDbtCloudParametersDtoTypeDBTCLOUD,
+		AccountId:     m.AccountID.ValueString(),
+		BaseUrl:       m.BaseUrl.ValueString(),
+		ProjectId:     m.ProjectID.ValueString(),
+		EnvironmentId: m.EnvironmentID.ValueString(),
 	}
 	err := parametersDto.FromPublicDbtCloudParametersDto(dto)
 	if err != nil {
@@ -98,11 +98,11 @@ func (m *DbtCloudParametersModel) UpdateSourceDtoFromModel(ctx context.Context, 
 		return sifflet.PublicUpdateSourceDto_Parameters{}, diags
 	}
 	dto := sifflet.PublicDbtCloudParametersDto{
-		Type:            sifflet.PublicDbtCloudParametersDtoTypeDBTCLOUD,
-		AccountId:       m.AccountID.ValueString(),
-		BaseUrl:         m.BaseUrl.ValueString(),
-		ProjectId:       m.ProjectID.ValueString(),
-		JobDefinitionId: m.JobDefinitionID.ValueStringPointer(),
+		Type:          sifflet.PublicDbtCloudParametersDtoTypeDBTCLOUD,
+		AccountId:     m.AccountID.ValueString(),
+		BaseUrl:       m.BaseUrl.ValueString(),
+		ProjectId:     m.ProjectID.ValueString(),
+		EnvironmentId: m.EnvironmentID.ValueString(),
 	}
 	err := parametersDto.FromPublicDbtCloudParametersDto(dto)
 	if err != nil {
@@ -121,7 +121,7 @@ func (m *DbtCloudParametersModel) ModelFromDto(ctx context.Context, d sifflet.Pu
 	m.AccountID = types.StringValue(paramsDto.AccountId)
 	m.BaseUrl = types.StringValue(paramsDto.BaseUrl)
 	m.ProjectID = types.StringValue(paramsDto.ProjectId)
-	m.JobDefinitionID = types.StringPointerValue(paramsDto.JobDefinitionId)
+	m.EnvironmentID = types.StringValue(paramsDto.EnvironmentId)
 	return diag.Diagnostics{}
 }
 

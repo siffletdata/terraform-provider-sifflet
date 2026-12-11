@@ -517,6 +517,7 @@ func TestAccSourceParams(t *testing.T) {
 									account_id = "%s"
 									base_url = "base_url"
 									project_id = "project_id"
+									environment_id = "environment_id"
 								}
 							}
 						}
@@ -525,6 +526,7 @@ func TestAccSourceParams(t *testing.T) {
 					resource.TestCheckResourceAttr("sifflet_source.test", "name", sourceName),
 					resource.TestCheckResourceAttr("sifflet_source.test", "parameters.source_type", "dbt_cloud"),
 					resource.TestCheckResourceAttr("sifflet_source.test", "parameters.dbt_cloud.account_id", accountId),
+					resource.TestCheckResourceAttr("sifflet_source.test", "parameters.dbt_cloud.environment_id", "environment_id"),
 				),
 			},
 			{
