@@ -2,13 +2,12 @@ package tag
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
-	"io"
 	"net/http"
 	"strconv"
 
 	sifflet "terraform-provider-sifflet/internal/alphaclient"
+	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
 	"terraform-provider-sifflet/internal/tfutils"
 
@@ -69,41 +68,10 @@ func (d *tagDataSource) Read(ctx context.Context, req datasource.ReadRequest, re
 		ItemsPerPage: &ItemsPerPage,
 	}
 
-	itemResponse, err := d.client.GetAllTag(ctx, &params)
-	if err != nil {
-		resp.Diagnostics.AddError(
-			"Unable to read data sources",
-			err.Error(),
-		)
-		return
-	}
-	resBody, _ := io.ReadAll(itemResponse.Body)
-	tflog.Debug(ctx, "Response:  "+string(resBody))
-
-	if itemResponse.StatusCode != http.StatusOK {
-
-		var message ErrorMessage
-		if err := json.Unmarshal(resBody, &message); err != nil { // Parse []byte to go struct pointer
-			resp.Diagnostics.AddError(
-				"Can not unmarshal JSON",
-				err.Error(),
-			)
-			return
-		}
-		resp.Diagnostics.AddError(
-			message.Title,
-			message.Detail,
-		)
-		resp.State.RemoveResource(ctx)
-		return
-	}
-
-	var result sifflet.SearchCollectionTagDto
-	if err := json.Unmarshal(resBody, &result); err != nil { // Parse []byte to go struct pointer
-		resp.Diagnostics.AddError(
-			"Can not unmarshal JSON",
-			err.Error(),
-		)
+	result, _, diags := apicall.Do[sifflet.SearchCollectionTagDto](ctx, "Unable to read tags",
+		func() (*http.Response, error) { return d.client.GetAllTag(ctx, &params) })
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
@@ -158,7 +126,7 @@ func (d *tagDataSource) Read(ctx context.Context, req datasource.ReadRequest, re
 	}
 
 	// Set state
-	diags := resp.State.Set(ctx, &state)
+	diags = resp.State.Set(ctx, &state)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return

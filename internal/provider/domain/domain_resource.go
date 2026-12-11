@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net/http"
 
+	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
 	sifflet "terraform-provider-sifflet/internal/client"
 	"terraform-provider-sifflet/internal/tfutils"
@@ -193,21 +194,15 @@ func (r *domainResource) Create(ctx context.Context, req resource.CreateRequest,
 		return
 	}
 
-	domainResponse, err := r.client.PublicCreateDomainWithResponse(ctx, domainDto)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to create domain", err.Error())
-		return
-	}
-
-	if domainResponse.StatusCode() != http.StatusCreated {
-		sifflet.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to create domain", domainResponse.StatusCode(), domainResponse.Body,
-		)
+	domainResponse, _, diags := apicall.Do[sifflet.PublicGetDomainDto](ctx, "Unable to create domain",
+		func() (*http.Response, error) { return r.client.PublicCreateDomain(ctx, domainDto) })
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
 	var newState domainModel
-	diags = newState.FromDto(ctx, *domainResponse.JSON201)
+	diags = newState.FromDto(ctx, domainResponse)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -237,21 +232,15 @@ func (r *domainResource) Read(ctx context.Context, req resource.ReadRequest, res
 		return
 	}
 
-	domainResponse, err := r.client.PublicGetDomainWithResponse(ctx, id)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to read domain", err.Error())
-		return
-	}
-
-	if domainResponse.StatusCode() != http.StatusOK {
-		sifflet.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to read domain", domainResponse.StatusCode(), domainResponse.Body,
-		)
+	domainResponse, _, diags := apicall.Do[sifflet.PublicGetDomainDto](ctx, "Unable to read domain",
+		func() (*http.Response, error) { return r.client.PublicGetDomain(ctx, id) })
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
 	var newState domainModel
-	diags = newState.FromDto(ctx, *domainResponse.JSON200)
+	diags = newState.FromDto(ctx, domainResponse)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -287,21 +276,15 @@ func (r *domainResource) Update(ctx context.Context, req resource.UpdateRequest,
 		return
 	}
 
-	domainResponse, err := r.client.PublicUpdateDomainWithResponse(ctx, id, domainDto)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to update domain", err.Error())
-		return
-	}
-
-	if domainResponse.StatusCode() != http.StatusOK {
-		sifflet.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to update domain", domainResponse.StatusCode(), domainResponse.Body,
-		)
+	domainResponse, _, diags := apicall.Do[sifflet.PublicGetDomainDto](ctx, "Unable to update domain",
+		func() (*http.Response, error) { return r.client.PublicUpdateDomain(ctx, id, domainDto) })
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
 	var newState domainModel
-	diags = newState.FromDto(ctx, *domainResponse.JSON200)
+	diags = newState.FromDto(ctx, domainResponse)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -331,16 +314,10 @@ func (r *domainResource) Delete(ctx context.Context, req resource.DeleteRequest,
 		return
 	}
 
-	domainResponse, err := r.client.PublicDeleteDomainWithResponse(ctx, id)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to delete domain", err.Error())
-		return
-	}
-
-	if domainResponse.StatusCode() != http.StatusNoContent {
-		sifflet.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to delete domain", domainResponse.StatusCode(), domainResponse.Body,
-		)
+	_, diags = apicall.DoNoContent(ctx, "Unable to delete domain",
+		func() (*http.Response, error) { return r.client.PublicDeleteDomain(ctx, id) })
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 }

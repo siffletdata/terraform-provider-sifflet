@@ -4,9 +4,11 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"reflect"
 	"regexp"
 	"time"
 
+	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
 	sifflet "terraform-provider-sifflet/internal/client"
 	"terraform-provider-sifflet/internal/tfutils"
@@ -100,17 +102,10 @@ func (r *credentialsResource) Create(ctx context.Context, req resource.CreateReq
 		return
 	}
 
-	credentialsResponse, err := r.client.PublicCreateCredentialsWithResponse(ctx, credentialsDto)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to create credentials", err.Error())
-		return
-	}
-
-	if credentialsResponse.StatusCode() != http.StatusCreated {
-		sifflet.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to create credentials",
-			credentialsResponse.StatusCode(), credentialsResponse.Body,
-		)
+	_, diags = apicall.DoNoContent(ctx, "Unable to create credentials",
+		func() (*http.Response, error) { return r.client.PublicCreateCredentials(ctx, credentialsDto) })
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
@@ -128,15 +123,15 @@ func (r *credentialsResource) Create(ctx context.Context, req resource.CreateReq
 	// Otherwise, further operations with these credentials (such as "create a datasource referencing these credentials") might fail.
 	maxAttempts := 20
 	for range maxAttempts {
-		_, err = r.client.PublicGetCredentialsWithResponse(ctx, credentialsDto.Name)
-
-		if err != nil {
-			resp.Diagnostics.AddError(
-				"Unable to read back credentials after creating them", err.Error())
+		status, diags := apicall.DoNoContent(ctx, "Unable to read back credentials after creating them",
+			func() (*http.Response, error) { return r.client.PublicGetCredentials(ctx, credentialsDto.Name) })
+		if status == 0 {
+			// The request failed before getting a response: report it. Other errors are retried.
+			resp.Diagnostics.Append(diags...)
 			return
 		}
 
-		if credentialsResponse.StatusCode() == http.StatusOK {
+		if status == http.StatusOK {
 			break
 		}
 
@@ -165,40 +160,25 @@ func (r *credentialsResource) Read(ctx context.Context, req resource.ReadRequest
 	}
 
 	maxAttempts := 20
-	var err error
-	var credentialsResponse *sifflet.PublicGetCredentialsResponse
-	for attempt := range maxAttempts {
-		credentialsResponse, err = r.client.PublicGetCredentialsWithResponse(ctx, id)
-
-		if err != nil {
-			resp.Diagnostics.AddError(
-				"Unable to read credential",
-				err.Error(),
-			)
-			return
-		}
-
-		if credentialsResponse.StatusCode() == http.StatusNotFound {
-			// Retry a few times, as there's a delay in the API (eventual consistency)
-			if attempt < maxAttempts {
-				time.Sleep(200 * time.Millisecond)
-				continue
-			}
-		} else {
+	var credentialsResponse sifflet.PublicCredentialsGetDto
+	for range maxAttempts {
+		var status int
+		credentialsResponse, status, diags = apicall.Do[sifflet.PublicCredentialsGetDto](ctx, "Unable to read credentials",
+			func() (*http.Response, error) { return r.client.PublicGetCredentials(ctx, id) })
+		if status != http.StatusNotFound {
 			break
 		}
+		// Retry a few times, as there's a delay in the API (eventual consistency)
+		time.Sleep(200 * time.Millisecond)
 	}
-
-	if credentialsResponse.StatusCode() != http.StatusOK {
-		sifflet.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to read credentials",
-			credentialsResponse.StatusCode(), credentialsResponse.Body)
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
 	state = credentialModel{
-		Name:        types.StringValue(credentialsResponse.JSON200.Name),
-		Description: types.StringPointerValue(credentialsResponse.JSON200.Description),
+		Name:        types.StringValue(credentialsResponse.Name),
+		Description: types.StringPointerValue(credentialsResponse.Description),
 		// TODO: The API doesn't include any way to detect if the secret value has changed (like a version field).
 		// See PLTE-901.
 		// In the meantime, let's copy the previous value from the state, if any. This won't allow Terraform to detect whether the value has changed outside of Terraform though.
@@ -235,17 +215,10 @@ func (r *credentialsResource) Update(ctx context.Context, req resource.UpdateReq
 		return
 	}
 
-	updateResponse, err := r.client.PublicUpdateCredentialsWithResponse(ctx, id, body)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to update credentials", err.Error())
-		return
-	}
-
-	if updateResponse.StatusCode() != http.StatusNoContent {
-		sifflet.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to update credentials",
-			updateResponse.StatusCode(), updateResponse.Body,
-		)
+	_, diags = apicall.DoNoContent(ctx, "Unable to update credentials",
+		func() (*http.Response, error) { return r.client.PublicUpdateCredentials(ctx, id, body) })
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
@@ -254,27 +227,18 @@ func (r *credentialsResource) Update(ctx context.Context, req resource.UpdateReq
 	// Reading the credential description is currently the only way we can know whether the credential was updated,  the API doesn't include any way to detect if the secret value has changed (like a version field).
 	// See PLTE-901.
 	maxAttempts := 30
-	var credentialsResponse *sifflet.PublicGetCredentialsResponse
 	for range maxAttempts {
-		credentialsResponse, err = r.client.PublicGetCredentialsWithResponse(ctx, id)
-
-		if err != nil {
-			resp.Diagnostics.AddError(
-				"Unable to read back credentials after updating it",
-				err.Error(),
-			)
+		credentialsResponse, status, diags := apicall.Do[sifflet.PublicCredentialsGetDto](ctx, "Unable to read credentials after updating it",
+			func() (*http.Response, error) { return r.client.PublicGetCredentials(ctx, id) })
+		resp.Diagnostics.Append(diags...)
+		if resp.Diagnostics.HasError() {
+			if status != 0 {
+				resp.State.RemoveResource(ctx)
+			}
 			return
 		}
 
-		if credentialsResponse.StatusCode() != http.StatusOK {
-			sifflet.HandleHttpErrorAsProblem(
-				ctx, &resp.Diagnostics, "Unable to read credentials after updating it",
-				credentialsResponse.StatusCode(), credentialsResponse.Body)
-			resp.State.RemoveResource(ctx)
-			return
-		}
-
-		if credentialsResponse.JSON200.Description == body.Description {
+		if reflect.DeepEqual(credentialsResponse.Description, body.Description) {
 			break
 		}
 		time.Sleep(300 * time.Millisecond)
@@ -309,18 +273,13 @@ func (r *credentialsResource) Delete(ctx context.Context, req resource.DeleteReq
 		return
 	}
 
-	credentialsResponse, err := r.client.PublicDeleteCredentialsWithResponse(ctx, id)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to delete credentials", err.Error())
-		return
-	}
-
-	if credentialsResponse.StatusCode() != http.StatusNoContent {
-		sifflet.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to delete credentials",
-			credentialsResponse.StatusCode(), credentialsResponse.Body,
-		)
-		resp.State.RemoveResource(ctx)
+	status, diags := apicall.DoNoContent(ctx, "Unable to delete credentials",
+		func() (*http.Response, error) { return r.client.PublicDeleteCredentials(ctx, id) })
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
+		if status != 0 {
+			resp.State.RemoveResource(ctx)
+		}
 		return
 	}
 

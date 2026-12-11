@@ -5,12 +5,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-type ErrorMessage struct {
-	Title  string `json:"title"`
-	Status int64  `json:"status"`
-	Detail string `json:"detail"`
-}
-
 type TagDtoType string
 
 type TagDto struct {
