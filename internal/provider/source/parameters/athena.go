@@ -46,8 +46,8 @@ func (m AthenaParametersModel) TerraformSchema() schema.SingleNestedAttribute {
 				Required:    true,
 			},
 			"s3_output_location": schema.StringAttribute{
-				Description: "S3 location to store Athena query results",
-				Required:    true,
+				Description: "S3 location to store Athena query results. Leave it empty to use the workgroup's settings, for instance with Athena managed query results.",
+				Optional:    true,
 			},
 			"vpc_url": schema.StringAttribute{
 				Description: "VPC URL for Athena queries",
@@ -99,7 +99,7 @@ func (m *AthenaParametersModel) CreateSourceDtoFromModel(ctx context.Context, p 
 		Datasource:       m.Datasource.ValueString(),
 		Region:           m.Region.ValueString(),
 		RoleArn:          m.RoleArn.ValueString(),
-		S3OutputLocation: m.S3OutputLocation.ValueString(),
+		S3OutputLocation: m.S3OutputLocation.ValueStringPointer(),
 		VpcUrl:           m.VpcUrl.ValueStringPointer(),
 		Workgroup:        m.Workgroup.ValueString(),
 	}
@@ -124,7 +124,7 @@ func (m *AthenaParametersModel) UpdateSourceDtoFromModel(ctx context.Context, p 
 		Datasource:       m.Datasource.ValueString(),
 		Region:           m.Region.ValueString(),
 		RoleArn:          m.RoleArn.ValueString(),
-		S3OutputLocation: m.S3OutputLocation.ValueString(),
+		S3OutputLocation: m.S3OutputLocation.ValueStringPointer(),
 		VpcUrl:           m.VpcUrl.ValueStringPointer(),
 		Workgroup:        m.Workgroup.ValueString(),
 	}
@@ -146,7 +146,7 @@ func (m *AthenaParametersModel) ModelFromDto(ctx context.Context, d sifflet.Publ
 	m.Datasource = types.StringValue(paramsDto.Datasource)
 	m.Region = types.StringValue(paramsDto.Region)
 	m.RoleArn = types.StringValue(paramsDto.RoleArn)
-	m.S3OutputLocation = types.StringValue(paramsDto.S3OutputLocation)
+	m.S3OutputLocation = types.StringPointerValue(paramsDto.S3OutputLocation)
 	m.VpcUrl = types.StringPointerValue(paramsDto.VpcUrl)
 	m.Workgroup = types.StringValue(paramsDto.Workgroup)
 	return diag.Diagnostics{}

@@ -132,11 +132,11 @@ Required:
 - `datasource` (String) Athena datasource name
 - `region` (String) AWS region in which the Athena database is located
 - `role_arn` (String) AWS IAM role ARN to use for Athena queries
-- `s3_output_location` (String) S3 location to store Athena query results
 - `workgroup` (String) Athena workgroup name
 
 Optional:
 
+- `s3_output_location` (String) S3 location to store Athena query results. Leave it empty to use the workgroup's settings, for instance with Athena managed query results.
 - `vpc_url` (String) VPC URL for Athena queries
 
 
@@ -181,11 +181,8 @@ Required:
 
 - `account_id` (String) dbt Cloud account ID
 - `base_url` (String) dbt Cloud base URL
+- `environment_id` (String) dbt Cloud environment ID
 - `project_id` (String) dbt Cloud project ID
-
-Optional:
-
-- `job_definition_id` (String) dbt Cloud job definition ID
 
 
 <a id="nestedatt--parameters--fivetran"></a>

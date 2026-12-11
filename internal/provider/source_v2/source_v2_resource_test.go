@@ -540,6 +540,7 @@ func TestAccSourceParamsV2(t *testing.T) {
 				name = "%s-redshift"
 				parameters = {
 					redshift = {
+						default_database = "dev"
 						host = "%s"
 						port = 65000
 						credentials = sifflet_credentials.test.name
@@ -550,6 +551,7 @@ func TestAccSourceParamsV2(t *testing.T) {
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr("sifflet_source_v2.test", "name", fmt.Sprintf("%s-redshift", sourceName)),
 					resource.TestCheckResourceAttr("sifflet_source_v2.test", "parameters.source_type", "redshift"),
+					resource.TestCheckResourceAttr("sifflet_source_v2.test", "parameters.redshift.default_database", "dev"),
 					resource.TestCheckResourceAttr("sifflet_source_v2.test", "parameters.redshift.host", host),
 					resource.TestCheckResourceAttr("sifflet_source_v2.test", "parameters.redshift.ssl", "true"),
 				),

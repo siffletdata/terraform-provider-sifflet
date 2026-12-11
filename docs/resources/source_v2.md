@@ -122,11 +122,11 @@ Required:
 - `datasource` (String) Athena datasource name
 - `region` (String) AWS region in which the Athena instance is located
 - `role_arn` (String) AWS IAM role ARN to use for Athena queries
-- `s3_output_location` (String) The S3 location where Athena query results are stored
 - `workgroup` (String) Athena workgroup name
 
 Optional:
 
+- `s3_output_location` (String) The S3 location where Athena query results are stored. Leave it empty to use the workgroup's settings, for instance with Athena managed query results.
 - `schedule` (String) Schedule for the source. Must be a valid cron expression. If empty, the source will only be refreshed when manually triggered.
 - `vpc_url` (String) VPC URL for Athena connection
 
@@ -320,6 +320,7 @@ Optional:
 Required:
 
 - `credentials` (String) Name of the credentials used to connect to the source.
+- `default_database` (String) Name of a database of your Redshift cluster or workgroup. Sifflet connects to this database to list the other databases of the cluster or workgroup.
 - `host` (String) Redshift server hostname
 - `port` (Number) Redshift server port
 

@@ -13,11 +13,12 @@ import (
 )
 
 type RedshiftParametersModel struct {
-	Host        types.String `tfsdk:"host"`
-	Port        types.Int32  `tfsdk:"port"`
-	Ssl         types.Bool   `tfsdk:"ssl"`
-	Credentials types.String `tfsdk:"credentials"`
-	Schedule    types.String `tfsdk:"schedule"`
+	DefaultDatabase types.String `tfsdk:"default_database"`
+	Host            types.String `tfsdk:"host"`
+	Port            types.Int32  `tfsdk:"port"`
+	Ssl             types.Bool   `tfsdk:"ssl"`
+	Credentials     types.String `tfsdk:"credentials"`
+	Schedule        types.String `tfsdk:"schedule"`
 }
 
 func (m RedshiftParametersModel) SchemaSourceType() string {
@@ -28,6 +29,10 @@ func (m RedshiftParametersModel) TerraformSchema() schema.SingleNestedAttribute 
 	return schema.SingleNestedAttribute{
 		Optional: true,
 		Attributes: map[string]schema.Attribute{
+			"default_database": schema.StringAttribute{
+				Description: "Name of a database of your Redshift cluster or workgroup. Sifflet connects to this database to list the other databases of the cluster or workgroup.",
+				Required:    true,
+			},
 			"host": schema.StringAttribute{
 				Description: "Redshift server hostname",
 				Required:    true,
@@ -56,11 +61,12 @@ func (m RedshiftParametersModel) TerraformSchema() schema.SingleNestedAttribute 
 
 func (m RedshiftParametersModel) AttributeTypes() map[string]attr.Type {
 	return map[string]attr.Type{
-		"host":        types.StringType,
-		"port":        types.Int32Type,
-		"ssl":         types.BoolType,
-		"credentials": types.StringType,
-		"schedule":    types.StringType,
+		"default_database": types.StringType,
+		"host":             types.StringType,
+		"port":             types.Int32Type,
+		"ssl":              types.BoolType,
+		"credentials":      types.StringType,
+		"schedule":         types.StringType,
 	}
 }
 
@@ -76,16 +82,17 @@ func (m RedshiftParametersModel) AsParametersModel(ctx context.Context) (Paramet
 
 func (m RedshiftParametersModel) ToCreateDto(ctx context.Context, name string) (sifflet.PublicCreateSourceV2JSONBody, diag.Diagnostics) {
 	redshiftInformation := sifflet.RedshiftInformation{
-		Host: m.Host.ValueString(),
-		Port: m.Port.ValueInt32(),
-		Ssl:  m.Ssl.ValueBool(),
+		DefaultDatabase: m.DefaultDatabase.ValueString(),
+		Host:            m.Host.ValueString(),
+		Port:            m.Port.ValueInt32(),
+		Ssl:             m.Ssl.ValueBool(),
 	}
 
 	redshiftCreateDto := &sifflet.PublicCreateRedshiftSourceV2Dto{
 		Name:                name,
 		Type:                sifflet.PublicCreateRedshiftSourceV2DtoTypeREDSHIFT,
 		RedshiftInformation: redshiftInformation,
-		Credentials:         m.Credentials.ValueString(),
+		Credentials:         m.Credentials.ValueStringPointer(),
 		Schedule:            m.Schedule.ValueStringPointer(),
 	}
 
@@ -100,16 +107,17 @@ func (m RedshiftParametersModel) ToCreateDto(ctx context.Context, name string) (
 
 func (m RedshiftParametersModel) ToUpdateDto(ctx context.Context, name string) (sifflet.PublicEditSourceV2JSONBody, diag.Diagnostics) {
 	redshiftInformation := sifflet.RedshiftInformation{
-		Host: m.Host.ValueString(),
-		Port: m.Port.ValueInt32(),
-		Ssl:  m.Ssl.ValueBool(),
+		DefaultDatabase: m.DefaultDatabase.ValueString(),
+		Host:            m.Host.ValueString(),
+		Port:            m.Port.ValueInt32(),
+		Ssl:             m.Ssl.ValueBool(),
 	}
 
 	redshiftUpdateDto := &sifflet.PublicUpdateRedshiftSourceV2Dto{
 		Name:                &name,
 		Type:                sifflet.PublicUpdateRedshiftSourceV2DtoTypeREDSHIFT,
 		RedshiftInformation: redshiftInformation,
-		Credentials:         m.Credentials.ValueString(),
+		Credentials:         m.Credentials.ValueStringPointer(),
 		Schedule:            m.Schedule.ValueStringPointer(),
 	}
 
@@ -128,10 +136,11 @@ func (m *RedshiftParametersModel) ModelFromDto(ctx context.Context, d sifflet.Si
 		return diag.Diagnostics{diag.NewErrorDiagnostic("Cannot read Redshift source", "Source does not contain Redshift params but was interpreted as a Redshift source")}
 	}
 
+	m.DefaultDatabase = types.StringValue(redshiftDto.RedshiftInformation.DefaultDatabase)
 	m.Host = types.StringValue(redshiftDto.RedshiftInformation.Host)
 	m.Port = types.Int32Value(redshiftDto.RedshiftInformation.Port)
 	m.Ssl = types.BoolValue(redshiftDto.RedshiftInformation.Ssl)
-	m.Credentials = types.StringValue(redshiftDto.Credentials)
+	m.Credentials = types.StringPointerValue(redshiftDto.Credentials)
 	m.Schedule = types.StringPointerValue(redshiftDto.Schedule)
 	return diag.Diagnostics{}
 }
