@@ -23,18 +23,6 @@ func (b *PublicCreateSourceV2JSONBody) FromAny(v any) error {
 	return nil
 }
 
-// This method is added so that NewPublicCreateSourceV2Request works
-// Otherwise, the `json.Marshal(body)` call returns an empty body.
-// The MarshalJSON method is usually implemented by the generator
-// (see PublicCreateSourceDto_Parameters for example), but we have to create it ourselves
-// for PublicCreateSourceV2JSONRequestBody because PublicCreateSourceV2Dto is a polymorphic object
-// directly returned by the API and the oapi-codegen generator doesn't handle this case well.
-
-func (t PublicCreateSourceV2JSONRequestBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
 // Needed to create a PublicEditSourceV2JSONBody, as union is a private field we cannot set it
 // outside of this package without this helper.
 
@@ -47,14 +35,6 @@ func (b *PublicEditSourceV2JSONBody) FromAny(v any) error {
 	}
 	b.union = buf
 	return nil
-}
-
-// This method is added so that NewPublicEditSourceV2Request works
-// Otherwise, the call to `json.Marshal(body)` returns an empty body.
-
-func (t PublicEditSourceV2JSONRequestBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
 }
 
 // Interface for parameters that are common to
