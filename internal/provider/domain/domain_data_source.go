@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net/http"
 
+	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
 	sifflet "terraform-provider-sifflet/internal/client"
 	"terraform-provider-sifflet/internal/tfutils"
@@ -100,27 +101,17 @@ func (d *domainDataSource) Read(ctx context.Context, req datasource.ReadRequest,
 		return
 	}
 
-	domainResponse, err := d.client.PublicGetDomainWithResponse(ctx, id)
-	if err != nil {
-		resp.Diagnostics.AddError(
-			"Unable to read domain",
-			err.Error(),
-		)
+	domainResponse, _, diags := apicall.Do[sifflet.PublicGetDomainDto](ctx, "Unable to read domain",
+		func() (*http.Response, error) { return d.client.PublicGetDomain(ctx, id) })
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
-	if domainResponse.StatusCode() != http.StatusOK {
-		sifflet.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to read domain",
-			domainResponse.StatusCode(), domainResponse.Body,
-		)
-		return
-	}
+	data.Name = types.StringValue(domainResponse.Name)
+	data.Description = types.StringPointerValue(domainResponse.Description)
 
-	data.Name = types.StringValue(domainResponse.JSON200.Name)
-	data.Description = types.StringPointerValue(domainResponse.JSON200.Description)
-
-	diags := resp.State.Set(ctx, data)
+	diags = resp.State.Set(ctx, data)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
