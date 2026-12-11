@@ -231,6 +231,40 @@ func TestAccSourceInvalidConfigV2(t *testing.T) {
 						`, sourceName, hostId),
 				ExpectError: regexp.MustCompile("Exactly one of these attributes must be configured"),
 			},
+			{
+				// Redshift: credentials and role_arn are mutually exclusive
+				Config: baseConfig(credName) + fmt.Sprintf(`
+						resource "sifflet_source_v2" "test" {
+							name = "%s"
+							parameters = {
+								redshift = {
+									default_database = "dev"
+									host = "%s"
+									port = 5439
+									credentials = sifflet_credentials.test.name
+									role_arn = "arn:aws:iam::123456789012:role/role"
+								}
+							}
+						}
+						`, sourceName, hostId),
+				ExpectError: regexp.MustCompile("Invalid Attribute Combination"),
+			},
+			{
+				// Redshift: one of credentials or role_arn is required
+				Config: baseConfig(credName) + fmt.Sprintf(`
+						resource "sifflet_source_v2" "test" {
+							name = "%s"
+							parameters = {
+								redshift = {
+									default_database = "dev"
+									host = "%s"
+									port = 5439
+								}
+							}
+						}
+						`, sourceName, hostId),
+				ExpectError: regexp.MustCompile("Invalid Attribute Combination"),
+			},
 		},
 	})
 }
@@ -554,6 +588,31 @@ func TestAccSourceParamsV2(t *testing.T) {
 					resource.TestCheckResourceAttr("sifflet_source_v2.test", "parameters.redshift.default_database", "dev"),
 					resource.TestCheckResourceAttr("sifflet_source_v2.test", "parameters.redshift.host", host),
 					resource.TestCheckResourceAttr("sifflet_source_v2.test", "parameters.redshift.ssl", "true"),
+				),
+			},
+			{
+				// Switch the Redshift source from password authentication to IAM authentication (in-place update)
+				Config: baseConfig(credName) + fmt.Sprintf(`
+			resource "sifflet_source_v2" "test" {
+				name = "%s-redshift"
+				parameters = {
+					redshift = {
+						default_database = "dev"
+						host = "%s"
+						port = 65000
+						role_arn = "arn:aws:iam::123456789012:role/role"
+						region = "eu-west-1"
+						workgroup_name = "default-workgroup"
+					}
+				}
+			}
+			`, sourceName, host),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr("sifflet_source_v2.test", "parameters.source_type", "redshift"),
+					resource.TestCheckNoResourceAttr("sifflet_source_v2.test", "parameters.redshift.credentials"),
+					resource.TestCheckResourceAttr("sifflet_source_v2.test", "parameters.redshift.role_arn", "arn:aws:iam::123456789012:role/role"),
+					resource.TestCheckResourceAttr("sifflet_source_v2.test", "parameters.redshift.region", "eu-west-1"),
+					resource.TestCheckResourceAttr("sifflet_source_v2.test", "parameters.redshift.workgroup_name", "default-workgroup"),
 				),
 			},
 			{
