@@ -309,17 +309,20 @@ func (r *credentialsResource) Delete(ctx context.Context, req resource.DeleteReq
 		return
 	}
 
-	credentialsResponse, _ := r.client.PublicDeleteCredentialsWithResponse(ctx, id)
+	credentialsResponse, err := r.client.PublicDeleteCredentialsWithResponse(ctx, id)
+	if err != nil {
+		resp.Diagnostics.AddError("Unable to delete credentials", err.Error())
+		return
+	}
 
-	if credentialsResponse.StatusCode() != http.StatusNoContent {
+	// A 404 means the credentials are already gone (e.g. deleted outside of Terraform): the deletion succeeded.
+	if credentialsResponse.StatusCode() != http.StatusNoContent && credentialsResponse.StatusCode() != http.StatusNotFound {
 		sifflet.HandleHttpErrorAsProblem(
 			ctx, &resp.Diagnostics, "Unable to delete credentials",
 			credentialsResponse.StatusCode(), credentialsResponse.Body,
 		)
-		resp.State.RemoveResource(ctx)
 		return
 	}
-
 }
 
 func (r *credentialsResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {

@@ -47,7 +47,7 @@ func TestAccCredentialReadErrorDataSource(t *testing.T) {
 				data "sifflet_credentials" "test" {
 					name = "%s"
 				}`, credentialsName),
-				ExpectError: regexp.MustCompile("HTTP status code: 404. Details: Credentials not found:"),
+				ExpectError: regexp.MustCompile(`HTTP status code: 404 \(Not\s+Found\)\.\s+Details:\s+Credentials\s+not\s+found:`),
 			},
 		},
 	})
