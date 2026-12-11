@@ -42,7 +42,7 @@ func TestAccDomainDataSourceError(t *testing.T) {
 				data "sifflet_domain" "test" {
 					id = "00000000-0000-0000-0000-000000000000"
 				}`,
-				ExpectError: regexp.MustCompile("HTTP status code: 404. Details: Domain not found"),
+				ExpectError: regexp.MustCompile(`HTTP status code: 404\. Details: Not Found\s+Domain\s+not\s+found`),
 			},
 		},
 	})

@@ -38,7 +38,7 @@ func TestProviderInvalidConfigs(t *testing.T) {
 					name = "my-credential"
 				}
 				`,
-				ExpectError: regexp.MustCompile("HTTP status code: 401. Details: Full authentication is required to access"),
+				ExpectError: regexp.MustCompile(`HTTP status code: 401\. Details: Unauthorized\s+Full\s+authentication\s+is\s+required`),
 			},
 		},
 	})

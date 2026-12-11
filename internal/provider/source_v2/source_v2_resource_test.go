@@ -11,6 +11,7 @@ import (
 	"terraform-provider-sifflet/internal/provider/providertests"
 	"testing"
 
+	"github.com/google/uuid"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
@@ -725,6 +726,83 @@ func TestAccSourceV2Timeout(t *testing.T) {
 					}
 					`, sourceName, host),
 				ExpectError: regexp.MustCompile("context deadline exceeded|timeout"),
+			},
+		},
+	})
+}
+
+func mysqlSourceConfig(credName string, sourceName string, hostId string, schedule string) string {
+	scheduleAttr := ""
+	if schedule != "" {
+		scheduleAttr = fmt.Sprintf("schedule = %q", schedule)
+	}
+	return baseConfig(credName) + fmt.Sprintf(`
+		resource "sifflet_source_v2" "test" {
+			name = "%s"
+			parameters = {
+				mysql = {
+					host = "%s"
+					port = "3306"
+					database = "database"
+					mysql_tls_version = "TLS_V_1_2"
+					credentials = sifflet_credentials.test.name
+					%s
+				}
+			}
+		}
+		`, sourceName, hostId, scheduleAttr)
+}
+
+// A source deleted outside of Terraform must be planned for re-creation, instead of failing every plan.
+func TestAccSourceV2DeletedOutOfBand(t *testing.T) {
+	sourceName := randomSourceName()
+	hostId := providertests.RandomName()
+	credName := providertests.RandomCredentialsName()
+	config := mysqlSourceConfig(credName, sourceName, hostId, "")
+
+	var sourceId string
+
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: provider.TestAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: config,
+				Check: resource.TestCheckResourceAttrWith("sifflet_source_v2.test", "id", func(value string) error {
+					sourceId = value
+					return nil
+				}),
+			},
+			{
+				PreConfig: func() {
+					ctx := context.Background()
+					client, err := providertests.ClientForTests(ctx)
+					if err != nil {
+						t.Fatalf("Error creating HTTP client: %s", err)
+					}
+					id, err := uuid.Parse(sourceId)
+					if err != nil {
+						t.Fatalf("Error parsing source id %q: %s", sourceId, err)
+					}
+					res, err := client.PublicDeleteSourceV2WithResponse(ctx, id)
+					if err != nil {
+						t.Fatalf("Error deleting source: %s", err)
+					}
+					if res.StatusCode() != http.StatusNoContent {
+						t.Fatalf("Error deleting source: status code %d", res.StatusCode())
+					}
+				},
+				Config: config,
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectResourceAction("sifflet_source_v2.test", plancheck.ResourceActionCreate),
+					},
+				},
+				Check: resource.TestCheckResourceAttrWith("sifflet_source_v2.test", "id", func(value string) error {
+					if value == sourceId {
+						return fmt.Errorf("expected a new source id, got the deleted one (%s)", value)
+					}
+					return nil
+				}),
 			},
 		},
 	})

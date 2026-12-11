@@ -353,7 +353,7 @@ func TestAccDomainDynamicContentDefinitionResource(t *testing.T) {
 					}
 				}
 				`, domainName, providertests.SessionPrefix()),
-				ExpectError: regexp.MustCompile("HTTP status code: 400. Details: Tag not found"),
+				ExpectError: regexp.MustCompile(`HTTP status code: 400\. Details: Bad Request\s+Tag\s+not\s+found`),
 			},
 		},
 		CheckDestroy: func(s *terraform.State) error {

@@ -64,7 +64,7 @@ func TestAccSourceV2SchemasReadErrorDataSource(t *testing.T) {
 				data "sifflet_source_v2_schemas" "test" {
 					source_id = "%s"
 				}`, assetId),
-				ExpectError: regexp.MustCompile("HTTP status code: 404. Details: Source not found"),
+				ExpectError: regexp.MustCompile(`HTTP status code: 404\. Details: Not Found\s+Source\s+not\s+found`),
 			},
 		},
 	})

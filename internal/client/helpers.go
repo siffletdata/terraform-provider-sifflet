@@ -34,7 +34,7 @@ func HandleHttpErrorAsProblem(ctx context.Context, diagnostics *diag.Diagnostics
 
 	detail := ""
 	if problem.Detail != nil {
-		title = *problem.Detail
+		detail = *problem.Detail
 	}
 
 	diagnostics.AddError(
