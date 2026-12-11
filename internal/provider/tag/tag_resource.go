@@ -6,8 +6,8 @@ import (
 	"net/http"
 
 	sifflet "terraform-provider-sifflet/internal/alphaclient"
+	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
-	"terraform-provider-sifflet/internal/client"
 	"terraform-provider-sifflet/internal/tfutils"
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
@@ -91,21 +91,15 @@ func (r *tagResource) Create(ctx context.Context, req resource.CreateRequest, re
 		return
 	}
 
-	tagResponse, err := r.client.CreateTagWithResponse(ctx, tagDto)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to create tag", err.Error())
-		return
-	}
-
-	if tagResponse.StatusCode() != http.StatusCreated {
-		client.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to create tag", tagResponse.StatusCode(), tagResponse.Body)
-		resp.State.RemoveResource(ctx)
+	tagResponse, _, diags := apicall.Do[sifflet.TagDto](ctx, "Unable to create tag",
+		func() (*http.Response, error) { return r.client.CreateTag(ctx, tagDto) })
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
 	var newState tagModel
-	diags = newState.FromDto(ctx, *tagResponse.JSON201)
+	diags = newState.FromDto(ctx, tagResponse)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -135,26 +129,20 @@ func (r *tagResource) Read(ctx context.Context, req resource.ReadRequest, resp *
 		return
 	}
 
-	tagResponse, err := r.client.GetTagByIdWithResponse(ctx, id)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to read tag", err.Error())
-		return
-	}
-
-	if tagResponse.StatusCode() == http.StatusNotFound {
+	tagResponse, status, diags := apicall.Do[sifflet.TagDto](ctx, "Unable to read tag",
+		func() (*http.Response, error) { return r.client.GetTagById(ctx, id) })
+	if status == http.StatusNotFound {
 		// The tag was deleted outside of Terraform: remove it from the state so that it's planned for re-creation.
 		resp.State.RemoveResource(ctx)
 		return
 	}
-
-	if tagResponse.StatusCode() != http.StatusOK {
-		client.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to read tag", tagResponse.StatusCode(), tagResponse.Body)
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
 	var newState tagModel
-	diags = newState.FromDto(ctx, *tagResponse.JSON200)
+	diags = newState.FromDto(ctx, tagResponse)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -190,21 +178,15 @@ func (r *tagResource) Update(ctx context.Context, req resource.UpdateRequest, re
 		return
 	}
 
-	tagResponse, err := r.client.UpdateTagWithResponse(ctx, id, tagDto)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to update tag", err.Error())
-		return
-	}
-
-	if tagResponse.StatusCode() != http.StatusOK {
-		client.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to update tag", tagResponse.StatusCode(), tagResponse.Body)
-		resp.State.RemoveResource(ctx)
+	tagResponse, _, diags := apicall.Do[sifflet.TagDto](ctx, "Unable to update tag",
+		func() (*http.Response, error) { return r.client.UpdateTag(ctx, id, tagDto) })
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
 	var newState tagModel
-	diags = newState.FromDto(ctx, *tagResponse.JSON200)
+	diags = newState.FromDto(ctx, tagResponse)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -234,15 +216,10 @@ func (r *tagResource) Delete(ctx context.Context, req resource.DeleteRequest, re
 		return
 	}
 
-	tagResponse, err := r.client.DeleteTagWithResponse(ctx, id)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to delete tag", err.Error())
-		return
-	}
-
-	if tagResponse.StatusCode() != http.StatusNoContent {
-		client.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to delete tag", tagResponse.StatusCode(), tagResponse.Body)
+	_, diags = apicall.DoNoContent(ctx, "Unable to delete tag",
+		func() (*http.Response, error) { return r.client.DeleteTag(ctx, id) })
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 }
