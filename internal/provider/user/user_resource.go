@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net/http"
 
+	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
 	sifflet "terraform-provider-sifflet/internal/client"
 	"terraform-provider-sifflet/internal/tfutils"
@@ -193,22 +194,15 @@ func (r *userResource) Create(ctx context.Context, req resource.CreateRequest, r
 		return
 	}
 
-	userResponse, err := r.client.PublicCreateUserWithResponse(ctx, userDto)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to create user", err.Error())
-		return
-	}
-
-	if userResponse.StatusCode() != http.StatusCreated {
-		sifflet.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to create user",
-			userResponse.StatusCode(), userResponse.Body,
-		)
+	userResponse, _, diags := apicall.Do[sifflet.PublicUserGetDto](ctx, "Unable to create user",
+		func() (*http.Response, error) { return r.client.PublicCreateUser(ctx, userDto) })
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
 	var newState userModel
-	diags = newState.FromDto(ctx, *userResponse.JSON201)
+	diags = newState.FromDto(ctx, userResponse)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -238,27 +232,20 @@ func (r *userResource) Read(ctx context.Context, req resource.ReadRequest, resp 
 		return
 	}
 
-	userResponse, err := r.client.PublicGetUserWithResponse(ctx, id)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to read user", err.Error())
-		return
-	}
-
-	if userResponse.StatusCode() == http.StatusNotFound {
+	userResponse, status, diags := apicall.Do[sifflet.PublicUserGetDto](ctx, "Unable to read user",
+		func() (*http.Response, error) { return r.client.PublicGetUser(ctx, id) })
+	if status == http.StatusNotFound {
 		// The user was deleted outside of Terraform: remove it from the state so that it's planned for re-creation.
 		resp.State.RemoveResource(ctx)
 		return
 	}
-
-	if userResponse.StatusCode() != http.StatusOK {
-		sifflet.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to read user",
-			userResponse.StatusCode(), userResponse.Body)
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
 	var newState userModel
-	diags = newState.FromDto(ctx, *userResponse.JSON200)
+	diags = newState.FromDto(ctx, userResponse)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -294,22 +281,15 @@ func (r *userResource) Update(ctx context.Context, req resource.UpdateRequest, r
 		return
 	}
 
-	updateResponse, err := r.client.PublicUpdateUserWithResponse(ctx, id, updateDto)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to update user", err.Error())
-		return
-	}
-
-	if updateResponse.StatusCode() != http.StatusOK {
-		sifflet.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to update user",
-			updateResponse.StatusCode(), updateResponse.Body,
-		)
+	updateResponse, _, diags := apicall.Do[sifflet.PublicUserGetDto](ctx, "Unable to update user",
+		func() (*http.Response, error) { return r.client.PublicUpdateUser(ctx, id, updateDto) })
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
 	var newState userModel
-	diags = newState.FromDto(ctx, *updateResponse.JSON200)
+	diags = newState.FromDto(ctx, updateResponse)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -339,19 +319,9 @@ func (r *userResource) Delete(ctx context.Context, req resource.DeleteRequest, r
 		return
 	}
 
-	userResponse, err := r.client.PublicDeleteUserWithResponse(ctx, id)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to delete user", err.Error())
-		return
-	}
-
-	if userResponse.StatusCode() != http.StatusNoContent {
-		sifflet.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to delete user",
-			userResponse.StatusCode(), userResponse.Body,
-		)
-		return
-	}
+	_, diags = apicall.DoNoContent(ctx, "Unable to delete user",
+		func() (*http.Response, error) { return r.client.PublicDeleteUser(ctx, id) })
+	resp.Diagnostics.Append(diags...)
 }
 
 func (r *userResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
