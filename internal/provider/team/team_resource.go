@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net/http"
 
+	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
 	sifflet "terraform-provider-sifflet/internal/client"
 	"terraform-provider-sifflet/internal/tfutils"
@@ -123,22 +124,15 @@ func (r *teamResource) Create(ctx context.Context, req resource.CreateRequest, r
 		return
 	}
 
-	teamResponse, err := r.client.PublicCreateTeamWithResponse(ctx, teamDto)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to create team", err.Error())
-		return
-	}
-
-	if teamResponse.StatusCode() != http.StatusCreated {
-		sifflet.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to create team",
-			teamResponse.StatusCode(), teamResponse.Body,
-		)
+	teamResponse, _, diags := apicall.Do[sifflet.PublicGetTeamDto](ctx, "Unable to create team",
+		func() (*http.Response, error) { return r.client.PublicCreateTeam(ctx, teamDto) })
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
 	var newState teamModel
-	diags = newState.FromDto(ctx, *teamResponse.JSON201)
+	diags = newState.FromDto(ctx, teamResponse)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -168,27 +162,20 @@ func (r *teamResource) Read(ctx context.Context, req resource.ReadRequest, resp 
 		return
 	}
 
-	teamResponse, err := r.client.PublicGetTeamWithResponse(ctx, id)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to read team", err.Error())
-		return
-	}
-
-	if teamResponse.StatusCode() == http.StatusNotFound {
+	teamResponse, status, diags := apicall.Do[sifflet.PublicGetTeamDto](ctx, "Unable to read team",
+		func() (*http.Response, error) { return r.client.PublicGetTeam(ctx, id) })
+	if status == http.StatusNotFound {
 		// The team was deleted outside of Terraform: remove it from the state so that it's planned for re-creation.
 		resp.State.RemoveResource(ctx)
 		return
 	}
-
-	if teamResponse.StatusCode() != http.StatusOK {
-		sifflet.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to read team",
-			teamResponse.StatusCode(), teamResponse.Body)
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
 	var newState teamModel
-	diags = newState.FromDto(ctx, *teamResponse.JSON200)
+	diags = newState.FromDto(ctx, teamResponse)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -224,22 +211,15 @@ func (r *teamResource) Update(ctx context.Context, req resource.UpdateRequest, r
 		return
 	}
 
-	updateResponse, err := r.client.PublicUpdateTeamWithResponse(ctx, id, updateDto)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to update team", err.Error())
-		return
-	}
-
-	if updateResponse.StatusCode() != http.StatusOK {
-		sifflet.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to update team",
-			updateResponse.StatusCode(), updateResponse.Body,
-		)
+	updateResponse, _, diags := apicall.Do[sifflet.PublicGetTeamDto](ctx, "Unable to update team",
+		func() (*http.Response, error) { return r.client.PublicUpdateTeam(ctx, id, updateDto) })
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
 	var newState teamModel
-	diags = newState.FromDto(ctx, *updateResponse.JSON200)
+	diags = newState.FromDto(ctx, updateResponse)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -269,17 +249,10 @@ func (r *teamResource) Delete(ctx context.Context, req resource.DeleteRequest, r
 		return
 	}
 
-	teamResponse, err := r.client.PublicDeleteTeamWithResponse(ctx, id)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to delete team", err.Error())
-		return
-	}
-
-	if teamResponse.StatusCode() != http.StatusNoContent {
-		sifflet.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to delete team",
-			teamResponse.StatusCode(), teamResponse.Body,
-		)
+	_, diags = apicall.DoNoContent(ctx, "Unable to delete team",
+		func() (*http.Response, error) { return r.client.PublicDeleteTeam(ctx, id) })
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 }
