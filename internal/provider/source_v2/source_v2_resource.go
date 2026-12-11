@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net/http"
 
+	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
 	sifflet "terraform-provider-sifflet/internal/client"
 	parameters "terraform-provider-sifflet/internal/provider/source_v2/parameters_v2"
@@ -140,26 +141,14 @@ func (r *sourceV2Resource) Create(ctx context.Context, req resource.CreateReques
 	}
 
 	requestBody := sifflet.PublicCreateSourceV2JSONRequestBody(sourceBody)
-	sourceResponse, err := r.client.PublicCreateSourceV2WithResponse(ctx, requestBody)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to create source: could not parse API response", err.Error())
-		return
-	}
-
-	if sourceResponse.StatusCode() != http.StatusCreated {
-		sifflet.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to create source", sourceResponse.StatusCode(), sourceResponse.Body,
-		)
+	sourceDto, _, diags := apicall.Do[sifflet.SiffletPublicGetSourceV2Dto](ctx, "Unable to create source",
+		func() (*http.Response, error) { return r.client.PublicCreateSourceV2(ctx, requestBody) })
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
 	var newState sourceV2Model
-	var sourceDto sifflet.SiffletPublicGetSourceV2Dto
-	err = sourceDto.UnmarshalJSON(sourceResponse.Body)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to read source", err.Error())
-		return
-	}
 	diags = newState.FromDto(ctx, sourceDto)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
@@ -200,31 +189,19 @@ func (r *sourceV2Resource) Read(ctx context.Context, req resource.ReadRequest, r
 		return
 	}
 
-	res, err := r.client.PublicGetSourceV2WithResponse(ctx, id)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to read source: could not parse API response", err.Error())
-		return
-	}
-
-	if res.StatusCode() == http.StatusNotFound {
+	sourceDto, status, diags := apicall.Do[sifflet.SiffletPublicGetSourceV2Dto](ctx, "Unable to read source",
+		func() (*http.Response, error) { return r.client.PublicGetSourceV2(ctx, id) })
+	if status == http.StatusNotFound {
 		// The source was deleted outside of Terraform: remove it from the state so that it's planned for re-creation.
 		resp.State.RemoveResource(ctx)
 		return
 	}
-
-	if res.StatusCode() != http.StatusOK {
-		sifflet.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to read source", res.StatusCode(), res.Body)
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
 	var newState sourceV2Model
-	var sourceDto sifflet.SiffletPublicGetSourceV2Dto
-	err = sourceDto.UnmarshalJSON(res.Body)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to read source", err.Error())
-		return
-	}
 	diags = newState.FromDto(ctx, sourceDto)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
@@ -270,26 +247,16 @@ func (r *sourceV2Resource) Update(ctx context.Context, req resource.UpdateReques
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	updateResponse, err := r.client.PublicEditSourceV2WithResponse(ctx, id, sifflet.PublicEditSourceV2JSONRequestBody(body))
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to update source: could not parse API response", err.Error())
-		return
-	}
-
-	if updateResponse.StatusCode() != http.StatusOK {
-		sifflet.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to update source", updateResponse.StatusCode(), updateResponse.Body,
-		)
+	sourceDto, _, diags := apicall.Do[sifflet.SiffletPublicGetSourceV2Dto](ctx, "Unable to update source",
+		func() (*http.Response, error) {
+			return r.client.PublicEditSourceV2(ctx, id, sifflet.PublicEditSourceV2JSONRequestBody(body))
+		})
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
 	var newState sourceV2Model
-	var sourceDto sifflet.SiffletPublicGetSourceV2Dto
-	err = sourceDto.UnmarshalJSON(updateResponse.Body)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to read source", err.Error())
-		return
-	}
 	diags = newState.FromDto(ctx, sourceDto)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
@@ -330,17 +297,10 @@ func (r *sourceV2Resource) Delete(ctx context.Context, req resource.DeleteReques
 		return
 	}
 
-	deleteResponse, err := r.client.PublicDeleteSourceV2WithResponse(ctx, id)
-	if err != nil {
-		resp.Diagnostics.AddError("Unable to delete source: could not parse API response", err.Error())
-		return
-	}
-
-	if deleteResponse.StatusCode() != http.StatusNoContent {
-		sifflet.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to delete source",
-			deleteResponse.StatusCode(), deleteResponse.Body,
-		)
+	_, diags = apicall.DoNoContent(ctx, "Unable to delete source",
+		func() (*http.Response, error) { return r.client.PublicDeleteSourceV2(ctx, id) })
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 

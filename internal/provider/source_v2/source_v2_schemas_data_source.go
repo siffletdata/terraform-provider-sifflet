@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net/http"
 
+	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
 	sifflet "terraform-provider-sifflet/internal/client"
 	"terraform-provider-sifflet/internal/tfutils"
@@ -13,7 +14,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
-	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
@@ -122,30 +122,18 @@ func (d *sourceV2SchemasDataSource) Read(ctx context.Context, req datasource.Rea
 		return
 	}
 
-	assetResponse, err := d.client.PublicGetSourceSchemaListWithResponse(ctx, sourceId)
-
-	if err != nil {
-		resp.Diagnostics.AddError(
-			"Unable to read source schemas",
-			err.Error(),
-		)
+	schemaList, _, diags := apicall.Do[sifflet.PublicGetSourceSchemaListDto](ctx, "Unable to read source schemas",
+		func() (*http.Response, error) { return d.client.PublicGetSourceSchemaList(ctx, sourceId) })
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
-	if assetResponse.StatusCode() != http.StatusOK {
-		sifflet.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to read source schemas",
-			assetResponse.StatusCode(), assetResponse.Body,
-		)
-		return
-	}
-
-	results := make([]schemaModel, 0, len(assetResponse.JSON200.Schemas))
-	for _, schema := range assetResponse.JSON200.Schemas {
+	results := make([]schemaModel, 0, len(schemaList.Schemas))
+	for _, schema := range schemaList.Schemas {
 		results = append(results, schemaModel{Uri: types.StringValue(schema.Uri)})
 	}
 
-	var diags diag.Diagnostics
 	data.Schemas, diags = types.ListValueFrom(ctx, types.ObjectType{AttrTypes: schemaModel{}.AttributeTypes()}, results)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
