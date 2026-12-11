@@ -6,12 +6,14 @@ import (
 	"net/http"
 	"time"
 
+	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
 	sifflet "terraform-provider-sifflet/internal/client"
 	"terraform-provider-sifflet/internal/tfutils"
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
@@ -88,44 +90,27 @@ func (d *credentialsDataSource) Read(ctx context.Context, req datasource.ReadReq
 	name := data.Name.ValueString()
 
 	maxAttempts := 20
-	var credentialsResponse *sifflet.PublicGetCredentialsResponse
-	var err error
-
-	for attempt := range maxAttempts {
-		// Conflict in the OpenAPI schema between operation IDs for "get credentials" and "list credentials",
-		// hence the strange operation name.
-		credentialsResponse, err = d.client.PublicGetCredentialsWithResponse(ctx, name)
-
-		if err != nil {
-			resp.Diagnostics.AddError(
-				"Unable to read credentials",
-				err.Error(),
-			)
-			return
-		}
-		if credentialsResponse.StatusCode() == http.StatusNotFound {
-			// Retry a few times, as there's a delay in the API (eventual consistency)
-			if attempt < maxAttempts {
-				time.Sleep(200 * time.Millisecond)
-				continue
-			}
-		} else {
+	var credentialsResponse sifflet.PublicCredentialsGetDto
+	var diags diag.Diagnostics
+	for range maxAttempts {
+		var status int
+		credentialsResponse, status, diags = apicall.Do[sifflet.PublicCredentialsGetDto](ctx, "Unable to read credentials",
+			func() (*http.Response, error) { return d.client.PublicGetCredentials(ctx, name) })
+		if status != http.StatusNotFound {
 			break
 		}
+		// Retry a few times, as there's a delay in the API (eventual consistency)
+		time.Sleep(200 * time.Millisecond)
 	}
-
-	if credentialsResponse.StatusCode() != http.StatusOK {
-		sifflet.HandleHttpErrorAsProblem(
-			ctx, &resp.Diagnostics, "Unable to read credentials",
-			credentialsResponse.StatusCode(), credentialsResponse.Body,
-		)
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
-	data.Name = types.StringValue(credentialsResponse.JSON200.Name)
-	data.Description = types.StringPointerValue(credentialsResponse.JSON200.Description)
+	data.Name = types.StringValue(credentialsResponse.Name)
+	data.Description = types.StringPointerValue(credentialsResponse.Description)
 
-	diags := resp.State.Set(ctx, &data)
+	diags = resp.State.Set(ctx, &data)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
