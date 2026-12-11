@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"reflect"
 	"regexp"
 	"time"
 
@@ -128,7 +129,7 @@ func (r *credentialsResource) Create(ctx context.Context, req resource.CreateReq
 	// Otherwise, further operations with these credentials (such as "create a datasource referencing these credentials") might fail.
 	maxAttempts := 20
 	for range maxAttempts {
-		_, err = r.client.PublicGetCredentialsWithResponse(ctx, credentialsDto.Name)
+		getResponse, err := r.client.PublicGetCredentialsWithResponse(ctx, credentialsDto.Name)
 
 		if err != nil {
 			resp.Diagnostics.AddError(
@@ -136,7 +137,7 @@ func (r *credentialsResource) Create(ctx context.Context, req resource.CreateReq
 			return
 		}
 
-		if credentialsResponse.StatusCode() == http.StatusOK {
+		if getResponse.StatusCode() == http.StatusOK {
 			break
 		}
 
@@ -274,7 +275,7 @@ func (r *credentialsResource) Update(ctx context.Context, req resource.UpdateReq
 			return
 		}
 
-		if credentialsResponse.JSON200.Description == body.Description {
+		if reflect.DeepEqual(credentialsResponse.JSON200.Description, body.Description) {
 			break
 		}
 		time.Sleep(300 * time.Millisecond)
