@@ -309,7 +309,11 @@ func (r *credentialsResource) Delete(ctx context.Context, req resource.DeleteReq
 		return
 	}
 
-	credentialsResponse, _ := r.client.PublicDeleteCredentialsWithResponse(ctx, id)
+	credentialsResponse, err := r.client.PublicDeleteCredentialsWithResponse(ctx, id)
+	if err != nil {
+		resp.Diagnostics.AddError("Unable to delete credentials", err.Error())
+		return
+	}
 
 	if credentialsResponse.StatusCode() != http.StatusNoContent {
 		sifflet.HandleHttpErrorAsProblem(
