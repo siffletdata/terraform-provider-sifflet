@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net/http"
 
+	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
 	sifflet "terraform-provider-sifflet/internal/client"
 	"terraform-provider-sifflet/internal/provider/tag"
@@ -246,19 +247,13 @@ func (d *assetsDataSource) Read(ctx context.Context, req datasource.ReadRequest,
 			Filter:     &filterDto,
 			Pagination: &paginationDto,
 		}
-		searchResponse, err := d.client.PublicGetAssetsWithResponse(ctx, requestDto)
-		if err != nil {
-			resp.Diagnostics.AddError("Unable to read assets", err.Error())
-			return
-		}
-		if searchResponse.StatusCode() != http.StatusOK {
-			sifflet.HandleHttpErrorAsProblem(
-				ctx, &resp.Diagnostics, "Unable to read assets", searchResponse.StatusCode(), searchResponse.Body,
-			)
+		responseDto, _, diags := apicall.Do[sifflet.PublicPageDtoPublicGetAssetListDto](ctx, "Unable to read assets",
+			func() (*http.Response, error) { return d.client.PublicGetAssets(ctx, requestDto) })
+		resp.Diagnostics.Append(diags...)
+		if resp.Diagnostics.HasError() {
 			return
 		}
 
-		responseDto := *searchResponse.JSON200
 		if len(responseDto.Data) == 0 {
 			break
 		}
