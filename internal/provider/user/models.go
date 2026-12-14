@@ -8,7 +8,6 @@ import (
 	"terraform-provider-sifflet/internal/tfutils"
 
 	"github.com/google/uuid"
-	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -121,13 +120,13 @@ func (m userModel) ToUpdateDto(ctx context.Context) (sifflet.PublicUserUpdateDto
 // ADMIN users have permissions auto-assigned by the API on all domains, so we don't manage them in state.
 func clearPermissionsForAdmin(state *userModel) {
 	if state.Role.ValueString() == "ADMIN" {
-		state.Permissions = types.SetNull(types.ObjectType{AttrTypes: permissionModel{}.AttributeTypes()})
+		state.Permissions = types.SetNull(permissionObjectType)
 	}
 }
 
 func (m *userModel) FromDto(ctx context.Context, userDto sifflet.PublicUserGetDto) diag.Diagnostics {
 	permissionsList, diags := model.NewModelSetFromDto(
-		ctx, types.ObjectType{AttrTypes: permissionModel{}.AttributeTypes()}, userDto.Permissions,
+		ctx, permissionObjectType, userDto.Permissions,
 		func() model.InnerModel[sifflet.PublicUserPermissionAssignmentDto] { return &permissionModel{} },
 	)
 	if diags.HasError() {
@@ -153,16 +152,12 @@ var (
 	_ model.InnerModel[sifflet.PublicUserPermissionAssignmentDto] = &permissionModel{}
 )
 
+// Type of the permission objects, derived from the schema.
+var permissionObjectType = tfutils.ObjectTypeOf(userResourceSchema().Attributes["permissions"].GetType())
+
 type permissionModel struct {
 	DomainId   types.String `tfsdk:"domain_id"`
 	DomainRole types.String `tfsdk:"domain_role"`
-}
-
-func (m permissionModel) AttributeTypes() map[string]attr.Type {
-	return map[string]attr.Type{
-		"domain_id":   types.StringType,
-		"domain_role": types.StringType,
-	}
 }
 
 func (m *permissionModel) FromDto(_ context.Context, dto sifflet.PublicUserPermissionAssignmentDto) diag.Diagnostics {

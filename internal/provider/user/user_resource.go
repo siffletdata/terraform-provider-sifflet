@@ -171,7 +171,7 @@ func (r *userResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRe
 	}
 
 	if plan.Role.ValueString() == "ADMIN" {
-		plan.Permissions = types.SetNull(types.ObjectType{AttrTypes: permissionModel{}.AttributeTypes()})
+		plan.Permissions = types.SetNull(permissionObjectType)
 		resp.Diagnostics.Append(resp.Plan.Set(ctx, plan)...)
 	}
 }
@@ -295,7 +295,6 @@ func (r *userResource) UpgradeState(ctx context.Context) map[int64]resource.Stat
 				}
 
 				// Convert permissions from List to Set
-				permissionAttrTypes := permissionModel{}.AttributeTypes()
 				var permissionsUpgraded types.Set
 				if !priorState.Permissions.IsNull() && !priorState.Permissions.IsUnknown() {
 					var permissionObjs []types.Object
@@ -304,13 +303,13 @@ func (r *userResource) UpgradeState(ctx context.Context) map[int64]resource.Stat
 						return
 					}
 					var ds basetypes.SetValue
-					ds, resp.Diagnostics = types.SetValueFrom(ctx, types.ObjectType{AttrTypes: permissionAttrTypes}, permissionObjs)
+					ds, resp.Diagnostics = types.SetValueFrom(ctx, permissionObjectType, permissionObjs)
 					if resp.Diagnostics.HasError() {
 						return
 					}
 					permissionsUpgraded = ds
 				} else {
-					permissionsUpgraded = types.SetNull(types.ObjectType{AttrTypes: permissionAttrTypes})
+					permissionsUpgraded = types.SetNull(permissionObjectType)
 				}
 
 				upgradedState := userModel{
