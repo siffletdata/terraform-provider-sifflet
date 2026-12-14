@@ -43,7 +43,7 @@ type sourceType interface {
 var sourceTypes = []sourceType{
 	airflow,
 	athena,
-	legacySourceType{func() SourceParameters { return &BigQueryParametersModel{} }},
+	bigQuery,
 	legacySourceType{func() SourceParameters { return &DatabricksParametersModel{} }},
 	legacySourceType{func() SourceParameters { return &DbtParametersModel{} }},
 	legacySourceType{func() SourceParameters { return &DbtCloudParametersModel{} }},
