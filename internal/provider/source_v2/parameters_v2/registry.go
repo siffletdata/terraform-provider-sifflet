@@ -57,7 +57,7 @@ var sourceTypes = []sourceType{
 	quickSight,
 	redshift,
 	snowflake,
-	legacySourceType{func() SourceParameters { return &SynapseParametersModel{} }},
+	synapse,
 	legacySourceType{func() SourceParameters { return &TableauParametersModel{} }},
 }
 
