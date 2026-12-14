@@ -241,7 +241,8 @@ func readAssets(ctx context.Context, clients *apiclients.HttpClients, data Asset
 		}
 	}
 
-	data.Results, diags = types.ListValueFrom(ctx, types.ObjectType{AttrTypes: assetModel{}.AttributeTypes()}, results)
+	resultObjectType := tfutils.ObjectTypeOf(AssetsDataSourceSchema(ctx).Attributes["results"].GetType())
+	data.Results, diags = types.ListValueFrom(ctx, resultObjectType, results)
 	respDiags.Append(diags...)
 	return data, respDiags
 }
