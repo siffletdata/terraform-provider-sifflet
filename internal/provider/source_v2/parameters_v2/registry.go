@@ -58,7 +58,7 @@ var sourceTypes = []sourceType{
 	redshift,
 	snowflake,
 	synapse,
-	legacySourceType{func() SourceParameters { return &TableauParametersModel{} }},
+	tableau,
 }
 
 // registry indexes sourceTypes by name.
