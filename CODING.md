@@ -54,6 +54,13 @@ The code manipulates three concepts everywhere:
   prefer using models instead. Models will typically still use Terraform types to hold values, since Go types can't
   represent the "unknown" state of a Terraform value.
 
+When a model holds nested objects as Terraform types (`types.Object`, `types.List`...), building their values requires
+their types. Derive these types from the schema with `tfutils.ObjectTypeOf` rather than writing them by hand, so that
+they can't drift from the schema. Parse IDs with `tfutils.ParseUUID`.
+
+The `parameters` attribute of `sifflet_source_v2` depends on the source type: see the documentation of the
+`parameters_v2` package to add a source type.
+
 ## Timeouts
 
 Every operation must have a timeout. `crud.Resource` and `crud.DataSource` apply the default timeouts
