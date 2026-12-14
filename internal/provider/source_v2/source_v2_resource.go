@@ -3,6 +3,8 @@ package source_v2
 import (
 	"context"
 	"net/http"
+	"strings"
+	"time"
 
 	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
@@ -122,9 +124,24 @@ func createSourceV2(ctx context.Context, clients *apiclients.HttpClients, plan s
 	}
 
 	requestBody := sifflet.PublicCreateSourceV2JSONRequestBody(sourceBody)
-	sourceDto, _, ds := apicall.Do[sifflet.SiffletPublicGetSourceV2Dto](ctx, "Unable to create source",
-		func() (*http.Response, error) { return clients.Client.PublicCreateSourceV2(ctx, requestBody) })
-	diags.Append(ds...)
+	// Credentials created shortly before the source (typically by a sifflet_credentials resource in the same
+	// apply) may not be usable by the API yet: creating the source can then fail with "Failed to validate
+	// credentials", even once the credentials can be read back. Retry on this error for a short time (as long as
+	// sifflet_credentials waits for its credentials to be readable after creating them).
+	var sourceDto sifflet.SiffletPublicGetSourceV2Dto
+	maxAttempts := 20
+	for attempt := 1; ; attempt++ {
+		dto, status, ds := apicall.Do[sifflet.SiffletPublicGetSourceV2Dto](ctx, "Unable to create source",
+			func() (*http.Response, error) { return clients.Client.PublicCreateSourceV2(ctx, requestBody) })
+		credentialsNotUsableYet := status == http.StatusBadRequest && len(ds) > 0 &&
+			strings.Contains(ds[0].Detail(), "Failed to validate credentials")
+		if !credentialsNotUsableYet || attempt == maxAttempts {
+			sourceDto = dto
+			diags.Append(ds...)
+			break
+		}
+		time.Sleep(200 * time.Millisecond)
+	}
 	if diags.HasError() {
 		return sourceV2Model{}, diags
 	}
