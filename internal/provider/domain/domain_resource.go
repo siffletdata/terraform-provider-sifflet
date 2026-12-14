@@ -199,8 +199,12 @@ func readDomain(ctx context.Context, clients *apiclients.HttpClients, state doma
 		return domainModel{}, true, diags
 	}
 
-	domainResponse, _, ds := apicall.Do[sifflet.PublicGetDomainDto](ctx, "Unable to read domain",
+	domainResponse, status, ds := apicall.Do[sifflet.PublicGetDomainDto](ctx, "Unable to read domain",
 		func() (*http.Response, error) { return clients.Client.PublicGetDomain(ctx, id) })
+	if status == http.StatusNotFound {
+		// The domain was deleted outside of Terraform: remove it from the state so that it's planned for re-creation.
+		return domainModel{}, false, diags
+	}
 	diags.Append(ds...)
 	if diags.HasError() {
 		return domainModel{}, true, diags

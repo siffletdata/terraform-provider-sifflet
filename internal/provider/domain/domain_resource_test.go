@@ -8,7 +8,9 @@ import (
 	"terraform-provider-sifflet/internal/provider/providertests"
 	"testing"
 
+	"github.com/google/uuid"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
+	"github.com/hashicorp/terraform-plugin-testing/plancheck"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 )
 
@@ -354,6 +356,97 @@ func TestAccDomainDynamicContentDefinitionResource(t *testing.T) {
 				}
 				`, domainName, providertests.SessionPrefix()),
 				ExpectError: regexp.MustCompile(`HTTP status code: 400 \(Bad\s+Request\)\.\s+Details:\s+Tag\s+not\s+found`),
+			},
+		},
+		CheckDestroy: func(s *terraform.State) error {
+			// Delete the declared assets and all related resources
+			err := providertests.DeleteDeclaredAssets(ctx, client, workspaceName)
+			return err
+		},
+	})
+}
+
+// A domain deleted outside of Terraform must be planned for re-creation, instead of failing every plan.
+func TestAccDomainDeletedOutOfBand(t *testing.T) {
+	ctx := t.Context()
+	client, err := providertests.ClientForTests(ctx)
+	if err != nil {
+		t.Fatalf("Failed to create client: %v", err)
+	}
+
+	workspaceName := providertests.RandomName()
+	assetUri := providertests.RandomGithubDeclaredAssetUri()
+	assetDescription := "Created by Terraform provider tests"
+	assetName := providertests.SessionPrefix() + " " + assetUri
+	subTypeName := "TerraformTest"
+
+	domainName := providertests.RandomName()
+	config := providertests.ProviderConfig() + fmt.Sprintf(`
+		resource "sifflet_domain" "test" {
+			name = "%s"
+			description = "Created by Terraform provider tests"
+			dynamic_content_definition = {
+				logical_operator = "AND"
+				conditions = [{
+					logical_operator = "IS"
+					schema_uris = ["github://github.com/%s"]
+				}]
+			}
+		}
+	`, domainName, providertests.SessionPrefix())
+
+	var domainId string
+
+	resource.Test(t, resource.TestCase{
+		PreCheck: func() {
+			// The dynamic content definition must match an existing GitHub subsource: declare an asset to create it.
+			asset := sifflet.PublicDeclarativeAssetDto{
+				Uri:         assetUri,
+				Description: &assetDescription,
+				Name:        &assetName,
+				Type:        sifflet.Generic,
+				SubType:     &subTypeName,
+			}
+			err := providertests.CreateDeclaredAssets(ctx, client, workspaceName, &[]sifflet.PublicDeclarativeAssetDto{asset})
+			if err != nil {
+				t.Fatalf("Failed to create declared assets: %v", err)
+			}
+		},
+		ProtoV6ProviderFactories: provider.TestAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: config,
+				Check: resource.TestCheckResourceAttrWith("sifflet_domain.test", "id", func(value string) error {
+					domainId = value
+					return nil
+				}),
+			},
+			{
+				PreConfig: func() {
+					id, err := uuid.Parse(domainId)
+					if err != nil {
+						t.Fatalf("Error parsing domain id %q: %s", domainId, err)
+					}
+					res, err := client.PublicDeleteDomainWithResponse(ctx, id)
+					if err != nil {
+						t.Fatalf("Error deleting domain: %s", err)
+					}
+					if res.StatusCode() < 200 || res.StatusCode() > 299 {
+						t.Fatalf("Error deleting domain: status code %d", res.StatusCode())
+					}
+				},
+				Config: config,
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectResourceAction("sifflet_domain.test", plancheck.ResourceActionCreate),
+					},
+				},
+				Check: resource.TestCheckResourceAttrWith("sifflet_domain.test", "id", func(value string) error {
+					if value == domainId {
+						return fmt.Errorf("expected a new domain id, got the deleted one (%s)", value)
+					}
+					return nil
+				}),
 			},
 		},
 		CheckDestroy: func(s *terraform.State) error {
