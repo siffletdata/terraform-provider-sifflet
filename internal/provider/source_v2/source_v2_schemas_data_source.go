@@ -10,7 +10,6 @@ import (
 	"terraform-provider-sifflet/internal/crud"
 	"terraform-provider-sifflet/internal/tfutils"
 
-	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
@@ -78,12 +77,6 @@ type schemaModel struct {
 	Uri types.String `tfsdk:"uri"`
 }
 
-func (m schemaModel) AttributeTypes() map[string]attr.Type {
-	return map[string]attr.Type{
-		"uri": types.StringType,
-	}
-}
-
 func readSourceV2Schemas(ctx context.Context, clients *apiclients.HttpClients, data sourceV2SchemasModel) (sourceV2SchemasModel, diag.Diagnostics) {
 	sourceId, diags := tfutils.ParseUUID(data.SourceId)
 	if diags.HasError() {
@@ -102,7 +95,8 @@ func readSourceV2Schemas(ctx context.Context, clients *apiclients.HttpClients, d
 		results = append(results, schemaModel{Uri: types.StringValue(schema.Uri)})
 	}
 
-	data.Schemas, ds = types.ListValueFrom(ctx, types.ObjectType{AttrTypes: schemaModel{}.AttributeTypes()}, results)
+	schemaObjectType := tfutils.ObjectTypeOf(SourceV2SchemasDataSourceSchema(ctx).Attributes["schemas"].GetType())
+	data.Schemas, ds = types.ListValueFrom(ctx, schemaObjectType, results)
 	diags.Append(ds...)
 	return data, diags
 }
