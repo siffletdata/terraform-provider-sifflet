@@ -8,7 +8,6 @@ import (
 	"terraform-provider-sifflet/internal/tfutils"
 
 	"github.com/google/uuid"
-	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -154,7 +153,7 @@ func (m *teamModel) FromDto(ctx context.Context, teamDto sifflet.PublicGetTeamDt
 	var domainPermissionsList types.Set
 	if teamDto.DomainPermissions != nil && len(*teamDto.DomainPermissions) > 0 {
 		permissionsList, diags := model.NewModelSetFromDto(
-			ctx, types.ObjectType{AttrTypes: domainPermissionModel{}.AttributeTypes()}, *teamDto.DomainPermissions,
+			ctx, domainPermissionObjectType, *teamDto.DomainPermissions,
 			func() model.InnerModel[sifflet.PublicTeamPermissionAssignmentDto] { return &domainPermissionModel{} },
 		)
 		if diags.HasError() {
@@ -164,7 +163,7 @@ func (m *teamModel) FromDto(ctx context.Context, teamDto sifflet.PublicGetTeamDt
 	} else {
 		// Return empty set instead of null to match Terraform's expectations
 		var diags diag.Diagnostics
-		domainPermissionsList, diags = types.SetValueFrom(ctx, types.ObjectType{AttrTypes: domainPermissionModel{}.AttributeTypes()}, []domainPermissionModel{})
+		domainPermissionsList, diags = types.SetValueFrom(ctx, domainPermissionObjectType, []domainPermissionModel{})
 		if diags.HasError() {
 			return diags
 		}
@@ -173,7 +172,7 @@ func (m *teamModel) FromDto(ctx context.Context, teamDto sifflet.PublicGetTeamDt
 	var usersList types.Set
 	if teamDto.Users != nil && len(*teamDto.Users) > 0 {
 		users, diags := model.NewModelSetFromDto(
-			ctx, types.ObjectType{AttrTypes: userReferenceModel{}.AttributeTypes()}, *teamDto.Users,
+			ctx, userReferenceObjectType, *teamDto.Users,
 			func() model.InnerModel[sifflet.PublicReferenceByIdOrEmailDto] { return &userReferenceModel{} },
 		)
 		if diags.HasError() {
@@ -183,7 +182,7 @@ func (m *teamModel) FromDto(ctx context.Context, teamDto sifflet.PublicGetTeamDt
 	} else {
 		// Return empty set instead of null to match Terraform's expectations
 		var diags diag.Diagnostics
-		usersList, diags = types.SetValueFrom(ctx, types.ObjectType{AttrTypes: userReferenceModel{}.AttributeTypes()}, []userReferenceModel{})
+		usersList, diags = types.SetValueFrom(ctx, userReferenceObjectType, []userReferenceModel{})
 		if diags.HasError() {
 			return diags
 		}
@@ -205,16 +204,15 @@ var (
 	_ model.InnerModel[sifflet.PublicTeamPermissionAssignmentDto] = &domainPermissionModel{}
 )
 
+// Types of the nested objects, derived from the schema.
+var (
+	domainPermissionObjectType = tfutils.ObjectTypeOf(teamResourceSchema().Attributes["domain_permissions"].GetType())
+	userReferenceObjectType    = tfutils.ObjectTypeOf(teamResourceSchema().Attributes["users"].GetType())
+)
+
 type domainPermissionModel struct {
 	DomainId   types.String `tfsdk:"domain_id"`
 	DomainRole types.String `tfsdk:"domain_role"`
-}
-
-func (m domainPermissionModel) AttributeTypes() map[string]attr.Type {
-	return map[string]attr.Type{
-		"domain_id":   types.StringType,
-		"domain_role": types.StringType,
-	}
 }
 
 func (m *domainPermissionModel) FromDto(_ context.Context, dto sifflet.PublicTeamPermissionAssignmentDto) diag.Diagnostics {
@@ -242,13 +240,6 @@ var (
 type userReferenceModel struct {
 	UserId types.String `tfsdk:"user_id"`
 	Email  types.String `tfsdk:"email"`
-}
-
-func (m userReferenceModel) AttributeTypes() map[string]attr.Type {
-	return map[string]attr.Type{
-		"user_id": types.StringType,
-		"email":   types.StringType,
-	}
 }
 
 func (m *userReferenceModel) FromDto(_ context.Context, dto sifflet.PublicReferenceByIdOrEmailDto) diag.Diagnostics {
