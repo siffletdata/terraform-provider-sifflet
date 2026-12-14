@@ -94,17 +94,21 @@ var looker = SourceType[lookerParams]{
 		if d == nil {
 			return nil, nil
 		}
-		gitConnections := make([]gitConnection, len(*d.LookerInformation.GitConnections))
-		for i, c := range *d.LookerInformation.GitConnections {
-			authType, err := gitConnectionAuthTypeToString(c.AuthType)
-			if err != nil {
-				return nil, diag.Diagnostics{diag.NewErrorDiagnostic("Unable to read Looker source", err.Error())}
-			}
-			gitConnections[i] = gitConnection{
-				AuthType: types.StringValue(authType),
-				Branch:   types.StringPointerValue(c.Branch),
-				SecretId: types.StringValue(c.SecretId),
-				Url:      types.StringValue(c.Url),
+		// The API omits gitConnections when there are none: they are then read as null.
+		var gitConnections []gitConnection
+		if d.LookerInformation.GitConnections != nil {
+			gitConnections = make([]gitConnection, len(*d.LookerInformation.GitConnections))
+			for i, c := range *d.LookerInformation.GitConnections {
+				authType, err := gitConnectionAuthTypeToString(c.AuthType)
+				if err != nil {
+					return nil, diag.Diagnostics{diag.NewErrorDiagnostic("Unable to read Looker source", err.Error())}
+				}
+				gitConnections[i] = gitConnection{
+					AuthType: types.StringValue(authType),
+					Branch:   types.StringPointerValue(c.Branch),
+					SecretId: types.StringValue(c.SecretId),
+					Url:      types.StringValue(c.Url),
+				}
 			}
 		}
 		return &lookerParams{

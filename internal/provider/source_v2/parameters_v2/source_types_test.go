@@ -294,3 +294,35 @@ func requireJSONEqual(t *testing.T, want string, got []byte) {
 		t.Errorf("unexpected request body\nwant: %s\ngot:  %s", wantJSON, gotJSON)
 	}
 }
+
+// TestReadBackOfOmittedFields checks that fields the API omits are read as null.
+func TestReadBackOfOmittedFields(t *testing.T) {
+	ctx := context.Background()
+	tests := []struct {
+		response string
+		want     sourceTypeCase
+	}{
+		{
+			response: `{"id":"2d8c8a4e-3b5c-4f3e-9b8a-1c2d3e4f5a6b","name":"my-source","type":"LOOKER","credentials":"creds","lookerInformation":{"host":"looker.example.com"}}`,
+			want: sourceTypeCase{
+				sourceType: "looker",
+				params:     map[string]attr.Value{"host": str("looker.example.com"), "credentials": str("creds"), "schedule": null, "git_connections": types.ListNull(gitConnectionType)},
+			},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.want.name(), func(t *testing.T) {
+			var dto sifflet.SiffletPublicGetSourceV2Dto
+			if err := json.Unmarshal([]byte(tt.response), &dto); err != nil {
+				t.Fatal(err)
+			}
+
+			got, diags := parametersFromDto(ctx, dto)
+			requireNoError(t, diags)
+
+			if want := tt.want.parametersObject(t); !got.Equal(want) {
+				t.Errorf("unexpected parameters\nwant: %s\ngot:  %s", want, got)
+			}
+		})
+	}
+}
