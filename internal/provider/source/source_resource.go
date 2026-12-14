@@ -8,7 +8,6 @@ import (
 	"terraform-provider-sifflet/internal/apiclients"
 	sifflet "terraform-provider-sifflet/internal/client"
 	"terraform-provider-sifflet/internal/provider/source/parameters"
-	"terraform-provider-sifflet/internal/provider/tag"
 	"terraform-provider-sifflet/internal/tfutils"
 
 	"github.com/hashicorp/terraform-plugin-framework-timeouts/resource/timeouts"
@@ -131,7 +130,7 @@ func SourceResourceSchema(ctx context.Context) schema.Schema {
 				Computed:    true,
 				Default: listdefault.StaticValue(types.ListValueMust(
 					types.ObjectType{
-						AttrTypes: tag.PublicApiTagModel{}.AttributeTypes(),
+						AttrTypes: tagAttributeTypes,
 					},
 					[]attr.Value{},
 				)),

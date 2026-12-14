@@ -7,7 +7,6 @@ import (
 	sifflet "terraform-provider-sifflet/internal/client"
 
 	"github.com/google/uuid"
-	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
@@ -75,12 +74,4 @@ func (m *PublicApiTagModel) FromDto(_ context.Context, dto sifflet.PublicTagRefe
 	}
 	m.Kind = types.StringValue(kind)
 	return diag.Diagnostics{}
-}
-
-func (m PublicApiTagModel) AttributeTypes() map[string]attr.Type {
-	return map[string]attr.Type{
-		"name": types.StringType,
-		"id":   types.StringType,
-		"kind": types.StringType,
-	}
 }

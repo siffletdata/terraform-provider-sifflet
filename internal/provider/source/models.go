@@ -17,6 +17,13 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
 )
 
+// tagAttributeTypes are the attribute types of tag.PublicApiTagModel.
+var tagAttributeTypes = map[string]attr.Type{
+	"name": types.StringType,
+	"id":   types.StringType,
+	"kind": types.StringType,
+}
+
 type baseSourceModel struct {
 	ID          types.String `tfsdk:"id"`
 	Name        types.String `tfsdk:"name"`
@@ -52,7 +59,7 @@ func (m baseSourceModel) AttributeTypes() map[string]attr.Type {
 		},
 		"tags": types.ListType{
 			ElemType: types.ObjectType{
-				AttrTypes: tag.PublicApiTagModel{}.AttributeTypes(),
+				AttrTypes: tagAttributeTypes,
 			},
 		},
 	}
@@ -155,7 +162,7 @@ func parametersDtoToModel(ctx context.Context, dto client.PublicGetSourceDto_Par
 }
 
 func (m *baseSourceModel) FromDto(ctx context.Context, dto client.PublicGetSourceDto) diag.Diagnostics {
-	tags, diags := model.NewModelListFromDto(ctx, types.ObjectType{AttrTypes: tag.PublicApiTagModel{}.AttributeTypes()}, *dto.Tags,
+	tags, diags := model.NewModelListFromDto(ctx, types.ObjectType{AttrTypes: tagAttributeTypes}, *dto.Tags,
 		func() model.InnerModel[client.PublicTagReferenceDto] { return &tag.PublicApiTagModel{} },
 	)
 	if diags.HasError() {
