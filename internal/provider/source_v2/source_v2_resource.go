@@ -2,17 +2,17 @@ package source_v2
 
 import (
 	"context"
-	"fmt"
 	"net/http"
 
 	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
 	sifflet "terraform-provider-sifflet/internal/client"
+	"terraform-provider-sifflet/internal/crud"
 	parameters "terraform-provider-sifflet/internal/provider/source_v2/parameters_v2"
-	"terraform-provider-sifflet/internal/tfutils"
 
 	"github.com/hashicorp/terraform-plugin-framework-timeouts/resource/timeouts"
 	"github.com/hashicorp/terraform-plugin-framework-validators/resourcevalidator"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
@@ -22,9 +22,11 @@ import (
 )
 
 var (
-	_ resource.Resource               = &sourceV2Resource{}
-	_ resource.ResourceWithConfigure  = &sourceV2Resource{}
-	_ resource.ResourceWithModifyPlan = &sourceV2Resource{}
+	_ resource.Resource                     = &sourceV2Resource{}
+	_ resource.ResourceWithConfigure        = &sourceV2Resource{}
+	_ resource.ResourceWithImportState      = &sourceV2Resource{}
+	_ resource.ResourceWithModifyPlan       = &sourceV2Resource{}
+	_ resource.ResourceWithConfigValidators = &sourceV2Resource{}
 )
 
 // ModifyPlan sets the computed source_type attribute based on the parameters
@@ -63,16 +65,18 @@ func (r sourceV2Resource) ModifyPlan(ctx context.Context, req resource.ModifyPla
 }
 
 func newSourceV2Resource() resource.Resource {
-	return &sourceV2Resource{}
+	return &sourceV2Resource{crud.NewResource(crud.ResourceDefinition[sourceV2Model]{
+		TypeName:          "source_v2",
+		Schema:            SourceV2ResourceSchema,
+		CreateInSifflet:   createSourceV2,
+		ReadFromSifflet:   readSourceV2,
+		UpdateInSifflet:   updateSourceV2,
+		DeleteFromSifflet: deleteSourceV2,
+	})}
 }
 
 type sourceV2Resource struct {
-	client sifflet.ClientInterface
-}
-
-// Metadata returns the resource type name.
-func (r *sourceV2Resource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
-	resp.TypeName = req.ProviderTypeName + "_source_v2"
+	crud.Resource[sourceV2Model]
 }
 
 func SourceV2ResourceSchema(ctx context.Context) schema.Schema {
@@ -111,221 +115,83 @@ The sifflet_source_v2 resource will create a source including all assets associa
 
 }
 
-func (r *sourceV2Resource) Schema(ctx context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
-	resp.Schema = SourceV2ResourceSchema(ctx)
-}
-
-func (r *sourceV2Resource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
-	// No default timeout, this resource implements its own timeouts.
-
-	var plan sourceV2Model
-	diags := req.Plan.Get(ctx, &plan)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	createTimeout, diags := plan.Timeouts.Create(ctx, tfutils.DefaultTimeouts.Create)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	ctx, cancel := context.WithTimeout(ctx, createTimeout)
-	defer cancel()
-
+func createSourceV2(ctx context.Context, clients *apiclients.HttpClients, plan sourceV2Model) (sourceV2Model, diag.Diagnostics) {
 	sourceBody, diags := plan.ToCreateDto(ctx)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	if diags.HasError() {
+		return sourceV2Model{}, diags
 	}
 
 	requestBody := sifflet.PublicCreateSourceV2JSONRequestBody(sourceBody)
-	sourceDto, _, diags := apicall.Do[sifflet.SiffletPublicGetSourceV2Dto](ctx, "Unable to create source",
-		func() (*http.Response, error) { return r.client.PublicCreateSourceV2(ctx, requestBody) })
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	sourceDto, _, ds := apicall.Do[sifflet.SiffletPublicGetSourceV2Dto](ctx, "Unable to create source",
+		func() (*http.Response, error) { return clients.Client.PublicCreateSourceV2(ctx, requestBody) })
+	diags.Append(ds...)
+	if diags.HasError() {
+		return sourceV2Model{}, diags
 	}
 
 	var newState sourceV2Model
-	diags = newState.FromDto(ctx, sourceDto)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	newState.Timeouts = plan.Timeouts
-
-	diags = resp.State.Set(ctx, newState)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
+	diags.Append(newState.FromDto(ctx, sourceDto)...)
+	return newState, diags
 }
 
-func (r *sourceV2Resource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
-	// No default timeout, this resource implements its own timeouts.
-
-	var state sourceV2Model
-	diags := req.State.Get(ctx, &state)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	readTimeout, diags := state.Timeouts.Read(ctx, tfutils.DefaultTimeouts.Read)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	ctx, cancel := context.WithTimeout(ctx, readTimeout)
-	defer cancel()
-
+func readSourceV2(ctx context.Context, clients *apiclients.HttpClients, state sourceV2Model) (sourceV2Model, bool, diag.Diagnostics) {
 	id, diags := state.ModelId()
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	if diags.HasError() {
+		return sourceV2Model{}, true, diags
 	}
 
-	sourceDto, status, diags := apicall.Do[sifflet.SiffletPublicGetSourceV2Dto](ctx, "Unable to read source",
-		func() (*http.Response, error) { return r.client.PublicGetSourceV2(ctx, id) })
+	sourceDto, status, ds := apicall.Do[sifflet.SiffletPublicGetSourceV2Dto](ctx, "Unable to read source",
+		func() (*http.Response, error) { return clients.Client.PublicGetSourceV2(ctx, id) })
 	if status == http.StatusNotFound {
 		// The source was deleted outside of Terraform: remove it from the state so that it's planned for re-creation.
-		resp.State.RemoveResource(ctx)
-		return
+		return sourceV2Model{}, false, diags
 	}
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	diags.Append(ds...)
+	if diags.HasError() {
+		return sourceV2Model{}, true, diags
 	}
 
 	var newState sourceV2Model
-	diags = newState.FromDto(ctx, sourceDto)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	newState.Timeouts = state.Timeouts
-
-	diags = resp.State.Set(ctx, newState)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
+	diags.Append(newState.FromDto(ctx, sourceDto)...)
+	return newState, true, diags
 }
 
-func (r *sourceV2Resource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
-	// No default timeout, this resource implements its own timeouts.
-
-	var plan sourceV2Model
-	diags := req.Plan.Get(ctx, &plan)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	updateTimeout, diags := plan.Timeouts.Update(ctx, tfutils.DefaultTimeouts.Update)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	ctx, cancel := context.WithTimeout(ctx, updateTimeout)
-	defer cancel()
-
+func updateSourceV2(ctx context.Context, clients *apiclients.HttpClients, plan sourceV2Model) (sourceV2Model, diag.Diagnostics) {
 	id, diags := plan.ModelId()
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	if diags.HasError() {
+		return sourceV2Model{}, diags
 	}
 
-	body, diags := plan.ToUpdateDto(ctx)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	body, ds := plan.ToUpdateDto(ctx)
+	diags.Append(ds...)
+	if diags.HasError() {
+		return sourceV2Model{}, diags
 	}
-	sourceDto, _, diags := apicall.Do[sifflet.SiffletPublicGetSourceV2Dto](ctx, "Unable to update source",
+
+	sourceDto, _, ds := apicall.Do[sifflet.SiffletPublicGetSourceV2Dto](ctx, "Unable to update source",
 		func() (*http.Response, error) {
-			return r.client.PublicEditSourceV2(ctx, id, sifflet.PublicEditSourceV2JSONRequestBody(body))
+			return clients.Client.PublicEditSourceV2(ctx, id, sifflet.PublicEditSourceV2JSONRequestBody(body))
 		})
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	diags.Append(ds...)
+	if diags.HasError() {
+		return sourceV2Model{}, diags
 	}
 
 	var newState sourceV2Model
-	diags = newState.FromDto(ctx, sourceDto)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	newState.Timeouts = plan.Timeouts
-
-	diags = resp.State.Set(ctx, newState)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
+	diags.Append(newState.FromDto(ctx, sourceDto)...)
+	return newState, diags
 }
 
-func (r *sourceV2Resource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
-	// No default timeout, this resource implements its own timeouts.
-
-	var state sourceV2Model
-	diags := req.State.Get(ctx, &state)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	deleteTimeout, diags := state.Timeouts.Delete(ctx, tfutils.DefaultTimeouts.Delete)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	ctx, cancel := context.WithTimeout(ctx, deleteTimeout)
-	defer cancel()
-
+func deleteSourceV2(ctx context.Context, clients *apiclients.HttpClients, state sourceV2Model) diag.Diagnostics {
 	id, diags := state.ModelId()
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	if diags.HasError() {
+		return diags
 	}
 
-	_, diags = apicall.DoNoContent(ctx, "Unable to delete source",
-		func() (*http.Response, error) { return r.client.PublicDeleteSourceV2(ctx, id) })
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-}
-
-func (r *sourceV2Resource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
-	resource.ImportStatePassthroughID(ctx, path.Root("id"), req, resp)
-}
-
-func (r *sourceV2Resource) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
-	if req.ProviderData == nil {
-		return
-	}
-
-	clients, ok := req.ProviderData.(*apiclients.HttpClients)
-	if !ok {
-		resp.Diagnostics.AddError(
-			"Unexpected Resource Configure Type",
-			fmt.Sprintf("Expected *HttpClients, got: %T. Please report this issue to the provider developers.", req.ProviderData),
-		)
-
-		return
-	}
-
-	r.client = clients.Client
+	_, ds := apicall.DoNoContent(ctx, "Unable to delete source",
+		func() (*http.Response, error) { return clients.Client.PublicDeleteSourceV2(ctx, id) })
+	diags.Append(ds...)
+	return diags
 }
 
 // ConfigValidators ensures exactly one source type is configured in parameters
