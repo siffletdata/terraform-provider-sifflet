@@ -244,11 +244,16 @@ func (r *userResource) Read(ctx context.Context, req resource.ReadRequest, resp 
 		return
 	}
 
+	if userResponse.StatusCode() == http.StatusNotFound {
+		// The user was deleted outside of Terraform: remove it from the state so that it's planned for re-creation.
+		resp.State.RemoveResource(ctx)
+		return
+	}
+
 	if userResponse.StatusCode() != http.StatusOK {
 		sifflet.HandleHttpErrorAsProblem(
 			ctx, &resp.Diagnostics, "Unable to read user",
 			userResponse.StatusCode(), userResponse.Body)
-		resp.State.RemoveResource(ctx)
 		return
 	}
 
@@ -334,7 +339,11 @@ func (r *userResource) Delete(ctx context.Context, req resource.DeleteRequest, r
 		return
 	}
 
-	userResponse, _ := r.client.PublicDeleteUserWithResponse(ctx, id)
+	userResponse, err := r.client.PublicDeleteUserWithResponse(ctx, id)
+	if err != nil {
+		resp.Diagnostics.AddError("Unable to delete user", err.Error())
+		return
+	}
 
 	if userResponse.StatusCode() != http.StatusNoContent {
 		sifflet.HandleHttpErrorAsProblem(
