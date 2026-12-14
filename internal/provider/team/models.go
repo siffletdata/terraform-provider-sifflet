@@ -154,7 +154,7 @@ func (m *teamModel) FromDto(ctx context.Context, teamDto sifflet.PublicGetTeamDt
 	var domainPermissionsList types.Set
 	if teamDto.DomainPermissions != nil && len(*teamDto.DomainPermissions) > 0 {
 		permissionsList, diags := model.NewModelSetFromDto(
-			ctx, *teamDto.DomainPermissions,
+			ctx, types.ObjectType{AttrTypes: domainPermissionModel{}.AttributeTypes()}, *teamDto.DomainPermissions,
 			func() model.InnerModel[sifflet.PublicTeamPermissionAssignmentDto] { return &domainPermissionModel{} },
 		)
 		if diags.HasError() {
@@ -173,7 +173,7 @@ func (m *teamModel) FromDto(ctx context.Context, teamDto sifflet.PublicGetTeamDt
 	var usersList types.Set
 	if teamDto.Users != nil && len(*teamDto.Users) > 0 {
 		users, diags := model.NewModelSetFromDto(
-			ctx, *teamDto.Users,
+			ctx, types.ObjectType{AttrTypes: userReferenceModel{}.AttributeTypes()}, *teamDto.Users,
 			func() model.InnerModel[sifflet.PublicReferenceByIdOrEmailDto] { return &userReferenceModel{} },
 		)
 		if diags.HasError() {

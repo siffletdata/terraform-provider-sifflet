@@ -155,7 +155,7 @@ func parametersDtoToModel(ctx context.Context, dto client.PublicGetSourceDto_Par
 }
 
 func (m *baseSourceModel) FromDto(ctx context.Context, dto client.PublicGetSourceDto) diag.Diagnostics {
-	tags, diags := model.NewModelListFromDto(ctx, *dto.Tags,
+	tags, diags := model.NewModelListFromDto(ctx, types.ObjectType{AttrTypes: tag.PublicApiTagModel{}.AttributeTypes()}, *dto.Tags,
 		func() model.InnerModel[client.PublicTagReferenceDto] { return &tag.PublicApiTagModel{} },
 	)
 	if diags.HasError() {

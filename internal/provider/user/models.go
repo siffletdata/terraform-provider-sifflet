@@ -127,7 +127,7 @@ func clearPermissionsForAdmin(state *userModel) {
 
 func (m *userModel) FromDto(ctx context.Context, userDto sifflet.PublicUserGetDto) diag.Diagnostics {
 	permissionsList, diags := model.NewModelSetFromDto(
-		ctx, userDto.Permissions,
+		ctx, types.ObjectType{AttrTypes: permissionModel{}.AttributeTypes()}, userDto.Permissions,
 		func() model.InnerModel[sifflet.PublicUserPermissionAssignmentDto] { return &permissionModel{} },
 	)
 	if diags.HasError() {

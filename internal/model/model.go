@@ -52,7 +52,6 @@ import (
 	"context"
 	"terraform-provider-sifflet/internal/tfutils"
 
-	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -88,19 +87,15 @@ type FullModel[R any, C any, U any] interface {
 type InnerModel[D any] interface {
 	ToDto(context.Context) (D, diag.Diagnostics)
 	FromDto(context.Context, D) diag.Diagnostics
-
-	AttributeTypes() map[string]attr.Type
 }
 
 // NewModelListFromDto creates a Terraform list value from a slice of DTOs.
 //
 // The type parameter D is the type of the DTO, and InnerModel[D] is the type of the model that can be constructed from the DTO.
+// elemType is the type of the list elements: derive it from the schema with [tfutils.ObjectTypeOf].
 // The modelCtor argument is a function that returns a new instance of the model type corresponding to the DTO type.
-func NewModelListFromDto[D any](ctx context.Context, dtos []D, modelCtor func() InnerModel[D]) (basetypes.ListValue, diag.Diagnostics) {
+func NewModelListFromDto[D any](ctx context.Context, elemType types.ObjectType, dtos []D, modelCtor func() InnerModel[D]) (basetypes.ListValue, diag.Diagnostics) {
 	diags := diag.Diagnostics{}
-
-	// zero value used only to call AttributeTypes
-	attrType := types.ObjectType{AttrTypes: modelCtor().AttributeTypes()}
 
 	modelList, ds := tfutils.MapWithDiagnostics(dtos, func(dto D) (InnerModel[D], diag.Diagnostics) {
 		model := modelCtor()
@@ -109,20 +104,18 @@ func NewModelListFromDto[D any](ctx context.Context, dtos []D, modelCtor func() 
 	})
 	diags.Append(ds...)
 
-	result, ds := types.ListValueFrom(ctx, attrType, modelList)
+	result, ds := types.ListValueFrom(ctx, elemType, modelList)
 	diags.Append(ds...)
 	return result, diags
 }
 
-// NewModelListFromDto creates a Terraform list value from a list of DTOs.
+// NewModelSetFromDto creates a Terraform set value from a list of DTOs.
 //
 // The type parameter D is the type of the DTO, and InnerModel[D] is the type of the model that can be constructed from the DTO.
+// elemType is the type of the set elements: derive it from the schema with [tfutils.ObjectTypeOf].
 // The modelCtor argument is a function that returns a new instance of the model type corresponding to the DTO type.
-func NewModelSetFromDto[D any](ctx context.Context, dtos []D, modelCtor func() InnerModel[D]) (basetypes.SetValue, diag.Diagnostics) {
+func NewModelSetFromDto[D any](ctx context.Context, elemType types.ObjectType, dtos []D, modelCtor func() InnerModel[D]) (basetypes.SetValue, diag.Diagnostics) {
 	diags := diag.Diagnostics{}
-
-	// zero value used only to call AttributeTypes
-	attrType := types.ObjectType{AttrTypes: modelCtor().AttributeTypes()}
 
 	modelList, ds := tfutils.MapWithDiagnostics(dtos, func(dto D) (InnerModel[D], diag.Diagnostics) {
 		model := modelCtor()
@@ -131,7 +124,7 @@ func NewModelSetFromDto[D any](ctx context.Context, dtos []D, modelCtor func() I
 	})
 	diags.Append(ds...)
 
-	result, ds := types.SetValueFrom(ctx, attrType, modelList)
+	result, ds := types.SetValueFrom(ctx, elemType, modelList)
 	diags.Append(ds...)
 	return result, diags
 }

@@ -41,7 +41,7 @@ func (m assetModel) AttributeTypes() map[string]attr.Type {
 }
 
 func (m *assetModel) FromDto(ctx context.Context, dto sifflet.PublicGetAssetDto) diag.Diagnostics {
-	tags, diags := model.NewModelListFromDto(ctx, *dto.Tags,
+	tags, diags := model.NewModelListFromDto(ctx, types.ObjectType{AttrTypes: tag.PublicApiTagModel{}.AttributeTypes()}, *dto.Tags,
 		func() model.InnerModel[sifflet.PublicTagReferenceDto] { return &tag.PublicApiTagModel{} },
 	)
 	if diags.HasError() {
@@ -58,7 +58,7 @@ func (m *assetModel) FromDto(ctx context.Context, dto sifflet.PublicGetAssetDto)
 }
 
 func (m *assetModel) FromListDto(ctx context.Context, dto sifflet.PublicGetAssetListDto) diag.Diagnostics {
-	tags, diags := model.NewModelListFromDto(ctx, *dto.Tags,
+	tags, diags := model.NewModelListFromDto(ctx, types.ObjectType{AttrTypes: tag.PublicApiTagModel{}.AttributeTypes()}, *dto.Tags,
 		func() model.InnerModel[sifflet.PublicTagReferenceDto] { return &tag.PublicApiTagModel{} },
 	)
 	if diags.HasError() {

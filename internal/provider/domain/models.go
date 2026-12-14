@@ -293,7 +293,7 @@ func (m *dynamicContentDefinitionModel) FromDto(ctx context.Context, dto sifflet
 	logicalOperator := types.StringValue(string(dto.FilterLogicalOperator))
 
 	conditionList, diags := model.NewModelListFromDto(
-		ctx, dto.Conditions,
+		ctx, types.ObjectType{AttrTypes: dynamicContentDefinitionConditionModel{}.AttributeTypes()}, dto.Conditions,
 		func() model.InnerModel[sifflet.PublicDynamicDomainContentDefinitionDto_Conditions_Item] {
 			return &dynamicContentDefinitionConditionModel{}
 		},
@@ -350,7 +350,7 @@ func (m *dynamicContentDefinitionConditionModel) FromDto(ctx context.Context, dt
 			}
 		}
 		tags, diags := model.NewModelListFromDto(
-			ctx, tagFilterCondition.Tags,
+			ctx, types.ObjectType{AttrTypes: tagModel{}.AttributeTypes()}, tagFilterCondition.Tags,
 			func() model.InnerModel[sifflet.PublicExternalTagReferenceDto] { return &tagModel{} },
 		)
 		if diags.HasError() {
