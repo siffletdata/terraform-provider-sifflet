@@ -55,16 +55,6 @@ func (m QuickSightParametersModel) AttributeTypes() map[string]attr.Type {
 	}
 }
 
-func (m QuickSightParametersModel) AsParametersModel(ctx context.Context) (ParametersModel, diag.Diagnostics) {
-	quickSightParams, diags := types.ObjectValueFrom(ctx, m.AttributeTypes(), m)
-	if diags.HasError() {
-		return ParametersModel{}, diags
-	}
-	o := NewParametersModel()
-	o.QuickSight = quickSightParams
-	return o, diag.Diagnostics{}
-}
-
 func (m QuickSightParametersModel) ToCreateDto(ctx context.Context, name string) (sifflet.PublicCreateSourceV2JSONBody, diag.Diagnostics) {
 	quickSightInformation := sifflet.QuicksightInformation{
 		AccountId: m.AccountId.ValueString(),

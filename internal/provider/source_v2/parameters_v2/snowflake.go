@@ -55,16 +55,6 @@ func (m SnowflakeParametersModel) AttributeTypes() map[string]attr.Type {
 	}
 }
 
-func (m SnowflakeParametersModel) AsParametersModel(ctx context.Context) (ParametersModel, diag.Diagnostics) {
-	snowflakeParams, diags := types.ObjectValueFrom(ctx, m.AttributeTypes(), m)
-	if diags.HasError() {
-		return ParametersModel{}, diags
-	}
-	o := NewParametersModel()
-	o.Snowflake = snowflakeParams
-	return o, diag.Diagnostics{}
-}
-
 func (m SnowflakeParametersModel) ToCreateDto(ctx context.Context, name string) (sifflet.PublicCreateSourceV2JSONBody, diag.Diagnostics) {
 	snowflakeInformation := sifflet.SnowflakeInformation{
 		AccountIdentifier: m.AccountIdentifier.ValueString(),

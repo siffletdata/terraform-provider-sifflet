@@ -52,16 +52,6 @@ func (m FivetranParametersModel) AttributeTypes() map[string]attr.Type {
 	}
 }
 
-func (m FivetranParametersModel) AsParametersModel(ctx context.Context) (ParametersModel, diag.Diagnostics) {
-	fivetranParams, diags := types.ObjectValueFrom(ctx, m.AttributeTypes(), m)
-	if diags.HasError() {
-		return ParametersModel{}, diags
-	}
-	o := NewParametersModel()
-	o.Fivetran = fivetranParams
-	return o, diag.Diagnostics{}
-}
-
 func (m FivetranParametersModel) ToCreateDto(ctx context.Context, name string) (sifflet.PublicCreateSourceV2JSONBody, diag.Diagnostics) {
 	fivetranInformation := sifflet.FivetranInformation{
 		Host: m.Host.ValueString(),

@@ -43,16 +43,6 @@ func (m DbtParametersModel) AttributeTypes() map[string]attr.Type {
 	}
 }
 
-func (m DbtParametersModel) AsParametersModel(ctx context.Context) (ParametersModel, diag.Diagnostics) {
-	dbtParams, diags := types.ObjectValueFrom(ctx, m.AttributeTypes(), m)
-	if diags.HasError() {
-		return ParametersModel{}, diags
-	}
-	o := NewParametersModel()
-	o.Dbt = dbtParams
-	return o, diag.Diagnostics{}
-}
-
 func (m DbtParametersModel) ToCreateDto(ctx context.Context, name string) (sifflet.PublicCreateSourceV2JSONBody, diag.Diagnostics) {
 	dbtInformation := sifflet.DbtInformation{
 		ProjectName: m.ProjectName.ValueString(),

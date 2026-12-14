@@ -59,16 +59,6 @@ func (m TableauParametersModel) AttributeTypes() map[string]attr.Type {
 	}
 }
 
-func (m TableauParametersModel) AsParametersModel(ctx context.Context) (ParametersModel, diag.Diagnostics) {
-	tableauParams, diags := types.ObjectValueFrom(ctx, m.AttributeTypes(), m)
-	if diags.HasError() {
-		return ParametersModel{}, diags
-	}
-	o := NewParametersModel()
-	o.Tableau = tableauParams
-	return o, diag.Diagnostics{}
-}
-
 func (m TableauParametersModel) ToCreateDto(ctx context.Context, name string) (sifflet.PublicCreateSourceV2JSONBody, diag.Diagnostics) {
 	tableauInformation := sifflet.TableauInformation{
 		Host: m.Host.ValueString(),

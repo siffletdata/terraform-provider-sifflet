@@ -55,16 +55,6 @@ func (m PowerBiParametersModel) AttributeTypes() map[string]attr.Type {
 	}
 }
 
-func (m PowerBiParametersModel) AsParametersModel(ctx context.Context) (ParametersModel, diag.Diagnostics) {
-	powerBiParams, diags := types.ObjectValueFrom(ctx, m.AttributeTypes(), m)
-	if diags.HasError() {
-		return ParametersModel{}, diags
-	}
-	o := NewParametersModel()
-	o.PowerBi = powerBiParams
-	return o, diag.Diagnostics{}
-}
-
 func (m PowerBiParametersModel) ToCreateDto(ctx context.Context, name string) (sifflet.PublicCreateSourceV2JSONBody, diag.Diagnostics) {
 	powerBiInformation := sifflet.PowerBiInformation{
 		ClientId: m.ClientId.ValueString(),

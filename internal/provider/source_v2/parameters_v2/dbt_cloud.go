@@ -55,16 +55,6 @@ func (m DbtCloudParametersModel) AttributeTypes() map[string]attr.Type {
 	}
 }
 
-func (m DbtCloudParametersModel) AsParametersModel(ctx context.Context) (ParametersModel, diag.Diagnostics) {
-	dbtCloudParams, diags := types.ObjectValueFrom(ctx, m.AttributeTypes(), m)
-	if diags.HasError() {
-		return ParametersModel{}, diags
-	}
-	o := NewParametersModel()
-	o.DbtCloud = dbtCloudParams
-	return o, diag.Diagnostics{}
-}
-
 func (m DbtCloudParametersModel) ToCreateDto(ctx context.Context, name string) (sifflet.PublicCreateSourceV2JSONBody, diag.Diagnostics) {
 	dbtCloudInformation := sifflet.DbtCloudInformation{
 		AccountId: m.AccountId.ValueString(),

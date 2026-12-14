@@ -71,16 +71,6 @@ func (m MssqlParametersModel) AttributeTypes() map[string]attr.Type {
 	}
 }
 
-func (m MssqlParametersModel) AsParametersModel(ctx context.Context) (ParametersModel, diag.Diagnostics) {
-	mssqlParams, diags := types.ObjectValueFrom(ctx, m.AttributeTypes(), m)
-	if diags.HasError() {
-		return ParametersModel{}, diags
-	}
-	o := NewParametersModel()
-	o.Mssql = mssqlParams
-	return o, diag.Diagnostics{}
-}
-
 func (m MssqlParametersModel) ToCreateDto(ctx context.Context, name string) (sifflet.PublicCreateSourceV2JSONBody, diag.Diagnostics) {
 	mssqlInformation := sifflet.MssqlInformation{
 		Host:     m.Host.ValueString(),

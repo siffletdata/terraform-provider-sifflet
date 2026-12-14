@@ -20,7 +20,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
-	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
+	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
 var (
@@ -40,30 +40,19 @@ func (r sourceV2Resource) ModifyPlan(ctx context.Context, req resource.ModifyPla
 		return
 	}
 
-	var plan sourceV2Model
-	diags := req.Plan.Get(ctx, &plan)
-	resp.Diagnostics.Append(diags...)
+	var params types.Object
+	resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, path.Root("parameters"), &params)...)
 	if resp.Diagnostics.HasError() {
 		return
 	}
 
-	var parametersModel parameters.ParametersModel
-	resp.Diagnostics.Append(plan.Parameters.As(ctx, &parametersModel, basetypes.ObjectAsOptions{})...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	sourceType, diags := parametersModel.GetSourceParameters(ctx)
-	if diags.HasError() {
+	sourceType, ok := parameters.TypeOf(params)
+	if !ok {
 		// not adding an error diagnostic here (the source type may still be unknown at that point, for instance if dynamic blocks are used).
 		return
 	}
 
-	diags = resp.Plan.SetAttribute(ctx, path.Root("parameters").AtName("source_type"), sourceType.SchemaSourceType())
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
+	resp.Diagnostics.Append(resp.Plan.SetAttribute(ctx, path.Root("parameters").AtName("source_type"), sourceType)...)
 }
 
 func newSourceV2Resource() resource.Resource {
@@ -111,7 +100,7 @@ The sifflet_source_v2 resource will create a source including all assets associa
 				Description: "Source name.",
 				Required:    true,
 			},
-			"parameters": parameters.ParametersModel{}.TerraformSchema(),
+			"parameters": parameters.Schema(),
 		},
 	}
 
@@ -215,9 +204,9 @@ func deleteSourceV2(ctx context.Context, clients *apiclients.HttpClients, state 
 // This prevents users from accidentally configuring multiple source types
 // which would result in ambiguous behavior.
 func (r sourceV2Resource) ConfigValidators(ctx context.Context) []resource.ConfigValidator {
-	types := parameters.GetAllSourceTypes()
-	paths := make([]path.Expression, len(types))
-	for i, sourceType := range types {
+	sourceTypes := parameters.AllTypes()
+	paths := make([]path.Expression, len(sourceTypes))
+	for i, sourceType := range sourceTypes {
 		paths[i] = path.MatchRoot("parameters").AtName(sourceType)
 	}
 

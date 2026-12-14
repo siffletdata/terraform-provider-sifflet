@@ -61,16 +61,6 @@ func (m DatabricksParametersModel) AttributeTypes() map[string]attr.Type {
 	}
 }
 
-func (m DatabricksParametersModel) AsParametersModel(ctx context.Context) (ParametersModel, diag.Diagnostics) {
-	databricksParams, diags := types.ObjectValueFrom(ctx, m.AttributeTypes(), m)
-	if diags.HasError() {
-		return ParametersModel{}, diags
-	}
-	o := NewParametersModel()
-	o.Databricks = databricksParams
-	return o, diag.Diagnostics{}
-}
-
 func (m DatabricksParametersModel) ToCreateDto(ctx context.Context, name string) (sifflet.PublicCreateSourceV2JSONBody, diag.Diagnostics) {
 	databricksInformation := sifflet.DatabricksInformation{
 		Host:     m.Host.ValueString(),

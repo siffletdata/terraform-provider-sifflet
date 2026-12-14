@@ -61,16 +61,6 @@ func (m PostgresqlParametersModel) AttributeTypes() map[string]attr.Type {
 	}
 }
 
-func (m PostgresqlParametersModel) AsParametersModel(ctx context.Context) (ParametersModel, diag.Diagnostics) {
-	postgresqlParams, diags := types.ObjectValueFrom(ctx, m.AttributeTypes(), m)
-	if diags.HasError() {
-		return ParametersModel{}, diags
-	}
-	o := NewParametersModel()
-	o.Postgresql = postgresqlParams
-	return o, diag.Diagnostics{}
-}
-
 func (m PostgresqlParametersModel) ToCreateDto(ctx context.Context, name string) (sifflet.PublicCreateSourceV2JSONBody, diag.Diagnostics) {
 	postgresqlInformation := sifflet.PostgresqlInformation{
 		Host:     m.Host.ValueString(),

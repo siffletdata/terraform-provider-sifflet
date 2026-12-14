@@ -105,16 +105,6 @@ func (m LookerParametersModel) AttributeTypes() map[string]attr.Type {
 	}
 }
 
-func (m LookerParametersModel) AsParametersModel(ctx context.Context) (ParametersModel, diag.Diagnostics) {
-	lookerParams, diags := types.ObjectValueFrom(ctx, m.AttributeTypes(), m)
-	if diags.HasError() {
-		return ParametersModel{}, diags
-	}
-	o := NewParametersModel()
-	o.Looker = lookerParams
-	return o, diag.Diagnostics{}
-}
-
 func parseGitConnectionAuthType(s string) (sifflet.GitConnectionAuthType, error) {
 	switch s {
 	case "HTTP_AUTHORIZATION_HEADER":

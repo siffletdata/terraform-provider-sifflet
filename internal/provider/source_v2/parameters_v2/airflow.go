@@ -56,16 +56,6 @@ func (m AirflowParametersModel) AttributeTypes() map[string]attr.Type {
 	}
 }
 
-func (m AirflowParametersModel) AsParametersModel(ctx context.Context) (ParametersModel, diag.Diagnostics) {
-	airflowParams, diags := types.ObjectValueFrom(ctx, m.AttributeTypes(), m)
-	if diags.HasError() {
-		return ParametersModel{}, diags
-	}
-	o := NewParametersModel()
-	o.Airflow = airflowParams
-	return o, diag.Diagnostics{}
-}
-
 func (m AirflowParametersModel) ToCreateDto(ctx context.Context, name string) (sifflet.PublicCreateSourceV2JSONBody, diag.Diagnostics) {
 	airflowInformation := sifflet.AirflowInformation{
 		Host: m.Host.ValueString(),

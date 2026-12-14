@@ -55,16 +55,6 @@ func (m SynapseParametersModel) AttributeTypes() map[string]attr.Type {
 	}
 }
 
-func (m SynapseParametersModel) AsParametersModel(ctx context.Context) (ParametersModel, diag.Diagnostics) {
-	synapseParams, diags := types.ObjectValueFrom(ctx, m.AttributeTypes(), m)
-	if diags.HasError() {
-		return ParametersModel{}, diags
-	}
-	o := NewParametersModel()
-	o.Synapse = synapseParams
-	return o, diag.Diagnostics{}
-}
-
 func (m SynapseParametersModel) ToCreateDto(ctx context.Context, name string) (sifflet.PublicCreateSourceV2JSONBody, diag.Diagnostics) {
 	synapseInformation := sifflet.SynapseInformation{
 		Host: m.Host.ValueString(),

@@ -96,16 +96,6 @@ func mysqlTlsVersionToString(v sifflet.MysqlInformationMysqlTlsVersion) (string,
 	}
 }
 
-func (m MysqlParametersModel) AsParametersModel(ctx context.Context) (ParametersModel, diag.Diagnostics) {
-	mysqlParams, diags := types.ObjectValueFrom(ctx, m.AttributeTypes(), m)
-	if diags.HasError() {
-		return ParametersModel{}, diags
-	}
-	o := NewParametersModel()
-	o.Mysql = mysqlParams
-	return o, diag.Diagnostics{}
-}
-
 func (m MysqlParametersModel) ToCreateDto(ctx context.Context, name string) (sifflet.PublicCreateSourceV2JSONBody, diag.Diagnostics) {
 	mysqlTlsVersion, err := parseMysqlTlsVersion(m.MysqlTlsVersion.ValueString())
 	if err != nil {

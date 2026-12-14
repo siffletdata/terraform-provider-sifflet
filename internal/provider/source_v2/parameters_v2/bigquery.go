@@ -55,16 +55,6 @@ func (m BigQueryParametersModel) AttributeTypes() map[string]attr.Type {
 	}
 }
 
-func (m BigQueryParametersModel) AsParametersModel(ctx context.Context) (ParametersModel, diag.Diagnostics) {
-	bigqueryParams, diags := types.ObjectValueFrom(ctx, m.AttributeTypes(), m)
-	if diags.HasError() {
-		return ParametersModel{}, diags
-	}
-	o := NewParametersModel()
-	o.BigQuery = bigqueryParams
-	return o, diag.Diagnostics{}
-}
-
 func (m BigQueryParametersModel) ToCreateDto(ctx context.Context, name string) (sifflet.PublicCreateSourceV2JSONBody, diag.Diagnostics) {
 	bigQueryInformation := sifflet.BigQueryInformation{
 		BillingProjectId: m.BillingProjectId.ValueStringPointer(),

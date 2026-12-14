@@ -73,16 +73,6 @@ func (m AthenaParametersModel) AttributeTypes() map[string]attr.Type {
 	}
 }
 
-func (m AthenaParametersModel) AsParametersModel(ctx context.Context) (ParametersModel, diag.Diagnostics) {
-	athenaParams, diags := types.ObjectValueFrom(ctx, m.AttributeTypes(), m)
-	if diags.HasError() {
-		return ParametersModel{}, diags
-	}
-	o := NewParametersModel()
-	o.Athena = athenaParams
-	return o, diag.Diagnostics{}
-}
-
 func (m AthenaParametersModel) ToCreateDto(ctx context.Context, name string) (sifflet.PublicCreateSourceV2JSONBody, diag.Diagnostics) {
 	athenaInformation := sifflet.AthenaInformation{
 		Datasource:       m.Datasource.ValueString(),

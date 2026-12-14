@@ -62,16 +62,6 @@ func (m OracleParametersModel) AttributeTypes() map[string]attr.Type {
 	}
 }
 
-func (m OracleParametersModel) AsParametersModel(ctx context.Context) (ParametersModel, diag.Diagnostics) {
-	oracleParams, diags := types.ObjectValueFrom(ctx, m.AttributeTypes(), m)
-	if diags.HasError() {
-		return ParametersModel{}, diags
-	}
-	o := NewParametersModel()
-	o.Oracle = oracleParams
-	return o, diag.Diagnostics{}
-}
-
 func (m OracleParametersModel) ToCreateDto(ctx context.Context, name string) (sifflet.PublicCreateSourceV2JSONBody, diag.Diagnostics) {
 	oracleInformation := sifflet.OracleInformation{
 		Host:     m.Host.ValueString(),

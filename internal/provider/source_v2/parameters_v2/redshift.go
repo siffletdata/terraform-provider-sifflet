@@ -108,16 +108,6 @@ func (m RedshiftParametersModel) AttributeTypes() map[string]attr.Type {
 	}
 }
 
-func (m RedshiftParametersModel) AsParametersModel(ctx context.Context) (ParametersModel, diag.Diagnostics) {
-	redshiftParams, diags := types.ObjectValueFrom(ctx, m.AttributeTypes(), m)
-	if diags.HasError() {
-		return ParametersModel{}, diags
-	}
-	o := NewParametersModel()
-	o.Redshift = redshiftParams
-	return o, diag.Diagnostics{}
-}
-
 func (m RedshiftParametersModel) ToCreateDto(ctx context.Context, name string) (sifflet.PublicCreateSourceV2JSONBody, diag.Diagnostics) {
 	redshiftInformation := sifflet.RedshiftInformation{
 		DefaultDatabase: m.DefaultDatabase.ValueString(),

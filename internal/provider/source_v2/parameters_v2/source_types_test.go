@@ -10,7 +10,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
-	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
 )
 
 // sourceTypeCase is the parameters block of one source type, and the body that must be sent to the API to create or
@@ -189,10 +188,14 @@ func TestEverySourceTypeIsCovered(t *testing.T) {
 	for _, c := range sourceTypeCases {
 		covered[c.sourceType] = true
 	}
-	for _, sourceType := range GetAllSourceTypes() {
+	for _, sourceType := range AllTypes() {
 		if !covered[sourceType] {
 			t.Errorf("no test case for source type %s", sourceType)
 		}
+		delete(covered, sourceType)
+	}
+	for sourceType := range covered {
+		t.Errorf("source type %s is not registered", sourceType)
 	}
 }
 
@@ -236,23 +239,16 @@ func TestReadBack(t *testing.T) {
 	}
 }
 
-// The three functions below are the only ones that depend on how source types are implemented.
-
 func parametersSchema() interface{ GetType() attr.Type } {
-	return ParametersModel{}.TerraformSchema()
+	return Schema()
 }
 
 func requestBodies(ctx context.Context, params types.Object, name string) ([]byte, []byte, diag.Diagnostics) {
-	var model ParametersModel
-	diags := params.As(ctx, &model, basetypes.ObjectAsOptions{})
+	createDto, diags := CreateBody(ctx, params, name)
 	if diags.HasError() {
 		return nil, nil, diags
 	}
-	createDto, diags := model.ToCreateDto(ctx, name)
-	if diags.HasError() {
-		return nil, nil, diags
-	}
-	updateDto, diags := model.ToUpdateDto(ctx, name)
+	updateDto, diags := UpdateBody(ctx, params, name)
 	if diags.HasError() {
 		return nil, nil, diags
 	}
@@ -268,16 +264,7 @@ func requestBodies(ctx context.Context, params types.Object, name string) ([]byt
 }
 
 func parametersFromDto(ctx context.Context, dto sifflet.SiffletPublicGetSourceV2Dto) (types.Object, diag.Diagnostics) {
-	sourceParams, diags := SourceParametersModelFromDto(ctx, dto)
-	if diags.HasError() {
-		return types.Object{}, diags
-	}
-	model, diags := sourceParams.AsParametersModel(ctx)
-	if diags.HasError() {
-		return types.Object{}, diags
-	}
-	model.SourceType = types.StringValue(sourceParams.SchemaSourceType())
-	return types.ObjectValueFrom(ctx, ParametersModel{}.AttributeTypes(), model)
+	return FromDto(ctx, dto)
 }
 
 func requireNoError(t *testing.T, diags diag.Diagnostics) {
