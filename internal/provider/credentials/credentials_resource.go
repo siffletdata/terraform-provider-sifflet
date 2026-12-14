@@ -2,7 +2,6 @@ package credentials
 
 import (
 	"context"
-	"fmt"
 	"net/http"
 	"reflect"
 	"regexp"
@@ -11,10 +10,11 @@ import (
 	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
 	sifflet "terraform-provider-sifflet/internal/client"
+	"terraform-provider-sifflet/internal/crud"
 	"terraform-provider-sifflet/internal/tfutils"
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
-	"github.com/hashicorp/terraform-plugin-framework/path"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
@@ -24,21 +24,25 @@ import (
 )
 
 var (
-	_ resource.Resource              = &credentialsResource{}
-	_ resource.ResourceWithConfigure = &credentialsResource{}
+	_ resource.Resource                = &credentialsResource{}
+	_ resource.ResourceWithConfigure   = &credentialsResource{}
+	_ resource.ResourceWithImportState = &credentialsResource{}
 )
 
 func newCredentialResource() resource.Resource {
-	return &credentialsResource{}
+	return &credentialsResource{crud.NewResource(crud.ResourceDefinition[credentialModel]{
+		TypeName: "credentials",
+		Schema:   CredentialResourceSchema,
+		// The framework methods Create and Update are implemented directly on credentialsResource.
+		// They wait for the eventually consistent API to return what they wrote, which is not supported by crud.Resource.
+		ReadFromSifflet:   readCredentials,
+		DeleteFromSifflet: deleteCredentials,
+		ImportIDAttribute: "name",
+	})}
 }
 
 type credentialsResource struct {
-	client sifflet.ClientInterface
-}
-
-// Metadata returns the resource type name.
-func (r *credentialsResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
-	resp.TypeName = req.ProviderTypeName + "_credentials"
+	crud.Resource[credentialModel]
 }
 
 func CredentialResourceSchema(ctx context.Context) schema.Schema {
@@ -76,10 +80,6 @@ func CredentialResourceSchema(ctx context.Context) schema.Schema {
 
 }
 
-func (r *credentialsResource) Schema(ctx context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
-	resp.Schema = CredentialResourceSchema(ctx)
-}
-
 func (r *credentialsResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	ctx, cancel := tfutils.WithDefaultCreateTimeout(ctx)
 	defer cancel()
@@ -103,7 +103,7 @@ func (r *credentialsResource) Create(ctx context.Context, req resource.CreateReq
 	}
 
 	_, diags = apicall.DoNoContent(ctx, "Unable to create credentials",
-		func() (*http.Response, error) { return r.client.PublicCreateCredentials(ctx, credentialsDto) })
+		func() (*http.Response, error) { return r.Clients().Client.PublicCreateCredentials(ctx, credentialsDto) })
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -124,7 +124,9 @@ func (r *credentialsResource) Create(ctx context.Context, req resource.CreateReq
 	maxAttempts := 20
 	for range maxAttempts {
 		status, diags := apicall.DoNoContent(ctx, "Unable to read back credentials after creating them",
-			func() (*http.Response, error) { return r.client.PublicGetCredentials(ctx, credentialsDto.Name) })
+			func() (*http.Response, error) {
+				return r.Clients().Client.PublicGetCredentials(ctx, credentialsDto.Name)
+			})
 		if status == 0 {
 			// The request failed before getting a response: report it. Other errors are retried.
 			resp.Diagnostics.Append(diags...)
@@ -142,41 +144,31 @@ func (r *credentialsResource) Create(ctx context.Context, req resource.CreateReq
 
 }
 
-func (r *credentialsResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
-	ctx, cancel := tfutils.WithDefaultReadTimeout(ctx)
-	defer cancel()
-
-	var state credentialModel
-	diags := req.State.Get(ctx, &state)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
+func readCredentials(ctx context.Context, clients *apiclients.HttpClients, state credentialModel) (credentialModel, bool, diag.Diagnostics) {
 	id, diags := state.ModelId()
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	if diags.HasError() {
+		return credentialModel{}, true, diags
 	}
 
 	maxAttempts := 20
 	var credentialsResponse sifflet.PublicCredentialsGetDto
+	var ds diag.Diagnostics
 	for range maxAttempts {
 		var status int
-		credentialsResponse, status, diags = apicall.Do[sifflet.PublicCredentialsGetDto](ctx, "Unable to read credentials",
-			func() (*http.Response, error) { return r.client.PublicGetCredentials(ctx, id) })
+		credentialsResponse, status, ds = apicall.Do[sifflet.PublicCredentialsGetDto](ctx, "Unable to read credentials",
+			func() (*http.Response, error) { return clients.Client.PublicGetCredentials(ctx, id) })
 		if status != http.StatusNotFound {
 			break
 		}
 		// Retry a few times, as there's a delay in the API (eventual consistency)
 		time.Sleep(200 * time.Millisecond)
 	}
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	diags.Append(ds...)
+	if diags.HasError() {
+		return credentialModel{}, true, diags
 	}
 
-	state = credentialModel{
+	newState := credentialModel{
 		Name:        types.StringValue(credentialsResponse.Name),
 		Description: types.StringPointerValue(credentialsResponse.Description),
 		// TODO: The API doesn't include any way to detect if the secret value has changed (like a version field).
@@ -184,12 +176,7 @@ func (r *credentialsResource) Read(ctx context.Context, req resource.ReadRequest
 		// In the meantime, let's copy the previous value from the state, if any. This won't allow Terraform to detect whether the value has changed outside of Terraform though.
 		Value: state.Value,
 	}
-
-	diags = resp.State.Set(ctx, &state)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
+	return newState, true, diags
 }
 
 func (r *credentialsResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
@@ -216,7 +203,7 @@ func (r *credentialsResource) Update(ctx context.Context, req resource.UpdateReq
 	}
 
 	_, diags = apicall.DoNoContent(ctx, "Unable to update credentials",
-		func() (*http.Response, error) { return r.client.PublicUpdateCredentials(ctx, id, body) })
+		func() (*http.Response, error) { return r.Clients().Client.PublicUpdateCredentials(ctx, id, body) })
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -229,7 +216,7 @@ func (r *credentialsResource) Update(ctx context.Context, req resource.UpdateReq
 	maxAttempts := 30
 	for range maxAttempts {
 		credentialsResponse, status, diags := apicall.Do[sifflet.PublicCredentialsGetDto](ctx, "Unable to read credentials after updating it",
-			func() (*http.Response, error) { return r.client.PublicGetCredentials(ctx, id) })
+			func() (*http.Response, error) { return r.Clients().Client.PublicGetCredentials(ctx, id) })
 		resp.Diagnostics.Append(diags...)
 		if resp.Diagnostics.HasError() {
 			if status != 0 {
@@ -256,50 +243,18 @@ func (r *credentialsResource) Update(ctx context.Context, req resource.UpdateReq
 	}
 }
 
-func (r *credentialsResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
-	ctx, cancel := tfutils.WithDefaultDeleteTimeout(ctx)
-	defer cancel()
-
-	var state credentialModel
-	diags := req.State.Get(ctx, &state)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
+func deleteCredentials(ctx context.Context, clients *apiclients.HttpClients, state credentialModel) diag.Diagnostics {
 	id, diags := state.ModelId()
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	if diags.HasError() {
+		return diags
 	}
 
-	status, diags := apicall.DoNoContent(ctx, "Unable to delete credentials",
-		func() (*http.Response, error) { return r.client.PublicDeleteCredentials(ctx, id) })
+	status, ds := apicall.DoNoContent(ctx, "Unable to delete credentials",
+		func() (*http.Response, error) { return clients.Client.PublicDeleteCredentials(ctx, id) })
 	if status == http.StatusNotFound {
 		// The credentials are already gone (e.g. deleted outside of Terraform): the deletion succeeded.
-		return
+		return diags
 	}
-	resp.Diagnostics.Append(diags...)
-}
-
-func (r *credentialsResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
-	resource.ImportStatePassthroughID(ctx, path.Root("name"), req, resp)
-}
-
-func (r *credentialsResource) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
-	if req.ProviderData == nil {
-		return
-	}
-
-	clients, ok := req.ProviderData.(*apiclients.HttpClients)
-	if !ok {
-		resp.Diagnostics.AddError(
-			"Unexpected Resource Configure Type",
-			fmt.Sprintf("Expected *HttpClients, got: %T. Please report this issue to the provider developers.", req.ProviderData),
-		)
-
-		return
-	}
-
-	r.client = clients.Client
+	diags.Append(ds...)
+	return diags
 }
