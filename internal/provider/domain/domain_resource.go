@@ -2,12 +2,12 @@ package domain
 
 import (
 	"context"
-	"fmt"
 	"net/http"
 
 	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
 	sifflet "terraform-provider-sifflet/internal/client"
+	"terraform-provider-sifflet/internal/crud"
 	"terraform-provider-sifflet/internal/tfutils"
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
@@ -28,21 +28,24 @@ import (
 var (
 	_ resource.Resource                     = &domainResource{}
 	_ resource.ResourceWithConfigure        = &domainResource{}
+	_ resource.ResourceWithImportState      = &domainResource{}
 	_ resource.ResourceWithConfigValidators = &domainResource{}
 	_ resource.ResourceWithUpgradeState     = &domainResource{}
 )
 
 func newDomainResource() resource.Resource {
-	return &domainResource{}
+	return &domainResource{crud.NewResource(crud.ResourceDefinition[domainModel]{
+		TypeName:          "domain",
+		Schema:            func(context.Context) schema.Schema { return domainResourceSchema() },
+		CreateInSifflet:   createDomain,
+		ReadFromSifflet:   readDomain,
+		UpdateInSifflet:   updateDomain,
+		DeleteFromSifflet: deleteDomain,
+	})}
 }
 
 type domainResource struct {
-	client sifflet.ClientInterface
-}
-
-// Metadata returns the resource type name.
-func (r *domainResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
-	resp.TypeName = req.ProviderTypeName + "_domain"
+	crud.Resource[domainModel]
 }
 
 func domainResourceSchema() schema.Schema {
@@ -172,176 +175,80 @@ func (r domainResource) ConfigValidators(ctx context.Context) []resource.ConfigV
 	}
 }
 
-// Schema defines the schema for the resource.
-func (r *domainResource) Schema(ctx context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
-	resp.Schema = domainResourceSchema()
-}
-
-func (r *domainResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
-	ctx, cancel := tfutils.WithDefaultReadTimeout(ctx)
-	defer cancel()
-
-	var plan domainModel
-	diags := req.Plan.Get(ctx, &plan)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
+func createDomain(ctx context.Context, clients *apiclients.HttpClients, plan domainModel) (domainModel, diag.Diagnostics) {
 	domainDto, diags := plan.ToCreateDto(ctx)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	if diags.HasError() {
+		return domainModel{}, diags
 	}
 
-	domainResponse, _, diags := apicall.Do[sifflet.PublicGetDomainDto](ctx, "Unable to create domain",
-		func() (*http.Response, error) { return r.client.PublicCreateDomain(ctx, domainDto) })
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	domainResponse, _, ds := apicall.Do[sifflet.PublicGetDomainDto](ctx, "Unable to create domain",
+		func() (*http.Response, error) { return clients.Client.PublicCreateDomain(ctx, domainDto) })
+	diags.Append(ds...)
+	if diags.HasError() {
+		return domainModel{}, diags
 	}
 
 	var newState domainModel
-	diags = newState.FromDto(ctx, domainResponse)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	diags = resp.State.Set(ctx, newState)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
+	diags.Append(newState.FromDto(ctx, domainResponse)...)
+	return newState, diags
 }
 
-func (r *domainResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
-	ctx, cancel := tfutils.WithDefaultReadTimeout(ctx)
-	defer cancel()
-
-	var state domainModel
-	diags := req.State.Get(ctx, &state)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
+func readDomain(ctx context.Context, clients *apiclients.HttpClients, state domainModel) (domainModel, bool, diag.Diagnostics) {
 	id, diags := state.ModelId()
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	if diags.HasError() {
+		return domainModel{}, true, diags
 	}
 
-	domainResponse, _, diags := apicall.Do[sifflet.PublicGetDomainDto](ctx, "Unable to read domain",
-		func() (*http.Response, error) { return r.client.PublicGetDomain(ctx, id) })
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	domainResponse, status, ds := apicall.Do[sifflet.PublicGetDomainDto](ctx, "Unable to read domain",
+		func() (*http.Response, error) { return clients.Client.PublicGetDomain(ctx, id) })
+	if status == http.StatusNotFound {
+		// The domain was deleted outside of Terraform: remove it from the state so that it's planned for re-creation.
+		return domainModel{}, false, diags
+	}
+	diags.Append(ds...)
+	if diags.HasError() {
+		return domainModel{}, true, diags
 	}
 
 	var newState domainModel
-	diags = newState.FromDto(ctx, domainResponse)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	diags = resp.State.Set(ctx, newState)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
+	diags.Append(newState.FromDto(ctx, domainResponse)...)
+	return newState, true, diags
 }
 
-func (r *domainResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
-	ctx, cancel := tfutils.WithDefaultUpdateTimeout(ctx)
-	defer cancel()
-
-	var plan domainModel
-	diags := req.Plan.Get(ctx, &plan)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
+func updateDomain(ctx context.Context, clients *apiclients.HttpClients, plan domainModel) (domainModel, diag.Diagnostics) {
 	id, diags := plan.ModelId()
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	if diags.HasError() {
+		return domainModel{}, diags
 	}
 
-	domainDto, diags := plan.ToUpdateDto(ctx)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	domainDto, ds := plan.ToUpdateDto(ctx)
+	diags.Append(ds...)
+	if diags.HasError() {
+		return domainModel{}, diags
 	}
 
-	domainResponse, _, diags := apicall.Do[sifflet.PublicGetDomainDto](ctx, "Unable to update domain",
-		func() (*http.Response, error) { return r.client.PublicUpdateDomain(ctx, id, domainDto) })
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	domainResponse, _, ds := apicall.Do[sifflet.PublicGetDomainDto](ctx, "Unable to update domain",
+		func() (*http.Response, error) { return clients.Client.PublicUpdateDomain(ctx, id, domainDto) })
+	diags.Append(ds...)
+	if diags.HasError() {
+		return domainModel{}, diags
 	}
 
 	var newState domainModel
-	diags = newState.FromDto(ctx, domainResponse)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	diags = resp.State.Set(ctx, newState)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
+	diags.Append(newState.FromDto(ctx, domainResponse)...)
+	return newState, diags
 }
 
-func (r *domainResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
-	ctx, cancel := tfutils.WithDefaultDeleteTimeout(ctx)
-	defer cancel()
-
-	var state domainModel
-	diags := req.State.Get(ctx, &state)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
+func deleteDomain(ctx context.Context, clients *apiclients.HttpClients, state domainModel) diag.Diagnostics {
 	id, diags := state.ModelId()
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	if diags.HasError() {
+		return diags
 	}
 
-	_, diags = apicall.DoNoContent(ctx, "Unable to delete domain",
-		func() (*http.Response, error) { return r.client.PublicDeleteDomain(ctx, id) })
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-}
-
-func (r *domainResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
-	resource.ImportStatePassthroughID(ctx, path.Root("id"), req, resp)
-}
-
-func (r *domainResource) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
-	if req.ProviderData == nil {
-		return
-	}
-
-	clients, ok := req.ProviderData.(*apiclients.HttpClients)
-	if !ok {
-		resp.Diagnostics.AddError(
-			"Unexpected Resource Configure Type",
-			fmt.Sprintf("Expected *HttpClients, got: %T. Please report this issue to the provider developers.", req.ProviderData),
-		)
-
-		return
-	}
-
-	r.client = clients.Client
+	_, ds := apicall.DoNoContent(ctx, "Unable to delete domain",
+		func() (*http.Response, error) { return clients.Client.PublicDeleteDomain(ctx, id) })
+	diags.Append(ds...)
+	return diags
 }
 
 // upgradeDynamicContentDefinitionV0ToV1 converts schema_uris from List to Set in dynamic content definition conditions.

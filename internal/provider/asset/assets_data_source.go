@@ -2,12 +2,12 @@ package asset
 
 import (
 	"context"
-	"fmt"
 	"net/http"
 
 	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
 	sifflet "terraform-provider-sifflet/internal/client"
+	"terraform-provider-sifflet/internal/crud"
 	"terraform-provider-sifflet/internal/provider/tag"
 	"terraform-provider-sifflet/internal/tfutils"
 
@@ -27,33 +27,15 @@ var (
 )
 
 func newAssetsDataSource() datasource.DataSource {
-	return &assetsDataSource{}
+	return &assetsDataSource{crud.NewDataSource(crud.DataSourceDefinition[AssetsDataSourceModel]{
+		TypeName:        "assets",
+		Schema:          AssetsDataSourceSchema,
+		ReadFromSifflet: readAssets,
+	})}
 }
 
 type assetsDataSource struct {
-	client sifflet.ClientInterface
-}
-
-func (d *assetsDataSource) Configure(_ context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {
-	if req.ProviderData == nil {
-		return
-	}
-
-	clients, ok := req.ProviderData.(*apiclients.HttpClients)
-	if !ok {
-		resp.Diagnostics.AddError(
-			"Unexpected Data Source Configure Type",
-			fmt.Sprintf("Expected *HttpClients, got: %T. Please report this issue to the provider developers.", req.ProviderData),
-		)
-
-		return
-	}
-
-	d.client = clients.Client
-}
-
-func (d *assetsDataSource) Metadata(_ context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
-	resp.TypeName = req.ProviderTypeName + "_assets"
+	crud.DataSource[AssetsDataSourceModel]
 }
 
 func AssetsDataSourceSchema(ctx context.Context) schema.Schema {
@@ -157,10 +139,6 @@ func AssetsDataSourceSchema(ctx context.Context) schema.Schema {
 	}
 }
 
-func (d *assetsDataSource) Schema(ctx context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
-	resp.Schema = AssetsDataSourceSchema(ctx)
-}
-
 type AssetsDataSourceModel struct {
 	MaxResults types.Int32  `tfsdk:"max_results"`
 	Filter     types.Object `tfsdk:"filter"`
@@ -201,29 +179,20 @@ func (m FilterModel) ToDto(ctx context.Context) (sifflet.PublicAssetFilterDto, d
 	}, diag.Diagnostics{}
 }
 
-func (d *assetsDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
-	ctx, cancel := tfutils.WithDefaultReadTimeout(ctx)
-	defer cancel()
-
-	var data AssetsDataSourceModel
-	diags := req.Config.Get(ctx, &data)
-	if diags.HasError() {
-		resp.Diagnostics.Append(diags...)
-		return
-	}
-
+func readAssets(ctx context.Context, clients *apiclients.HttpClients, data AssetsDataSourceModel) (AssetsDataSourceModel, diag.Diagnostics) {
 	var filterModel FilterModel
-	diags = data.Filter.As(ctx, &filterModel, basetypes.ObjectAsOptions{})
+	diags := data.Filter.As(ctx, &filterModel, basetypes.ObjectAsOptions{})
 	if diags.HasError() {
-		resp.Diagnostics.Append(diags...)
-		return
+		return data, diags
 	}
 
 	filterDto, diags := filterModel.ToDto(ctx)
 	if diags.HasError() {
-		resp.Diagnostics.Append(diags...)
-		return
+		return data, diags
 	}
+
+	// respDiags holds the diagnostics reported to Terraform: warnings from the conversions above are discarded.
+	var respDiags diag.Diagnostics
 
 	var page int32 = 0
 	var itemsPerPage int32 = 100
@@ -248,10 +217,10 @@ func (d *assetsDataSource) Read(ctx context.Context, req datasource.ReadRequest,
 			Pagination: &paginationDto,
 		}
 		responseDto, _, diags := apicall.Do[sifflet.PublicPageDtoPublicGetAssetListDto](ctx, "Unable to read assets",
-			func() (*http.Response, error) { return d.client.PublicGetAssets(ctx, requestDto) })
-		resp.Diagnostics.Append(diags...)
-		if resp.Diagnostics.HasError() {
-			return
+			func() (*http.Response, error) { return clients.Client.PublicGetAssets(ctx, requestDto) })
+		respDiags.Append(diags...)
+		if respDiags.HasError() {
+			return data, respDiags
 		}
 
 		if len(responseDto.Data) == 0 {
@@ -261,26 +230,18 @@ func (d *assetsDataSource) Read(ctx context.Context, req datasource.ReadRequest,
 		if remainingResults <= 0 {
 			break
 		}
-		for _, data := range responseDto.Data {
+		for _, assetDto := range responseDto.Data {
 			var assetModel assetModel
-			diags := assetModel.FromListDto(ctx, data)
-			resp.Diagnostics.Append(diags...)
+			diags := assetModel.FromListDto(ctx, assetDto)
+			respDiags.Append(diags...)
 			if diags.HasError() {
-				return
+				return data, respDiags
 			}
 			results = append(results, assetModel)
 		}
 	}
 
 	data.Results, diags = types.ListValueFrom(ctx, types.ObjectType{AttrTypes: assetModel{}.AttributeTypes()}, results)
-	resp.Diagnostics.Append(diags...)
-	if diags.HasError() {
-		return
-	}
-
-	diags = resp.State.Set(ctx, &data)
-	resp.Diagnostics.Append(diags...)
-	if diags.HasError() {
-		return
-	}
+	respDiags.Append(diags...)
+	return data, respDiags
 }

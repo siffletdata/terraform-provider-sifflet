@@ -2,14 +2,13 @@ package credentials
 
 import (
 	"context"
-	"fmt"
 	"net/http"
 	"time"
 
 	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
 	sifflet "terraform-provider-sifflet/internal/client"
-	"terraform-provider-sifflet/internal/tfutils"
+	"terraform-provider-sifflet/internal/crud"
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
@@ -23,33 +22,15 @@ var (
 )
 
 func newCredentialDataSource() datasource.DataSource {
-	return &credentialsDataSource{}
+	return &credentialsDataSource{crud.NewDataSource(crud.DataSourceDefinition[CredentialsDataSourceModel]{
+		TypeName:        "credentials",
+		Schema:          CredentialDataSourceSchema,
+		ReadFromSifflet: readCredentialsDataSource,
+	})}
 }
 
 type credentialsDataSource struct {
-	client sifflet.ClientInterface
-}
-
-func (d *credentialsDataSource) Configure(_ context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {
-	if req.ProviderData == nil {
-		return
-	}
-
-	clients, ok := req.ProviderData.(*apiclients.HttpClients)
-	if !ok {
-		resp.Diagnostics.AddError(
-			"Unexpected Data Source Configure Type",
-			fmt.Sprintf("Expected *HttpClients, got: %T. Please report this issue to the provider developers.", req.ProviderData),
-		)
-
-		return
-	}
-
-	d.client = clients.Client
-}
-
-func (d *credentialsDataSource) Metadata(_ context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
-	resp.TypeName = req.ProviderTypeName + "_credentials"
+	crud.DataSource[CredentialsDataSourceModel]
 }
 
 func CredentialDataSourceSchema(ctx context.Context) schema.Schema {
@@ -68,25 +49,12 @@ func CredentialDataSourceSchema(ctx context.Context) schema.Schema {
 	}
 }
 
-func (d *credentialsDataSource) Schema(ctx context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
-	resp.Schema = CredentialDataSourceSchema(ctx)
-}
-
 type CredentialsDataSourceModel struct {
 	Name        types.String `tfsdk:"name"`
 	Description types.String `tfsdk:"description"`
 }
 
-func (d *credentialsDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
-	ctx, cancel := tfutils.WithDefaultReadTimeout(ctx)
-	defer cancel()
-
-	var data CredentialsDataSourceModel
-	resp.Diagnostics.Append(req.Config.Get(ctx, &data)...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
+func readCredentialsDataSource(ctx context.Context, clients *apiclients.HttpClients, data CredentialsDataSourceModel) (CredentialsDataSourceModel, diag.Diagnostics) {
 	name := data.Name.ValueString()
 
 	maxAttempts := 20
@@ -95,24 +63,18 @@ func (d *credentialsDataSource) Read(ctx context.Context, req datasource.ReadReq
 	for range maxAttempts {
 		var status int
 		credentialsResponse, status, diags = apicall.Do[sifflet.PublicCredentialsGetDto](ctx, "Unable to read credentials",
-			func() (*http.Response, error) { return d.client.PublicGetCredentials(ctx, name) })
+			func() (*http.Response, error) { return clients.Client.PublicGetCredentials(ctx, name) })
 		if status != http.StatusNotFound {
 			break
 		}
 		// Retry a few times, as there's a delay in the API (eventual consistency)
 		time.Sleep(200 * time.Millisecond)
 	}
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	if diags.HasError() {
+		return data, diags
 	}
 
 	data.Name = types.StringValue(credentialsResponse.Name)
 	data.Description = types.StringPointerValue(credentialsResponse.Description)
-
-	diags = resp.State.Set(ctx, &data)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
+	return data, diags
 }

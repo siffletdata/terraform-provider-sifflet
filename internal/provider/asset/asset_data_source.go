@@ -2,16 +2,16 @@ package asset
 
 import (
 	"context"
-	"fmt"
 	"net/http"
 
 	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
 	sifflet "terraform-provider-sifflet/internal/client"
-	"terraform-provider-sifflet/internal/tfutils"
+	"terraform-provider-sifflet/internal/crud"
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
 )
 
 var (
@@ -20,33 +20,15 @@ var (
 )
 
 func newAssetDataSource() datasource.DataSource {
-	return &assetDataSource{}
+	return &assetDataSource{crud.NewDataSource(crud.DataSourceDefinition[assetModel]{
+		TypeName:        "asset",
+		Schema:          AssetDataSourceSchema,
+		ReadFromSifflet: readAsset,
+	})}
 }
 
 type assetDataSource struct {
-	client sifflet.ClientInterface
-}
-
-func (d *assetDataSource) Configure(_ context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {
-	if req.ProviderData == nil {
-		return
-	}
-
-	clients, ok := req.ProviderData.(*apiclients.HttpClients)
-	if !ok {
-		resp.Diagnostics.AddError(
-			"Unexpected Data Source Configure Type",
-			fmt.Sprintf("Expected *HttpClients, got: %T. Please report this issue to the provider developers.", req.ProviderData),
-		)
-
-		return
-	}
-
-	d.client = clients.Client
-}
-
-func (d *assetDataSource) Metadata(_ context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
-	resp.TypeName = req.ProviderTypeName + "_asset"
+	crud.DataSource[assetModel]
 }
 
 func AssetDataSourceSchema(ctx context.Context) schema.Schema {
@@ -97,40 +79,17 @@ func AssetDataSourceSchema(ctx context.Context) schema.Schema {
 	}
 }
 
-func (d *assetDataSource) Schema(ctx context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
-	resp.Schema = AssetDataSourceSchema(ctx)
-}
-
-func (d *assetDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
-	ctx, cancel := tfutils.WithDefaultReadTimeout(ctx)
-	defer cancel()
-
-	var data assetModel
-	resp.Diagnostics.Append(req.Config.Get(ctx, &data)...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
+func readAsset(ctx context.Context, clients *apiclients.HttpClients, data assetModel) (assetModel, diag.Diagnostics) {
 	uri := data.Uri.ValueString()
 
 	request := sifflet.PublicGetAssetRequestDto{Uri: uri}
 
 	asset, _, diags := apicall.Do[sifflet.PublicGetAssetDto](ctx, "Unable to read asset",
-		func() (*http.Response, error) { return d.client.PublicGetAsset(ctx, request) })
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+		func() (*http.Response, error) { return clients.Client.PublicGetAsset(ctx, request) })
+	if diags.HasError() {
+		return data, diags
 	}
 
-	diags = data.FromDto(ctx, asset)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	diags = resp.State.Set(ctx, data)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
+	diags.Append(data.FromDto(ctx, asset)...)
+	return data, diags
 }

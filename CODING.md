@@ -17,6 +17,11 @@ Resources and data sources are defined in packages under `internal/provider/`.
 These packages (by convention) should export `Resources()` and `DataSources()` functions that returns the list
 of resources and data sources supported by the package.
 
+## Example resource
+
+The `sifflet_user` resource is a simple resource that showcases the basic patterns used in the provider.
+See `internal/provider/user`.
+
 ## Acceptance tests
 
 Acceptance tests for each resource or data source should be implemented in the same folder as the resource or
@@ -45,19 +50,16 @@ The code manipulates three concepts everywhere:
 * DTOs (Data Transfer Objects) represent the body of a request or response to the Sifflet API. Models define
   methods that allow to convert them to and from DTOs. DTOs are automatically generated from the API schema
   (see the `client` package for details).
-* Terraform types (in the `types` package provided by the plugin framework) should only be used as temporary
-  variables inside functions. Avoid method signatures that use them as arguments or return values, prefer
-  using models instead.
+* Terraform types (in the `types` package provided by the plugin framework) should not be used in method signatures,
+  prefer using models instead. Models will typically still use Terraform types to hold values, since Go types can't
+  represent the "unknown" state of a Terraform value.
 
 ## Timeouts
 
-Use the helper functions `tfutils.WithDefaultCreateTimeout` and similar to add timeouts to all operations.
-For resources where it makes sense, you can add a `timeout` nested attribute to allow the user to override these default timeouts.
-
-## Resource example
-
-The `sifflet_user` resource is a simple resource that showcases the basic patterns used in the provider.
-See `internal/provider/user`.
+Every operation must have a timeout. `crud.Resource` and `crud.DataSource` apply the default timeouts
+(`tfutils.DefaultTimeouts`). Code outside of them can use `tfutils.WithDefaultCreateTimeout` and similar.
+For resources where it makes sense, you can add a `timeouts` nested attribute to allow the user to override these
+default timeouts: implement `crud.WithTimeouts` on the model
 
 ## Misc
 

@@ -2,15 +2,15 @@ package user
 
 import (
 	"context"
-	"fmt"
 	"net/http"
 
 	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
 	sifflet "terraform-provider-sifflet/internal/client"
-	"terraform-provider-sifflet/internal/tfutils"
+	"terraform-provider-sifflet/internal/crud"
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/setvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
@@ -25,22 +25,25 @@ import (
 var (
 	_ resource.Resource                     = &userResource{}
 	_ resource.ResourceWithConfigure        = &userResource{}
+	_ resource.ResourceWithImportState      = &userResource{}
 	_ resource.ResourceWithUpgradeState     = &userResource{}
 	_ resource.ResourceWithConfigValidators = &userResource{}
 	_ resource.ResourceWithModifyPlan       = &userResource{}
 )
 
 func newUserResource() resource.Resource {
-	return &userResource{}
+	return &userResource{crud.NewResource(crud.ResourceDefinition[userModel]{
+		TypeName:          "user",
+		Schema:            func(context.Context) schema.Schema { return userResourceSchema() },
+		CreateInSifflet:   createUser,
+		ReadFromSifflet:   readUser,
+		UpdateInSifflet:   updateUser,
+		DeleteFromSifflet: deleteUser,
+	})}
 }
 
 type userResource struct {
-	client sifflet.ClientInterface
-}
-
-// Metadata returns the resource type name.
-func (r *userResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
-	resp.TypeName = req.ProviderTypeName + "_user"
+	crud.Resource[userModel]
 }
 
 func userResourceSchema() schema.Schema {
@@ -102,10 +105,6 @@ func userResourceSchema() schema.Schema {
 			},
 		},
 	}
-}
-
-func (r *userResource) Schema(ctx context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
-	resp.Schema = userResourceSchema()
 }
 
 // permissionsAdminValidator enforces that:
@@ -177,173 +176,80 @@ func (r *userResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRe
 	}
 }
 
-func (r *userResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
-	ctx, cancel := tfutils.WithDefaultCreateTimeout(ctx)
-	defer cancel()
-
-	var plan userModel
-	diags := req.Plan.Get(ctx, &plan)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
+func createUser(ctx context.Context, clients *apiclients.HttpClients, plan userModel) (userModel, diag.Diagnostics) {
 	userDto, diags := plan.ToCreateDto(ctx)
-	resp.Diagnostics.Append(diags...)
 	if diags.HasError() {
-		return
+		return userModel{}, diags
 	}
 
-	userResponse, _, diags := apicall.Do[sifflet.PublicUserGetDto](ctx, "Unable to create user",
-		func() (*http.Response, error) { return r.client.PublicCreateUser(ctx, userDto) })
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	userResponse, _, ds := apicall.Do[sifflet.PublicUserGetDto](ctx, "Unable to create user",
+		func() (*http.Response, error) { return clients.Client.PublicCreateUser(ctx, userDto) })
+	diags.Append(ds...)
+	if diags.HasError() {
+		return userModel{}, diags
 	}
 
 	var newState userModel
-	diags = newState.FromDto(ctx, userResponse)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	diags = resp.State.Set(ctx, newState)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
+	diags.Append(newState.FromDto(ctx, userResponse)...)
+	return newState, diags
 }
 
-func (r *userResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
-	ctx, cancel := tfutils.WithDefaultReadTimeout(ctx)
-	defer cancel()
-
-	var state userModel
-	diags := req.State.Get(ctx, &state)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
+func readUser(ctx context.Context, clients *apiclients.HttpClients, state userModel) (userModel, bool, diag.Diagnostics) {
 	id, diags := state.ModelId()
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	if diags.HasError() {
+		return userModel{}, true, diags
 	}
 
-	userResponse, status, diags := apicall.Do[sifflet.PublicUserGetDto](ctx, "Unable to read user",
-		func() (*http.Response, error) { return r.client.PublicGetUser(ctx, id) })
+	userResponse, status, ds := apicall.Do[sifflet.PublicUserGetDto](ctx, "Unable to read user",
+		func() (*http.Response, error) { return clients.Client.PublicGetUser(ctx, id) })
 	if status == http.StatusNotFound {
 		// The user was deleted outside of Terraform: remove it from the state so that it's planned for re-creation.
-		resp.State.RemoveResource(ctx)
-		return
+		return userModel{}, false, diags
 	}
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	diags.Append(ds...)
+	if diags.HasError() {
+		return userModel{}, true, diags
 	}
 
 	var newState userModel
-	diags = newState.FromDto(ctx, userResponse)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	diags = resp.State.Set(ctx, newState)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
+	diags.Append(newState.FromDto(ctx, userResponse)...)
+	return newState, true, diags
 }
 
-func (r *userResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
-	ctx, cancel := tfutils.WithDefaultUpdateTimeout(ctx)
-	defer cancel()
-
-	var plan userModel
-	diags := req.Plan.Get(ctx, &plan)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
+func updateUser(ctx context.Context, clients *apiclients.HttpClients, plan userModel) (userModel, diag.Diagnostics) {
 	id, diags := plan.ModelId()
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	if diags.HasError() {
+		return userModel{}, diags
 	}
 
-	updateDto, diags := plan.ToUpdateDto(ctx)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	updateDto, ds := plan.ToUpdateDto(ctx)
+	diags.Append(ds...)
+	if diags.HasError() {
+		return userModel{}, diags
 	}
 
-	updateResponse, _, diags := apicall.Do[sifflet.PublicUserGetDto](ctx, "Unable to update user",
-		func() (*http.Response, error) { return r.client.PublicUpdateUser(ctx, id, updateDto) })
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	updateResponse, _, ds := apicall.Do[sifflet.PublicUserGetDto](ctx, "Unable to update user",
+		func() (*http.Response, error) { return clients.Client.PublicUpdateUser(ctx, id, updateDto) })
+	diags.Append(ds...)
+	if diags.HasError() {
+		return userModel{}, diags
 	}
 
 	var newState userModel
-	diags = newState.FromDto(ctx, updateResponse)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	diags = resp.State.Set(ctx, newState)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
+	diags.Append(newState.FromDto(ctx, updateResponse)...)
+	return newState, diags
 }
 
-func (r *userResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
-	ctx, cancel := tfutils.WithDefaultDeleteTimeout(ctx)
-	defer cancel()
-
-	var state userModel
-	diags := req.State.Get(ctx, &state)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
+func deleteUser(ctx context.Context, clients *apiclients.HttpClients, state userModel) diag.Diagnostics {
 	id, diags := state.ModelId()
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	if diags.HasError() {
+		return diags
 	}
 
-	_, diags = apicall.DoNoContent(ctx, "Unable to delete user",
-		func() (*http.Response, error) { return r.client.PublicDeleteUser(ctx, id) })
-	resp.Diagnostics.Append(diags...)
-}
-
-func (r *userResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
-	resource.ImportStatePassthroughID(ctx, path.Root("id"), req, resp)
-}
-
-func (r *userResource) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
-	if req.ProviderData == nil {
-		return
-	}
-
-	clients, ok := req.ProviderData.(*apiclients.HttpClients)
-	if !ok {
-		resp.Diagnostics.AddError(
-			"Unexpected Resource Configure Type",
-			fmt.Sprintf("Expected *HttpClients, got: %T. Please report this issue to the provider developers.", req.ProviderData),
-		)
-
-		return
-	}
-
-	r.client = clients.Client
+	_, ds := apicall.DoNoContent(ctx, "Unable to delete user",
+		func() (*http.Response, error) { return clients.Client.PublicDeleteUser(ctx, id) })
+	diags.Append(ds...)
+	return diags
 }
 
 func (r *userResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {

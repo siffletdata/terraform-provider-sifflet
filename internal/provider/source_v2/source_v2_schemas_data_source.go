@@ -2,18 +2,19 @@ package source_v2
 
 import (
 	"context"
-	"fmt"
 	"net/http"
 
 	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
 	sifflet "terraform-provider-sifflet/internal/client"
+	"terraform-provider-sifflet/internal/crud"
 	"terraform-provider-sifflet/internal/tfutils"
 
 	"github.com/google/uuid"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
@@ -23,33 +24,15 @@ var (
 )
 
 func newSourceV2SchemasDataSource() datasource.DataSource {
-	return &sourceV2SchemasDataSource{}
+	return &sourceV2SchemasDataSource{crud.NewDataSource(crud.DataSourceDefinition[sourceV2SchemasModel]{
+		TypeName:        "source_v2_schemas",
+		Schema:          SourceV2SchemasDataSourceSchema,
+		ReadFromSifflet: readSourceV2Schemas,
+	})}
 }
 
 type sourceV2SchemasDataSource struct {
-	client sifflet.ClientInterface
-}
-
-func (d *sourceV2SchemasDataSource) Configure(_ context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {
-	if req.ProviderData == nil {
-		return
-	}
-
-	clients, ok := req.ProviderData.(*apiclients.HttpClients)
-	if !ok {
-		resp.Diagnostics.AddError(
-			"Unexpected Data Source Configure Type",
-			fmt.Sprintf("Expected *HttpClients, got: %T. Please report this issue to the provider developers.", req.ProviderData),
-		)
-
-		return
-	}
-
-	d.client = clients.Client
-}
-
-func (d *sourceV2SchemasDataSource) Metadata(_ context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
-	resp.TypeName = req.ProviderTypeName + "_source_v2_schemas"
+	crud.DataSource[sourceV2SchemasModel]
 }
 
 func SourceV2SchemasDataSourceSchema(ctx context.Context) schema.Schema {
@@ -87,10 +70,6 @@ For example:
 	}
 }
 
-func (d *sourceV2SchemasDataSource) Schema(ctx context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
-	resp.Schema = SourceV2SchemasDataSourceSchema(ctx)
-}
-
 type sourceV2SchemasModel struct {
 	SourceId types.String `tfsdk:"source_id"`
 	Schemas  types.List   `tfsdk:"schemas"`
@@ -106,27 +85,18 @@ func (m schemaModel) AttributeTypes() map[string]attr.Type {
 	}
 }
 
-func (d *sourceV2SchemasDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
-	ctx, cancel := tfutils.WithDefaultReadTimeout(ctx)
-	defer cancel()
-
-	var data sourceV2SchemasModel
-	resp.Diagnostics.Append(req.Config.Get(ctx, &data)...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
+func readSourceV2Schemas(ctx context.Context, clients *apiclients.HttpClients, data sourceV2SchemasModel) (sourceV2SchemasModel, diag.Diagnostics) {
 	sourceId, err := uuid.Parse(data.SourceId.ValueString())
-	resp.Diagnostics.Append(tfutils.ErrToDiags("Could not parse ID as UUID", err)...)
-	if resp.Diagnostics.HasError() {
-		return
+	diags := tfutils.ErrToDiags("Could not parse ID as UUID", err)
+	if diags.HasError() {
+		return data, diags
 	}
 
-	schemaList, _, diags := apicall.Do[sifflet.PublicGetSourceSchemaListDto](ctx, "Unable to read source schemas",
-		func() (*http.Response, error) { return d.client.PublicGetSourceSchemaList(ctx, sourceId) })
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	schemaList, _, ds := apicall.Do[sifflet.PublicGetSourceSchemaListDto](ctx, "Unable to read source schemas",
+		func() (*http.Response, error) { return clients.Client.PublicGetSourceSchemaList(ctx, sourceId) })
+	diags.Append(ds...)
+	if diags.HasError() {
+		return data, diags
 	}
 
 	results := make([]schemaModel, 0, len(schemaList.Schemas))
@@ -134,15 +104,7 @@ func (d *sourceV2SchemasDataSource) Read(ctx context.Context, req datasource.Rea
 		results = append(results, schemaModel{Uri: types.StringValue(schema.Uri)})
 	}
 
-	data.Schemas, diags = types.ListValueFrom(ctx, types.ObjectType{AttrTypes: schemaModel{}.AttributeTypes()}, results)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	diags = resp.State.Set(ctx, data)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
+	data.Schemas, ds = types.ListValueFrom(ctx, types.ObjectType{AttrTypes: schemaModel{}.AttributeTypes()}, results)
+	diags.Append(ds...)
+	return data, diags
 }

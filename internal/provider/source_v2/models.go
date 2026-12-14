@@ -2,6 +2,7 @@ package source_v2
 
 import (
 	"context"
+	"terraform-provider-sifflet/internal/crud"
 	"terraform-provider-sifflet/internal/model"
 	parameters "terraform-provider-sifflet/internal/provider/source_v2/parameters_v2"
 	"terraform-provider-sifflet/internal/tfutils"
@@ -55,6 +56,16 @@ func (m sourceV2Model) AttributeTypes() map[string]attr.Type {
 		},
 	}
 	return attrs
+}
+
+var _ crud.WithTimeouts = &sourceV2Model{}
+
+func (m sourceV2Model) GetTimeouts() timeouts.Value {
+	return m.Timeouts
+}
+
+func (m *sourceV2Model) SetTimeouts(t timeouts.Value) {
+	m.Timeouts = t
 }
 
 func (m sourceV2Model) ModelId() (uuid.UUID, diag.Diagnostics) {

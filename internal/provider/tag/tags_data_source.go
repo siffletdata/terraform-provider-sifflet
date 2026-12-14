@@ -9,9 +9,11 @@ import (
 	sifflet "terraform-provider-sifflet/internal/alphaclient"
 	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
-	"terraform-provider-sifflet/internal/tfutils"
+	"terraform-provider-sifflet/internal/crud"
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
+	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
@@ -23,43 +25,19 @@ var (
 )
 
 func newTagDataSource() datasource.DataSource {
-	return &tagDataSource{}
+	return &tagDataSource{crud.NewDataSource(crud.DataSourceDefinition[SearchCollectionTagDto]{
+		TypeName:        "tags",
+		Schema:          func(context.Context) schema.Schema { return tagDataSourceSchema() },
+		ReadFromSifflet: readTags,
+	})}
 }
 
 type tagDataSource struct {
-	client sifflet.ClientInterface
+	crud.DataSource[SearchCollectionTagDto]
 }
 
-func (d *tagDataSource) Configure(_ context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {
-	if req.ProviderData == nil {
-		return
-	}
-
-	clients, ok := req.ProviderData.(*apiclients.HttpClients)
-	if !ok {
-		resp.Diagnostics.AddError(
-			"Unexpected Data Source Configure Type",
-			fmt.Sprintf("Expected *HttpClients, got: %T. Please report this issue to the provider developers.", req.ProviderData),
-		)
-
-		return
-	}
-
-	d.client = clients.AlphaClient
-}
-
-func (d *tagDataSource) Metadata(_ context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
-	resp.TypeName = req.ProviderTypeName + "_tags"
-}
-
-func (d *tagDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
-	resp.Schema = tagDataSourceSchema()
-}
-
-func (d *tagDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
-	ctx, cancel := tfutils.WithDefaultReadTimeout(ctx)
-	defer cancel()
-
+// readTags ignores the configuration: this data source has no arguments.
+func readTags(ctx context.Context, clients *apiclients.HttpClients, _ SearchCollectionTagDto) (SearchCollectionTagDto, diag.Diagnostics) {
 	var state SearchCollectionTagDto
 
 	ItemsPerPage := int32(-1)
@@ -69,10 +47,9 @@ func (d *tagDataSource) Read(ctx context.Context, req datasource.ReadRequest, re
 	}
 
 	result, _, diags := apicall.Do[sifflet.SearchCollectionTagDto](ctx, "Unable to read tags",
-		func() (*http.Response, error) { return d.client.GetAllTag(ctx, &params) })
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+		func() (*http.Response, error) { return clients.AlphaClient.GetAllTag(ctx, &params) })
+	if diags.HasError() {
+		return state, diags
 	}
 
 	tflog.Debug(ctx, fmt.Sprintf("TotalElements: %d\n", *result.TotalElements))
@@ -125,10 +102,5 @@ func (d *tagDataSource) Read(ctx context.Context, req datasource.ReadRequest, re
 
 	}
 
-	// Set state
-	diags = resp.State.Set(ctx, &state)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
+	return state, diags
 }
