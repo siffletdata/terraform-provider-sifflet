@@ -20,9 +20,9 @@ func HandleHttpErrorAsProblem(ctx context.Context, diagnostics *diag.Diagnostics
 	var problem ApiProblemSchema
 	if err := json.Unmarshal(httpResponseBody, &problem); err != nil {
 		// Could not parse the provided body as a generic APIProblemSchema (maybe the API isn't returning this type
-		// on error). This is not a fatal error as this function could be used with APIs that don't use
-		// the Problem type on error.
-		tflog.Warn(ctx, fmt.Sprintf("Failed to unmarshal response body as a Problem: %s", err))
+		// on error, or the body is empty). This is not a fatal error as this function could be used with APIs that
+		// don't use the Problem type on error, or on empty body (e.g a 404 that will be handled by the caller anyway).
+		tflog.Debug(ctx, fmt.Sprintf("Failed to unmarshal response body as a Problem: %s", err))
 	}
 
 	message := fmt.Sprintf("HTTP status code: %d", httpStatusCode)
