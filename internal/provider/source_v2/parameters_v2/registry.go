@@ -3,7 +3,16 @@
 //
 // The sourceTypes list in this file is the only place that knows the list of source types.
 // The rest of the provider manipulates the "parameters" attribute as a [types.Object] through the functions of this
-// package ([Schema], [AllTypes], [TypeOf], [CreateBody], [UpdateBody], [FromDto]).
+// package ([Schema], [AllTypes], [TypeOf], [CreateBody], [UpdateBody], [FromDto]). It stays a [types.Object] rather
+// than a Go struct because the plan can hold unknown values (e.g. with dynamic blocks), which Go structs can't hold.
+//
+// To add a source type, create one file named after it (see snowflake.go for an example). In this file:
+//   - define the Go model of the source type's block. Embed [WithCredentials] and [WithSchedule] if the source type
+//     uses credentials or a schedule;
+//   - declare a package-level [SourceType] variable named after the source type.
+//
+// Then add the variable to sourceTypes, add a test case to source_types_test.go, and acceptance tests to
+// source_v2_resource_test.go.
 package parameters_v2
 
 import (
