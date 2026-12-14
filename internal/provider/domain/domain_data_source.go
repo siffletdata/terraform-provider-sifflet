@@ -2,17 +2,17 @@ package domain
 
 import (
 	"context"
-	"fmt"
 	"net/http"
 
 	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
 	sifflet "terraform-provider-sifflet/internal/client"
-	"terraform-provider-sifflet/internal/tfutils"
+	"terraform-provider-sifflet/internal/crud"
 
 	"github.com/google/uuid"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
@@ -22,33 +22,15 @@ var (
 )
 
 func newDomainDataSource() datasource.DataSource {
-	return &domainDataSource{}
+	return &domainDataSource{crud.NewDataSource(crud.DataSourceDefinition[domainDataSourceModel]{
+		TypeName:        "domain",
+		Schema:          DomainDataSourceSchema,
+		ReadFromSifflet: readDomainDataSource,
+	})}
 }
 
 type domainDataSource struct {
-	client sifflet.ClientInterface
-}
-
-func (d *domainDataSource) Configure(_ context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {
-	if req.ProviderData == nil {
-		return
-	}
-
-	clients, ok := req.ProviderData.(*apiclients.HttpClients)
-	if !ok {
-		resp.Diagnostics.AddError(
-			"Unexpected Data Source Configure Type",
-			fmt.Sprintf("Expected *HttpClients, got: %T. Please report this issue to the provider developers.", req.ProviderData),
-		)
-
-		return
-	}
-
-	d.client = clients.Client
-}
-
-func (d *domainDataSource) Metadata(_ context.Context, req datasource.MetadataRequest, resp *datasource.MetadataResponse) {
-	resp.TypeName = req.ProviderTypeName + "_domain"
+	crud.DataSource[domainDataSourceModel]
 }
 
 func DomainDataSourceSchema(ctx context.Context) schema.Schema {
@@ -71,49 +53,29 @@ func DomainDataSourceSchema(ctx context.Context) schema.Schema {
 	}
 }
 
-func (d *domainDataSource) Schema(ctx context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
-	resp.Schema = DomainDataSourceSchema(ctx)
-}
-
 type domainDataSourceModel struct {
 	Id          types.String `tfsdk:"id"`
 	Name        types.String `tfsdk:"name"`
 	Description types.String `tfsdk:"description"`
 }
 
-func (d *domainDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
-	ctx, cancel := tfutils.WithDefaultReadTimeout(ctx)
-	defer cancel()
-
-	var data domainDataSourceModel
-	resp.Diagnostics.Append(req.Config.Get(ctx, &data)...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
+func readDomainDataSource(ctx context.Context, clients *apiclients.HttpClients, data domainDataSourceModel) (domainDataSourceModel, diag.Diagnostics) {
 	idStr := data.Id.ValueString()
 	id, err := uuid.Parse(idStr)
 	if err != nil {
-		resp.Diagnostics.AddError(
+		return data, diag.Diagnostics{diag.NewErrorDiagnostic(
 			"Unable to parse domain ID",
 			err.Error(),
-		)
-		return
+		)}
 	}
 
 	domainResponse, _, diags := apicall.Do[sifflet.PublicGetDomainDto](ctx, "Unable to read domain",
-		func() (*http.Response, error) { return d.client.PublicGetDomain(ctx, id) })
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+		func() (*http.Response, error) { return clients.Client.PublicGetDomain(ctx, id) })
+	if diags.HasError() {
+		return data, diags
 	}
 
 	data.Name = types.StringValue(domainResponse.Name)
 	data.Description = types.StringPointerValue(domainResponse.Description)
-
-	diags = resp.State.Set(ctx, data)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
+	return data, diags
 }
