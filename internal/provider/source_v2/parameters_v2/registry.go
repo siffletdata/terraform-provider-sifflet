@@ -54,7 +54,7 @@ var sourceTypes = []sourceType{
 	oracle,
 	postgresql,
 	powerBi,
-	legacySourceType{func() SourceParameters { return &QuickSightParametersModel{} }},
+	quickSight,
 	legacySourceType{func() SourceParameters { return &RedshiftParametersModel{} }},
 	snowflake,
 	legacySourceType{func() SourceParameters { return &SynapseParametersModel{} }},
