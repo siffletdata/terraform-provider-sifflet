@@ -44,7 +44,7 @@ var sourceTypes = []sourceType{
 	airflow,
 	athena,
 	bigQuery,
-	legacySourceType{func() SourceParameters { return &DatabricksParametersModel{} }},
+	databricks,
 	legacySourceType{func() SourceParameters { return &DbtParametersModel{} }},
 	legacySourceType{func() SourceParameters { return &DbtCloudParametersModel{} }},
 	legacySourceType{func() SourceParameters { return &FivetranParametersModel{} }},
