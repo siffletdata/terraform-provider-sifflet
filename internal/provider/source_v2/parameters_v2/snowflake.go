@@ -2,114 +2,50 @@ package parameters_v2
 
 import (
 	"context"
-	sifflet "terraform-provider-sifflet/internal/client"
-	"terraform-provider-sifflet/internal/tfutils"
 
-	"github.com/hashicorp/terraform-plugin-framework/attr"
+	sifflet "terraform-provider-sifflet/internal/client"
+
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-type SnowflakeParametersModel struct {
+type snowflakeParams struct {
+	WithCredentials
+	WithSchedule
 	AccountIdentifier types.String `tfsdk:"account_identifier"`
 	Warehouse         types.String `tfsdk:"warehouse"`
-	Credentials       types.String `tfsdk:"credentials"`
-	Schedule          types.String `tfsdk:"schedule"`
 }
 
-func (m SnowflakeParametersModel) SchemaSourceType() string {
-	return "snowflake"
-}
-
-func (m SnowflakeParametersModel) TerraformSchema() schema.SingleNestedAttribute {
-	return schema.SingleNestedAttribute{
-		Optional: true,
-		Attributes: map[string]schema.Attribute{
-			"account_identifier": schema.StringAttribute{
-				Description: "Snowflake account identifier",
-				Required:    true,
-			},
-			"warehouse": schema.StringAttribute{
-				Description: "Snowflake warehouse name",
-				Required:    true,
-			},
-			"credentials": schema.StringAttribute{
-				Description: "Name of the credentials used to connect to the source.",
-				Required:    true,
-			},
-			"schedule": schema.StringAttribute{
-				Description: "Schedule for the source. Must be a valid cron expression. If empty, the source will only be refreshed when manually triggered.",
-				Optional:    true,
-			},
+var snowflake = SourceType[snowflakeParams]{
+	Name:    "snowflake",
+	InfoKey: "snowflakeInformation",
+	Attributes: map[string]schema.Attribute{
+		"account_identifier": schema.StringAttribute{
+			Description: "Snowflake account identifier",
+			Required:    true,
 		},
-	}
-}
-
-func (m SnowflakeParametersModel) AttributeTypes() map[string]attr.Type {
-	return map[string]attr.Type{
-		"account_identifier": types.StringType,
-		"warehouse":          types.StringType,
-		"credentials":        types.StringType,
-		"schedule":           types.StringType,
-	}
-}
-
-func (m SnowflakeParametersModel) ToCreateDto(ctx context.Context, name string) (sifflet.PublicCreateSourceV2JSONBody, diag.Diagnostics) {
-	snowflakeInformation := sifflet.SnowflakeInformation{
-		AccountIdentifier: m.AccountIdentifier.ValueString(),
-		Warehouse:         m.Warehouse.ValueString(),
-	}
-
-	snowflakeCreateDto := &sifflet.PublicCreateSnowflakeSourceV2Dto{
-		Name:                 name,
-		Type:                 sifflet.PublicCreateSnowflakeSourceV2DtoTypeSNOWFLAKE,
-		SnowflakeInformation: snowflakeInformation,
-		Credentials:          m.Credentials.ValueString(),
-		Schedule:             m.Schedule.ValueStringPointer(),
-	}
-
-	var createSourceJsonBody sifflet.PublicCreateSourceV2JSONBody
-	err := createSourceJsonBody.FromAny(snowflakeCreateDto)
-	if err != nil {
-		return sifflet.PublicCreateSourceV2JSONBody{}, tfutils.ErrToDiags("Cannot create Snowflake source", err)
-	}
-
-	return createSourceJsonBody, diag.Diagnostics{}
-}
-
-func (m SnowflakeParametersModel) ToUpdateDto(ctx context.Context, name string) (sifflet.PublicEditSourceV2JSONBody, diag.Diagnostics) {
-	snowflakeInformation := sifflet.SnowflakeInformation{
-		AccountIdentifier: m.AccountIdentifier.ValueString(),
-		Warehouse:         m.Warehouse.ValueString(),
-	}
-
-	snowflakeUpdateDto := &sifflet.PublicUpdateSnowflakeSourceV2Dto{
-		Name:                 &name,
-		Type:                 sifflet.PublicUpdateSnowflakeSourceV2DtoTypeSNOWFLAKE,
-		SnowflakeInformation: snowflakeInformation,
-		Credentials:          m.Credentials.ValueString(),
-		Schedule:             m.Schedule.ValueStringPointer(),
-	}
-
-	var editSourceJsonBody sifflet.PublicEditSourceV2JSONBody
-	err := editSourceJsonBody.FromAny(snowflakeUpdateDto)
-	if err != nil {
-		return sifflet.PublicEditSourceV2JSONBody{}, tfutils.ErrToDiags("Cannot update Snowflake source", err)
-	}
-
-	return editSourceJsonBody, diag.Diagnostics{}
-}
-
-func (m *SnowflakeParametersModel) ModelFromDto(ctx context.Context, d sifflet.SiffletPublicGetSourceV2Dto) diag.Diagnostics {
-	snowflakeDto := d.PublicGetSnowflakeSourceV2Dto
-	if snowflakeDto == nil {
-		return diag.Diagnostics{diag.NewErrorDiagnostic("Cannot read Snowflake source", "Source does not contain Snowflake params but was interpreted as a Snowflake source")}
-	}
-
-	m.AccountIdentifier = types.StringValue(snowflakeDto.SnowflakeInformation.AccountIdentifier)
-	m.Warehouse = types.StringValue(snowflakeDto.SnowflakeInformation.Warehouse)
-	m.Credentials = types.StringValue(snowflakeDto.Credentials)
-	m.Schedule = types.StringPointerValue(snowflakeDto.Schedule)
-	return diag.Diagnostics{}
+		"warehouse": schema.StringAttribute{
+			Description: "Snowflake warehouse name",
+			Required:    true,
+		},
+	},
+	ToInfo: func(_ context.Context, p snowflakeParams) (any, diag.Diagnostics) {
+		return sifflet.SnowflakeInformation{
+			AccountIdentifier: p.AccountIdentifier.ValueString(),
+			Warehouse:         p.Warehouse.ValueString(),
+		}, nil
+	},
+	FromDto: func(_ context.Context, dto sifflet.SiffletPublicGetSourceV2Dto) (*snowflakeParams, diag.Diagnostics) {
+		d := dto.PublicGetSnowflakeSourceV2Dto
+		if d == nil {
+			return nil, nil
+		}
+		return &snowflakeParams{
+			WithCredentials:   WithCredentials{types.StringValue(d.Credentials)},
+			WithSchedule:      WithSchedule{types.StringPointerValue(d.Schedule)},
+			AccountIdentifier: types.StringValue(d.SnowflakeInformation.AccountIdentifier),
+			Warehouse:         types.StringValue(d.SnowflakeInformation.Warehouse),
+		}, nil
+	},
 }

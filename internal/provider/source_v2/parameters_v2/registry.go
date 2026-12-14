@@ -56,7 +56,7 @@ var sourceTypes = []sourceType{
 	legacySourceType{func() SourceParameters { return &PowerBiParametersModel{} }},
 	legacySourceType{func() SourceParameters { return &QuickSightParametersModel{} }},
 	legacySourceType{func() SourceParameters { return &RedshiftParametersModel{} }},
-	legacySourceType{func() SourceParameters { return &SnowflakeParametersModel{} }},
+	snowflake,
 	legacySourceType{func() SourceParameters { return &SynapseParametersModel{} }},
 	legacySourceType{func() SourceParameters { return &TableauParametersModel{} }},
 }
