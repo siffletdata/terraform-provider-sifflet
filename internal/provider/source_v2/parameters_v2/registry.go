@@ -48,7 +48,7 @@ var sourceTypes = []sourceType{
 	dbt,
 	dbtCloud,
 	fivetran,
-	legacySourceType{func() SourceParameters { return &LookerParametersModel{} }},
+	looker,
 	legacySourceType{func() SourceParameters { return &MssqlParametersModel{} }},
 	legacySourceType{func() SourceParameters { return &MysqlParametersModel{} }},
 	legacySourceType{func() SourceParameters { return &OracleParametersModel{} }},
