@@ -2,15 +2,15 @@ package team
 
 import (
 	"context"
-	"fmt"
 	"net/http"
 
 	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
 	sifflet "terraform-provider-sifflet/internal/client"
-	"terraform-provider-sifflet/internal/tfutils"
+	"terraform-provider-sifflet/internal/crud"
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
@@ -20,25 +20,28 @@ import (
 )
 
 var (
-	_ resource.Resource              = &teamResource{}
-	_ resource.ResourceWithConfigure = &teamResource{}
+	_ resource.Resource                = &teamResource{}
+	_ resource.ResourceWithConfigure   = &teamResource{}
+	_ resource.ResourceWithImportState = &teamResource{}
 )
 
 func newTeamResource() resource.Resource {
-	return &teamResource{}
+	return &teamResource{crud.NewResource(crud.ResourceDefinition[teamModel]{
+		TypeName:          "team",
+		Schema:            func(context.Context) schema.Schema { return teamResourceSchema() },
+		CreateInSifflet:   createTeam,
+		ReadFromSifflet:   readTeam,
+		UpdateInSifflet:   updateTeam,
+		DeleteFromSifflet: deleteTeam,
+	})}
 }
 
 type teamResource struct {
-	client sifflet.ClientInterface
+	crud.Resource[teamModel]
 }
 
-// Metadata returns the resource type name.
-func (r *teamResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
-	resp.TypeName = req.ProviderTypeName + "_team"
-}
-
-func (r *teamResource) Schema(ctx context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
-	resp.Schema = schema.Schema{
+func teamResourceSchema() schema.Schema {
+	return schema.Schema{
 		Description:         "Manage a Sifflet team.",
 		MarkdownDescription: "Manage a Sifflet team. See the [Sifflet documentation about teams](https://docs.siffletdata.com/docs/teams) for more information.",
 		Attributes: map[string]schema.Attribute{
@@ -107,174 +110,78 @@ func (r *teamResource) Schema(ctx context.Context, _ resource.SchemaRequest, res
 	}
 }
 
-func (r *teamResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
-	ctx, cancel := tfutils.WithDefaultCreateTimeout(ctx)
-	defer cancel()
-
-	var plan teamModel
-	diags := req.Plan.Get(ctx, &plan)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
+func createTeam(ctx context.Context, clients *apiclients.HttpClients, plan teamModel) (teamModel, diag.Diagnostics) {
 	teamDto, diags := plan.ToCreateDto(ctx)
-	resp.Diagnostics.Append(diags...)
 	if diags.HasError() {
-		return
+		return teamModel{}, diags
 	}
 
-	teamResponse, _, diags := apicall.Do[sifflet.PublicGetTeamDto](ctx, "Unable to create team",
-		func() (*http.Response, error) { return r.client.PublicCreateTeam(ctx, teamDto) })
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	teamResponse, _, ds := apicall.Do[sifflet.PublicGetTeamDto](ctx, "Unable to create team",
+		func() (*http.Response, error) { return clients.Client.PublicCreateTeam(ctx, teamDto) })
+	diags.Append(ds...)
+	if diags.HasError() {
+		return teamModel{}, diags
 	}
 
 	var newState teamModel
-	diags = newState.FromDto(ctx, teamResponse)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	diags = resp.State.Set(ctx, newState)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
+	diags.Append(newState.FromDto(ctx, teamResponse)...)
+	return newState, diags
 }
 
-func (r *teamResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
-	ctx, cancel := tfutils.WithDefaultReadTimeout(ctx)
-	defer cancel()
-
-	var state teamModel
-	diags := req.State.Get(ctx, &state)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
+func readTeam(ctx context.Context, clients *apiclients.HttpClients, state teamModel) (teamModel, bool, diag.Diagnostics) {
 	id, diags := state.ModelId()
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	if diags.HasError() {
+		return teamModel{}, true, diags
 	}
 
-	teamResponse, status, diags := apicall.Do[sifflet.PublicGetTeamDto](ctx, "Unable to read team",
-		func() (*http.Response, error) { return r.client.PublicGetTeam(ctx, id) })
+	teamResponse, status, ds := apicall.Do[sifflet.PublicGetTeamDto](ctx, "Unable to read team",
+		func() (*http.Response, error) { return clients.Client.PublicGetTeam(ctx, id) })
 	if status == http.StatusNotFound {
 		// The team was deleted outside of Terraform: remove it from the state so that it's planned for re-creation.
-		resp.State.RemoveResource(ctx)
-		return
+		return teamModel{}, false, diags
 	}
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	diags.Append(ds...)
+	if diags.HasError() {
+		return teamModel{}, true, diags
 	}
 
 	var newState teamModel
-	diags = newState.FromDto(ctx, teamResponse)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	diags = resp.State.Set(ctx, newState)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
+	diags.Append(newState.FromDto(ctx, teamResponse)...)
+	return newState, true, diags
 }
 
-func (r *teamResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
-	ctx, cancel := tfutils.WithDefaultUpdateTimeout(ctx)
-	defer cancel()
-
-	var plan teamModel
-	diags := req.Plan.Get(ctx, &plan)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
+func updateTeam(ctx context.Context, clients *apiclients.HttpClients, plan teamModel) (teamModel, diag.Diagnostics) {
 	id, diags := plan.ModelId()
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	if diags.HasError() {
+		return teamModel{}, diags
 	}
 
-	updateDto, diags := plan.ToUpdateDto(ctx)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	teamDto, ds := plan.ToUpdateDto(ctx)
+	diags.Append(ds...)
+	if diags.HasError() {
+		return teamModel{}, diags
 	}
 
-	updateResponse, _, diags := apicall.Do[sifflet.PublicGetTeamDto](ctx, "Unable to update team",
-		func() (*http.Response, error) { return r.client.PublicUpdateTeam(ctx, id, updateDto) })
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	teamResponse, _, ds := apicall.Do[sifflet.PublicGetTeamDto](ctx, "Unable to update team",
+		func() (*http.Response, error) { return clients.Client.PublicUpdateTeam(ctx, id, teamDto) })
+	diags.Append(ds...)
+	if diags.HasError() {
+		return teamModel{}, diags
 	}
 
 	var newState teamModel
-	diags = newState.FromDto(ctx, updateResponse)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	diags = resp.State.Set(ctx, newState)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
+	diags.Append(newState.FromDto(ctx, teamResponse)...)
+	return newState, diags
 }
 
-func (r *teamResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
-	ctx, cancel := tfutils.WithDefaultDeleteTimeout(ctx)
-	defer cancel()
-
-	var state teamModel
-	diags := req.State.Get(ctx, &state)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
+func deleteTeam(ctx context.Context, clients *apiclients.HttpClients, state teamModel) diag.Diagnostics {
 	id, diags := state.ModelId()
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	if diags.HasError() {
+		return diags
 	}
 
-	_, diags = apicall.DoNoContent(ctx, "Unable to delete team",
-		func() (*http.Response, error) { return r.client.PublicDeleteTeam(ctx, id) })
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-}
-
-func (r *teamResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
-	resource.ImportStatePassthroughID(ctx, path.Root("id"), req, resp)
-}
-
-func (r *teamResource) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
-	if req.ProviderData == nil {
-		return
-	}
-
-	clients, ok := req.ProviderData.(*apiclients.HttpClients)
-	if !ok {
-		resp.Diagnostics.AddError(
-			"Unexpected Resource Configure Type",
-			fmt.Sprintf("Expected *HttpClients, got: %T. Please report this issue to the provider developers.", req.ProviderData),
-		)
-
-		return
-	}
-
-	r.client = clients.Client
+	_, ds := apicall.DoNoContent(ctx, "Unable to delete team",
+		func() (*http.Response, error) { return clients.Client.PublicDeleteTeam(ctx, id) })
+	diags.Append(ds...)
+	return diags
 }
