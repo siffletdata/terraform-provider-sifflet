@@ -50,11 +50,7 @@ var (
 )
 
 func (m domainModel) ModelId() (uuid.UUID, diag.Diagnostics) {
-	id, err := uuid.Parse(m.Id.ValueString())
-	if err != nil {
-		return uuid.Nil, tfutils.ErrToDiags("Could not parse ID as UUID", err)
-	}
-	return id, diag.Diagnostics{}
+	return tfutils.ParseUUID(m.Id)
 }
 
 func (m domainModel) getDynamicContentDefinitionDto(ctx context.Context) (sifflet.PublicDynamicDomainContentDefinitionDto, diag.Diagnostics) {

@@ -4,11 +4,9 @@ import (
 	"context"
 	"terraform-provider-sifflet/internal/model"
 	"terraform-provider-sifflet/internal/provider/tag"
-	"terraform-provider-sifflet/internal/tfutils"
 
 	sifflet "terraform-provider-sifflet/internal/client"
 
-	"github.com/google/uuid"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -25,7 +23,6 @@ type assetModel struct {
 
 var (
 	_ model.ReadableModel[sifflet.PublicGetAssetDto] = &assetModel{}
-	_ model.ModelWithId[uuid.UUID]                   = &assetModel{}
 )
 
 func (m assetModel) AttributeTypes() map[string]attr.Type {
@@ -75,12 +72,4 @@ func (m *assetModel) FromListDto(ctx context.Context, dto sifflet.PublicGetAsset
 	m.Uri = types.StringValue(dto.Uri)
 	m.Tags = tags
 	return diag.Diagnostics{}
-}
-
-func (m assetModel) ModelId() (uuid.UUID, diag.Diagnostics) {
-	id, err := uuid.Parse(m.Id.ValueString())
-	if err != nil {
-		return uuid.Nil, tfutils.ErrToDiags("Could not parse ID as UUID", err)
-	}
-	return id, diag.Diagnostics{}
 }
