@@ -2,141 +2,76 @@ package parameters_v2
 
 import (
 	"context"
-	sifflet "terraform-provider-sifflet/internal/client"
-	"terraform-provider-sifflet/internal/tfutils"
 
-	"github.com/hashicorp/terraform-plugin-framework/attr"
+	sifflet "terraform-provider-sifflet/internal/client"
+
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
-type AthenaParametersModel struct {
+type athenaParams struct {
+	WithSchedule
 	Datasource       types.String `tfsdk:"datasource"`
 	Region           types.String `tfsdk:"region"`
 	RoleArn          types.String `tfsdk:"role_arn"`
 	S3OutputLocation types.String `tfsdk:"s3_output_location"`
 	VpcUrl           types.String `tfsdk:"vpc_url"`
 	Workgroup        types.String `tfsdk:"workgroup"`
-	Schedule         types.String `tfsdk:"schedule"`
 }
 
-func (m AthenaParametersModel) SchemaSourceType() string {
-	return "athena"
-}
-
-func (m AthenaParametersModel) TerraformSchema() schema.SingleNestedAttribute {
-	return schema.SingleNestedAttribute{
-		Optional: true,
-		Attributes: map[string]schema.Attribute{
-			"datasource": schema.StringAttribute{
-				Description: "Athena datasource name",
-				Required:    true,
-			},
-			"region": schema.StringAttribute{
-				Description: "AWS region in which the Athena instance is located",
-				Required:    true,
-			},
-			"role_arn": schema.StringAttribute{
-				Description: "AWS IAM role ARN to use for Athena queries",
-				Required:    true,
-			},
-			"s3_output_location": schema.StringAttribute{
-				Description: "The S3 location where Athena query results are stored. Leave it empty to use the workgroup's settings, for instance with Athena managed query results.",
-				Optional:    true,
-			},
-			"vpc_url": schema.StringAttribute{
-				Description: "VPC URL for Athena connection",
-				Optional:    true,
-			},
-			"workgroup": schema.StringAttribute{
-				Description: "Athena workgroup name",
-				Required:    true,
-			},
-			"schedule": schema.StringAttribute{
-				Description: "Schedule for the source. Must be a valid cron expression. If empty, the source will only be refreshed when manually triggered.",
-				Optional:    true,
-			},
+var athena = SourceType[athenaParams]{
+	Name:    "athena",
+	InfoKey: "athenaInformation",
+	Attributes: map[string]schema.Attribute{
+		"datasource": schema.StringAttribute{
+			Description: "Athena datasource name",
+			Required:    true,
 		},
-	}
-}
-
-func (m AthenaParametersModel) AttributeTypes() map[string]attr.Type {
-	return map[string]attr.Type{
-		"datasource":         types.StringType,
-		"region":             types.StringType,
-		"role_arn":           types.StringType,
-		"s3_output_location": types.StringType,
-		"vpc_url":            types.StringType,
-		"workgroup":          types.StringType,
-		"schedule":           types.StringType,
-	}
-}
-
-func (m AthenaParametersModel) ToCreateDto(ctx context.Context, name string) (sifflet.PublicCreateSourceV2JSONBody, diag.Diagnostics) {
-	athenaInformation := sifflet.AthenaInformation{
-		Datasource:       m.Datasource.ValueString(),
-		Region:           m.Region.ValueString(),
-		RoleArn:          m.RoleArn.ValueString(),
-		S3OutputLocation: m.S3OutputLocation.ValueStringPointer(),
-		VpcUrl:           m.VpcUrl.ValueStringPointer(),
-		Workgroup:        m.Workgroup.ValueString(),
-	}
-
-	athenaCreateDto := &sifflet.PublicCreateAthenaSourceV2Dto{
-		Name:              name,
-		Type:              sifflet.PublicCreateAthenaSourceV2DtoTypeATHENA,
-		AthenaInformation: athenaInformation,
-		Schedule:          m.Schedule.ValueStringPointer(),
-	}
-
-	var createSourceJsonBody sifflet.PublicCreateSourceV2JSONBody
-	err := createSourceJsonBody.FromAny(athenaCreateDto)
-	if err != nil {
-		return sifflet.PublicCreateSourceV2JSONBody{}, tfutils.ErrToDiags("Cannot create Athena source", err)
-	}
-
-	return createSourceJsonBody, diag.Diagnostics{}
-}
-
-func (m AthenaParametersModel) ToUpdateDto(ctx context.Context, name string) (sifflet.PublicEditSourceV2JSONBody, diag.Diagnostics) {
-	athenaInformation := sifflet.AthenaInformation{
-		Datasource:       m.Datasource.ValueString(),
-		Region:           m.Region.ValueString(),
-		RoleArn:          m.RoleArn.ValueString(),
-		S3OutputLocation: m.S3OutputLocation.ValueStringPointer(),
-		VpcUrl:           m.VpcUrl.ValueStringPointer(),
-		Workgroup:        m.Workgroup.ValueString(),
-	}
-
-	athenaUpdateDto := &sifflet.PublicUpdateAthenaSourceV2Dto{
-		Name:              &name,
-		Type:              sifflet.PublicUpdateAthenaSourceV2DtoTypeATHENA,
-		AthenaInformation: athenaInformation,
-		Schedule:          m.Schedule.ValueStringPointer(),
-	}
-
-	var editSourceJsonBody sifflet.PublicEditSourceV2JSONBody
-	err := editSourceJsonBody.FromAny(athenaUpdateDto)
-	if err != nil {
-		return sifflet.PublicEditSourceV2JSONBody{}, tfutils.ErrToDiags("Cannot update Athena source", err)
-	}
-
-	return editSourceJsonBody, diag.Diagnostics{}
-}
-
-func (m *AthenaParametersModel) ModelFromDto(ctx context.Context, d sifflet.SiffletPublicGetSourceV2Dto) diag.Diagnostics {
-	athenaDto := d.PublicGetAthenaSourceV2Dto
-	if athenaDto == nil {
-		return diag.Diagnostics{diag.NewErrorDiagnostic("Cannot read Athena source", "Source does not contain Athena params but was interpreted as a Athena source")}
-	}
-
-	m.Datasource = types.StringValue(athenaDto.AthenaInformation.Datasource)
-	m.Region = types.StringValue(athenaDto.AthenaInformation.Region)
-	m.RoleArn = types.StringValue(athenaDto.AthenaInformation.RoleArn)
-	m.S3OutputLocation = types.StringPointerValue(athenaDto.AthenaInformation.S3OutputLocation)
-	m.VpcUrl = types.StringPointerValue(athenaDto.AthenaInformation.VpcUrl)
-	m.Workgroup = types.StringValue(athenaDto.AthenaInformation.Workgroup)
-	m.Schedule = types.StringPointerValue(athenaDto.Schedule)
-	return diag.Diagnostics{}
+		"region": schema.StringAttribute{
+			Description: "AWS region in which the Athena instance is located",
+			Required:    true,
+		},
+		"role_arn": schema.StringAttribute{
+			Description: "AWS IAM role ARN to use for Athena queries",
+			Required:    true,
+		},
+		"s3_output_location": schema.StringAttribute{
+			Description: "The S3 location where Athena query results are stored. Leave it empty to use the workgroup's settings, for instance with Athena managed query results.",
+			Optional:    true,
+		},
+		"vpc_url": schema.StringAttribute{
+			Description: "VPC URL for Athena connection",
+			Optional:    true,
+		},
+		"workgroup": schema.StringAttribute{
+			Description: "Athena workgroup name",
+			Required:    true,
+		},
+	},
+	ToInfo: func(_ context.Context, p athenaParams) (any, diag.Diagnostics) {
+		return sifflet.AthenaInformation{
+			Datasource:       p.Datasource.ValueString(),
+			Region:           p.Region.ValueString(),
+			RoleArn:          p.RoleArn.ValueString(),
+			S3OutputLocation: p.S3OutputLocation.ValueStringPointer(),
+			VpcUrl:           p.VpcUrl.ValueStringPointer(),
+			Workgroup:        p.Workgroup.ValueString(),
+		}, nil
+	},
+	FromDto: func(_ context.Context, dto sifflet.SiffletPublicGetSourceV2Dto) (*athenaParams, diag.Diagnostics) {
+		d := dto.PublicGetAthenaSourceV2Dto
+		if d == nil {
+			return nil, nil
+		}
+		return &athenaParams{
+			WithSchedule:     WithSchedule{types.StringPointerValue(d.Schedule)},
+			Datasource:       types.StringValue(d.AthenaInformation.Datasource),
+			Region:           types.StringValue(d.AthenaInformation.Region),
+			RoleArn:          types.StringValue(d.AthenaInformation.RoleArn),
+			S3OutputLocation: types.StringPointerValue(d.AthenaInformation.S3OutputLocation),
+			VpcUrl:           types.StringPointerValue(d.AthenaInformation.VpcUrl),
+			Workgroup:        types.StringValue(d.AthenaInformation.Workgroup),
+		}, nil
+	},
 }

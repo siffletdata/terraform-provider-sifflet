@@ -42,7 +42,7 @@ type sourceType interface {
 // sourceTypes lists every source type.
 var sourceTypes = []sourceType{
 	airflow,
-	legacySourceType{func() SourceParameters { return &AthenaParametersModel{} }},
+	athena,
 	legacySourceType{func() SourceParameters { return &BigQueryParametersModel{} }},
 	legacySourceType{func() SourceParameters { return &DatabricksParametersModel{} }},
 	legacySourceType{func() SourceParameters { return &DbtParametersModel{} }},
