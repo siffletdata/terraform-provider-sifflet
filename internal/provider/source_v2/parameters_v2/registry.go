@@ -6,10 +6,9 @@
 // package ([Schema], [AllTypes], [TypeOf], [CreateBody], [UpdateBody], [FromDto]). It stays a [types.Object] rather
 // than a Go struct because the plan can hold unknown values (e.g. with dynamic blocks), which Go structs can't hold.
 //
-// To add a source type, create one file named after it (see snowflake.go for an example). In this file:
-//   - define the Go model of the source type's block. Embed [WithCredentials] and [WithSchedule] if the source type
-//     uses credentials or a schedule;
-//   - declare a package-level [SourceType] variable named after the source type.
+// To add a source type, create one file named after it, declaring a package-level [SourceType] variable named after
+// the source type (see snowflake.go for an example). The source type's block is converted to and from the API by
+// naming convention, so the file only declares the schema of the block: see [SourceType] for the convention.
 //
 // Then add the variable to sourceTypes, add a test case to source_types_test.go, and acceptance tests to
 // source_v2_resource_test.go.
@@ -44,8 +43,8 @@ type sourceType interface {
 	// requestBody returns the body of a request that creates or updates a source with the given parameters.
 	// params is the source type's block.
 	requestBody(ctx context.Context, params types.Object, sourceName string) (any, diag.Diagnostics)
-	// paramsFromDto returns the source type's block for a source returned by the API.
-	paramsFromDto(ctx context.Context, dto sifflet.SiffletPublicGetSourceV2Dto) (types.Object, diag.Diagnostics)
+	// paramsFromDto returns the source type's block for a source of this type returned by the API.
+	paramsFromDto(ctx context.Context, source sifflet.PublicGetSourceV2) (types.Object, diag.Diagnostics)
 }
 
 // sourceTypes lists every source type.
@@ -195,7 +194,7 @@ func FromDto(ctx context.Context, dto sifflet.SiffletPublicGetSourceV2Dto) (type
 		return types.Object{}, tfutils.ErrToDiags("Unsupported source type", fmt.Errorf("unknown source type %s", name))
 	}
 
-	block, diags := t.paramsFromDto(ctx, dto)
+	block, diags := t.paramsFromDto(ctx, source)
 	if diags.HasError() {
 		return types.Object{}, diags
 	}

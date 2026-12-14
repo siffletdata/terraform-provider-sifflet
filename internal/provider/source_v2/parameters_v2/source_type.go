@@ -1,53 +1,45 @@
 package parameters_v2
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
+	"fmt"
 	"maps"
 	"strings"
 
 	sifflet "terraform-provider-sifflet/internal/client"
+	"terraform-provider-sifflet/internal/tfutils"
 
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/types"
-	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
 )
 
-// SourceType defines a source type. P is the Go model of the source type's block in the "parameters" attribute.
+// SourceType defines a source type. I is the type of the source type's settings in the API (e.g.
+// sifflet.AirflowInformation).
 //
-// Embed [WithCredentials] and [WithSchedule] in P to add the credentials and schedule attributes that most source
-// types share: the registry adds them to the schema and to the request body.
-type SourceType[P any] struct {
+// The source type's block is converted to and from the API by naming convention (see [jsonName]):
+//   - the "credentials" and "schedule" attributes map to the top-level fields of the same name;
+//   - every other attribute maps to the field of the settings whose JSON name is the attribute name in camelCase
+//     (e.g. "billing_project_id" maps to "billingProjectId"). Nested attributes follow the same convention.
+//
+// Building a request fails if an attribute has no matching field in I, so the tests of the request bodies catch any
+// mismatch.
+type SourceType[I any] struct {
 	// Name is the key of the source type's block in the "parameters" attribute (e.g "bigquery").
 	// The type of the source in the API is the same name in uppercase.
 	Name string
-	// InfoKey is the key of the type-specific settings in the API requests and responses (e.g "bigQueryInformation").
+	// InfoKey is the key of the source type's settings in the API requests and responses (e.g "bigQueryInformation").
 	InfoKey string
-	// Attributes are the type-specific attributes of the source type's block. The attributes of the embedded
-	// [WithCredentials] and [WithSchedule] are added automatically, unless Attributes overrides them.
+	// Attributes are the attributes of the source type's block. Use [credentialsAttribute] and [scheduleAttribute]
+	// for the attributes that most source types share.
 	Attributes map[string]schema.Attribute
-	// ToInfo returns the type-specific settings sent to the API (e.g a sifflet.BigQueryInformation).
-	ToInfo func(ctx context.Context, params P) (any, diag.Diagnostics)
-	// FromDto returns the parameters of a source returned by the API, or nil if the source isn't of this type.
-	FromDto func(ctx context.Context, dto sifflet.SiffletPublicGetSourceV2Dto) (*P, diag.Diagnostics)
 }
 
-// WithCredentials adds the "credentials" attribute to a source type, when embedded in its parameters model.
-type WithCredentials struct {
-	Credentials types.String `tfsdk:"credentials"`
-}
-
-func (w WithCredentials) credentials() types.String { return w.Credentials }
-
-// WithSchedule adds the "schedule" attribute to a source type, when embedded in its parameters model.
-type WithSchedule struct {
-	Schedule types.String `tfsdk:"schedule"`
-}
-
-func (w WithSchedule) schedule() types.String { return w.Schedule }
-
-type hasCredentials interface{ credentials() types.String }
-type hasSchedule interface{ schedule() types.String }
+// topLevelAttributes map to top-level fields of the API requests and responses, rather than to fields of the source
+// type's settings.
+var topLevelAttributes = []string{"credentials", "schedule"}
 
 var credentialsAttribute = schema.StringAttribute{
 	Description: "Name of the credentials used to connect to the source.",
@@ -59,65 +51,85 @@ var scheduleAttribute = schema.StringAttribute{
 	Optional:    true,
 }
 
-func (t SourceType[P]) name() string {
+func (t SourceType[I]) name() string {
 	return t.Name
 }
 
-func (t SourceType[P]) schema() schema.SingleNestedAttribute {
-	attributes := make(map[string]schema.Attribute, len(t.Attributes)+2)
-	maps.Copy(attributes, t.Attributes)
-	var params P
-	if _, ok := any(params).(hasCredentials); ok {
-		if _, overridden := attributes["credentials"]; !overridden {
-			attributes["credentials"] = credentialsAttribute
-		}
-	}
-	if _, ok := any(params).(hasSchedule); ok {
-		attributes["schedule"] = scheduleAttribute
-	}
+func (t SourceType[I]) schema() schema.SingleNestedAttribute {
 	return schema.SingleNestedAttribute{
 		Optional:   true,
-		Attributes: attributes,
+		Attributes: t.Attributes,
 	}
 }
 
-func (t SourceType[P]) requestBody(ctx context.Context, block types.Object, sourceName string) (any, diag.Diagnostics) {
-	var params P
-	diags := block.As(ctx, &params, basetypes.ObjectAsOptions{})
-	if diags.HasError() {
-		return nil, diags
-	}
-	info, ds := t.ToInfo(ctx, params)
-	diags.Append(ds...)
-	if diags.HasError() {
-		return nil, diags
+func (t SourceType[I]) requestBody(ctx context.Context, block types.Object, sourceName string) (any, diag.Diagnostics) {
+	settings, err := objectToJSON(ctx, block)
+	if err != nil {
+		return nil, tfutils.ErrToDiags("Cannot read source parameters", err)
 	}
 
 	body := map[string]any{
-		"name":    sourceName,
-		"type":    strings.ToUpper(t.Name),
-		t.InfoKey: info,
+		"name": sourceName,
+		"type": strings.ToUpper(t.Name),
 	}
-	// Optional values are sent as null rather than omitted: the API keeps the current value of omitted fields.
-	if p, ok := any(params).(hasCredentials); ok {
-		body["credentials"] = p.credentials().ValueStringPointer()
+	for _, name := range topLevelAttributes {
+		if value, ok := settings[name]; ok {
+			body[name] = value
+			delete(settings, name)
+		}
 	}
-	if p, ok := any(params).(hasSchedule); ok {
-		body["schedule"] = p.schedule().ValueStringPointer()
+	// Decoding the settings into I applies the API's JSON conventions (e.g. omitted optional fields), and checks that
+	// every attribute matches a field of the API.
+	info, err := decodeStrict[I](settings)
+	if err != nil {
+		return nil, tfutils.ErrToDiags("Cannot build the "+t.Name+" source settings, this is a bug in the provider", err)
 	}
-	return body, diags
+	body[t.InfoKey] = info
+	return body, nil
 }
 
-func (t SourceType[P]) paramsFromDto(ctx context.Context, dto sifflet.SiffletPublicGetSourceV2Dto) (types.Object, diag.Diagnostics) {
-	params, diags := t.FromDto(ctx, dto)
-	if diags.HasError() {
-		return types.Object{}, diags
+func (t SourceType[I]) paramsFromDto(ctx context.Context, source sifflet.PublicGetSourceV2) (types.Object, diag.Diagnostics) {
+	var fields map[string]any
+	if err := decodeJSON(source, &fields); err != nil {
+		return types.Object{}, tfutils.ErrToDiags("Cannot read source", err)
 	}
-	if params == nil {
-		diags.AddError("Cannot read source", "The source was interpreted as a "+t.Name+" source but doesn't contain "+t.Name+" parameters, this is a bug in the provider")
-		return types.Object{}, diags
+
+	settings, _ := fields[t.InfoKey].(map[string]any)
+	values := make(map[string]any, len(settings)+len(topLevelAttributes))
+	maps.Copy(values, settings)
+	for _, name := range topLevelAttributes {
+		if _, ok := t.Attributes[name]; ok {
+			values[name] = fields[name]
+		}
 	}
-	block, ds := types.ObjectValueFrom(ctx, attributeTypes(t.schema()), params)
-	diags.Append(ds...)
-	return block, diags
+
+	block, err := objectFromJSON(ctx, types.ObjectType{AttrTypes: attributeTypes(t.schema())}, values)
+	if err != nil {
+		return types.Object{}, tfutils.ErrToDiags(fmt.Sprintf("Cannot read %s source", t.Name), err)
+	}
+	return block, nil
+}
+
+// decodeStrict converts v to a T through JSON, and fails if v has a field that T doesn't have.
+func decodeStrict[T any](v any) (T, error) {
+	var out T
+	data, err := json.Marshal(v)
+	if err != nil {
+		return out, err
+	}
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&out)
+	return out, err
+}
+
+// decodeJSON converts v to out through JSON, keeping numbers as [json.Number] to avoid losing precision.
+func decodeJSON(v any, out any) error {
+	data, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.UseNumber()
+	return decoder.Decode(out)
 }
