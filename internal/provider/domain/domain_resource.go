@@ -305,7 +305,7 @@ func upgradeDynamicContentDefinitionV0ToV1(ctx context.Context, dynamicV0Obj typ
 			Tags:            conditionV0.Tags,
 		}
 
-		return types.ObjectValueFrom(ctx, upgradedCondition.AttributeTypes(), upgradedCondition)
+		return types.ObjectValueFrom(ctx, conditionObjectType.AttrTypes, upgradedCondition)
 	}
 
 	upgradedConditions, diags := tfutils.MapWithDiagnostics(conditionsV0, upgradeCondition)
@@ -313,7 +313,7 @@ func upgradeDynamicContentDefinitionV0ToV1(ctx context.Context, dynamicV0Obj typ
 		return types.Object{}, diags
 	}
 
-	upgradedConditionsList, diags := types.ListValueFrom(ctx, types.ObjectType{AttrTypes: dynamicContentDefinitionConditionModel{}.AttributeTypes()}, upgradedConditions)
+	upgradedConditionsList, diags := types.ListValueFrom(ctx, conditionObjectType, upgradedConditions)
 	if diags.HasError() {
 		return types.Object{}, diags
 	}
@@ -323,7 +323,7 @@ func upgradeDynamicContentDefinitionV0ToV1(ctx context.Context, dynamicV0Obj typ
 		Conditions:      upgradedConditionsList,
 	}
 
-	return types.ObjectValueFrom(ctx, upgradedDynamic.AttributeTypes(), upgradedDynamic)
+	return types.ObjectValueFrom(ctx, dynamicContentDefinitionObjectType.AttrTypes, upgradedDynamic)
 }
 
 func (r *domainResource) UpgradeState(ctx context.Context) map[int64]resource.StateUpgrader {
@@ -381,7 +381,7 @@ func (r *domainResource) UpgradeState(ctx context.Context) map[int64]resource.St
 					}
 					upgradedState.DynamicContentDefinition = upgradedDynamicObj
 				} else {
-					upgradedState.DynamicContentDefinition = types.ObjectNull(dynamicContentDefinitionModel{}.AttributeTypes())
+					upgradedState.DynamicContentDefinition = types.ObjectNull(dynamicContentDefinitionObjectType.AttrTypes)
 				}
 
 				resp.Diagnostics.Append(resp.State.Set(ctx, upgradedState)...)

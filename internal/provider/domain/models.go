@@ -9,7 +9,6 @@ import (
 	"terraform-provider-sifflet/internal/tfutils"
 
 	"github.com/google/uuid"
-	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
@@ -35,6 +34,14 @@ type dynamicContentDefinitionModel struct {
 	LogicalOperator types.String `tfsdk:"logical_operator"`
 	Conditions      types.List   `tfsdk:"conditions"`
 }
+
+// Types of the nested objects, derived from the schema.
+var (
+	staticContentDefinitionObjectType  = tfutils.ObjectTypeOf(domainResourceSchema().Attributes["static_content_definition"].GetType())
+	dynamicContentDefinitionObjectType = tfutils.ObjectTypeOf(domainResourceSchema().Attributes["dynamic_content_definition"].GetType())
+	conditionObjectType                = tfutils.ObjectTypeOf(dynamicContentDefinitionObjectType.AttrTypes["conditions"])
+	tagObjectType                      = tfutils.ObjectTypeOf(conditionObjectType.AttrTypes["tags"])
+)
 
 type domainModel struct {
 	Id                       types.String `tfsdk:"id"`
@@ -221,12 +228,12 @@ func (m *domainModel) FromDto(ctx context.Context, dto sifflet.PublicGetDomainDt
 		if diags.HasError() {
 			return diags
 		}
-		dynamicContentDefinitionObject, diags := types.ObjectValueFrom(ctx, dynamicContentDefinitionModel.AttributeTypes(), dynamicContentDefinitionModel)
+		dynamicContentDefinitionObject, diags := types.ObjectValueFrom(ctx, dynamicContentDefinitionObjectType.AttrTypes, dynamicContentDefinitionModel)
 		if diags.HasError() {
 			return diags
 		}
 		m.DynamicContentDefinition = dynamicContentDefinitionObject
-		m.StaticContentDefinition = types.ObjectNull(staticContentDefinitionModel.AttributeTypes())
+		m.StaticContentDefinition = types.ObjectNull(staticContentDefinitionObjectType.AttrTypes)
 	} else if contentDefinitionType == string(sifflet.PublicDomainContentDefinitionDtoTypeSTATIC) {
 		staticContentDefinition, err := dto.AssetContentDefinition.AsPublicStaticDomainContentDefinitionDto()
 		if err != nil {
@@ -238,12 +245,12 @@ func (m *domainModel) FromDto(ctx context.Context, dto sifflet.PublicGetDomainDt
 		if diags.HasError() {
 			return diags
 		}
-		staticContentDefinitionObject, diags := types.ObjectValueFrom(ctx, staticContentDefinitionModel.AttributeTypes(), staticContentDefinitionModel)
+		staticContentDefinitionObject, diags := types.ObjectValueFrom(ctx, staticContentDefinitionObjectType.AttrTypes, staticContentDefinitionModel)
 		if diags.HasError() {
 			return diags
 		}
 		m.StaticContentDefinition = staticContentDefinitionObject
-		m.DynamicContentDefinition = types.ObjectNull(dynamicContentDefinitionModel.AttributeTypes())
+		m.DynamicContentDefinition = types.ObjectNull(dynamicContentDefinitionObjectType.AttrTypes)
 	} else {
 		return diag.Diagnostics{
 			diag.NewErrorDiagnostic("Unable to read domain content definition", fmt.Sprintf("No dynamic or static content definition found, got content definition type: %s", contentDefinitionType)),
@@ -258,14 +265,6 @@ func (m *domainModel) FromDto(ctx context.Context, dto sifflet.PublicGetDomainDt
 }
 
 // Static content definition model.
-func (m staticContentDefinitionModel) AttributeTypes() map[string]attr.Type {
-	return map[string]attr.Type{
-		"asset_uris": types.SetType{
-			ElemType: types.StringType,
-		},
-	}
-}
-
 func (m *staticContentDefinitionModel) FromDto(ctx context.Context, dto sifflet.PublicStaticDomainContentDefinitionDto) diag.Diagnostics {
 	assets := make([]types.String, 0, len(dto.Assets))
 	for _, asset := range dto.Assets {
@@ -280,20 +279,11 @@ func (m *staticContentDefinitionModel) FromDto(ctx context.Context, dto sifflet.
 }
 
 // Dynamic content definition model.
-func (m dynamicContentDefinitionModel) AttributeTypes() map[string]attr.Type {
-	return map[string]attr.Type{
-		"logical_operator": types.StringType,
-		"conditions": types.ListType{
-			ElemType: types.ObjectType{AttrTypes: dynamicContentDefinitionConditionModel{}.AttributeTypes()},
-		},
-	}
-}
-
 func (m *dynamicContentDefinitionModel) FromDto(ctx context.Context, dto sifflet.PublicDynamicDomainContentDefinitionDto) diag.Diagnostics {
 	logicalOperator := types.StringValue(string(dto.FilterLogicalOperator))
 
 	conditionList, diags := model.NewModelListFromDto(
-		ctx, types.ObjectType{AttrTypes: dynamicContentDefinitionConditionModel{}.AttributeTypes()}, dto.Conditions,
+		ctx, conditionObjectType, dto.Conditions,
 		func() model.InnerModel[sifflet.PublicDynamicDomainContentDefinitionDto_Conditions_Item] {
 			return &dynamicContentDefinitionConditionModel{}
 		},
@@ -308,18 +298,6 @@ func (m *dynamicContentDefinitionModel) FromDto(ctx context.Context, dto sifflet
 }
 
 // Dynamic content definition condition model.
-func (m dynamicContentDefinitionConditionModel) AttributeTypes() map[string]attr.Type {
-	return map[string]attr.Type{
-		"logical_operator": types.StringType,
-		"schema_uris": types.SetType{
-			ElemType: types.StringType,
-		},
-		"tags": types.ListType{
-			ElemType: types.ObjectType{AttrTypes: tagModel{}.AttributeTypes()},
-		},
-	}
-}
-
 func (m *dynamicContentDefinitionConditionModel) FromDto(ctx context.Context, dto sifflet.PublicDynamicDomainContentDefinitionDto_Conditions_Item) diag.Diagnostics {
 	conditionType, err := sifflet.GetDomainDynamicDomainConditionType(dto)
 	if err != nil {
@@ -341,7 +319,7 @@ func (m *dynamicContentDefinitionConditionModel) FromDto(ctx context.Context, dt
 		}
 		m.LogicalOperator = types.StringValue(string(sourceFilterCondition.Operator))
 		m.SchemaUris = schemaUris
-		m.Tags = types.ListNull(types.ObjectType{AttrTypes: tagModel{}.AttributeTypes()})
+		m.Tags = types.ListNull(tagObjectType)
 	} else if conditionType == string(sifflet.PublicFilterDomainConditionDtoTypeTAG) {
 		tagFilterCondition, err := dto.AsPublicTagFilterDomainConditionDto()
 		if err != nil {
@@ -350,7 +328,7 @@ func (m *dynamicContentDefinitionConditionModel) FromDto(ctx context.Context, dt
 			}
 		}
 		tags, diags := model.NewModelListFromDto(
-			ctx, types.ObjectType{AttrTypes: tagModel{}.AttributeTypes()}, tagFilterCondition.Tags,
+			ctx, tagObjectType, tagFilterCondition.Tags,
 			func() model.InnerModel[sifflet.PublicExternalTagReferenceDto] { return &tagModel{} },
 		)
 		if diags.HasError() {
@@ -436,14 +414,6 @@ func (m dynamicContentDefinitionConditionModel) ToDto(ctx context.Context) (siff
 }
 
 // Tag model.
-func (m tagModel) AttributeTypes() map[string]attr.Type {
-	return map[string]attr.Type{
-		"kind": types.StringType,
-		"name": types.StringType,
-		"id":   types.StringType,
-	}
-}
-
 func (m *tagModel) FromDto(ctx context.Context, dto sifflet.PublicExternalTagReferenceDto) diag.Diagnostics {
 	m.Kind = types.StringValue(string(*dto.Kind))
 	m.Name = types.StringValue(*dto.Name)
