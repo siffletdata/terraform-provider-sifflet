@@ -47,7 +47,7 @@ var sourceTypes = []sourceType{
 	databricks,
 	dbt,
 	dbtCloud,
-	legacySourceType{func() SourceParameters { return &FivetranParametersModel{} }},
+	fivetran,
 	legacySourceType{func() SourceParameters { return &LookerParametersModel{} }},
 	legacySourceType{func() SourceParameters { return &MssqlParametersModel{} }},
 	legacySourceType{func() SourceParameters { return &MysqlParametersModel{} }},
