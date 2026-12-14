@@ -2,16 +2,15 @@ package tag
 
 import (
 	"context"
-	"fmt"
 	"net/http"
 
 	sifflet "terraform-provider-sifflet/internal/alphaclient"
 	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
-	"terraform-provider-sifflet/internal/tfutils"
+	"terraform-provider-sifflet/internal/crud"
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
-	"github.com/hashicorp/terraform-plugin-framework/path"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
@@ -20,26 +19,24 @@ import (
 )
 
 var (
-	_ resource.Resource              = &tagResource{}
-	_ resource.ResourceWithConfigure = &tagResource{}
+	_ resource.Resource                = &tagResource{}
+	_ resource.ResourceWithConfigure   = &tagResource{}
+	_ resource.ResourceWithImportState = &tagResource{}
 )
 
 func newTagResource() resource.Resource {
-	return &tagResource{}
+	return &tagResource{crud.NewResource(crud.ResourceDefinition[tagModel]{
+		TypeName:          "tag",
+		Schema:            func(context.Context) schema.Schema { return tagResourceSchema() },
+		CreateInSifflet:   createTag,
+		ReadFromSifflet:   readTag,
+		UpdateInSifflet:   updateTag,
+		DeleteFromSifflet: deleteTag,
+	})}
 }
 
 type tagResource struct {
-	client sifflet.ClientInterface
-}
-
-// Metadata returns the resource type name.
-func (r *tagResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
-	resp.TypeName = req.ProviderTypeName + "_tag"
-}
-
-// Schema defines the schema for the resource.
-func (r *tagResource) Schema(ctx context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
-	resp.Schema = tagResourceSchema()
+	crud.Resource[tagModel]
 }
 
 func tagResourceSchema() schema.Schema {
@@ -74,174 +71,78 @@ This resource manages 'regular' tags. See the [Sifflet documentation](https://do
 	}
 }
 
-func (r *tagResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
-	ctx, cancel := tfutils.WithDefaultCreateTimeout(ctx)
-	defer cancel()
-
-	var plan tagModel
-	diags := req.Plan.Get(ctx, &plan)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
+func createTag(ctx context.Context, clients *apiclients.HttpClients, plan tagModel) (tagModel, diag.Diagnostics) {
 	tagDto, diags := plan.ToCreateDto(ctx)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	if diags.HasError() {
+		return tagModel{}, diags
 	}
 
-	tagResponse, _, diags := apicall.Do[sifflet.TagDto](ctx, "Unable to create tag",
-		func() (*http.Response, error) { return r.client.CreateTag(ctx, tagDto) })
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	tagResponse, _, ds := apicall.Do[sifflet.TagDto](ctx, "Unable to create tag",
+		func() (*http.Response, error) { return clients.AlphaClient.CreateTag(ctx, tagDto) })
+	diags.Append(ds...)
+	if diags.HasError() {
+		return tagModel{}, diags
 	}
 
 	var newState tagModel
-	diags = newState.FromDto(ctx, tagResponse)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	diags = resp.State.Set(ctx, newState)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
+	diags.Append(newState.FromDto(ctx, tagResponse)...)
+	return newState, diags
 }
 
-func (r *tagResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
-	ctx, cancel := tfutils.WithDefaultReadTimeout(ctx)
-	defer cancel()
-
-	var state tagModel
-	diags := req.State.Get(ctx, &state)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
+func readTag(ctx context.Context, clients *apiclients.HttpClients, state tagModel) (tagModel, bool, diag.Diagnostics) {
 	id, diags := state.ModelId()
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	if diags.HasError() {
+		return tagModel{}, true, diags
 	}
 
-	tagResponse, status, diags := apicall.Do[sifflet.TagDto](ctx, "Unable to read tag",
-		func() (*http.Response, error) { return r.client.GetTagById(ctx, id) })
+	tagResponse, status, ds := apicall.Do[sifflet.TagDto](ctx, "Unable to read tag",
+		func() (*http.Response, error) { return clients.AlphaClient.GetTagById(ctx, id) })
 	if status == http.StatusNotFound {
 		// The tag was deleted outside of Terraform: remove it from the state so that it's planned for re-creation.
-		resp.State.RemoveResource(ctx)
-		return
+		return tagModel{}, false, diags
 	}
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	diags.Append(ds...)
+	if diags.HasError() {
+		return tagModel{}, true, diags
 	}
 
 	var newState tagModel
-	diags = newState.FromDto(ctx, tagResponse)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	diags = resp.State.Set(ctx, newState)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
+	diags.Append(newState.FromDto(ctx, tagResponse)...)
+	return newState, true, diags
 }
 
-func (r *tagResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
-	ctx, cancel := tfutils.WithDefaultUpdateTimeout(ctx)
-	defer cancel()
-
-	var plan tagModel
-	diags := req.Plan.Get(ctx, &plan)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
+func updateTag(ctx context.Context, clients *apiclients.HttpClients, plan tagModel) (tagModel, diag.Diagnostics) {
 	id, diags := plan.ModelId()
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	if diags.HasError() {
+		return tagModel{}, diags
 	}
 
-	tagDto, diags := plan.ToUpdateDto(ctx)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	tagDto, ds := plan.ToUpdateDto(ctx)
+	diags.Append(ds...)
+	if diags.HasError() {
+		return tagModel{}, diags
 	}
 
-	tagResponse, _, diags := apicall.Do[sifflet.TagDto](ctx, "Unable to update tag",
-		func() (*http.Response, error) { return r.client.UpdateTag(ctx, id, tagDto) })
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	tagResponse, _, ds := apicall.Do[sifflet.TagDto](ctx, "Unable to update tag",
+		func() (*http.Response, error) { return clients.AlphaClient.UpdateTag(ctx, id, tagDto) })
+	diags.Append(ds...)
+	if diags.HasError() {
+		return tagModel{}, diags
 	}
 
 	var newState tagModel
-	diags = newState.FromDto(ctx, tagResponse)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	diags = resp.State.Set(ctx, newState)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
+	diags.Append(newState.FromDto(ctx, tagResponse)...)
+	return newState, diags
 }
 
-func (r *tagResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
-	ctx, cancel := tfutils.WithDefaultDeleteTimeout(ctx)
-	defer cancel()
-
-	var state tagModel
-	diags := req.State.Get(ctx, &state)
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
+func deleteTag(ctx context.Context, clients *apiclients.HttpClients, state tagModel) diag.Diagnostics {
 	id, diags := state.ModelId()
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
+	if diags.HasError() {
+		return diags
 	}
 
-	_, diags = apicall.DoNoContent(ctx, "Unable to delete tag",
-		func() (*http.Response, error) { return r.client.DeleteTag(ctx, id) })
-	resp.Diagnostics.Append(diags...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-}
-
-func (r *tagResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
-	resource.ImportStatePassthroughID(ctx, path.Root("id"), req, resp)
-}
-
-func (r *tagResource) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
-	if req.ProviderData == nil {
-		return
-	}
-
-	clients, ok := req.ProviderData.(*apiclients.HttpClients)
-	if !ok {
-		resp.Diagnostics.AddError(
-			"Unexpected Resource Configure Type",
-			fmt.Sprintf("Expected *HttpClients, got: %T. Please report this issue to the provider developers.", req.ProviderData),
-		)
-
-		return
-	}
-
-	r.client = clients.AlphaClient
+	_, ds := apicall.DoNoContent(ctx, "Unable to delete tag",
+		func() (*http.Response, error) { return clients.AlphaClient.DeleteTag(ctx, id) })
+	diags.Append(ds...)
+	return diags
 }
