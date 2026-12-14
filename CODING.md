@@ -50,9 +50,9 @@ The code manipulates three concepts everywhere:
 * DTOs (Data Transfer Objects) represent the body of a request or response to the Sifflet API. Models define
   methods that allow to convert them to and from DTOs. DTOs are automatically generated from the API schema
   (see the `client` package for details).
-* Terraform types (in the `types` package provided by the plugin framework) should only be used as temporary
-  variables inside functions. Avoid method signatures that use them as arguments or return values, prefer
-  using models instead.
+* Terraform types (in the `types` package provided by the plugin framework) should not be used in method signatures,
+  prefer using models instead. Models will typically still use Terraform types to hold values, since Go types can't
+  represent the "unknown" state of a Terraform value.
 
 ## Timeouts
 
