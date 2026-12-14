@@ -52,7 +52,7 @@ var sourceTypes = []sourceType{
 	mssql,
 	mysql,
 	oracle,
-	legacySourceType{func() SourceParameters { return &PostgresqlParametersModel{} }},
+	postgresql,
 	legacySourceType{func() SourceParameters { return &PowerBiParametersModel{} }},
 	legacySourceType{func() SourceParameters { return &QuickSightParametersModel{} }},
 	legacySourceType{func() SourceParameters { return &RedshiftParametersModel{} }},
