@@ -54,6 +54,11 @@ var sourceTypeCases = []sourceTypeCase{
 		body:       `{"name":"my-source","type":"BIGQUERY","credentials":"creds","schedule":"@daily","bigQueryInformation":{"projectId":"project","billingProjectId":"billing"}}`,
 	},
 	{
+		sourceType: "bigquery",
+		params:     map[string]attr.Value{"project_id": str("project"), "billing_project_id": null, "credentials": str("creds"), "schedule": null},
+		body:       `{"name":"my-source","type":"BIGQUERY","credentials":"creds","schedule":null,"bigQueryInformation":{"projectId":"project"}}`,
+	},
+	{
 		sourceType: "databricks",
 		params:     map[string]attr.Value{"host": str("dbc.example.com"), "http_path": str("/sql"), "port": types.Int32Value(443), "credentials": str("creds"), "schedule": str("@daily")},
 		body:       `{"name":"my-source","type":"DATABRICKS","credentials":"creds","schedule":"@daily","databricksInformation":{"host":"dbc.example.com","httpPath":"/sql","port":443}}`,

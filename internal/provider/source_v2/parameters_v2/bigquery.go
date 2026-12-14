@@ -45,7 +45,7 @@ var bigQuery = SourceType[bigQueryParams]{
 			WithCredentials:  WithCredentials{types.StringValue(d.Credentials)},
 			WithSchedule:     WithSchedule{types.StringPointerValue(d.Schedule)},
 			ProjectId:        types.StringValue(d.BigQueryInformation.ProjectId),
-			BillingProjectId: types.StringValue(*d.BigQueryInformation.BillingProjectId),
+			BillingProjectId: types.StringPointerValue(d.BigQueryInformation.BillingProjectId),
 		}, nil
 	},
 }
