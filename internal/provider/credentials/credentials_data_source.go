@@ -27,7 +27,7 @@ func newCredentialDataSource() datasource.DataSource {
 }
 
 type credentialsDataSource struct {
-	client *sifflet.ClientWithResponses
+	client sifflet.ClientInterface
 }
 
 func (d *credentialsDataSource) Configure(_ context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {

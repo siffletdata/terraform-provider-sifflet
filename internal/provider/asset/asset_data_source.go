@@ -24,7 +24,7 @@ func newAssetDataSource() datasource.DataSource {
 }
 
 type assetDataSource struct {
-	client *sifflet.ClientWithResponses
+	client sifflet.ClientInterface
 }
 
 func (d *assetDataSource) Configure(_ context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {

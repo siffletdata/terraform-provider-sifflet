@@ -37,7 +37,7 @@ func newDomainResource() resource.Resource {
 }
 
 type domainResource struct {
-	client *sifflet.ClientWithResponses
+	client sifflet.ClientInterface
 }
 
 // Metadata returns the resource type name.

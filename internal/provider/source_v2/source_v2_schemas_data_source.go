@@ -27,7 +27,7 @@ func newSourceV2SchemasDataSource() datasource.DataSource {
 }
 
 type sourceV2SchemasDataSource struct {
-	client *sifflet.ClientWithResponses
+	client sifflet.ClientInterface
 }
 
 func (d *sourceV2SchemasDataSource) Configure(_ context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {

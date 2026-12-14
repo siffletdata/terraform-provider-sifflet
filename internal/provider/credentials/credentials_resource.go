@@ -33,7 +33,7 @@ func newCredentialResource() resource.Resource {
 }
 
 type credentialsResource struct {
-	client *sifflet.ClientWithResponses
+	client sifflet.ClientInterface
 }
 
 // Metadata returns the resource type name.

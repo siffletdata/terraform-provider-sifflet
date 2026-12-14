@@ -35,7 +35,7 @@ func newUserResource() resource.Resource {
 }
 
 type userResource struct {
-	client *sifflet.ClientWithResponses
+	client sifflet.ClientInterface
 }
 
 // Metadata returns the resource type name.

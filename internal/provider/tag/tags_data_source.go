@@ -27,7 +27,7 @@ func newTagDataSource() datasource.DataSource {
 }
 
 type tagDataSource struct {
-	client *sifflet.ClientWithResponses
+	client sifflet.ClientInterface
 }
 
 func (d *tagDataSource) Configure(_ context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {

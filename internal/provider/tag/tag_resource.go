@@ -29,7 +29,7 @@ func newTagResource() resource.Resource {
 }
 
 type tagResource struct {
-	client *sifflet.ClientWithResponses
+	client sifflet.ClientInterface
 }
 
 // Metadata returns the resource type name.

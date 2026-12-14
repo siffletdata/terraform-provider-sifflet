@@ -26,7 +26,7 @@ func newDomainDataSource() datasource.DataSource {
 }
 
 type domainDataSource struct {
-	client *sifflet.ClientWithResponses
+	client sifflet.ClientInterface
 }
 
 func (d *domainDataSource) Configure(_ context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {

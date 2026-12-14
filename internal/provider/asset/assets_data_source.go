@@ -31,7 +31,7 @@ func newAssetsDataSource() datasource.DataSource {
 }
 
 type assetsDataSource struct {
-	client *sifflet.ClientWithResponses
+	client sifflet.ClientInterface
 }
 
 func (d *assetsDataSource) Configure(_ context.Context, req datasource.ConfigureRequest, resp *datasource.ConfigureResponse) {

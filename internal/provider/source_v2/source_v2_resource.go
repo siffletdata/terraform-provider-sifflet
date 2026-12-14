@@ -67,7 +67,7 @@ func newSourceV2Resource() resource.Resource {
 }
 
 type sourceV2Resource struct {
-	client *sifflet.ClientWithResponses
+	client sifflet.ClientInterface
 }
 
 // Metadata returns the resource type name.
