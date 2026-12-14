@@ -51,7 +51,7 @@ var sourceTypes = []sourceType{
 	looker,
 	mssql,
 	mysql,
-	legacySourceType{func() SourceParameters { return &OracleParametersModel{} }},
+	oracle,
 	legacySourceType{func() SourceParameters { return &PostgresqlParametersModel{} }},
 	legacySourceType{func() SourceParameters { return &PowerBiParametersModel{} }},
 	legacySourceType{func() SourceParameters { return &QuickSightParametersModel{} }},
