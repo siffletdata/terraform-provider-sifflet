@@ -54,6 +54,20 @@ The code manipulates three concepts everywhere:
   prefer using models instead. Models will typically still use Terraform types to hold values, since Go types can't
   represent the "unknown" state of a Terraform value.
 
+## Converting between Terraform and the API
+
+There are two ways to convert between a model and the DTO expected by the API:
+
+* generated client types (the default): models convert to and from the DTOs of the generated `client` package, as
+  described above. Use this for resources whose API representation is simple, which is most resources.
+* the `mapper` package: use it for heavy polymorphism (API objects whose fields depend on a discriminator), especially when nested. The generated client handles these poorly, and converting each
+  variant by hand would be long and repetitive. The `mapper` package allows converting Terraform objects to JSON by annotating the Terraform schema of
+  the resource. This avoids having to write the conversion code between models and DTO, but since it no longer uses typed models and DTOs, the code is
+  more complex.
+
+A resource can mix both: `mapper` can be used for the polymorphic attributes only of a resource, while the top-level code still define models and use
+the generated client.
+
 ## Timeouts
 
 Every operation must have a timeout. `crud.Resource` and `crud.DataSource` apply the default timeouts

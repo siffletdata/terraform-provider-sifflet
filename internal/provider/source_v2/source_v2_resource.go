@@ -1,34 +1,31 @@
 package source_v2
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
 	"net/http"
 	"strings"
 	"time"
 
 	"terraform-provider-sifflet/internal/apicall"
 	"terraform-provider-sifflet/internal/apiclients"
-	sifflet "terraform-provider-sifflet/internal/client"
 	"terraform-provider-sifflet/internal/crud"
-	parameters "terraform-provider-sifflet/internal/provider/source_v2/parameters_v2"
 
 	"github.com/hashicorp/terraform-plugin-framework-timeouts/resource/timeouts"
-	"github.com/hashicorp/terraform-plugin-framework-validators/resourcevalidator"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
-	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
 )
 
 var (
-	_ resource.Resource                     = &sourceV2Resource{}
-	_ resource.ResourceWithConfigure        = &sourceV2Resource{}
-	_ resource.ResourceWithImportState      = &sourceV2Resource{}
-	_ resource.ResourceWithModifyPlan       = &sourceV2Resource{}
-	_ resource.ResourceWithConfigValidators = &sourceV2Resource{}
+	_ resource.Resource                = &sourceV2Resource{}
+	_ resource.ResourceWithConfigure   = &sourceV2Resource{}
+	_ resource.ResourceWithImportState = &sourceV2Resource{}
+	_ resource.ResourceWithModifyPlan  = &sourceV2Resource{}
 )
 
 // ModifyPlan sets the computed source_type attribute based on the parameters
@@ -47,19 +44,13 @@ func (r sourceV2Resource) ModifyPlan(ctx context.Context, req resource.ModifyPla
 		return
 	}
 
-	var parametersModel parameters.ParametersModel
-	resp.Diagnostics.Append(plan.Parameters.As(ctx, &parametersModel, basetypes.ObjectAsOptions{})...)
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	sourceType, diags := parametersModel.GetSourceParameters(ctx)
-	if diags.HasError() {
+	sourceType, ok := parameters.SelectedVariant(ctx, plan.Parameters)
+	if !ok {
 		// not adding an error diagnostic here (the source type may still be unknown at that point, for instance if dynamic blocks are used).
 		return
 	}
 
-	diags = resp.Plan.SetAttribute(ctx, path.Root("parameters").AtName("source_type"), sourceType.SchemaSourceType())
+	diags = resp.Plan.SetAttribute(ctx, path.Root("parameters").AtName("source_type"), sourceType)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -76,6 +67,10 @@ func newSourceV2Resource() resource.Resource {
 		DeleteFromSifflet: deleteSourceV2,
 	})}
 }
+
+// The requests and responses of the source API are sent and read as raw JSON, built by the mapper package
+// (see model.go), rather than through the types of the generated client.
+const jsonContentType = "application/json"
 
 type sourceV2Resource struct {
 	crud.Resource[sourceV2Model]
@@ -111,32 +106,33 @@ The sifflet_source_v2 resource will create a source including all assets associa
 				Description: "Source name.",
 				Required:    true,
 			},
-			"parameters": parameters.ParametersModel{}.TerraformSchema(),
+			"parameters": parameters.SchemaAttribute(),
 		},
 	}
 
 }
 
 func createSourceV2(ctx context.Context, clients *apiclients.HttpClients, plan sourceV2Model) (sourceV2Model, diag.Diagnostics) {
-	sourceBody, diags := plan.ToCreateDto(ctx)
+	requestBody, diags := plan.requestBody(ctx)
 	if diags.HasError() {
 		return sourceV2Model{}, diags
 	}
 
-	requestBody := sifflet.PublicCreateSourceV2JSONRequestBody(sourceBody)
 	// Credentials created shortly before the source (typically by a sifflet_credentials resource in the same
 	// apply) may not be usable by the API yet: creating the source can then fail with "Failed to validate
 	// credentials", even once the credentials can be read back. Retry on this error for a short time (as long as
 	// sifflet_credentials waits for its credentials to be readable after creating them).
-	var sourceDto sifflet.SiffletPublicGetSourceV2Dto
+	var source json.RawMessage
 	maxAttempts := 20
 	for attempt := 1; ; attempt++ {
-		dto, status, ds := apicall.Do[sifflet.SiffletPublicGetSourceV2Dto](ctx, "Unable to create source",
-			func() (*http.Response, error) { return clients.Client.PublicCreateSourceV2(ctx, requestBody) })
+		dto, status, ds := apicall.Do[json.RawMessage](ctx, "Unable to create source",
+			func() (*http.Response, error) {
+				return clients.Client.PublicCreateSourceV2WithBody(ctx, jsonContentType, bytes.NewReader(requestBody))
+			})
 		credentialsNotUsableYet := status == http.StatusBadRequest && len(ds) > 0 &&
 			strings.Contains(ds[0].Detail(), "Failed to validate credentials")
 		if !credentialsNotUsableYet || attempt == maxAttempts {
-			sourceDto = dto
+			source = dto
 			diags.Append(ds...)
 			break
 		}
@@ -146,8 +142,8 @@ func createSourceV2(ctx context.Context, clients *apiclients.HttpClients, plan s
 		return sourceV2Model{}, diags
 	}
 
-	var newState sourceV2Model
-	diags.Append(newState.FromDto(ctx, sourceDto)...)
+	newState, ds := sourceV2ModelFromResponse(ctx, source, plan)
+	diags.Append(ds...)
 	return newState, diags
 }
 
@@ -157,7 +153,7 @@ func readSourceV2(ctx context.Context, clients *apiclients.HttpClients, state so
 		return sourceV2Model{}, true, diags
 	}
 
-	sourceDto, status, ds := apicall.Do[sifflet.SiffletPublicGetSourceV2Dto](ctx, "Unable to read source",
+	source, status, ds := apicall.Do[json.RawMessage](ctx, "Unable to read source",
 		func() (*http.Response, error) { return clients.Client.PublicGetSourceV2(ctx, id) })
 	if status == http.StatusNotFound {
 		// The source was deleted outside of Terraform: remove it from the state so that it's planned for re-creation.
@@ -168,8 +164,8 @@ func readSourceV2(ctx context.Context, clients *apiclients.HttpClients, state so
 		return sourceV2Model{}, true, diags
 	}
 
-	var newState sourceV2Model
-	diags.Append(newState.FromDto(ctx, sourceDto)...)
+	newState, ds := sourceV2ModelFromResponse(ctx, source, state)
+	diags.Append(ds...)
 	return newState, true, diags
 }
 
@@ -179,23 +175,23 @@ func updateSourceV2(ctx context.Context, clients *apiclients.HttpClients, plan s
 		return sourceV2Model{}, diags
 	}
 
-	body, ds := plan.ToUpdateDto(ctx)
+	requestBody, ds := plan.requestBody(ctx)
 	diags.Append(ds...)
 	if diags.HasError() {
 		return sourceV2Model{}, diags
 	}
 
-	sourceDto, _, ds := apicall.Do[sifflet.SiffletPublicGetSourceV2Dto](ctx, "Unable to update source",
+	source, _, ds := apicall.Do[json.RawMessage](ctx, "Unable to update source",
 		func() (*http.Response, error) {
-			return clients.Client.PublicEditSourceV2(ctx, id, sifflet.PublicEditSourceV2JSONRequestBody(body))
+			return clients.Client.PublicEditSourceV2WithBody(ctx, id, jsonContentType, bytes.NewReader(requestBody))
 		})
 	diags.Append(ds...)
 	if diags.HasError() {
 		return sourceV2Model{}, diags
 	}
 
-	var newState sourceV2Model
-	diags.Append(newState.FromDto(ctx, sourceDto)...)
+	newState, ds := sourceV2ModelFromResponse(ctx, source, plan)
+	diags.Append(ds...)
 	return newState, diags
 }
 
@@ -209,21 +205,4 @@ func deleteSourceV2(ctx context.Context, clients *apiclients.HttpClients, state 
 		func() (*http.Response, error) { return clients.Client.PublicDeleteSourceV2(ctx, id) })
 	diags.Append(ds...)
 	return diags
-}
-
-// ConfigValidators ensures exactly one source type is configured in parameters
-// This prevents users from accidentally configuring multiple source types
-// which would result in ambiguous behavior.
-func (r sourceV2Resource) ConfigValidators(ctx context.Context) []resource.ConfigValidator {
-	types := parameters.GetAllSourceTypes()
-	paths := make([]path.Expression, len(types))
-	for i, sourceType := range types {
-		paths[i] = path.MatchRoot("parameters").AtName(sourceType)
-	}
-
-	return []resource.ConfigValidator{
-		resourcevalidator.ExactlyOneOf(
-			paths...,
-		),
-	}
 }
