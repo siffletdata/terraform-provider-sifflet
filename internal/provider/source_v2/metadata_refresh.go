@@ -248,9 +248,8 @@ func timeoutDetail(ctx context.Context, current *lastRun, started bool) string {
 		state = fmt.Sprintf("The metadata refresh is still in progress (%s).", current)
 	} else {
 		state = fmt.Sprintf("The new metadata refresh had not started yet: the last refresh of the source is the previous one (%s).\n\n"+
-			"Before refreshing a source, Sifflet lists its subsources (databases, schemas, projects, etc. depending on the source type). "+
-			"If this listing fails (for instance because the credentials are invalid, or the source can't be reached), and the source was never refreshed "+
-			"successfully, the metadata refresh never starts, and the Sifflet API doesn't report this error: check the source in the Sifflet UI.", current)
+			"If Sifflet can't connect to a source that was never refreshed successfully (for instance because the credentials are invalid), "+
+			"its metadata refresh never starts, and the Sifflet API doesn't report this error: check the source in the Sifflet UI.", current)
 	}
 	return fmt.Sprintf("%s. %s\n\n"+
 		"The Sifflet API can't cancel a metadata refresh: it keeps running in Sifflet. "+

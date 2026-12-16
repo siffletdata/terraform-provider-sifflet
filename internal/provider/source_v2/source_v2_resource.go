@@ -81,21 +81,15 @@ func SourceV2ResourceSchema(ctx context.Context) schema.Schema {
 		Description: "A Sifflet source.",
 		MarkdownDescription: `A Sifflet source. A source is any system that's monitored by Sifflet.
 
-The sifflet_source_v2 resource will create a source including all assets associated with that source, and discovery on future assets will be enabled (see "Subsources and asset selection" below). Configuring which assets are included and if discovery is enabled is only possible in the Sifflet UI.
-
 ## Metadata refreshes
 
 Creating a source, and every update of a source, starts a metadata refresh of the source (also called a source run), which collects its assets. The resource doesn't wait for this refresh to finish. To wait for it, or to make sure the source has a recent successful metadata refresh, use the ` + "`sifflet_source_v2_metadata_refresh`" + ` resource.
 
-## Subsources and asset selection
+## Subsources
 
-A metadata refresh collects the assets of each subsource of the source:
+When a source is created, its first metadata refresh discovers its subsources (for instance the databases and schemas of a Snowflake source), and selects all of them. Later metadata refreshes automatically select new assets in already selected ones (for instance a new schema in a selected database). To change the selection, use the Sifflet UI.
 
-* For Athena, BigQuery, Databricks, dbt Cloud, Microsoft SQL Server, Oracle, PostgreSQL, Power BI, Redshift, Snowflake and Synapse sources, each metadata refresh starts by connecting to the source to list its databases, schemas, datasets, projects or workspaces (depending on the source type), which become its subsources.
-  As this resource doesn't support asset selection, all of them are selected during the first metadata refresh. Later metadata refreshes automatically select new assets in already selected ones (for instance a new schema in a selected database), but not new top-level assets (for instance a new database): select them in the Sifflet UI.
-* Sources of other types have a single subsource, built from the parameters of the source.
-
-~> For the source types in the first group, if the first metadata refresh of the source can't list its assets (for instance because the credentials are invalid, or the source can't be reached), the source has no subsource: its metadata isn't collected, and its last run stays empty, as do the following ones until the listing succeeds. The Sifflet API doesn't report this error: check the source in the Sifflet UI. Use ` + "`sifflet_source_v2_metadata_refresh`" + ` to detect it (it then times out waiting for the metadata refresh to start).
+~> If the first metadata refresh can't connect to the source (for instance because the credentials are invalid), no subsource is discovered and no metadata is collected. The Sifflet API doesn't report this error: check the source in the Sifflet UI.
 
 ~> Consider adding a ` + "`lifecycle { prevent_destroy = true }` to `sifflet_source_v2`" + ` resources once they are correctly configured. Deleting a source deletes all associated data, including monitors on that source.
 

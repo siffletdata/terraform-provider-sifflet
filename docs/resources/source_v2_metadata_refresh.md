@@ -13,8 +13,8 @@ description: |-
   Sifflet UI, or changes to the source.changing source_id or triggers replaces the resource, which triggers a new metadata refresh.destroying the resource does nothing in Sifflet.
   When waiting for completion, a failed metadata refresh is reported as an error, and the resource is not saved in the state: the next apply triggers a
   new metadata refresh. The Sifflet API doesn't expose the cause of the failure: check the source in the Sifflet UI.
-  ~> For some source types, a metadata refresh can't start when Sifflet fails to list the subsources of the source (for instance because the credentials
-  are invalid): for a source that was never refreshed successfully, the resource then waits until it times out. See the documentation of sifflet_source_v2 for details.
+  ~> If Sifflet can't connect to a source that was never refreshed successfully (for instance because the credentials are invalid), the metadata refresh
+  never starts, and the resource waits until it times out. See the documentation of sifflet_source_v2 for details.
   ~> Creating or updating a sifflet_source_v2 already starts a metadata refresh of the source. A sifflet_source_v2_metadata_refresh resource
   for a source created in the same apply typically waits for that refresh.
   -> This resource works with Terraform and OpenTofu. It doesn't rely on Terraform actions.
@@ -40,8 +40,8 @@ This resource doesn't create any object in Sifflet. It represents the fact that 
 When waiting for completion, a failed metadata refresh is reported as an error, and the resource is not saved in the state: the next apply triggers a
 new metadata refresh. The Sifflet API doesn't expose the cause of the failure: check the source in the Sifflet UI.
 
-~> For some source types, a metadata refresh can't start when Sifflet fails to list the subsources of the source (for instance because the credentials
-are invalid): for a source that was never refreshed successfully, the resource then waits until it times out. See the documentation of `sifflet_source_v2` for details.
+~> If Sifflet can't connect to a source that was never refreshed successfully (for instance because the credentials are invalid), the metadata refresh
+never starts, and the resource waits until it times out. See the documentation of `sifflet_source_v2` for details.
 
 ~> Creating or updating a `sifflet_source_v2` already starts a metadata refresh of the source. A `sifflet_source_v2_metadata_refresh` resource
 for a source created in the same apply typically waits for that refresh.
