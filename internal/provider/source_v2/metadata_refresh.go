@@ -230,7 +230,7 @@ func ensureRecentRefresh(ctx context.Context, api refreshAPI, opts ensureRefresh
 		if run.Status != lastRunSuccess {
 			diags.AddError("Metadata refresh failed", fmt.Sprintf(
 				"The metadata refresh of source %s failed (%s).\n\n"+
-					"The Sifflet API does not expose the cause of the failure: check the source in the Sifflet UI (Integrations > Sources) for details.",
+					"The Sifflet API does not expose the cause of the failure: check the Source Details of the source, in Integrations > Sources in the Sifflet UI.",
 				opts.sourceID, run))
 			return nil, diags
 		}
@@ -248,8 +248,9 @@ func timeoutDetail(ctx context.Context, current *lastRun, started bool) string {
 		state = fmt.Sprintf("The metadata refresh is still in progress (%s).", current)
 	} else {
 		state = fmt.Sprintf("The new metadata refresh had not started yet: the last refresh of the source is the previous one (%s).\n\n"+
-			"If Sifflet can't connect to a source that was never refreshed successfully (for instance because the credentials are invalid), "+
-			"its metadata refresh never starts, and the Sifflet API doesn't report this error: check the source in the Sifflet UI.", current)
+			"If Sifflet can't load the list of assets of a source that was never refreshed successfully (for example, because the credentials are invalid), "+
+			"its metadata refresh never starts, and the Sifflet API doesn't report this error: check the Source Details of the source, "+
+			"in Integrations > Sources in the Sifflet UI.", current)
 	}
 	return fmt.Sprintf("%s. %s\n\n"+
 		"The Sifflet API can't cancel a metadata refresh: it keeps running in Sifflet. "+

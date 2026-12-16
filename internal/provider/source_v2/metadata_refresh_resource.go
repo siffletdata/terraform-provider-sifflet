@@ -133,10 +133,11 @@ This resource doesn't create any object in Sifflet. It represents the fact that 
 * destroying the resource does nothing in Sifflet.
 
 When waiting for completion, a failed metadata refresh is reported as an error, and the resource is not saved in the state: the next apply triggers a
-new metadata refresh. The Sifflet API doesn't expose the cause of the failure: check the source in the Sifflet UI.
+new metadata refresh. The Sifflet API doesn't expose the cause of the failure: check the **Source Details** of the source, in **Integrations > Sources**
+in the Sifflet UI.
 
-~> If Sifflet can't connect to a source that was never refreshed successfully (for instance because the credentials are invalid), the metadata refresh
-never starts, and the resource waits until it times out. See the documentation of ` + "`sifflet_source_v2`" + ` for details.
+~> If Sifflet can't load the list of assets of a source that was never refreshed successfully (for example, because the credentials are invalid), the
+metadata refresh never starts, and the resource waits until it times out. See the documentation of ` + "`sifflet_source_v2`" + ` for details.
 
 ~> Creating or updating a ` + "`sifflet_source_v2`" + ` already starts a metadata refresh of the source. A ` + "`sifflet_source_v2_metadata_refresh`" + ` resource
 for a source created in the same apply typically waits for that refresh.
