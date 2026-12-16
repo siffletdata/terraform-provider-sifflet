@@ -48,7 +48,7 @@ For example:
 - For an Athena source, this will return the URIs of the databases contained in the source: https://docs.siffletdata.com/docs/athena-uri-format.
 - For a MySQL source, this will return the URIs of the schemas contained in the source: https://docs.siffletdata.com/docs/mysql-uri-format.
 
-~> Note that the schemas are not immediately available after the Sifflet source is created. You need to wait for the initial Sifflet source run to finish before the schemas are available. As such, we do not recomment using this data source in the same module as the one that creates the corresponding Sifflet source.`,
+~> Note that the schemas are not immediately available after the Sifflet source is created. You need to wait for the initial metadata refresh of the source (also called a source run) to finish before the schemas are available, for instance with a ` + "`sifflet_source_v2_metadata_refresh`" + ` resource that this data source depends on.`,
 		Attributes: map[string]schema.Attribute{
 			"source_id": schema.StringAttribute{
 				Description: "Id of the Sifflet source.",

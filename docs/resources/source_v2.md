@@ -5,6 +5,7 @@ subcategory: ""
 description: |-
   A Sifflet source. A source is any system that's monitored by Sifflet.
   The sifflet_source_v2 resource will create a source including all assets associated with that source, and discovery on future assets will be enabled. Configuring which assets are included and if discovery is enabled is only possible through the UI at the moment, and will be added later to the terraform provider.
+  Creating a source, and every update of a source, starts a metadata refresh of the source (also called a source run), which collects its assets. The resource doesn't wait for this refresh to finish. To wait for it, or to make sure the source has a recent successful metadata refresh, use the sifflet_source_v2_metadata_refresh resource.
   ~> Consider adding a lifecycle { prevent_destroy = true } to sifflet_source_v2 resources once they are correctly configured. Deleting a source deletes all associated data, including monitors on that source.
   ~> When migrating from sifflet_source to sifflet_source_v2, keep in mind that multiple sifflet_source resources can correspond to a single sifflet_source_v2 resource. As such, we recommend removing the sifflet_source resources from your state, and importing the sifflet_source_v2 resources, by looking up their ID in the UI.
 ---
@@ -14,6 +15,8 @@ description: |-
 A Sifflet source. A source is any system that's monitored by Sifflet.
 
 The sifflet_source_v2 resource will create a source including all assets associated with that source, and discovery on future assets will be enabled. Configuring which assets are included and if discovery is enabled is only possible through the UI at the moment, and will be added later to the terraform provider.
+
+Creating a source, and every update of a source, starts a metadata refresh of the source (also called a source run), which collects its assets. The resource doesn't wait for this refresh to finish. To wait for it, or to make sure the source has a recent successful metadata refresh, use the `sifflet_source_v2_metadata_refresh` resource.
 
 ~> Consider adding a `lifecycle { prevent_destroy = true }` to `sifflet_source_v2` resources once they are correctly configured. Deleting a source deletes all associated data, including monitors on that source.
 

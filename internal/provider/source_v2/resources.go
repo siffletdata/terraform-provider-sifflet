@@ -8,6 +8,7 @@ import (
 func Resources() []func() resource.Resource {
 	return []func() resource.Resource{
 		newSourceV2Resource,
+		newMetadataRefreshResource,
 	}
 }
 

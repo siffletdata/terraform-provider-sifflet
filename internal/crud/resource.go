@@ -168,6 +168,10 @@ type ResourceDefinition[M any] struct {
 	// ImportIDAttribute is the attribute that receives the ID given to `terraform import`.
 	// Defaults to "id".
 	ImportIDAttribute string
+
+	// DefaultCreateTimeout is the create timeout used when the configuration doesn't set one, for resources
+	// whose creation is expected to take longer than usual. Defaults to tfutils.DefaultTimeouts.Create.
+	DefaultCreateTimeout time.Duration
 }
 
 // WithTimeouts is implemented by models with a `timeouts` attribute
@@ -238,7 +242,11 @@ func (r *Resource[M]) Create(ctx context.Context, req resource.CreateRequest, re
 		return
 	}
 
-	ctx, cancel, diags := withTimeout(ctx, &plan, timeouts.Value.Create, tfutils.DefaultTimeouts.Create)
+	defaultTimeout := tfutils.DefaultTimeouts.Create
+	if r.definition.DefaultCreateTimeout != 0 {
+		defaultTimeout = r.definition.DefaultCreateTimeout
+	}
+	ctx, cancel, diags := withTimeout(ctx, &plan, timeouts.Value.Create, defaultTimeout)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
