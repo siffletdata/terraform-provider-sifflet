@@ -119,17 +119,12 @@ func createSourceSchemaAndGetSourceId(ctx context.Context, client *sifflet.Clien
 		return types.UUID{}, fmt.Errorf("No sources found")
 	}
 	for _, source := range sources {
-		var typedSource sifflet.SiffletPublicGetSourceV2Dto
-		err := typedSource.FromPublicPageDtoPublicGetSourceV2DtoDataItem(source)
-		if err != nil {
-			return types.UUID{}, fmt.Errorf("Failed to get source: %v", err)
-		}
-		sourceItem, err := typedSource.GetSourceDto()
+		id, name, err := sourceIdAndName(source)
 		if err != nil {
 			return types.UUID{}, fmt.Errorf("Error reading source: %s", err)
 		}
-		if sourceItem.GetName() == subSourceName {
-			sourceId = sourceItem.GetId()
+		if name == subSourceName {
+			sourceId = id
 			break
 		}
 	}

@@ -2,6 +2,7 @@ package source_v2_test
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"regexp"
@@ -36,30 +37,40 @@ func init() {
 				return fmt.Errorf("Error listing source: status code %s", sources.Status())
 			}
 			for _, source := range sources.JSON200.Data {
-				var typedSource sifflet.SiffletPublicGetSourceV2Dto
-				err := typedSource.FromPublicPageDtoPublicGetSourceV2DtoDataItem(source)
+				sourceId, sourceName, err := sourceIdAndName(source)
 				if err != nil {
 					return fmt.Errorf("Error reading source: %s", err)
 				}
-				sourceDto, err := typedSource.GetSourceDto()
-				if err != nil {
-					return fmt.Errorf("Error reading source: %s", err)
-				}
-				if strings.HasPrefix(sourceDto.GetName(), providertests.AcceptanceTestPrefix()) {
-					source_id := sourceDto.GetId()
-					deleteResponse, err := client.PublicDeleteSourceV2WithResponse(ctx, source_id)
+				if strings.HasPrefix(sourceName, providertests.AcceptanceTestPrefix()) {
+					deleteResponse, err := client.PublicDeleteSourceV2WithResponse(ctx, sourceId)
 					if err != nil {
-						return fmt.Errorf("Error deleting source %s: %s", sourceDto.GetName(), err)
+						return fmt.Errorf("Error deleting source %s: %s", sourceName, err)
 					}
 					if deleteResponse.StatusCode() != http.StatusNoContent {
 						return fmt.Errorf("Error deleting source: %s status code %d", deleteResponse.Status(), deleteResponse.StatusCode())
 					}
-					fmt.Printf("Deleted dangling source v2 with id %s and name %s\n", source_id, sourceDto.GetName())
+					fmt.Printf("Deleted dangling source v2 with id %s and name %s\n", sourceId, sourceName)
 				}
 			}
 			return nil
 		},
 	})
+}
+
+// sourceIdAndName returns the ID and the name of a source returned by the API.
+func sourceIdAndName(item sifflet.PublicPageDtoPublicGetSourceV2Dto_Data_Item) (uuid.UUID, string, error) {
+	raw, err := item.MarshalJSON()
+	if err != nil {
+		return uuid.Nil, "", err
+	}
+	var source struct {
+		Id   uuid.UUID `json:"id"`
+		Name string    `json:"name"`
+	}
+	if err := json.Unmarshal(raw, &source); err != nil {
+		return uuid.Nil, "", err
+	}
+	return source.Id, source.Name, nil
 }
 
 func randomSourceName() string {
