@@ -21,6 +21,8 @@ resource "sifflet_source_v2" "example" {
 # Example with a schedule.
 resource "sifflet_source_v2" "scheduled" {
   name = "example"
+  # Set to true to create or update the source only if Sifflet can connect to it.
+  test_connection = false
   parameters = {
     snowflake = {
       account_identifier = "accountidentifier"

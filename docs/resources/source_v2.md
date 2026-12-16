@@ -9,6 +9,7 @@ description: |-
   Asset selection
   When a source is created, its first metadata refresh loads the list of assets of the source (for example, its databases or schemas), and selects all of them, with automatic discovery of new schemas enabled. To change the asset selection, edit the source in the Sifflet UI.
   ~> If the first metadata refresh can't load the list of assets of the source (for example, because the credentials are invalid), no asset is selected and no metadata is collected. Terraform doesn't report this error: check the Source Details of the source, in Integrations > Sources in the Sifflet UI.
+  To avoid this, set test_connection = true: the source is then created or updated only if Sifflet can load its list of assets and connect to it.
   ~> Consider adding a lifecycle { prevent_destroy = true } to sifflet_source_v2 resources once they are correctly configured. Deleting a source deletes all associated data, including monitors on that source.
   ~> When migrating from sifflet_source to sifflet_source_v2, keep in mind that multiple sifflet_source resources can correspond to a single sifflet_source_v2 resource. As such, we recommend removing the sifflet_source resources from your state, and importing the sifflet_source_v2 resources, by looking up their ID in the UI.
 ---
@@ -26,6 +27,8 @@ Creating a source, and every update of a source, starts a metadata refresh of th
 When a source is created, its first metadata refresh loads the list of assets of the source (for example, its databases or schemas), and selects all of them, with automatic discovery of new schemas enabled. To change the asset selection, edit the source in the Sifflet UI.
 
 ~> If the first metadata refresh can't load the list of assets of the source (for example, because the credentials are invalid), no asset is selected and no metadata is collected. Terraform doesn't report this error: check the **Source Details** of the source, in **Integrations > Sources** in the Sifflet UI.
+
+To avoid this, set `test_connection = true`: the source is then created or updated only if Sifflet can load its list of assets and connect to it.
 
 ~> Consider adding a `lifecycle { prevent_destroy = true }` to `sifflet_source_v2` resources once they are correctly configured. Deleting a source deletes all associated data, including monitors on that source.
 
@@ -57,6 +60,8 @@ resource "sifflet_source_v2" "example" {
 # Example with a schedule.
 resource "sifflet_source_v2" "scheduled" {
   name = "example"
+  # Set to true to create or update the source only if Sifflet can connect to it.
+  test_connection = false
   parameters = {
     snowflake = {
       account_identifier = "accountidentifier"
@@ -78,6 +83,7 @@ resource "sifflet_source_v2" "scheduled" {
 
 ### Optional
 
+- `test_connection` (Boolean) Whether to test the connection to the source before creating or updating it. If the test fails, the source isn't created or updated. Not supported for dbt sources. Defaults to false.
 - `timeouts` (Attributes) (see [below for nested schema](#nestedatt--timeouts))
 
 ### Read-Only
