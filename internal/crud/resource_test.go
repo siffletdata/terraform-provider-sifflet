@@ -345,6 +345,26 @@ func TestUpdate(t *testing.T) {
 	}
 }
 
+func TestUpdateDefaultTimeoutOfTheDefinition(t *testing.T) {
+	ctx := context.Background()
+	s := timeoutsSchema(ctx)
+	plan := timeoutsModel{ID: types.StringValue("id"), Name: types.StringValue("new"), Timeouts: timeoutsValue(t, "")}
+
+	var gotTimeout time.Duration
+	r := NewResource(ResourceDefinition[timeoutsModel]{
+		DefaultUpdateTimeout: 7 * time.Minute,
+		UpdateInSifflet: func(ctx context.Context, _ *apiclients.HttpClients, p timeoutsModel) (timeoutsModel, diag.Diagnostics) {
+			gotTimeout = remaining(t, ctx)
+			return timeoutsModel{ID: p.ID, Name: p.Name}, nil
+		},
+	})
+
+	resp := &resource.UpdateResponse{State: emptyState(ctx, s)}
+	r.Update(ctx, resource.UpdateRequest{Plan: planOf(t, ctx, s, plan)}, resp)
+	requireNoError(t, resp.Diagnostics)
+	requireTimeoutAround(t, gotTimeout, 7*time.Minute)
+}
+
 func TestDelete(t *testing.T) {
 	ctx := context.Background()
 	s := timeoutsSchema(ctx)

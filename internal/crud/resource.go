@@ -172,6 +172,9 @@ type ResourceDefinition[M any] struct {
 	// DefaultCreateTimeout is the create timeout used when the configuration doesn't set one, for resources
 	// whose creation is expected to take longer than usual. Defaults to tfutils.DefaultTimeouts.Create.
 	DefaultCreateTimeout time.Duration
+
+	// DefaultUpdateTimeout is like DefaultCreateTimeout, for updates. Defaults to tfutils.DefaultTimeouts.Update.
+	DefaultUpdateTimeout time.Duration
 }
 
 // WithTimeouts is implemented by models with a `timeouts` attribute
@@ -309,7 +312,11 @@ func (r *Resource[M]) Update(ctx context.Context, req resource.UpdateRequest, re
 		return
 	}
 
-	ctx, cancel, diags := withTimeout(ctx, &plan, timeouts.Value.Update, tfutils.DefaultTimeouts.Update)
+	defaultTimeout := tfutils.DefaultTimeouts.Update
+	if r.definition.DefaultUpdateTimeout != 0 {
+		defaultTimeout = r.definition.DefaultUpdateTimeout
+	}
+	ctx, cancel, diags := withTimeout(ctx, &plan, timeouts.Value.Update, defaultTimeout)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return

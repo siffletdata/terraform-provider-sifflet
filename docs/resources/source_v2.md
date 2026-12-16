@@ -9,6 +9,7 @@ description: |-
   Data scope
   When a source is created, its first metadata refresh loads the list of assets of the source (for example, its databases or schemas), and includes all of them in the data scope of the source, with automatic discovery of new schemas enabled ("Automatically include new schemas"). To change the data scope, edit the source in the Sifflet UI.
   ~> If the first metadata refresh can't load the list of assets of the source (for example, because the credentials are invalid), the data scope stays empty and no metadata is collected. The Sifflet API doesn't report this error: check the Source Details of the source, in Integrations > Sources in the Sifflet UI.
+  To avoid this, set test_connection = true: the source is then created or updated only if Sifflet can load its list of assets and connect to it (see the test_connection attribute).
   ~> Consider adding a lifecycle { prevent_destroy = true } to sifflet_source_v2 resources once they are correctly configured. Deleting a source deletes all associated data, including monitors on that source.
   ~> When migrating from sifflet_source to sifflet_source_v2, keep in mind that multiple sifflet_source resources can correspond to a single sifflet_source_v2 resource. As such, we recommend removing the sifflet_source resources from your state, and importing the sifflet_source_v2 resources, by looking up their ID in the UI.
 ---
@@ -26,6 +27,8 @@ Creating a source, and every update of a source, starts a metadata refresh of th
 When a source is created, its first metadata refresh loads the list of assets of the source (for example, its databases or schemas), and includes all of them in the data scope of the source, with automatic discovery of new schemas enabled ("Automatically include new schemas"). To change the data scope, edit the source in the Sifflet UI.
 
 ~> If the first metadata refresh can't load the list of assets of the source (for example, because the credentials are invalid), the data scope stays empty and no metadata is collected. The Sifflet API doesn't report this error: check the **Source Details** of the source, in **Integrations > Sources** in the Sifflet UI.
+
+To avoid this, set `test_connection = true`: the source is then created or updated only if Sifflet can load its list of assets and connect to it (see the `test_connection` attribute).
 
 ~> Consider adding a `lifecycle { prevent_destroy = true }` to `sifflet_source_v2` resources once they are correctly configured. Deleting a source deletes all associated data, including monitors on that source.
 
@@ -54,9 +57,10 @@ resource "sifflet_source_v2" "example" {
   }
 }
 
-# Example with a schedule.
+# Example with a schedule, created only if Sifflet can connect to the source.
 resource "sifflet_source_v2" "scheduled" {
-  name = "example"
+  name            = "example"
+  test_connection = true
   parameters = {
     snowflake = {
       account_identifier = "accountidentifier"
@@ -78,6 +82,13 @@ resource "sifflet_source_v2" "scheduled" {
 
 ### Optional
 
+- `test_connection` (Boolean) Whether to test the connection to the source before creating or updating it. Defaults to false.
+
+When true, Sifflet loads the list of assets of the source (for example, its databases or schemas) and checks that it can connect to the source and read its metadata, as the **Test** button of the Sifflet UI does. If the test fails, the source isn't created or updated, and the error messages of the test are reported. Warnings of the test are reported as Terraform warnings.
+
+The test checks the permissions of the credentials on one of the assets of the source only (for example, one schema). It can take a few minutes. Not supported for dbt sources.
+
+Changing this attribute alone updates the source, which starts a metadata refresh.
 - `timeouts` (Attributes) (see [below for nested schema](#nestedatt--timeouts))
 
 ### Read-Only
