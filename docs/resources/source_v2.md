@@ -6,9 +6,9 @@ description: |-
   A Sifflet source. A source is any system that's monitored by Sifflet.
   Metadata refreshes
   Creating a source, and every update of a source, starts a metadata refresh of the source (also called a source run), which collects its assets. The resource doesn't wait for this refresh to finish. To wait for it, or to make sure the source has a recent successful metadata refresh, use the sifflet_source_v2_metadata_refresh resource.
-  Subsources
-  When a source is created, its first metadata refresh discovers its subsources (for instance the databases and schemas of a Snowflake source), and selects all of them. Later metadata refreshes automatically select new assets in already selected ones (for instance a new schema in a selected database). To change the selection, use the Sifflet UI.
-  ~> If the first metadata refresh can't connect to the source (for instance because the credentials are invalid), no subsource is discovered and no metadata is collected. The Sifflet API doesn't report this error: check the source in the Sifflet UI.
+  Asset selection
+  When a source is created, its first metadata refresh loads the list of assets of the source (for example, its databases or schemas), and selects all of them, with automatic discovery of new schemas enabled. To change the asset selection, edit the source in the Sifflet UI.
+  ~> If the first metadata refresh can't load the list of assets of the source (for example, because the credentials are invalid), no asset is selected and no metadata is collected. Terraform doesn't report this error: check the Source Details of the source, in Integrations > Sources in the Sifflet UI.
   ~> Consider adding a lifecycle { prevent_destroy = true } to sifflet_source_v2 resources once they are correctly configured. Deleting a source deletes all associated data, including monitors on that source.
   ~> When migrating from sifflet_source to sifflet_source_v2, keep in mind that multiple sifflet_source resources can correspond to a single sifflet_source_v2 resource. As such, we recommend removing the sifflet_source resources from your state, and importing the sifflet_source_v2 resources, by looking up their ID in the UI.
 ---
@@ -21,11 +21,11 @@ A Sifflet source. A source is any system that's monitored by Sifflet.
 
 Creating a source, and every update of a source, starts a metadata refresh of the source (also called a source run), which collects its assets. The resource doesn't wait for this refresh to finish. To wait for it, or to make sure the source has a recent successful metadata refresh, use the `sifflet_source_v2_metadata_refresh` resource.
 
-## Subsources
+## Asset selection
 
-When a source is created, its first metadata refresh discovers its subsources (for instance the databases and schemas of a Snowflake source), and selects all of them. Later metadata refreshes automatically select new assets in already selected ones (for instance a new schema in a selected database). To change the selection, use the Sifflet UI.
+When a source is created, its first metadata refresh loads the list of assets of the source (for example, its databases or schemas), and selects all of them, with automatic discovery of new schemas enabled. To change the asset selection, edit the source in the Sifflet UI.
 
-~> If the first metadata refresh can't connect to the source (for instance because the credentials are invalid), no subsource is discovered and no metadata is collected. The Sifflet API doesn't report this error: check the source in the Sifflet UI.
+~> If the first metadata refresh can't load the list of assets of the source (for example, because the credentials are invalid), no asset is selected and no metadata is collected. Terraform doesn't report this error: check the **Source Details** of the source, in **Integrations > Sources** in the Sifflet UI.
 
 ~> Consider adding a `lifecycle { prevent_destroy = true }` to `sifflet_source_v2` resources once they are correctly configured. Deleting a source deletes all associated data, including monitors on that source.
 
