@@ -26,7 +26,7 @@
 //
 //   - [Attr] is a leaf: a string, a number, a boolean, or a list or set of these.
 //   - [Object] is a nested object, made of named nodes ([Fields]).
-//   - [List] is a list of objects or unions.
+//   - [List] is a list of objects or unions, and [Set] a set of objects or unions.
 //   - [Union] is a polymorphic object: one nested attribute per variant, of which exactly one is set. In JSON,
 //     the fields of that variant are written next to a discriminator field.
 //   - [Custom] is an attribute converted by hand-written functions, for the rare irregular field.
@@ -89,7 +89,7 @@ import (
 )
 
 // Node describes one Terraform attribute and its JSON representation.
-// The implementations are [Attr], [Object], [List], [Union] and [Custom].
+// The implementations are [Attr], [Object], [List], [Set], [Union] and [Custom].
 type Node interface {
 	// SchemaAttribute returns the Terraform schema of the attribute.
 	SchemaAttribute() schema.Attribute

@@ -449,3 +449,37 @@ func TestSelectedVariantAndReplacement(t *testing.T) {
 		})
 	}
 }
+
+func TestSet(t *testing.T) {
+	set := mapper.Set{
+		Schema:  schema.SetNestedAttribute{Optional: true},
+		Element: must[mapper.Union](conditions.Element),
+	}
+	element := must[mapper.Union](set.Element)
+	elementType := element.SchemaAttribute().GetType()
+	value := types.SetValueMust(elementType, []attr.Value{
+		variantOf(t, element, "equals", map[string]attr.Value{"value": types.StringValue("a")}),
+		variantOf(t, element, "is_null", nil),
+	})
+
+	body := map[string]any{}
+	if diags := mapper.EncodeField(context.Background(), "conditions", set, value, body); diags.HasError() {
+		t.Fatalf("unexpected diagnostics: %v", diags)
+	}
+	if got := len(must[[]any](body["conditions"])); got != 2 {
+		t.Fatalf("expected 2 encoded elements, got %d", got)
+	}
+
+	// The API returns the elements in another order: the set is still equal.
+	parsed, err := mapper.ParseObject([]byte(`{"conditions": [{"operator": "IS_NULL"}, {"operator": "EQUALS", "value": "a"}]}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, diags := mapper.DecodeField(context.Background(), "conditions", set, parsed, nil)
+	if diags.HasError() {
+		t.Fatalf("unexpected diagnostics: %v", diags)
+	}
+	if !got.Equal(value) {
+		t.Errorf("unexpected set\n got: %s\nwant: %s", got, value)
+	}
+}

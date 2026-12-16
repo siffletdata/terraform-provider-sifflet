@@ -1,0 +1,358 @@
+package monitor_test
+
+import (
+	"context"
+	"fmt"
+	"net/http"
+	"os"
+	"strings"
+	"testing"
+
+	sifflet "terraform-provider-sifflet/internal/client"
+	"terraform-provider-sifflet/internal/provider"
+	"terraform-provider-sifflet/internal/provider/providertests"
+
+	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
+	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
+	"github.com/hashicorp/terraform-plugin-testing/plancheck"
+	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
+)
+
+func init() {
+	resource.AddTestSweepers("sifflet_monitor", &resource.Sweeper{
+		Name: "sifflet_monitor",
+		F: func(region string) error {
+			ctx := context.Background()
+			client, err := provider.ClientForSweepers(ctx)
+			if err != nil {
+				return fmt.Errorf("Error creating HTTP client: %s", err)
+			}
+
+			prefix := providertests.AcceptanceTestPrefix()
+			itemsPerPage := int32(-1)
+			monitors, err := client.GetAllRuleWithResponse(ctx, &sifflet.GetAllRuleParams{
+				TextSearch:   &prefix,
+				ItemsPerPage: &itemsPerPage,
+			})
+			if err != nil {
+				return fmt.Errorf("Error listing monitors: %s", err)
+			}
+			if monitors.JSON200 == nil {
+				return fmt.Errorf("Error listing monitors: status code %s", monitors.Status())
+			}
+			for _, monitor := range monitors.JSON200.SearchRules.Data {
+				if !strings.HasPrefix(monitor.Name, prefix) {
+					continue
+				}
+				deleteResponse, err := client.PublicDeleteMonitorV2WithResponse(ctx, monitor.Id)
+				if err != nil {
+					return fmt.Errorf("Error deleting monitor %s: %s", monitor.Name, err)
+				}
+				if deleteResponse.StatusCode() != http.StatusNoContent && deleteResponse.StatusCode() != http.StatusNotFound {
+					return fmt.Errorf("Error deleting monitor %s: status code %d", monitor.Name, deleteResponse.StatusCode())
+				}
+				fmt.Printf("Deleted dangling monitor with id %s and name %s\n", monitor.Id, monitor.Name)
+			}
+			return nil
+		},
+	})
+}
+
+// testDataset returns the URI of a dataset of the test tenant, and the name of one of its columns, on which
+// the monitors of the acceptance tests are created. Monitors need a dataset that is actually ingested from
+// a source, which the provider can't create, so the tests are skipped when they aren't configured.
+func testDataset(t *testing.T) (string, string) {
+	t.Helper()
+	uri := os.Getenv("SIFFLET_ACC_MONITOR_DATASET_URI")
+	column := os.Getenv("SIFFLET_ACC_MONITOR_DATASET_COLUMN")
+	if uri == "" || column == "" {
+		t.Skip("SIFFLET_ACC_MONITOR_DATASET_URI and SIFFLET_ACC_MONITOR_DATASET_COLUMN must be set to run the monitor acceptance tests")
+	}
+	return uri, column
+}
+
+func TestAccMonitorBasic(t *testing.T) {
+	datasetURI, _ := testDataset(t)
+	name := providertests.RandomName()
+
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: provider.TestAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			// A minimal monitor: every optional attribute gets the default value of the API.
+			{
+				Config: providertests.ProviderConfig() + fmt.Sprintf(`
+					resource "sifflet_monitor" "test" {
+						name     = "%s"
+						datasets = [{ uri = "%s" }]
+						parameters = {
+							volume = {}
+						}
+					}
+				`, name, datasetURI),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						// The kind is known before the monitor is created.
+						plancheck.ExpectKnownValue("sifflet_monitor.test",
+							tfjsonpath.New("parameters").AtMapKey("kind"),
+							knownvalue.StringExact("volume"),
+						),
+					},
+				},
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttrSet("sifflet_monitor.test", "id"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "name", name),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "severity", "LOW"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "parameters.kind", "volume"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "parameters.volume.threshold.dynamic.sensitivity", "25"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "parameters.volume.time_window.full_scan.excluded_calendars.#", "0"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "schedule.timezone", "UTC"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "muting.mode", "NOT_MUTED"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "incident_settings.create_on_failure", "true"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "notification_settings.disables_global_notifications", "false"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "tags.#", "0"),
+				),
+			},
+			// Updating the parameters doesn't replace the monitor.
+			{
+				Config: providertests.ProviderConfig() + fmt.Sprintf(`
+					resource "sifflet_monitor" "test" {
+						name        = "%s"
+						description = "Updated description"
+						severity    = "HIGH"
+						datasets    = [{ uri = "%s" }]
+						parameters = {
+							volume = {
+								threshold = {
+									static = {
+										min = 1
+										max = 1000000
+									}
+								}
+							}
+						}
+						schedule = {
+							cron_expression = "0 6 * * *"
+							timezone        = "Europe/Paris"
+						}
+						muting = {
+							mode = "INDEFINITE"
+						}
+					}
+				`, name, datasetURI),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectResourceAction("sifflet_monitor.test", plancheck.ResourceActionUpdate),
+					},
+				},
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "description", "Updated description"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "severity", "HIGH"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "parameters.volume.threshold.static.min", "1"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "parameters.volume.threshold.static.max", "1000000"),
+					resource.TestCheckNoResourceAttr("sifflet_monitor.test", "parameters.volume.threshold.dynamic"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "schedule.cron_expression", "0 6 * * *"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "muting.mode", "INDEFINITE"),
+				),
+			},
+			// Removing optional attributes resets them to their defaults.
+			{
+				Config: providertests.ProviderConfig() + fmt.Sprintf(`
+					resource "sifflet_monitor" "test" {
+						name     = "%s"
+						severity = "LOW"
+						datasets = [{ uri = "%s" }]
+						parameters = {
+							volume = {}
+						}
+					}
+				`, name, datasetURI),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectResourceAction("sifflet_monitor.test", plancheck.ResourceActionUpdate),
+					},
+				},
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckNoResourceAttr("sifflet_monitor.test", "description"),
+					resource.TestCheckNoResourceAttr("sifflet_monitor.test", "schedule"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "severity", "LOW"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "parameters.volume.threshold.dynamic.sensitivity", "25"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "muting.mode", "NOT_MUTED"),
+				),
+			},
+			{
+				ResourceName:      "sifflet_monitor.test",
+				ImportState:       true,
+				ImportStateVerify: true,
+				ImportStateVerifyIgnore: []string{
+					// The API returns both the ID and the URI of datasets: on import, both are read.
+					"datasets",
+					"timeouts",
+				},
+			},
+		},
+	})
+}
+
+func TestAccMonitorChangeKind(t *testing.T) {
+	datasetURI, column := testDataset(t)
+	name := providertests.RandomName()
+
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: provider.TestAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: providertests.ProviderConfig() + fmt.Sprintf(`
+					resource "sifflet_monitor" "test" {
+						name     = "%s"
+						severity = "LOW"
+						datasets = [{ uri = "%s" }]
+						parameters = {
+							volume = {}
+						}
+					}
+				`, name, datasetURI),
+			},
+			// The kind of a monitor can't be changed: the monitor is replaced.
+			{
+				Config: providertests.ProviderConfig() + fmt.Sprintf(`
+					resource "sifflet_monitor" "test" {
+						name     = "%s"
+						severity = "LOW"
+						datasets = [{ uri = "%[2]s" }]
+						parameters = {
+							nulls = {
+								field = {
+									dataset = { uri = "%[2]s" }
+									column  = "%[3]s"
+								}
+								null_values = "NULL_AND_EMPTY"
+							}
+						}
+					}
+				`, name, datasetURI, column),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectResourceAction("sifflet_monitor.test", plancheck.ResourceActionDestroyBeforeCreate),
+						plancheck.ExpectKnownValue("sifflet_monitor.test",
+							tfjsonpath.New("parameters").AtMapKey("kind"),
+							knownvalue.StringExact("nulls"),
+						),
+					},
+				},
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "parameters.kind", "nulls"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "parameters.nulls.field.column", column),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "parameters.nulls.field.dataset.uri", datasetURI),
+					resource.TestCheckNoResourceAttr("sifflet_monitor.test", "parameters.nulls.field.dataset.id"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "parameters.nulls.null_values", "NULL_AND_EMPTY"),
+				),
+			},
+		},
+	})
+}
+
+func TestAccMonitorFieldMonitor(t *testing.T) {
+	datasetURI, column := testDataset(t)
+	name := providertests.RandomName()
+
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: provider.TestAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: providertests.ProviderConfig() + fmt.Sprintf(`
+					resource "sifflet_monitor" "test" {
+						name     = "%s"
+						severity = "LOW"
+						datasets = [{ uri = "%[2]s" }]
+						parameters = {
+							metrics = {
+								metric = {
+									distinct_count = {
+										field = {
+											dataset = { uri = "%[2]s" }
+											column  = "%[3]s"
+										}
+									}
+								}
+								threshold = {
+									relative = {
+										max = 10
+									}
+								}
+								time_window = {
+									incremental_scan = {
+										base_period    = "HOURLY"
+										offset_periods = 2
+									}
+								}
+							}
+						}
+						incident_settings = {
+							create_on_failure = false
+						}
+						notification_settings = {
+							disables_global_notifications = true
+						}
+					}
+				`, name, datasetURI, column),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "parameters.metrics.metric.distinct_count.field.column", column),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "parameters.metrics.threshold.relative.max", "10"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "parameters.metrics.threshold.relative.comparison_mode", "PERCENTAGE_DIFFERENCE"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "parameters.metrics.time_window.incremental_scan.base_period", "HOURLY"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "parameters.metrics.time_window.incremental_scan.offset_periods", "2"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "parameters.metrics.time_window.incremental_scan.lookback_periods", "0"),
+					// Sifflet picks the time field.
+					resource.TestCheckNoResourceAttr("sifflet_monitor.test", "parameters.metrics.time_window.incremental_scan.field"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "incident_settings.create_on_failure", "false"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "notification_settings.disables_global_notifications", "true"),
+					resource.TestCheckNoResourceAttr("sifflet_monitor.test", "notification_settings.custom_notifications"),
+				),
+			},
+			{
+				ResourceName:            "sifflet_monitor.test",
+				ImportState:             true,
+				ImportStateVerify:       true,
+				ImportStateVerifyIgnore: []string{"datasets", "parameters.metrics.metric.distinct_count.field.dataset", "timeouts"},
+			},
+		},
+	})
+}
+
+func TestAccMonitorNotifications(t *testing.T) {
+	datasetURI, _ := testDataset(t)
+	name := providertests.RandomName()
+	email := providertests.RandomEmail()
+
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: provider.TestAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: providertests.ProviderConfig() + fmt.Sprintf(`
+					resource "sifflet_monitor" "test" {
+						name     = "%s"
+						severity = "LOW"
+						datasets = [{ uri = "%s" }]
+						parameters = {
+							freshness = {}
+						}
+						notification_settings = {
+							disables_global_notifications = true
+							custom_notifications = {
+								notification_destinations = [
+									{ mail = { email = "%s" } },
+								]
+								message = "Data is late"
+							}
+						}
+					}
+				`, name, datasetURI, email),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckNoResourceAttr("sifflet_monitor.test", "parameters.freshness.threshold.dynamic"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "notification_settings.custom_notifications.notification_destinations.0.mail.email", email),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "notification_settings.custom_notifications.message", "Data is late"),
+				),
+			},
+		},
+	})
+}

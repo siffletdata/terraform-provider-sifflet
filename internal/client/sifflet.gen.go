@@ -6369,25 +6369,25 @@ func (e GoogleChatWebhookParamsType) Valid() bool {
 
 // Defines values for IncidentLightDtoQualification.
 const (
-	AUTOMATIC      IncidentLightDtoQualification = "AUTOMATIC"
-	DUPLICATE      IncidentLightDtoQualification = "DUPLICATE"
-	FALSEPOSITIVE  IncidentLightDtoQualification = "FALSE_POSITIVE"
-	FIXED          IncidentLightDtoQualification = "FIXED"
-	NOACTIONNEEDED IncidentLightDtoQualification = "NO_ACTION_NEEDED"
+	IncidentLightDtoQualificationAUTOMATIC      IncidentLightDtoQualification = "AUTOMATIC"
+	IncidentLightDtoQualificationDUPLICATE      IncidentLightDtoQualification = "DUPLICATE"
+	IncidentLightDtoQualificationFALSEPOSITIVE  IncidentLightDtoQualification = "FALSE_POSITIVE"
+	IncidentLightDtoQualificationFIXED          IncidentLightDtoQualification = "FIXED"
+	IncidentLightDtoQualificationNOACTIONNEEDED IncidentLightDtoQualification = "NO_ACTION_NEEDED"
 )
 
 // Valid indicates whether the value is a known member of the IncidentLightDtoQualification enum.
 func (e IncidentLightDtoQualification) Valid() bool {
 	switch e {
-	case AUTOMATIC:
+	case IncidentLightDtoQualificationAUTOMATIC:
 		return true
-	case DUPLICATE:
+	case IncidentLightDtoQualificationDUPLICATE:
 		return true
-	case FALSEPOSITIVE:
+	case IncidentLightDtoQualificationFALSEPOSITIVE:
 		return true
-	case FIXED:
+	case IncidentLightDtoQualificationFIXED:
 		return true
-	case NOACTIONNEEDED:
+	case IncidentLightDtoQualificationNOACTIONNEEDED:
 		return true
 	default:
 		return false
@@ -7939,6 +7939,30 @@ func (e PublicCreateMicrostrategySourceV2DtoType) Valid() bool {
 	case PublicCreateMicrostrategySourceV2DtoTypeSYNAPSE:
 		return true
 	case PublicCreateMicrostrategySourceV2DtoTypeTABLEAU:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicCreateMonitorV2DtoSeverity.
+const (
+	PublicCreateMonitorV2DtoSeverityCRITICAL PublicCreateMonitorV2DtoSeverity = "CRITICAL"
+	PublicCreateMonitorV2DtoSeverityHIGH     PublicCreateMonitorV2DtoSeverity = "HIGH"
+	PublicCreateMonitorV2DtoSeverityLOW      PublicCreateMonitorV2DtoSeverity = "LOW"
+	PublicCreateMonitorV2DtoSeverityMODERATE PublicCreateMonitorV2DtoSeverity = "MODERATE"
+)
+
+// Valid indicates whether the value is a known member of the PublicCreateMonitorV2DtoSeverity enum.
+func (e PublicCreateMonitorV2DtoSeverity) Valid() bool {
+	switch e {
+	case PublicCreateMonitorV2DtoSeverityCRITICAL:
+		return true
+	case PublicCreateMonitorV2DtoSeverityHIGH:
+		return true
+	case PublicCreateMonitorV2DtoSeverityLOW:
+		return true
+	case PublicCreateMonitorV2DtoSeverityMODERATE:
 		return true
 	default:
 		return false
@@ -15478,6 +15502,30 @@ func (e PublicGetMicrostrategySourceV2DtoType) Valid() bool {
 	}
 }
 
+// Defines values for PublicGetMonitorV2DtoSeverity.
+const (
+	PublicGetMonitorV2DtoSeverityCRITICAL PublicGetMonitorV2DtoSeverity = "CRITICAL"
+	PublicGetMonitorV2DtoSeverityHIGH     PublicGetMonitorV2DtoSeverity = "HIGH"
+	PublicGetMonitorV2DtoSeverityLOW      PublicGetMonitorV2DtoSeverity = "LOW"
+	PublicGetMonitorV2DtoSeverityMODERATE PublicGetMonitorV2DtoSeverity = "MODERATE"
+)
+
+// Valid indicates whether the value is a known member of the PublicGetMonitorV2DtoSeverity enum.
+func (e PublicGetMonitorV2DtoSeverity) Valid() bool {
+	switch e {
+	case PublicGetMonitorV2DtoSeverityCRITICAL:
+		return true
+	case PublicGetMonitorV2DtoSeverityHIGH:
+		return true
+	case PublicGetMonitorV2DtoSeverityLOW:
+		return true
+	case PublicGetMonitorV2DtoSeverityMODERATE:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PublicGetMssqlSourceV2DtoType.
 const (
 	PublicGetMssqlSourceV2DtoTypeADF            PublicGetMssqlSourceV2DtoType = "ADF"
@@ -16804,6 +16852,432 @@ func (e PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoType)
 	}
 }
 
+// Defines values for PublicMonitorV2AggregationMetricDtoAggregation.
+const (
+	PublicMonitorV2AggregationMetricDtoAggregationAVERAGE           PublicMonitorV2AggregationMetricDtoAggregation = "AVERAGE"
+	PublicMonitorV2AggregationMetricDtoAggregationDISTINCTCOUNT     PublicMonitorV2AggregationMetricDtoAggregation = "DISTINCT_COUNT"
+	PublicMonitorV2AggregationMetricDtoAggregationMAX               PublicMonitorV2AggregationMetricDtoAggregation = "MAX"
+	PublicMonitorV2AggregationMetricDtoAggregationMIN               PublicMonitorV2AggregationMetricDtoAggregation = "MIN"
+	PublicMonitorV2AggregationMetricDtoAggregationNORMALIZEDAVERAGE PublicMonitorV2AggregationMetricDtoAggregation = "NORMALIZED_AVERAGE"
+	PublicMonitorV2AggregationMetricDtoAggregationQUANTILE          PublicMonitorV2AggregationMetricDtoAggregation = "QUANTILE"
+	PublicMonitorV2AggregationMetricDtoAggregationSTANDARDDEVIATION PublicMonitorV2AggregationMetricDtoAggregation = "STANDARD_DEVIATION"
+	PublicMonitorV2AggregationMetricDtoAggregationSUM               PublicMonitorV2AggregationMetricDtoAggregation = "SUM"
+	PublicMonitorV2AggregationMetricDtoAggregationVARIANCE          PublicMonitorV2AggregationMetricDtoAggregation = "VARIANCE"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2AggregationMetricDtoAggregation enum.
+func (e PublicMonitorV2AggregationMetricDtoAggregation) Valid() bool {
+	switch e {
+	case PublicMonitorV2AggregationMetricDtoAggregationAVERAGE:
+		return true
+	case PublicMonitorV2AggregationMetricDtoAggregationDISTINCTCOUNT:
+		return true
+	case PublicMonitorV2AggregationMetricDtoAggregationMAX:
+		return true
+	case PublicMonitorV2AggregationMetricDtoAggregationMIN:
+		return true
+	case PublicMonitorV2AggregationMetricDtoAggregationNORMALIZEDAVERAGE:
+		return true
+	case PublicMonitorV2AggregationMetricDtoAggregationQUANTILE:
+		return true
+	case PublicMonitorV2AggregationMetricDtoAggregationSTANDARDDEVIATION:
+		return true
+	case PublicMonitorV2AggregationMetricDtoAggregationSUM:
+		return true
+	case PublicMonitorV2AggregationMetricDtoAggregationVARIANCE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ComparedToColumnDtoKind.
+const (
+	PublicMonitorV2ComparedToColumnDtoKindCOLUMN PublicMonitorV2ComparedToColumnDtoKind = "COLUMN"
+	PublicMonitorV2ComparedToColumnDtoKindVALUE  PublicMonitorV2ComparedToColumnDtoKind = "VALUE"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ComparedToColumnDtoKind enum.
+func (e PublicMonitorV2ComparedToColumnDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ComparedToColumnDtoKindCOLUMN:
+		return true
+	case PublicMonitorV2ComparedToColumnDtoKindVALUE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ComparedToDtoKind.
+const (
+	PublicMonitorV2ComparedToDtoKindCOLUMN PublicMonitorV2ComparedToDtoKind = "COLUMN"
+	PublicMonitorV2ComparedToDtoKindVALUE  PublicMonitorV2ComparedToDtoKind = "VALUE"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ComparedToDtoKind enum.
+func (e PublicMonitorV2ComparedToDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ComparedToDtoKindCOLUMN:
+		return true
+	case PublicMonitorV2ComparedToDtoKindVALUE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ComparedToValueDtoKind.
+const (
+	PublicMonitorV2ComparedToValueDtoKindCOLUMN PublicMonitorV2ComparedToValueDtoKind = "COLUMN"
+	PublicMonitorV2ComparedToValueDtoKindVALUE  PublicMonitorV2ComparedToValueDtoKind = "VALUE"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ComparedToValueDtoKind enum.
+func (e PublicMonitorV2ComparedToValueDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ComparedToValueDtoKindCOLUMN:
+		return true
+	case PublicMonitorV2ComparedToValueDtoKindVALUE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ComparisonConditionDtoKind.
+const (
+	PublicMonitorV2ComparisonConditionDtoKindCONTAINS                 PublicMonitorV2ComparisonConditionDtoKind = "CONTAINS"
+	PublicMonitorV2ComparisonConditionDtoKindEQUALS                   PublicMonitorV2ComparisonConditionDtoKind = "EQUALS"
+	PublicMonitorV2ComparisonConditionDtoKindGREATERTHAN              PublicMonitorV2ComparisonConditionDtoKind = "GREATER_THAN"
+	PublicMonitorV2ComparisonConditionDtoKindGREATERTHANOREQUALS      PublicMonitorV2ComparisonConditionDtoKind = "GREATER_THAN_OR_EQUALS"
+	PublicMonitorV2ComparisonConditionDtoKindISATIMEPERIODGREATERTHAN PublicMonitorV2ComparisonConditionDtoKind = "IS_A_TIME_PERIOD_GREATER_THAN"
+	PublicMonitorV2ComparisonConditionDtoKindISATIMEPERIODLOWERTHAN   PublicMonitorV2ComparisonConditionDtoKind = "IS_A_TIME_PERIOD_LOWER_THAN"
+	PublicMonitorV2ComparisonConditionDtoKindISFALSE                  PublicMonitorV2ComparisonConditionDtoKind = "IS_FALSE"
+	PublicMonitorV2ComparisonConditionDtoKindISNOTNULL                PublicMonitorV2ComparisonConditionDtoKind = "IS_NOT_NULL"
+	PublicMonitorV2ComparisonConditionDtoKindISNULL                   PublicMonitorV2ComparisonConditionDtoKind = "IS_NULL"
+	PublicMonitorV2ComparisonConditionDtoKindISTRUE                   PublicMonitorV2ComparisonConditionDtoKind = "IS_TRUE"
+	PublicMonitorV2ComparisonConditionDtoKindLESSTHAN                 PublicMonitorV2ComparisonConditionDtoKind = "LESS_THAN"
+	PublicMonitorV2ComparisonConditionDtoKindLESSTHANOREQUALS         PublicMonitorV2ComparisonConditionDtoKind = "LESS_THAN_OR_EQUALS"
+	PublicMonitorV2ComparisonConditionDtoKindNOTCONTAINS              PublicMonitorV2ComparisonConditionDtoKind = "NOT_CONTAINS"
+	PublicMonitorV2ComparisonConditionDtoKindNOTEQUALS                PublicMonitorV2ComparisonConditionDtoKind = "NOT_EQUALS"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ComparisonConditionDtoKind enum.
+func (e PublicMonitorV2ComparisonConditionDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ComparisonConditionDtoKindCONTAINS:
+		return true
+	case PublicMonitorV2ComparisonConditionDtoKindEQUALS:
+		return true
+	case PublicMonitorV2ComparisonConditionDtoKindGREATERTHAN:
+		return true
+	case PublicMonitorV2ComparisonConditionDtoKindGREATERTHANOREQUALS:
+		return true
+	case PublicMonitorV2ComparisonConditionDtoKindISATIMEPERIODGREATERTHAN:
+		return true
+	case PublicMonitorV2ComparisonConditionDtoKindISATIMEPERIODLOWERTHAN:
+		return true
+	case PublicMonitorV2ComparisonConditionDtoKindISFALSE:
+		return true
+	case PublicMonitorV2ComparisonConditionDtoKindISNOTNULL:
+		return true
+	case PublicMonitorV2ComparisonConditionDtoKindISNULL:
+		return true
+	case PublicMonitorV2ComparisonConditionDtoKindISTRUE:
+		return true
+	case PublicMonitorV2ComparisonConditionDtoKindLESSTHAN:
+		return true
+	case PublicMonitorV2ComparisonConditionDtoKindLESSTHANOREQUALS:
+		return true
+	case PublicMonitorV2ComparisonConditionDtoKindNOTCONTAINS:
+		return true
+	case PublicMonitorV2ComparisonConditionDtoKindNOTEQUALS:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ConditionDtoKind.
+const (
+	PublicMonitorV2ConditionDtoKindCONTAINS                 PublicMonitorV2ConditionDtoKind = "CONTAINS"
+	PublicMonitorV2ConditionDtoKindEQUALS                   PublicMonitorV2ConditionDtoKind = "EQUALS"
+	PublicMonitorV2ConditionDtoKindGREATERTHAN              PublicMonitorV2ConditionDtoKind = "GREATER_THAN"
+	PublicMonitorV2ConditionDtoKindGREATERTHANOREQUALS      PublicMonitorV2ConditionDtoKind = "GREATER_THAN_OR_EQUALS"
+	PublicMonitorV2ConditionDtoKindISATIMEPERIODGREATERTHAN PublicMonitorV2ConditionDtoKind = "IS_A_TIME_PERIOD_GREATER_THAN"
+	PublicMonitorV2ConditionDtoKindISATIMEPERIODLOWERTHAN   PublicMonitorV2ConditionDtoKind = "IS_A_TIME_PERIOD_LOWER_THAN"
+	PublicMonitorV2ConditionDtoKindISFALSE                  PublicMonitorV2ConditionDtoKind = "IS_FALSE"
+	PublicMonitorV2ConditionDtoKindISNOTNULL                PublicMonitorV2ConditionDtoKind = "IS_NOT_NULL"
+	PublicMonitorV2ConditionDtoKindISNULL                   PublicMonitorV2ConditionDtoKind = "IS_NULL"
+	PublicMonitorV2ConditionDtoKindISTRUE                   PublicMonitorV2ConditionDtoKind = "IS_TRUE"
+	PublicMonitorV2ConditionDtoKindLESSTHAN                 PublicMonitorV2ConditionDtoKind = "LESS_THAN"
+	PublicMonitorV2ConditionDtoKindLESSTHANOREQUALS         PublicMonitorV2ConditionDtoKind = "LESS_THAN_OR_EQUALS"
+	PublicMonitorV2ConditionDtoKindNOTCONTAINS              PublicMonitorV2ConditionDtoKind = "NOT_CONTAINS"
+	PublicMonitorV2ConditionDtoKindNOTEQUALS                PublicMonitorV2ConditionDtoKind = "NOT_EQUALS"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ConditionDtoKind enum.
+func (e PublicMonitorV2ConditionDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ConditionDtoKindCONTAINS:
+		return true
+	case PublicMonitorV2ConditionDtoKindEQUALS:
+		return true
+	case PublicMonitorV2ConditionDtoKindGREATERTHAN:
+		return true
+	case PublicMonitorV2ConditionDtoKindGREATERTHANOREQUALS:
+		return true
+	case PublicMonitorV2ConditionDtoKindISATIMEPERIODGREATERTHAN:
+		return true
+	case PublicMonitorV2ConditionDtoKindISATIMEPERIODLOWERTHAN:
+		return true
+	case PublicMonitorV2ConditionDtoKindISFALSE:
+		return true
+	case PublicMonitorV2ConditionDtoKindISNOTNULL:
+		return true
+	case PublicMonitorV2ConditionDtoKindISNULL:
+		return true
+	case PublicMonitorV2ConditionDtoKindISTRUE:
+		return true
+	case PublicMonitorV2ConditionDtoKindLESSTHAN:
+		return true
+	case PublicMonitorV2ConditionDtoKindLESSTHANOREQUALS:
+		return true
+	case PublicMonitorV2ConditionDtoKindNOTCONTAINS:
+		return true
+	case PublicMonitorV2ConditionDtoKindNOTEQUALS:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ConditionGroupDtoLogicalOperator.
+const (
+	PublicMonitorV2ConditionGroupDtoLogicalOperatorAND PublicMonitorV2ConditionGroupDtoLogicalOperator = "AND"
+	PublicMonitorV2ConditionGroupDtoLogicalOperatorOR  PublicMonitorV2ConditionGroupDtoLogicalOperator = "OR"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ConditionGroupDtoLogicalOperator enum.
+func (e PublicMonitorV2ConditionGroupDtoLogicalOperator) Valid() bool {
+	switch e {
+	case PublicMonitorV2ConditionGroupDtoLogicalOperatorAND:
+		return true
+	case PublicMonitorV2ConditionGroupDtoLogicalOperatorOR:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ConditionTimePeriodDtoUnit.
+const (
+	PublicMonitorV2ConditionTimePeriodDtoUnitDAYS    PublicMonitorV2ConditionTimePeriodDtoUnit = "DAYS"
+	PublicMonitorV2ConditionTimePeriodDtoUnitHOURS   PublicMonitorV2ConditionTimePeriodDtoUnit = "HOURS"
+	PublicMonitorV2ConditionTimePeriodDtoUnitMINUTES PublicMonitorV2ConditionTimePeriodDtoUnit = "MINUTES"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ConditionTimePeriodDtoUnit enum.
+func (e PublicMonitorV2ConditionTimePeriodDtoUnit) Valid() bool {
+	switch e {
+	case PublicMonitorV2ConditionTimePeriodDtoUnitDAYS:
+		return true
+	case PublicMonitorV2ConditionTimePeriodDtoUnitHOURS:
+		return true
+	case PublicMonitorV2ConditionTimePeriodDtoUnitMINUTES:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ConditionTreeDtoLogicalOperator.
+const (
+	PublicMonitorV2ConditionTreeDtoLogicalOperatorAND PublicMonitorV2ConditionTreeDtoLogicalOperator = "AND"
+	PublicMonitorV2ConditionTreeDtoLogicalOperatorOR  PublicMonitorV2ConditionTreeDtoLogicalOperator = "OR"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ConditionTreeDtoLogicalOperator enum.
+func (e PublicMonitorV2ConditionTreeDtoLogicalOperator) Valid() bool {
+	switch e {
+	case PublicMonitorV2ConditionTreeDtoLogicalOperatorAND:
+		return true
+	case PublicMonitorV2ConditionTreeDtoLogicalOperatorOR:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2CorrelatedAggregationMetricDtoAggregation.
+const (
+	PublicMonitorV2CorrelatedAggregationMetricDtoAggregationAVERAGE           PublicMonitorV2CorrelatedAggregationMetricDtoAggregation = "AVERAGE"
+	PublicMonitorV2CorrelatedAggregationMetricDtoAggregationCOUNTALLROWS      PublicMonitorV2CorrelatedAggregationMetricDtoAggregation = "COUNT_ALL_ROWS"
+	PublicMonitorV2CorrelatedAggregationMetricDtoAggregationDISTINCTCOUNT     PublicMonitorV2CorrelatedAggregationMetricDtoAggregation = "DISTINCT_COUNT"
+	PublicMonitorV2CorrelatedAggregationMetricDtoAggregationMAX               PublicMonitorV2CorrelatedAggregationMetricDtoAggregation = "MAX"
+	PublicMonitorV2CorrelatedAggregationMetricDtoAggregationMIN               PublicMonitorV2CorrelatedAggregationMetricDtoAggregation = "MIN"
+	PublicMonitorV2CorrelatedAggregationMetricDtoAggregationNORMALIZEDAVERAGE PublicMonitorV2CorrelatedAggregationMetricDtoAggregation = "NORMALIZED_AVERAGE"
+	PublicMonitorV2CorrelatedAggregationMetricDtoAggregationQUANTILE          PublicMonitorV2CorrelatedAggregationMetricDtoAggregation = "QUANTILE"
+	PublicMonitorV2CorrelatedAggregationMetricDtoAggregationSTANDARDDEVIATION PublicMonitorV2CorrelatedAggregationMetricDtoAggregation = "STANDARD_DEVIATION"
+	PublicMonitorV2CorrelatedAggregationMetricDtoAggregationSUM               PublicMonitorV2CorrelatedAggregationMetricDtoAggregation = "SUM"
+	PublicMonitorV2CorrelatedAggregationMetricDtoAggregationVARIANCE          PublicMonitorV2CorrelatedAggregationMetricDtoAggregation = "VARIANCE"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2CorrelatedAggregationMetricDtoAggregation enum.
+func (e PublicMonitorV2CorrelatedAggregationMetricDtoAggregation) Valid() bool {
+	switch e {
+	case PublicMonitorV2CorrelatedAggregationMetricDtoAggregationAVERAGE:
+		return true
+	case PublicMonitorV2CorrelatedAggregationMetricDtoAggregationCOUNTALLROWS:
+		return true
+	case PublicMonitorV2CorrelatedAggregationMetricDtoAggregationDISTINCTCOUNT:
+		return true
+	case PublicMonitorV2CorrelatedAggregationMetricDtoAggregationMAX:
+		return true
+	case PublicMonitorV2CorrelatedAggregationMetricDtoAggregationMIN:
+		return true
+	case PublicMonitorV2CorrelatedAggregationMetricDtoAggregationNORMALIZEDAVERAGE:
+		return true
+	case PublicMonitorV2CorrelatedAggregationMetricDtoAggregationQUANTILE:
+		return true
+	case PublicMonitorV2CorrelatedAggregationMetricDtoAggregationSTANDARDDEVIATION:
+		return true
+	case PublicMonitorV2CorrelatedAggregationMetricDtoAggregationSUM:
+		return true
+	case PublicMonitorV2CorrelatedAggregationMetricDtoAggregationVARIANCE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregation.
+const (
+	PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregationAVERAGE           PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregation = "AVERAGE"
+	PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregationCOUNTALLROWS      PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregation = "COUNT_ALL_ROWS"
+	PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregationDISTINCTCOUNT     PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregation = "DISTINCT_COUNT"
+	PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregationMAX               PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregation = "MAX"
+	PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregationMIN               PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregation = "MIN"
+	PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregationNORMALIZEDAVERAGE PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregation = "NORMALIZED_AVERAGE"
+	PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregationQUANTILE          PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregation = "QUANTILE"
+	PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregationSTANDARDDEVIATION PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregation = "STANDARD_DEVIATION"
+	PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregationSUM               PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregation = "SUM"
+	PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregationVARIANCE          PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregation = "VARIANCE"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregation enum.
+func (e PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregation) Valid() bool {
+	switch e {
+	case PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregationAVERAGE:
+		return true
+	case PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregationCOUNTALLROWS:
+		return true
+	case PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregationDISTINCTCOUNT:
+		return true
+	case PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregationMAX:
+		return true
+	case PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregationMIN:
+		return true
+	case PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregationNORMALIZEDAVERAGE:
+		return true
+	case PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregationQUANTILE:
+		return true
+	case PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregationSTANDARDDEVIATION:
+		return true
+	case PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregationSUM:
+		return true
+	case PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregationVARIANCE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2CorrelatedMetricDtoAggregation.
+const (
+	PublicMonitorV2CorrelatedMetricDtoAggregationAVERAGE           PublicMonitorV2CorrelatedMetricDtoAggregation = "AVERAGE"
+	PublicMonitorV2CorrelatedMetricDtoAggregationCOUNTALLROWS      PublicMonitorV2CorrelatedMetricDtoAggregation = "COUNT_ALL_ROWS"
+	PublicMonitorV2CorrelatedMetricDtoAggregationDISTINCTCOUNT     PublicMonitorV2CorrelatedMetricDtoAggregation = "DISTINCT_COUNT"
+	PublicMonitorV2CorrelatedMetricDtoAggregationMAX               PublicMonitorV2CorrelatedMetricDtoAggregation = "MAX"
+	PublicMonitorV2CorrelatedMetricDtoAggregationMIN               PublicMonitorV2CorrelatedMetricDtoAggregation = "MIN"
+	PublicMonitorV2CorrelatedMetricDtoAggregationNORMALIZEDAVERAGE PublicMonitorV2CorrelatedMetricDtoAggregation = "NORMALIZED_AVERAGE"
+	PublicMonitorV2CorrelatedMetricDtoAggregationQUANTILE          PublicMonitorV2CorrelatedMetricDtoAggregation = "QUANTILE"
+	PublicMonitorV2CorrelatedMetricDtoAggregationSTANDARDDEVIATION PublicMonitorV2CorrelatedMetricDtoAggregation = "STANDARD_DEVIATION"
+	PublicMonitorV2CorrelatedMetricDtoAggregationSUM               PublicMonitorV2CorrelatedMetricDtoAggregation = "SUM"
+	PublicMonitorV2CorrelatedMetricDtoAggregationVARIANCE          PublicMonitorV2CorrelatedMetricDtoAggregation = "VARIANCE"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2CorrelatedMetricDtoAggregation enum.
+func (e PublicMonitorV2CorrelatedMetricDtoAggregation) Valid() bool {
+	switch e {
+	case PublicMonitorV2CorrelatedMetricDtoAggregationAVERAGE:
+		return true
+	case PublicMonitorV2CorrelatedMetricDtoAggregationCOUNTALLROWS:
+		return true
+	case PublicMonitorV2CorrelatedMetricDtoAggregationDISTINCTCOUNT:
+		return true
+	case PublicMonitorV2CorrelatedMetricDtoAggregationMAX:
+		return true
+	case PublicMonitorV2CorrelatedMetricDtoAggregationMIN:
+		return true
+	case PublicMonitorV2CorrelatedMetricDtoAggregationNORMALIZEDAVERAGE:
+		return true
+	case PublicMonitorV2CorrelatedMetricDtoAggregationQUANTILE:
+		return true
+	case PublicMonitorV2CorrelatedMetricDtoAggregationSTANDARDDEVIATION:
+		return true
+	case PublicMonitorV2CorrelatedMetricDtoAggregationSUM:
+		return true
+	case PublicMonitorV2CorrelatedMetricDtoAggregationVARIANCE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2CorrelatedQuantileMetricDtoAggregation.
+const (
+	PublicMonitorV2CorrelatedQuantileMetricDtoAggregationAVERAGE           PublicMonitorV2CorrelatedQuantileMetricDtoAggregation = "AVERAGE"
+	PublicMonitorV2CorrelatedQuantileMetricDtoAggregationCOUNTALLROWS      PublicMonitorV2CorrelatedQuantileMetricDtoAggregation = "COUNT_ALL_ROWS"
+	PublicMonitorV2CorrelatedQuantileMetricDtoAggregationDISTINCTCOUNT     PublicMonitorV2CorrelatedQuantileMetricDtoAggregation = "DISTINCT_COUNT"
+	PublicMonitorV2CorrelatedQuantileMetricDtoAggregationMAX               PublicMonitorV2CorrelatedQuantileMetricDtoAggregation = "MAX"
+	PublicMonitorV2CorrelatedQuantileMetricDtoAggregationMIN               PublicMonitorV2CorrelatedQuantileMetricDtoAggregation = "MIN"
+	PublicMonitorV2CorrelatedQuantileMetricDtoAggregationNORMALIZEDAVERAGE PublicMonitorV2CorrelatedQuantileMetricDtoAggregation = "NORMALIZED_AVERAGE"
+	PublicMonitorV2CorrelatedQuantileMetricDtoAggregationQUANTILE          PublicMonitorV2CorrelatedQuantileMetricDtoAggregation = "QUANTILE"
+	PublicMonitorV2CorrelatedQuantileMetricDtoAggregationSTANDARDDEVIATION PublicMonitorV2CorrelatedQuantileMetricDtoAggregation = "STANDARD_DEVIATION"
+	PublicMonitorV2CorrelatedQuantileMetricDtoAggregationSUM               PublicMonitorV2CorrelatedQuantileMetricDtoAggregation = "SUM"
+	PublicMonitorV2CorrelatedQuantileMetricDtoAggregationVARIANCE          PublicMonitorV2CorrelatedQuantileMetricDtoAggregation = "VARIANCE"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2CorrelatedQuantileMetricDtoAggregation enum.
+func (e PublicMonitorV2CorrelatedQuantileMetricDtoAggregation) Valid() bool {
+	switch e {
+	case PublicMonitorV2CorrelatedQuantileMetricDtoAggregationAVERAGE:
+		return true
+	case PublicMonitorV2CorrelatedQuantileMetricDtoAggregationCOUNTALLROWS:
+		return true
+	case PublicMonitorV2CorrelatedQuantileMetricDtoAggregationDISTINCTCOUNT:
+		return true
+	case PublicMonitorV2CorrelatedQuantileMetricDtoAggregationMAX:
+		return true
+	case PublicMonitorV2CorrelatedQuantileMetricDtoAggregationMIN:
+		return true
+	case PublicMonitorV2CorrelatedQuantileMetricDtoAggregationNORMALIZEDAVERAGE:
+		return true
+	case PublicMonitorV2CorrelatedQuantileMetricDtoAggregationQUANTILE:
+		return true
+	case PublicMonitorV2CorrelatedQuantileMetricDtoAggregationSTANDARDDEVIATION:
+		return true
+	case PublicMonitorV2CorrelatedQuantileMetricDtoAggregationSUM:
+		return true
+	case PublicMonitorV2CorrelatedQuantileMetricDtoAggregationVARIANCE:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PublicMonitorV2DatapointDtoAnomalyStatus.
 const (
 	PublicMonitorV2DatapointDtoAnomalyStatusANOMALY    PublicMonitorV2DatapointDtoAnomalyStatus = "ANOMALY"
@@ -16858,6 +17332,2385 @@ func (e PublicMonitorV2DatapointQualificationDtoReviewStatus) Valid() bool {
 	}
 }
 
+// Defines values for PublicMonitorV2DistributionThresholdDtoValueMode.
+const (
+	PublicMonitorV2DistributionThresholdDtoValueModeCOUNT      PublicMonitorV2DistributionThresholdDtoValueMode = "COUNT"
+	PublicMonitorV2DistributionThresholdDtoValueModePERCENTAGE PublicMonitorV2DistributionThresholdDtoValueMode = "PERCENTAGE"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2DistributionThresholdDtoValueMode enum.
+func (e PublicMonitorV2DistributionThresholdDtoValueMode) Valid() bool {
+	switch e {
+	case PublicMonitorV2DistributionThresholdDtoValueModeCOUNT:
+		return true
+	case PublicMonitorV2DistributionThresholdDtoValueModePERCENTAGE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2FieldReferenceOrAutoDto1.
+const (
+	Auto PublicMonitorV2FieldReferenceOrAutoDto1 = "auto"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2FieldReferenceOrAutoDto1 enum.
+func (e PublicMonitorV2FieldReferenceOrAutoDto1) Valid() bool {
+	switch e {
+	case Auto:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2FirstRunDurationDtoUnit.
+const (
+	PublicMonitorV2FirstRunDurationDtoUnitDAYS    PublicMonitorV2FirstRunDurationDtoUnit = "DAYS"
+	PublicMonitorV2FirstRunDurationDtoUnitHOURS   PublicMonitorV2FirstRunDurationDtoUnit = "HOURS"
+	PublicMonitorV2FirstRunDurationDtoUnitMINUTES PublicMonitorV2FirstRunDurationDtoUnit = "MINUTES"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2FirstRunDurationDtoUnit enum.
+func (e PublicMonitorV2FirstRunDurationDtoUnit) Valid() bool {
+	switch e {
+	case PublicMonitorV2FirstRunDurationDtoUnitDAYS:
+		return true
+	case PublicMonitorV2FirstRunDurationDtoUnitHOURS:
+		return true
+	case PublicMonitorV2FirstRunDurationDtoUnitMINUTES:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2FreshnessThresholdDtoValueMode.
+const (
+	PublicMonitorV2FreshnessThresholdDtoValueModeCOUNT      PublicMonitorV2FreshnessThresholdDtoValueMode = "COUNT"
+	PublicMonitorV2FreshnessThresholdDtoValueModePERCENTAGE PublicMonitorV2FreshnessThresholdDtoValueMode = "PERCENTAGE"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2FreshnessThresholdDtoValueMode enum.
+func (e PublicMonitorV2FreshnessThresholdDtoValueMode) Valid() bool {
+	switch e {
+	case PublicMonitorV2FreshnessThresholdDtoValueModeCOUNT:
+		return true
+	case PublicMonitorV2FreshnessThresholdDtoValueModePERCENTAGE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2GroupByDtoKind.
+const (
+	PublicMonitorV2GroupByDtoKindFLAT PublicMonitorV2GroupByDtoKind = "FLAT"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2GroupByDtoKind enum.
+func (e PublicMonitorV2GroupByDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2GroupByDtoKindFLAT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2GroupByFlatDtoKind.
+const (
+	PublicMonitorV2GroupByFlatDtoKindFLAT PublicMonitorV2GroupByFlatDtoKind = "FLAT"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2GroupByFlatDtoKind enum.
+func (e PublicMonitorV2GroupByFlatDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2GroupByFlatDtoKindFLAT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2IncidentLightDtoQualification.
+const (
+	PublicMonitorV2IncidentLightDtoQualificationAUTOMATIC      PublicMonitorV2IncidentLightDtoQualification = "AUTOMATIC"
+	PublicMonitorV2IncidentLightDtoQualificationDUPLICATE      PublicMonitorV2IncidentLightDtoQualification = "DUPLICATE"
+	PublicMonitorV2IncidentLightDtoQualificationFALSEPOSITIVE  PublicMonitorV2IncidentLightDtoQualification = "FALSE_POSITIVE"
+	PublicMonitorV2IncidentLightDtoQualificationFIXED          PublicMonitorV2IncidentLightDtoQualification = "FIXED"
+	PublicMonitorV2IncidentLightDtoQualificationNOACTIONNEEDED PublicMonitorV2IncidentLightDtoQualification = "NO_ACTION_NEEDED"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2IncidentLightDtoQualification enum.
+func (e PublicMonitorV2IncidentLightDtoQualification) Valid() bool {
+	switch e {
+	case PublicMonitorV2IncidentLightDtoQualificationAUTOMATIC:
+		return true
+	case PublicMonitorV2IncidentLightDtoQualificationDUPLICATE:
+		return true
+	case PublicMonitorV2IncidentLightDtoQualificationFALSEPOSITIVE:
+		return true
+	case PublicMonitorV2IncidentLightDtoQualificationFIXED:
+		return true
+	case PublicMonitorV2IncidentLightDtoQualificationNOACTIONNEEDED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2IncidentLightDtoSeverity.
+const (
+	PublicMonitorV2IncidentLightDtoSeverityCRITICAL PublicMonitorV2IncidentLightDtoSeverity = "CRITICAL"
+	PublicMonitorV2IncidentLightDtoSeverityHIGH     PublicMonitorV2IncidentLightDtoSeverity = "HIGH"
+	PublicMonitorV2IncidentLightDtoSeverityLOW      PublicMonitorV2IncidentLightDtoSeverity = "LOW"
+	PublicMonitorV2IncidentLightDtoSeverityMODERATE PublicMonitorV2IncidentLightDtoSeverity = "MODERATE"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2IncidentLightDtoSeverity enum.
+func (e PublicMonitorV2IncidentLightDtoSeverity) Valid() bool {
+	switch e {
+	case PublicMonitorV2IncidentLightDtoSeverityCRITICAL:
+		return true
+	case PublicMonitorV2IncidentLightDtoSeverityHIGH:
+		return true
+	case PublicMonitorV2IncidentLightDtoSeverityLOW:
+		return true
+	case PublicMonitorV2IncidentLightDtoSeverityMODERATE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2IncidentLightDtoStatus.
+const (
+	PublicMonitorV2IncidentLightDtoStatusCLOSED     PublicMonitorV2IncidentLightDtoStatus = "CLOSED"
+	PublicMonitorV2IncidentLightDtoStatusINPROGRESS PublicMonitorV2IncidentLightDtoStatus = "IN_PROGRESS"
+	PublicMonitorV2IncidentLightDtoStatusOPEN       PublicMonitorV2IncidentLightDtoStatus = "OPEN"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2IncidentLightDtoStatus enum.
+func (e PublicMonitorV2IncidentLightDtoStatus) Valid() bool {
+	switch e {
+	case PublicMonitorV2IncidentLightDtoStatusCLOSED:
+		return true
+	case PublicMonitorV2IncidentLightDtoStatusINPROGRESS:
+		return true
+	case PublicMonitorV2IncidentLightDtoStatusOPEN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2JoinStepDtoJoinType.
+const (
+	INNER PublicMonitorV2JoinStepDtoJoinType = "INNER"
+	LEFT  PublicMonitorV2JoinStepDtoJoinType = "LEFT"
+	OUTER PublicMonitorV2JoinStepDtoJoinType = "OUTER"
+	RIGHT PublicMonitorV2JoinStepDtoJoinType = "RIGHT"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2JoinStepDtoJoinType enum.
+func (e PublicMonitorV2JoinStepDtoJoinType) Valid() bool {
+	switch e {
+	case INNER:
+		return true
+	case LEFT:
+		return true
+	case OUTER:
+		return true
+	case RIGHT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2MetadataDtoCreationMethod.
+const (
+	API                PublicMonitorV2MetadataDtoCreationMethod = "API"
+	ASCODE             PublicMonitorV2MetadataDtoCreationMethod = "AS_CODE"
+	AUTOCOVERAGE       PublicMonitorV2MetadataDtoCreationMethod = "AUTO_COVERAGE"
+	DBTINGESTION       PublicMonitorV2MetadataDtoCreationMethod = "DBT_INGESTION"
+	METADATAMONITORING PublicMonitorV2MetadataDtoCreationMethod = "METADATA_MONITORING"
+	RECOMMENDATION     PublicMonitorV2MetadataDtoCreationMethod = "RECOMMENDATION"
+	UI                 PublicMonitorV2MetadataDtoCreationMethod = "UI"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2MetadataDtoCreationMethod enum.
+func (e PublicMonitorV2MetadataDtoCreationMethod) Valid() bool {
+	switch e {
+	case API:
+		return true
+	case ASCODE:
+		return true
+	case AUTOCOVERAGE:
+		return true
+	case DBTINGESTION:
+		return true
+	case METADATAMONITORING:
+		return true
+	case RECOMMENDATION:
+		return true
+	case UI:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2MetadataDtoLastRunStatus.
+const (
+	PublicMonitorV2MetadataDtoLastRunStatusFAILED                PublicMonitorV2MetadataDtoLastRunStatus = "FAILED"
+	PublicMonitorV2MetadataDtoLastRunStatusPENDING               PublicMonitorV2MetadataDtoLastRunStatus = "PENDING"
+	PublicMonitorV2MetadataDtoLastRunStatusREQUIRESYOURATTENTION PublicMonitorV2MetadataDtoLastRunStatus = "REQUIRES_YOUR_ATTENTION"
+	PublicMonitorV2MetadataDtoLastRunStatusRUNNING               PublicMonitorV2MetadataDtoLastRunStatus = "RUNNING"
+	PublicMonitorV2MetadataDtoLastRunStatusSUCCESS               PublicMonitorV2MetadataDtoLastRunStatus = "SUCCESS"
+	PublicMonitorV2MetadataDtoLastRunStatusTECHNICALERROR        PublicMonitorV2MetadataDtoLastRunStatus = "TECHNICAL_ERROR"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2MetadataDtoLastRunStatus enum.
+func (e PublicMonitorV2MetadataDtoLastRunStatus) Valid() bool {
+	switch e {
+	case PublicMonitorV2MetadataDtoLastRunStatusFAILED:
+		return true
+	case PublicMonitorV2MetadataDtoLastRunStatusPENDING:
+		return true
+	case PublicMonitorV2MetadataDtoLastRunStatusREQUIRESYOURATTENTION:
+		return true
+	case PublicMonitorV2MetadataDtoLastRunStatusRUNNING:
+		return true
+	case PublicMonitorV2MetadataDtoLastRunStatusSUCCESS:
+		return true
+	case PublicMonitorV2MetadataDtoLastRunStatusTECHNICALERROR:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2MetadataDtoMonitorStatus.
+const (
+	PublicMonitorV2MetadataDtoMonitorStatusFAILING        PublicMonitorV2MetadataDtoMonitorStatus = "FAILING"
+	PublicMonitorV2MetadataDtoMonitorStatusNEEDSATTENTION PublicMonitorV2MetadataDtoMonitorStatus = "NEEDS_ATTENTION"
+	PublicMonitorV2MetadataDtoMonitorStatusNOTEVALUATED   PublicMonitorV2MetadataDtoMonitorStatus = "NOT_EVALUATED"
+	PublicMonitorV2MetadataDtoMonitorStatusPASSING        PublicMonitorV2MetadataDtoMonitorStatus = "PASSING"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2MetadataDtoMonitorStatus enum.
+func (e PublicMonitorV2MetadataDtoMonitorStatus) Valid() bool {
+	switch e {
+	case PublicMonitorV2MetadataDtoMonitorStatusFAILING:
+		return true
+	case PublicMonitorV2MetadataDtoMonitorStatusNEEDSATTENTION:
+		return true
+	case PublicMonitorV2MetadataDtoMonitorStatusNOTEVALUATED:
+		return true
+	case PublicMonitorV2MetadataDtoMonitorStatusPASSING:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2MetadataDtoSourcePlatform.
+const (
+	PublicMonitorV2MetadataDtoSourcePlatformDBT     PublicMonitorV2MetadataDtoSourcePlatform = "DBT"
+	PublicMonitorV2MetadataDtoSourcePlatformSIFFLET PublicMonitorV2MetadataDtoSourcePlatform = "SIFFLET"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2MetadataDtoSourcePlatform enum.
+func (e PublicMonitorV2MetadataDtoSourcePlatform) Valid() bool {
+	switch e {
+	case PublicMonitorV2MetadataDtoSourcePlatformDBT:
+		return true
+	case PublicMonitorV2MetadataDtoSourcePlatformSIFFLET:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2MetricDtoAggregation.
+const (
+	PublicMonitorV2MetricDtoAggregationAVERAGE           PublicMonitorV2MetricDtoAggregation = "AVERAGE"
+	PublicMonitorV2MetricDtoAggregationDISTINCTCOUNT     PublicMonitorV2MetricDtoAggregation = "DISTINCT_COUNT"
+	PublicMonitorV2MetricDtoAggregationMAX               PublicMonitorV2MetricDtoAggregation = "MAX"
+	PublicMonitorV2MetricDtoAggregationMIN               PublicMonitorV2MetricDtoAggregation = "MIN"
+	PublicMonitorV2MetricDtoAggregationNORMALIZEDAVERAGE PublicMonitorV2MetricDtoAggregation = "NORMALIZED_AVERAGE"
+	PublicMonitorV2MetricDtoAggregationQUANTILE          PublicMonitorV2MetricDtoAggregation = "QUANTILE"
+	PublicMonitorV2MetricDtoAggregationSTANDARDDEVIATION PublicMonitorV2MetricDtoAggregation = "STANDARD_DEVIATION"
+	PublicMonitorV2MetricDtoAggregationSUM               PublicMonitorV2MetricDtoAggregation = "SUM"
+	PublicMonitorV2MetricDtoAggregationVARIANCE          PublicMonitorV2MetricDtoAggregation = "VARIANCE"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2MetricDtoAggregation enum.
+func (e PublicMonitorV2MetricDtoAggregation) Valid() bool {
+	switch e {
+	case PublicMonitorV2MetricDtoAggregationAVERAGE:
+		return true
+	case PublicMonitorV2MetricDtoAggregationDISTINCTCOUNT:
+		return true
+	case PublicMonitorV2MetricDtoAggregationMAX:
+		return true
+	case PublicMonitorV2MetricDtoAggregationMIN:
+		return true
+	case PublicMonitorV2MetricDtoAggregationNORMALIZEDAVERAGE:
+		return true
+	case PublicMonitorV2MetricDtoAggregationQUANTILE:
+		return true
+	case PublicMonitorV2MetricDtoAggregationSTANDARDDEVIATION:
+		return true
+	case PublicMonitorV2MetricDtoAggregationSUM:
+		return true
+	case PublicMonitorV2MetricDtoAggregationVARIANCE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2MutingDtoMode.
+const (
+	PublicMonitorV2MutingDtoModeINDEFINITE              PublicMonitorV2MutingDtoMode = "INDEFINITE"
+	PublicMonitorV2MutingDtoModeNOTMUTED                PublicMonitorV2MutingDtoMode = "NOT_MUTED"
+	PublicMonitorV2MutingDtoModeUNTILDATE               PublicMonitorV2MutingDtoMode = "UNTIL_DATE"
+	PublicMonitorV2MutingDtoModeUNTILNEXTSTATUSIMPROVES PublicMonitorV2MutingDtoMode = "UNTIL_NEXT_STATUS_IMPROVES"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2MutingDtoMode enum.
+func (e PublicMonitorV2MutingDtoMode) Valid() bool {
+	switch e {
+	case PublicMonitorV2MutingDtoModeINDEFINITE:
+		return true
+	case PublicMonitorV2MutingDtoModeNOTMUTED:
+		return true
+	case PublicMonitorV2MutingDtoModeUNTILDATE:
+		return true
+	case PublicMonitorV2MutingDtoModeUNTILNEXTSTATUSIMPROVES:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsCorrelatedMetricsDtoKind.
+const (
+	PublicMonitorV2ParamsCorrelatedMetricsDtoKindCORRELATEDMETRICS      PublicMonitorV2ParamsCorrelatedMetricsDtoKind = "CORRELATED_METRICS"
+	PublicMonitorV2ParamsCorrelatedMetricsDtoKindCUSTOMMETRICS          PublicMonitorV2ParamsCorrelatedMetricsDtoKind = "CUSTOM_METRICS"
+	PublicMonitorV2ParamsCorrelatedMetricsDtoKindDBT                    PublicMonitorV2ParamsCorrelatedMetricsDtoKind = "DBT"
+	PublicMonitorV2ParamsCorrelatedMetricsDtoKindDISTRIBUTIONCHANGE     PublicMonitorV2ParamsCorrelatedMetricsDtoKind = "DISTRIBUTION_CHANGE"
+	PublicMonitorV2ParamsCorrelatedMetricsDtoKindDUPLICATES             PublicMonitorV2ParamsCorrelatedMetricsDtoKind = "DUPLICATES"
+	PublicMonitorV2ParamsCorrelatedMetricsDtoKindFRESHNESS              PublicMonitorV2ParamsCorrelatedMetricsDtoKind = "FRESHNESS"
+	PublicMonitorV2ParamsCorrelatedMetricsDtoKindFRESHNESSUPDATETIMEGAP PublicMonitorV2ParamsCorrelatedMetricsDtoKind = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorV2ParamsCorrelatedMetricsDtoKindISEMAIL                PublicMonitorV2ParamsCorrelatedMetricsDtoKind = "IS_EMAIL"
+	PublicMonitorV2ParamsCorrelatedMetricsDtoKindISPHONENUMBER          PublicMonitorV2ParamsCorrelatedMetricsDtoKind = "IS_PHONE_NUMBER"
+	PublicMonitorV2ParamsCorrelatedMetricsDtoKindISUUID                 PublicMonitorV2ParamsCorrelatedMetricsDtoKind = "IS_UUID"
+	PublicMonitorV2ParamsCorrelatedMetricsDtoKindMATCHESREGEX           PublicMonitorV2ParamsCorrelatedMetricsDtoKind = "MATCHES_REGEX"
+	PublicMonitorV2ParamsCorrelatedMetricsDtoKindMETRICS                PublicMonitorV2ParamsCorrelatedMetricsDtoKind = "METRICS"
+	PublicMonitorV2ParamsCorrelatedMetricsDtoKindNOCODECONDITIONS       PublicMonitorV2ParamsCorrelatedMetricsDtoKind = "NO_CODE_CONDITIONS"
+	PublicMonitorV2ParamsCorrelatedMetricsDtoKindNULLS                  PublicMonitorV2ParamsCorrelatedMetricsDtoKind = "NULLS"
+	PublicMonitorV2ParamsCorrelatedMetricsDtoKindREFERENTIALINTEGRITY   PublicMonitorV2ParamsCorrelatedMetricsDtoKind = "REFERENTIAL_INTEGRITY"
+	PublicMonitorV2ParamsCorrelatedMetricsDtoKindROWLEVELDUPLICATES     PublicMonitorV2ParamsCorrelatedMetricsDtoKind = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorV2ParamsCorrelatedMetricsDtoKindSCHEMACHANGE           PublicMonitorV2ParamsCorrelatedMetricsDtoKind = "SCHEMA_CHANGE"
+	PublicMonitorV2ParamsCorrelatedMetricsDtoKindSQLCONDITION           PublicMonitorV2ParamsCorrelatedMetricsDtoKind = "SQL_CONDITION"
+	PublicMonitorV2ParamsCorrelatedMetricsDtoKindSQLQUERY               PublicMonitorV2ParamsCorrelatedMetricsDtoKind = "SQL_QUERY"
+	PublicMonitorV2ParamsCorrelatedMetricsDtoKindUNIQUE                 PublicMonitorV2ParamsCorrelatedMetricsDtoKind = "UNIQUE"
+	PublicMonitorV2ParamsCorrelatedMetricsDtoKindVALUELISTVALIDATION    PublicMonitorV2ParamsCorrelatedMetricsDtoKind = "VALUE_LIST_VALIDATION"
+	PublicMonitorV2ParamsCorrelatedMetricsDtoKindVALUERANGE             PublicMonitorV2ParamsCorrelatedMetricsDtoKind = "VALUE_RANGE"
+	PublicMonitorV2ParamsCorrelatedMetricsDtoKindVOLUME                 PublicMonitorV2ParamsCorrelatedMetricsDtoKind = "VOLUME"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsCorrelatedMetricsDtoKind enum.
+func (e PublicMonitorV2ParamsCorrelatedMetricsDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ParamsCorrelatedMetricsDtoKindCORRELATEDMETRICS:
+		return true
+	case PublicMonitorV2ParamsCorrelatedMetricsDtoKindCUSTOMMETRICS:
+		return true
+	case PublicMonitorV2ParamsCorrelatedMetricsDtoKindDBT:
+		return true
+	case PublicMonitorV2ParamsCorrelatedMetricsDtoKindDISTRIBUTIONCHANGE:
+		return true
+	case PublicMonitorV2ParamsCorrelatedMetricsDtoKindDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsCorrelatedMetricsDtoKindFRESHNESS:
+		return true
+	case PublicMonitorV2ParamsCorrelatedMetricsDtoKindFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorV2ParamsCorrelatedMetricsDtoKindISEMAIL:
+		return true
+	case PublicMonitorV2ParamsCorrelatedMetricsDtoKindISPHONENUMBER:
+		return true
+	case PublicMonitorV2ParamsCorrelatedMetricsDtoKindISUUID:
+		return true
+	case PublicMonitorV2ParamsCorrelatedMetricsDtoKindMATCHESREGEX:
+		return true
+	case PublicMonitorV2ParamsCorrelatedMetricsDtoKindMETRICS:
+		return true
+	case PublicMonitorV2ParamsCorrelatedMetricsDtoKindNOCODECONDITIONS:
+		return true
+	case PublicMonitorV2ParamsCorrelatedMetricsDtoKindNULLS:
+		return true
+	case PublicMonitorV2ParamsCorrelatedMetricsDtoKindREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorV2ParamsCorrelatedMetricsDtoKindROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsCorrelatedMetricsDtoKindSCHEMACHANGE:
+		return true
+	case PublicMonitorV2ParamsCorrelatedMetricsDtoKindSQLCONDITION:
+		return true
+	case PublicMonitorV2ParamsCorrelatedMetricsDtoKindSQLQUERY:
+		return true
+	case PublicMonitorV2ParamsCorrelatedMetricsDtoKindUNIQUE:
+		return true
+	case PublicMonitorV2ParamsCorrelatedMetricsDtoKindVALUELISTVALIDATION:
+		return true
+	case PublicMonitorV2ParamsCorrelatedMetricsDtoKindVALUERANGE:
+		return true
+	case PublicMonitorV2ParamsCorrelatedMetricsDtoKindVOLUME:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsCustomMetricsDtoKind.
+const (
+	PublicMonitorV2ParamsCustomMetricsDtoKindCORRELATEDMETRICS      PublicMonitorV2ParamsCustomMetricsDtoKind = "CORRELATED_METRICS"
+	PublicMonitorV2ParamsCustomMetricsDtoKindCUSTOMMETRICS          PublicMonitorV2ParamsCustomMetricsDtoKind = "CUSTOM_METRICS"
+	PublicMonitorV2ParamsCustomMetricsDtoKindDBT                    PublicMonitorV2ParamsCustomMetricsDtoKind = "DBT"
+	PublicMonitorV2ParamsCustomMetricsDtoKindDISTRIBUTIONCHANGE     PublicMonitorV2ParamsCustomMetricsDtoKind = "DISTRIBUTION_CHANGE"
+	PublicMonitorV2ParamsCustomMetricsDtoKindDUPLICATES             PublicMonitorV2ParamsCustomMetricsDtoKind = "DUPLICATES"
+	PublicMonitorV2ParamsCustomMetricsDtoKindFRESHNESS              PublicMonitorV2ParamsCustomMetricsDtoKind = "FRESHNESS"
+	PublicMonitorV2ParamsCustomMetricsDtoKindFRESHNESSUPDATETIMEGAP PublicMonitorV2ParamsCustomMetricsDtoKind = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorV2ParamsCustomMetricsDtoKindISEMAIL                PublicMonitorV2ParamsCustomMetricsDtoKind = "IS_EMAIL"
+	PublicMonitorV2ParamsCustomMetricsDtoKindISPHONENUMBER          PublicMonitorV2ParamsCustomMetricsDtoKind = "IS_PHONE_NUMBER"
+	PublicMonitorV2ParamsCustomMetricsDtoKindISUUID                 PublicMonitorV2ParamsCustomMetricsDtoKind = "IS_UUID"
+	PublicMonitorV2ParamsCustomMetricsDtoKindMATCHESREGEX           PublicMonitorV2ParamsCustomMetricsDtoKind = "MATCHES_REGEX"
+	PublicMonitorV2ParamsCustomMetricsDtoKindMETRICS                PublicMonitorV2ParamsCustomMetricsDtoKind = "METRICS"
+	PublicMonitorV2ParamsCustomMetricsDtoKindNOCODECONDITIONS       PublicMonitorV2ParamsCustomMetricsDtoKind = "NO_CODE_CONDITIONS"
+	PublicMonitorV2ParamsCustomMetricsDtoKindNULLS                  PublicMonitorV2ParamsCustomMetricsDtoKind = "NULLS"
+	PublicMonitorV2ParamsCustomMetricsDtoKindREFERENTIALINTEGRITY   PublicMonitorV2ParamsCustomMetricsDtoKind = "REFERENTIAL_INTEGRITY"
+	PublicMonitorV2ParamsCustomMetricsDtoKindROWLEVELDUPLICATES     PublicMonitorV2ParamsCustomMetricsDtoKind = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorV2ParamsCustomMetricsDtoKindSCHEMACHANGE           PublicMonitorV2ParamsCustomMetricsDtoKind = "SCHEMA_CHANGE"
+	PublicMonitorV2ParamsCustomMetricsDtoKindSQLCONDITION           PublicMonitorV2ParamsCustomMetricsDtoKind = "SQL_CONDITION"
+	PublicMonitorV2ParamsCustomMetricsDtoKindSQLQUERY               PublicMonitorV2ParamsCustomMetricsDtoKind = "SQL_QUERY"
+	PublicMonitorV2ParamsCustomMetricsDtoKindUNIQUE                 PublicMonitorV2ParamsCustomMetricsDtoKind = "UNIQUE"
+	PublicMonitorV2ParamsCustomMetricsDtoKindVALUELISTVALIDATION    PublicMonitorV2ParamsCustomMetricsDtoKind = "VALUE_LIST_VALIDATION"
+	PublicMonitorV2ParamsCustomMetricsDtoKindVALUERANGE             PublicMonitorV2ParamsCustomMetricsDtoKind = "VALUE_RANGE"
+	PublicMonitorV2ParamsCustomMetricsDtoKindVOLUME                 PublicMonitorV2ParamsCustomMetricsDtoKind = "VOLUME"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsCustomMetricsDtoKind enum.
+func (e PublicMonitorV2ParamsCustomMetricsDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ParamsCustomMetricsDtoKindCORRELATEDMETRICS:
+		return true
+	case PublicMonitorV2ParamsCustomMetricsDtoKindCUSTOMMETRICS:
+		return true
+	case PublicMonitorV2ParamsCustomMetricsDtoKindDBT:
+		return true
+	case PublicMonitorV2ParamsCustomMetricsDtoKindDISTRIBUTIONCHANGE:
+		return true
+	case PublicMonitorV2ParamsCustomMetricsDtoKindDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsCustomMetricsDtoKindFRESHNESS:
+		return true
+	case PublicMonitorV2ParamsCustomMetricsDtoKindFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorV2ParamsCustomMetricsDtoKindISEMAIL:
+		return true
+	case PublicMonitorV2ParamsCustomMetricsDtoKindISPHONENUMBER:
+		return true
+	case PublicMonitorV2ParamsCustomMetricsDtoKindISUUID:
+		return true
+	case PublicMonitorV2ParamsCustomMetricsDtoKindMATCHESREGEX:
+		return true
+	case PublicMonitorV2ParamsCustomMetricsDtoKindMETRICS:
+		return true
+	case PublicMonitorV2ParamsCustomMetricsDtoKindNOCODECONDITIONS:
+		return true
+	case PublicMonitorV2ParamsCustomMetricsDtoKindNULLS:
+		return true
+	case PublicMonitorV2ParamsCustomMetricsDtoKindREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorV2ParamsCustomMetricsDtoKindROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsCustomMetricsDtoKindSCHEMACHANGE:
+		return true
+	case PublicMonitorV2ParamsCustomMetricsDtoKindSQLCONDITION:
+		return true
+	case PublicMonitorV2ParamsCustomMetricsDtoKindSQLQUERY:
+		return true
+	case PublicMonitorV2ParamsCustomMetricsDtoKindUNIQUE:
+		return true
+	case PublicMonitorV2ParamsCustomMetricsDtoKindVALUELISTVALIDATION:
+		return true
+	case PublicMonitorV2ParamsCustomMetricsDtoKindVALUERANGE:
+		return true
+	case PublicMonitorV2ParamsCustomMetricsDtoKindVOLUME:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsDbtDtoKind.
+const (
+	PublicMonitorV2ParamsDbtDtoKindCORRELATEDMETRICS      PublicMonitorV2ParamsDbtDtoKind = "CORRELATED_METRICS"
+	PublicMonitorV2ParamsDbtDtoKindCUSTOMMETRICS          PublicMonitorV2ParamsDbtDtoKind = "CUSTOM_METRICS"
+	PublicMonitorV2ParamsDbtDtoKindDBT                    PublicMonitorV2ParamsDbtDtoKind = "DBT"
+	PublicMonitorV2ParamsDbtDtoKindDISTRIBUTIONCHANGE     PublicMonitorV2ParamsDbtDtoKind = "DISTRIBUTION_CHANGE"
+	PublicMonitorV2ParamsDbtDtoKindDUPLICATES             PublicMonitorV2ParamsDbtDtoKind = "DUPLICATES"
+	PublicMonitorV2ParamsDbtDtoKindFRESHNESS              PublicMonitorV2ParamsDbtDtoKind = "FRESHNESS"
+	PublicMonitorV2ParamsDbtDtoKindFRESHNESSUPDATETIMEGAP PublicMonitorV2ParamsDbtDtoKind = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorV2ParamsDbtDtoKindISEMAIL                PublicMonitorV2ParamsDbtDtoKind = "IS_EMAIL"
+	PublicMonitorV2ParamsDbtDtoKindISPHONENUMBER          PublicMonitorV2ParamsDbtDtoKind = "IS_PHONE_NUMBER"
+	PublicMonitorV2ParamsDbtDtoKindISUUID                 PublicMonitorV2ParamsDbtDtoKind = "IS_UUID"
+	PublicMonitorV2ParamsDbtDtoKindMATCHESREGEX           PublicMonitorV2ParamsDbtDtoKind = "MATCHES_REGEX"
+	PublicMonitorV2ParamsDbtDtoKindMETRICS                PublicMonitorV2ParamsDbtDtoKind = "METRICS"
+	PublicMonitorV2ParamsDbtDtoKindNOCODECONDITIONS       PublicMonitorV2ParamsDbtDtoKind = "NO_CODE_CONDITIONS"
+	PublicMonitorV2ParamsDbtDtoKindNULLS                  PublicMonitorV2ParamsDbtDtoKind = "NULLS"
+	PublicMonitorV2ParamsDbtDtoKindREFERENTIALINTEGRITY   PublicMonitorV2ParamsDbtDtoKind = "REFERENTIAL_INTEGRITY"
+	PublicMonitorV2ParamsDbtDtoKindROWLEVELDUPLICATES     PublicMonitorV2ParamsDbtDtoKind = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorV2ParamsDbtDtoKindSCHEMACHANGE           PublicMonitorV2ParamsDbtDtoKind = "SCHEMA_CHANGE"
+	PublicMonitorV2ParamsDbtDtoKindSQLCONDITION           PublicMonitorV2ParamsDbtDtoKind = "SQL_CONDITION"
+	PublicMonitorV2ParamsDbtDtoKindSQLQUERY               PublicMonitorV2ParamsDbtDtoKind = "SQL_QUERY"
+	PublicMonitorV2ParamsDbtDtoKindUNIQUE                 PublicMonitorV2ParamsDbtDtoKind = "UNIQUE"
+	PublicMonitorV2ParamsDbtDtoKindVALUELISTVALIDATION    PublicMonitorV2ParamsDbtDtoKind = "VALUE_LIST_VALIDATION"
+	PublicMonitorV2ParamsDbtDtoKindVALUERANGE             PublicMonitorV2ParamsDbtDtoKind = "VALUE_RANGE"
+	PublicMonitorV2ParamsDbtDtoKindVOLUME                 PublicMonitorV2ParamsDbtDtoKind = "VOLUME"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsDbtDtoKind enum.
+func (e PublicMonitorV2ParamsDbtDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ParamsDbtDtoKindCORRELATEDMETRICS:
+		return true
+	case PublicMonitorV2ParamsDbtDtoKindCUSTOMMETRICS:
+		return true
+	case PublicMonitorV2ParamsDbtDtoKindDBT:
+		return true
+	case PublicMonitorV2ParamsDbtDtoKindDISTRIBUTIONCHANGE:
+		return true
+	case PublicMonitorV2ParamsDbtDtoKindDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsDbtDtoKindFRESHNESS:
+		return true
+	case PublicMonitorV2ParamsDbtDtoKindFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorV2ParamsDbtDtoKindISEMAIL:
+		return true
+	case PublicMonitorV2ParamsDbtDtoKindISPHONENUMBER:
+		return true
+	case PublicMonitorV2ParamsDbtDtoKindISUUID:
+		return true
+	case PublicMonitorV2ParamsDbtDtoKindMATCHESREGEX:
+		return true
+	case PublicMonitorV2ParamsDbtDtoKindMETRICS:
+		return true
+	case PublicMonitorV2ParamsDbtDtoKindNOCODECONDITIONS:
+		return true
+	case PublicMonitorV2ParamsDbtDtoKindNULLS:
+		return true
+	case PublicMonitorV2ParamsDbtDtoKindREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorV2ParamsDbtDtoKindROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsDbtDtoKindSCHEMACHANGE:
+		return true
+	case PublicMonitorV2ParamsDbtDtoKindSQLCONDITION:
+		return true
+	case PublicMonitorV2ParamsDbtDtoKindSQLQUERY:
+		return true
+	case PublicMonitorV2ParamsDbtDtoKindUNIQUE:
+		return true
+	case PublicMonitorV2ParamsDbtDtoKindVALUELISTVALIDATION:
+		return true
+	case PublicMonitorV2ParamsDbtDtoKindVALUERANGE:
+		return true
+	case PublicMonitorV2ParamsDbtDtoKindVOLUME:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsDistributionChangeDtoKind.
+const (
+	PublicMonitorV2ParamsDistributionChangeDtoKindCORRELATEDMETRICS      PublicMonitorV2ParamsDistributionChangeDtoKind = "CORRELATED_METRICS"
+	PublicMonitorV2ParamsDistributionChangeDtoKindCUSTOMMETRICS          PublicMonitorV2ParamsDistributionChangeDtoKind = "CUSTOM_METRICS"
+	PublicMonitorV2ParamsDistributionChangeDtoKindDBT                    PublicMonitorV2ParamsDistributionChangeDtoKind = "DBT"
+	PublicMonitorV2ParamsDistributionChangeDtoKindDISTRIBUTIONCHANGE     PublicMonitorV2ParamsDistributionChangeDtoKind = "DISTRIBUTION_CHANGE"
+	PublicMonitorV2ParamsDistributionChangeDtoKindDUPLICATES             PublicMonitorV2ParamsDistributionChangeDtoKind = "DUPLICATES"
+	PublicMonitorV2ParamsDistributionChangeDtoKindFRESHNESS              PublicMonitorV2ParamsDistributionChangeDtoKind = "FRESHNESS"
+	PublicMonitorV2ParamsDistributionChangeDtoKindFRESHNESSUPDATETIMEGAP PublicMonitorV2ParamsDistributionChangeDtoKind = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorV2ParamsDistributionChangeDtoKindISEMAIL                PublicMonitorV2ParamsDistributionChangeDtoKind = "IS_EMAIL"
+	PublicMonitorV2ParamsDistributionChangeDtoKindISPHONENUMBER          PublicMonitorV2ParamsDistributionChangeDtoKind = "IS_PHONE_NUMBER"
+	PublicMonitorV2ParamsDistributionChangeDtoKindISUUID                 PublicMonitorV2ParamsDistributionChangeDtoKind = "IS_UUID"
+	PublicMonitorV2ParamsDistributionChangeDtoKindMATCHESREGEX           PublicMonitorV2ParamsDistributionChangeDtoKind = "MATCHES_REGEX"
+	PublicMonitorV2ParamsDistributionChangeDtoKindMETRICS                PublicMonitorV2ParamsDistributionChangeDtoKind = "METRICS"
+	PublicMonitorV2ParamsDistributionChangeDtoKindNOCODECONDITIONS       PublicMonitorV2ParamsDistributionChangeDtoKind = "NO_CODE_CONDITIONS"
+	PublicMonitorV2ParamsDistributionChangeDtoKindNULLS                  PublicMonitorV2ParamsDistributionChangeDtoKind = "NULLS"
+	PublicMonitorV2ParamsDistributionChangeDtoKindREFERENTIALINTEGRITY   PublicMonitorV2ParamsDistributionChangeDtoKind = "REFERENTIAL_INTEGRITY"
+	PublicMonitorV2ParamsDistributionChangeDtoKindROWLEVELDUPLICATES     PublicMonitorV2ParamsDistributionChangeDtoKind = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorV2ParamsDistributionChangeDtoKindSCHEMACHANGE           PublicMonitorV2ParamsDistributionChangeDtoKind = "SCHEMA_CHANGE"
+	PublicMonitorV2ParamsDistributionChangeDtoKindSQLCONDITION           PublicMonitorV2ParamsDistributionChangeDtoKind = "SQL_CONDITION"
+	PublicMonitorV2ParamsDistributionChangeDtoKindSQLQUERY               PublicMonitorV2ParamsDistributionChangeDtoKind = "SQL_QUERY"
+	PublicMonitorV2ParamsDistributionChangeDtoKindUNIQUE                 PublicMonitorV2ParamsDistributionChangeDtoKind = "UNIQUE"
+	PublicMonitorV2ParamsDistributionChangeDtoKindVALUELISTVALIDATION    PublicMonitorV2ParamsDistributionChangeDtoKind = "VALUE_LIST_VALIDATION"
+	PublicMonitorV2ParamsDistributionChangeDtoKindVALUERANGE             PublicMonitorV2ParamsDistributionChangeDtoKind = "VALUE_RANGE"
+	PublicMonitorV2ParamsDistributionChangeDtoKindVOLUME                 PublicMonitorV2ParamsDistributionChangeDtoKind = "VOLUME"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsDistributionChangeDtoKind enum.
+func (e PublicMonitorV2ParamsDistributionChangeDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ParamsDistributionChangeDtoKindCORRELATEDMETRICS:
+		return true
+	case PublicMonitorV2ParamsDistributionChangeDtoKindCUSTOMMETRICS:
+		return true
+	case PublicMonitorV2ParamsDistributionChangeDtoKindDBT:
+		return true
+	case PublicMonitorV2ParamsDistributionChangeDtoKindDISTRIBUTIONCHANGE:
+		return true
+	case PublicMonitorV2ParamsDistributionChangeDtoKindDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsDistributionChangeDtoKindFRESHNESS:
+		return true
+	case PublicMonitorV2ParamsDistributionChangeDtoKindFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorV2ParamsDistributionChangeDtoKindISEMAIL:
+		return true
+	case PublicMonitorV2ParamsDistributionChangeDtoKindISPHONENUMBER:
+		return true
+	case PublicMonitorV2ParamsDistributionChangeDtoKindISUUID:
+		return true
+	case PublicMonitorV2ParamsDistributionChangeDtoKindMATCHESREGEX:
+		return true
+	case PublicMonitorV2ParamsDistributionChangeDtoKindMETRICS:
+		return true
+	case PublicMonitorV2ParamsDistributionChangeDtoKindNOCODECONDITIONS:
+		return true
+	case PublicMonitorV2ParamsDistributionChangeDtoKindNULLS:
+		return true
+	case PublicMonitorV2ParamsDistributionChangeDtoKindREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorV2ParamsDistributionChangeDtoKindROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsDistributionChangeDtoKindSCHEMACHANGE:
+		return true
+	case PublicMonitorV2ParamsDistributionChangeDtoKindSQLCONDITION:
+		return true
+	case PublicMonitorV2ParamsDistributionChangeDtoKindSQLQUERY:
+		return true
+	case PublicMonitorV2ParamsDistributionChangeDtoKindUNIQUE:
+		return true
+	case PublicMonitorV2ParamsDistributionChangeDtoKindVALUELISTVALIDATION:
+		return true
+	case PublicMonitorV2ParamsDistributionChangeDtoKindVALUERANGE:
+		return true
+	case PublicMonitorV2ParamsDistributionChangeDtoKindVOLUME:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsDtoKind.
+const (
+	PublicMonitorV2ParamsDtoKindCORRELATEDMETRICS      PublicMonitorV2ParamsDtoKind = "CORRELATED_METRICS"
+	PublicMonitorV2ParamsDtoKindCUSTOMMETRICS          PublicMonitorV2ParamsDtoKind = "CUSTOM_METRICS"
+	PublicMonitorV2ParamsDtoKindDBT                    PublicMonitorV2ParamsDtoKind = "DBT"
+	PublicMonitorV2ParamsDtoKindDISTRIBUTIONCHANGE     PublicMonitorV2ParamsDtoKind = "DISTRIBUTION_CHANGE"
+	PublicMonitorV2ParamsDtoKindDUPLICATES             PublicMonitorV2ParamsDtoKind = "DUPLICATES"
+	PublicMonitorV2ParamsDtoKindFRESHNESS              PublicMonitorV2ParamsDtoKind = "FRESHNESS"
+	PublicMonitorV2ParamsDtoKindFRESHNESSUPDATETIMEGAP PublicMonitorV2ParamsDtoKind = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorV2ParamsDtoKindISEMAIL                PublicMonitorV2ParamsDtoKind = "IS_EMAIL"
+	PublicMonitorV2ParamsDtoKindISPHONENUMBER          PublicMonitorV2ParamsDtoKind = "IS_PHONE_NUMBER"
+	PublicMonitorV2ParamsDtoKindISUUID                 PublicMonitorV2ParamsDtoKind = "IS_UUID"
+	PublicMonitorV2ParamsDtoKindMATCHESREGEX           PublicMonitorV2ParamsDtoKind = "MATCHES_REGEX"
+	PublicMonitorV2ParamsDtoKindMETRICS                PublicMonitorV2ParamsDtoKind = "METRICS"
+	PublicMonitorV2ParamsDtoKindNOCODECONDITIONS       PublicMonitorV2ParamsDtoKind = "NO_CODE_CONDITIONS"
+	PublicMonitorV2ParamsDtoKindNULLS                  PublicMonitorV2ParamsDtoKind = "NULLS"
+	PublicMonitorV2ParamsDtoKindREFERENTIALINTEGRITY   PublicMonitorV2ParamsDtoKind = "REFERENTIAL_INTEGRITY"
+	PublicMonitorV2ParamsDtoKindROWLEVELDUPLICATES     PublicMonitorV2ParamsDtoKind = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorV2ParamsDtoKindSCHEMACHANGE           PublicMonitorV2ParamsDtoKind = "SCHEMA_CHANGE"
+	PublicMonitorV2ParamsDtoKindSQLCONDITION           PublicMonitorV2ParamsDtoKind = "SQL_CONDITION"
+	PublicMonitorV2ParamsDtoKindSQLQUERY               PublicMonitorV2ParamsDtoKind = "SQL_QUERY"
+	PublicMonitorV2ParamsDtoKindUNIQUE                 PublicMonitorV2ParamsDtoKind = "UNIQUE"
+	PublicMonitorV2ParamsDtoKindVALUELISTVALIDATION    PublicMonitorV2ParamsDtoKind = "VALUE_LIST_VALIDATION"
+	PublicMonitorV2ParamsDtoKindVALUERANGE             PublicMonitorV2ParamsDtoKind = "VALUE_RANGE"
+	PublicMonitorV2ParamsDtoKindVOLUME                 PublicMonitorV2ParamsDtoKind = "VOLUME"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsDtoKind enum.
+func (e PublicMonitorV2ParamsDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ParamsDtoKindCORRELATEDMETRICS:
+		return true
+	case PublicMonitorV2ParamsDtoKindCUSTOMMETRICS:
+		return true
+	case PublicMonitorV2ParamsDtoKindDBT:
+		return true
+	case PublicMonitorV2ParamsDtoKindDISTRIBUTIONCHANGE:
+		return true
+	case PublicMonitorV2ParamsDtoKindDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsDtoKindFRESHNESS:
+		return true
+	case PublicMonitorV2ParamsDtoKindFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorV2ParamsDtoKindISEMAIL:
+		return true
+	case PublicMonitorV2ParamsDtoKindISPHONENUMBER:
+		return true
+	case PublicMonitorV2ParamsDtoKindISUUID:
+		return true
+	case PublicMonitorV2ParamsDtoKindMATCHESREGEX:
+		return true
+	case PublicMonitorV2ParamsDtoKindMETRICS:
+		return true
+	case PublicMonitorV2ParamsDtoKindNOCODECONDITIONS:
+		return true
+	case PublicMonitorV2ParamsDtoKindNULLS:
+		return true
+	case PublicMonitorV2ParamsDtoKindREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorV2ParamsDtoKindROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsDtoKindSCHEMACHANGE:
+		return true
+	case PublicMonitorV2ParamsDtoKindSQLCONDITION:
+		return true
+	case PublicMonitorV2ParamsDtoKindSQLQUERY:
+		return true
+	case PublicMonitorV2ParamsDtoKindUNIQUE:
+		return true
+	case PublicMonitorV2ParamsDtoKindVALUELISTVALIDATION:
+		return true
+	case PublicMonitorV2ParamsDtoKindVALUERANGE:
+		return true
+	case PublicMonitorV2ParamsDtoKindVOLUME:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsDuplicatesDtoKind.
+const (
+	PublicMonitorV2ParamsDuplicatesDtoKindCORRELATEDMETRICS      PublicMonitorV2ParamsDuplicatesDtoKind = "CORRELATED_METRICS"
+	PublicMonitorV2ParamsDuplicatesDtoKindCUSTOMMETRICS          PublicMonitorV2ParamsDuplicatesDtoKind = "CUSTOM_METRICS"
+	PublicMonitorV2ParamsDuplicatesDtoKindDBT                    PublicMonitorV2ParamsDuplicatesDtoKind = "DBT"
+	PublicMonitorV2ParamsDuplicatesDtoKindDISTRIBUTIONCHANGE     PublicMonitorV2ParamsDuplicatesDtoKind = "DISTRIBUTION_CHANGE"
+	PublicMonitorV2ParamsDuplicatesDtoKindDUPLICATES             PublicMonitorV2ParamsDuplicatesDtoKind = "DUPLICATES"
+	PublicMonitorV2ParamsDuplicatesDtoKindFRESHNESS              PublicMonitorV2ParamsDuplicatesDtoKind = "FRESHNESS"
+	PublicMonitorV2ParamsDuplicatesDtoKindFRESHNESSUPDATETIMEGAP PublicMonitorV2ParamsDuplicatesDtoKind = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorV2ParamsDuplicatesDtoKindISEMAIL                PublicMonitorV2ParamsDuplicatesDtoKind = "IS_EMAIL"
+	PublicMonitorV2ParamsDuplicatesDtoKindISPHONENUMBER          PublicMonitorV2ParamsDuplicatesDtoKind = "IS_PHONE_NUMBER"
+	PublicMonitorV2ParamsDuplicatesDtoKindISUUID                 PublicMonitorV2ParamsDuplicatesDtoKind = "IS_UUID"
+	PublicMonitorV2ParamsDuplicatesDtoKindMATCHESREGEX           PublicMonitorV2ParamsDuplicatesDtoKind = "MATCHES_REGEX"
+	PublicMonitorV2ParamsDuplicatesDtoKindMETRICS                PublicMonitorV2ParamsDuplicatesDtoKind = "METRICS"
+	PublicMonitorV2ParamsDuplicatesDtoKindNOCODECONDITIONS       PublicMonitorV2ParamsDuplicatesDtoKind = "NO_CODE_CONDITIONS"
+	PublicMonitorV2ParamsDuplicatesDtoKindNULLS                  PublicMonitorV2ParamsDuplicatesDtoKind = "NULLS"
+	PublicMonitorV2ParamsDuplicatesDtoKindREFERENTIALINTEGRITY   PublicMonitorV2ParamsDuplicatesDtoKind = "REFERENTIAL_INTEGRITY"
+	PublicMonitorV2ParamsDuplicatesDtoKindROWLEVELDUPLICATES     PublicMonitorV2ParamsDuplicatesDtoKind = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorV2ParamsDuplicatesDtoKindSCHEMACHANGE           PublicMonitorV2ParamsDuplicatesDtoKind = "SCHEMA_CHANGE"
+	PublicMonitorV2ParamsDuplicatesDtoKindSQLCONDITION           PublicMonitorV2ParamsDuplicatesDtoKind = "SQL_CONDITION"
+	PublicMonitorV2ParamsDuplicatesDtoKindSQLQUERY               PublicMonitorV2ParamsDuplicatesDtoKind = "SQL_QUERY"
+	PublicMonitorV2ParamsDuplicatesDtoKindUNIQUE                 PublicMonitorV2ParamsDuplicatesDtoKind = "UNIQUE"
+	PublicMonitorV2ParamsDuplicatesDtoKindVALUELISTVALIDATION    PublicMonitorV2ParamsDuplicatesDtoKind = "VALUE_LIST_VALIDATION"
+	PublicMonitorV2ParamsDuplicatesDtoKindVALUERANGE             PublicMonitorV2ParamsDuplicatesDtoKind = "VALUE_RANGE"
+	PublicMonitorV2ParamsDuplicatesDtoKindVOLUME                 PublicMonitorV2ParamsDuplicatesDtoKind = "VOLUME"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsDuplicatesDtoKind enum.
+func (e PublicMonitorV2ParamsDuplicatesDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ParamsDuplicatesDtoKindCORRELATEDMETRICS:
+		return true
+	case PublicMonitorV2ParamsDuplicatesDtoKindCUSTOMMETRICS:
+		return true
+	case PublicMonitorV2ParamsDuplicatesDtoKindDBT:
+		return true
+	case PublicMonitorV2ParamsDuplicatesDtoKindDISTRIBUTIONCHANGE:
+		return true
+	case PublicMonitorV2ParamsDuplicatesDtoKindDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsDuplicatesDtoKindFRESHNESS:
+		return true
+	case PublicMonitorV2ParamsDuplicatesDtoKindFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorV2ParamsDuplicatesDtoKindISEMAIL:
+		return true
+	case PublicMonitorV2ParamsDuplicatesDtoKindISPHONENUMBER:
+		return true
+	case PublicMonitorV2ParamsDuplicatesDtoKindISUUID:
+		return true
+	case PublicMonitorV2ParamsDuplicatesDtoKindMATCHESREGEX:
+		return true
+	case PublicMonitorV2ParamsDuplicatesDtoKindMETRICS:
+		return true
+	case PublicMonitorV2ParamsDuplicatesDtoKindNOCODECONDITIONS:
+		return true
+	case PublicMonitorV2ParamsDuplicatesDtoKindNULLS:
+		return true
+	case PublicMonitorV2ParamsDuplicatesDtoKindREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorV2ParamsDuplicatesDtoKindROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsDuplicatesDtoKindSCHEMACHANGE:
+		return true
+	case PublicMonitorV2ParamsDuplicatesDtoKindSQLCONDITION:
+		return true
+	case PublicMonitorV2ParamsDuplicatesDtoKindSQLQUERY:
+		return true
+	case PublicMonitorV2ParamsDuplicatesDtoKindUNIQUE:
+		return true
+	case PublicMonitorV2ParamsDuplicatesDtoKindVALUELISTVALIDATION:
+		return true
+	case PublicMonitorV2ParamsDuplicatesDtoKindVALUERANGE:
+		return true
+	case PublicMonitorV2ParamsDuplicatesDtoKindVOLUME:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsEmailFormatDtoKind.
+const (
+	PublicMonitorV2ParamsEmailFormatDtoKindCORRELATEDMETRICS      PublicMonitorV2ParamsEmailFormatDtoKind = "CORRELATED_METRICS"
+	PublicMonitorV2ParamsEmailFormatDtoKindCUSTOMMETRICS          PublicMonitorV2ParamsEmailFormatDtoKind = "CUSTOM_METRICS"
+	PublicMonitorV2ParamsEmailFormatDtoKindDBT                    PublicMonitorV2ParamsEmailFormatDtoKind = "DBT"
+	PublicMonitorV2ParamsEmailFormatDtoKindDISTRIBUTIONCHANGE     PublicMonitorV2ParamsEmailFormatDtoKind = "DISTRIBUTION_CHANGE"
+	PublicMonitorV2ParamsEmailFormatDtoKindDUPLICATES             PublicMonitorV2ParamsEmailFormatDtoKind = "DUPLICATES"
+	PublicMonitorV2ParamsEmailFormatDtoKindFRESHNESS              PublicMonitorV2ParamsEmailFormatDtoKind = "FRESHNESS"
+	PublicMonitorV2ParamsEmailFormatDtoKindFRESHNESSUPDATETIMEGAP PublicMonitorV2ParamsEmailFormatDtoKind = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorV2ParamsEmailFormatDtoKindISEMAIL                PublicMonitorV2ParamsEmailFormatDtoKind = "IS_EMAIL"
+	PublicMonitorV2ParamsEmailFormatDtoKindISPHONENUMBER          PublicMonitorV2ParamsEmailFormatDtoKind = "IS_PHONE_NUMBER"
+	PublicMonitorV2ParamsEmailFormatDtoKindISUUID                 PublicMonitorV2ParamsEmailFormatDtoKind = "IS_UUID"
+	PublicMonitorV2ParamsEmailFormatDtoKindMATCHESREGEX           PublicMonitorV2ParamsEmailFormatDtoKind = "MATCHES_REGEX"
+	PublicMonitorV2ParamsEmailFormatDtoKindMETRICS                PublicMonitorV2ParamsEmailFormatDtoKind = "METRICS"
+	PublicMonitorV2ParamsEmailFormatDtoKindNOCODECONDITIONS       PublicMonitorV2ParamsEmailFormatDtoKind = "NO_CODE_CONDITIONS"
+	PublicMonitorV2ParamsEmailFormatDtoKindNULLS                  PublicMonitorV2ParamsEmailFormatDtoKind = "NULLS"
+	PublicMonitorV2ParamsEmailFormatDtoKindREFERENTIALINTEGRITY   PublicMonitorV2ParamsEmailFormatDtoKind = "REFERENTIAL_INTEGRITY"
+	PublicMonitorV2ParamsEmailFormatDtoKindROWLEVELDUPLICATES     PublicMonitorV2ParamsEmailFormatDtoKind = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorV2ParamsEmailFormatDtoKindSCHEMACHANGE           PublicMonitorV2ParamsEmailFormatDtoKind = "SCHEMA_CHANGE"
+	PublicMonitorV2ParamsEmailFormatDtoKindSQLCONDITION           PublicMonitorV2ParamsEmailFormatDtoKind = "SQL_CONDITION"
+	PublicMonitorV2ParamsEmailFormatDtoKindSQLQUERY               PublicMonitorV2ParamsEmailFormatDtoKind = "SQL_QUERY"
+	PublicMonitorV2ParamsEmailFormatDtoKindUNIQUE                 PublicMonitorV2ParamsEmailFormatDtoKind = "UNIQUE"
+	PublicMonitorV2ParamsEmailFormatDtoKindVALUELISTVALIDATION    PublicMonitorV2ParamsEmailFormatDtoKind = "VALUE_LIST_VALIDATION"
+	PublicMonitorV2ParamsEmailFormatDtoKindVALUERANGE             PublicMonitorV2ParamsEmailFormatDtoKind = "VALUE_RANGE"
+	PublicMonitorV2ParamsEmailFormatDtoKindVOLUME                 PublicMonitorV2ParamsEmailFormatDtoKind = "VOLUME"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsEmailFormatDtoKind enum.
+func (e PublicMonitorV2ParamsEmailFormatDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ParamsEmailFormatDtoKindCORRELATEDMETRICS:
+		return true
+	case PublicMonitorV2ParamsEmailFormatDtoKindCUSTOMMETRICS:
+		return true
+	case PublicMonitorV2ParamsEmailFormatDtoKindDBT:
+		return true
+	case PublicMonitorV2ParamsEmailFormatDtoKindDISTRIBUTIONCHANGE:
+		return true
+	case PublicMonitorV2ParamsEmailFormatDtoKindDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsEmailFormatDtoKindFRESHNESS:
+		return true
+	case PublicMonitorV2ParamsEmailFormatDtoKindFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorV2ParamsEmailFormatDtoKindISEMAIL:
+		return true
+	case PublicMonitorV2ParamsEmailFormatDtoKindISPHONENUMBER:
+		return true
+	case PublicMonitorV2ParamsEmailFormatDtoKindISUUID:
+		return true
+	case PublicMonitorV2ParamsEmailFormatDtoKindMATCHESREGEX:
+		return true
+	case PublicMonitorV2ParamsEmailFormatDtoKindMETRICS:
+		return true
+	case PublicMonitorV2ParamsEmailFormatDtoKindNOCODECONDITIONS:
+		return true
+	case PublicMonitorV2ParamsEmailFormatDtoKindNULLS:
+		return true
+	case PublicMonitorV2ParamsEmailFormatDtoKindREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorV2ParamsEmailFormatDtoKindROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsEmailFormatDtoKindSCHEMACHANGE:
+		return true
+	case PublicMonitorV2ParamsEmailFormatDtoKindSQLCONDITION:
+		return true
+	case PublicMonitorV2ParamsEmailFormatDtoKindSQLQUERY:
+		return true
+	case PublicMonitorV2ParamsEmailFormatDtoKindUNIQUE:
+		return true
+	case PublicMonitorV2ParamsEmailFormatDtoKindVALUELISTVALIDATION:
+		return true
+	case PublicMonitorV2ParamsEmailFormatDtoKindVALUERANGE:
+		return true
+	case PublicMonitorV2ParamsEmailFormatDtoKindVOLUME:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsFreshnessDtoKind.
+const (
+	PublicMonitorV2ParamsFreshnessDtoKindCORRELATEDMETRICS      PublicMonitorV2ParamsFreshnessDtoKind = "CORRELATED_METRICS"
+	PublicMonitorV2ParamsFreshnessDtoKindCUSTOMMETRICS          PublicMonitorV2ParamsFreshnessDtoKind = "CUSTOM_METRICS"
+	PublicMonitorV2ParamsFreshnessDtoKindDBT                    PublicMonitorV2ParamsFreshnessDtoKind = "DBT"
+	PublicMonitorV2ParamsFreshnessDtoKindDISTRIBUTIONCHANGE     PublicMonitorV2ParamsFreshnessDtoKind = "DISTRIBUTION_CHANGE"
+	PublicMonitorV2ParamsFreshnessDtoKindDUPLICATES             PublicMonitorV2ParamsFreshnessDtoKind = "DUPLICATES"
+	PublicMonitorV2ParamsFreshnessDtoKindFRESHNESS              PublicMonitorV2ParamsFreshnessDtoKind = "FRESHNESS"
+	PublicMonitorV2ParamsFreshnessDtoKindFRESHNESSUPDATETIMEGAP PublicMonitorV2ParamsFreshnessDtoKind = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorV2ParamsFreshnessDtoKindISEMAIL                PublicMonitorV2ParamsFreshnessDtoKind = "IS_EMAIL"
+	PublicMonitorV2ParamsFreshnessDtoKindISPHONENUMBER          PublicMonitorV2ParamsFreshnessDtoKind = "IS_PHONE_NUMBER"
+	PublicMonitorV2ParamsFreshnessDtoKindISUUID                 PublicMonitorV2ParamsFreshnessDtoKind = "IS_UUID"
+	PublicMonitorV2ParamsFreshnessDtoKindMATCHESREGEX           PublicMonitorV2ParamsFreshnessDtoKind = "MATCHES_REGEX"
+	PublicMonitorV2ParamsFreshnessDtoKindMETRICS                PublicMonitorV2ParamsFreshnessDtoKind = "METRICS"
+	PublicMonitorV2ParamsFreshnessDtoKindNOCODECONDITIONS       PublicMonitorV2ParamsFreshnessDtoKind = "NO_CODE_CONDITIONS"
+	PublicMonitorV2ParamsFreshnessDtoKindNULLS                  PublicMonitorV2ParamsFreshnessDtoKind = "NULLS"
+	PublicMonitorV2ParamsFreshnessDtoKindREFERENTIALINTEGRITY   PublicMonitorV2ParamsFreshnessDtoKind = "REFERENTIAL_INTEGRITY"
+	PublicMonitorV2ParamsFreshnessDtoKindROWLEVELDUPLICATES     PublicMonitorV2ParamsFreshnessDtoKind = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorV2ParamsFreshnessDtoKindSCHEMACHANGE           PublicMonitorV2ParamsFreshnessDtoKind = "SCHEMA_CHANGE"
+	PublicMonitorV2ParamsFreshnessDtoKindSQLCONDITION           PublicMonitorV2ParamsFreshnessDtoKind = "SQL_CONDITION"
+	PublicMonitorV2ParamsFreshnessDtoKindSQLQUERY               PublicMonitorV2ParamsFreshnessDtoKind = "SQL_QUERY"
+	PublicMonitorV2ParamsFreshnessDtoKindUNIQUE                 PublicMonitorV2ParamsFreshnessDtoKind = "UNIQUE"
+	PublicMonitorV2ParamsFreshnessDtoKindVALUELISTVALIDATION    PublicMonitorV2ParamsFreshnessDtoKind = "VALUE_LIST_VALIDATION"
+	PublicMonitorV2ParamsFreshnessDtoKindVALUERANGE             PublicMonitorV2ParamsFreshnessDtoKind = "VALUE_RANGE"
+	PublicMonitorV2ParamsFreshnessDtoKindVOLUME                 PublicMonitorV2ParamsFreshnessDtoKind = "VOLUME"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsFreshnessDtoKind enum.
+func (e PublicMonitorV2ParamsFreshnessDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ParamsFreshnessDtoKindCORRELATEDMETRICS:
+		return true
+	case PublicMonitorV2ParamsFreshnessDtoKindCUSTOMMETRICS:
+		return true
+	case PublicMonitorV2ParamsFreshnessDtoKindDBT:
+		return true
+	case PublicMonitorV2ParamsFreshnessDtoKindDISTRIBUTIONCHANGE:
+		return true
+	case PublicMonitorV2ParamsFreshnessDtoKindDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsFreshnessDtoKindFRESHNESS:
+		return true
+	case PublicMonitorV2ParamsFreshnessDtoKindFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorV2ParamsFreshnessDtoKindISEMAIL:
+		return true
+	case PublicMonitorV2ParamsFreshnessDtoKindISPHONENUMBER:
+		return true
+	case PublicMonitorV2ParamsFreshnessDtoKindISUUID:
+		return true
+	case PublicMonitorV2ParamsFreshnessDtoKindMATCHESREGEX:
+		return true
+	case PublicMonitorV2ParamsFreshnessDtoKindMETRICS:
+		return true
+	case PublicMonitorV2ParamsFreshnessDtoKindNOCODECONDITIONS:
+		return true
+	case PublicMonitorV2ParamsFreshnessDtoKindNULLS:
+		return true
+	case PublicMonitorV2ParamsFreshnessDtoKindREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorV2ParamsFreshnessDtoKindROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsFreshnessDtoKindSCHEMACHANGE:
+		return true
+	case PublicMonitorV2ParamsFreshnessDtoKindSQLCONDITION:
+		return true
+	case PublicMonitorV2ParamsFreshnessDtoKindSQLQUERY:
+		return true
+	case PublicMonitorV2ParamsFreshnessDtoKindUNIQUE:
+		return true
+	case PublicMonitorV2ParamsFreshnessDtoKindVALUELISTVALIDATION:
+		return true
+	case PublicMonitorV2ParamsFreshnessDtoKindVALUERANGE:
+		return true
+	case PublicMonitorV2ParamsFreshnessDtoKindVOLUME:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind.
+const (
+	PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindCORRELATEDMETRICS      PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind = "CORRELATED_METRICS"
+	PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindCUSTOMMETRICS          PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind = "CUSTOM_METRICS"
+	PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindDBT                    PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind = "DBT"
+	PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindDISTRIBUTIONCHANGE     PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind = "DISTRIBUTION_CHANGE"
+	PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindDUPLICATES             PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind = "DUPLICATES"
+	PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindFRESHNESS              PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind = "FRESHNESS"
+	PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindFRESHNESSUPDATETIMEGAP PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindISEMAIL                PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind = "IS_EMAIL"
+	PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindISPHONENUMBER          PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind = "IS_PHONE_NUMBER"
+	PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindISUUID                 PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind = "IS_UUID"
+	PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindMATCHESREGEX           PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind = "MATCHES_REGEX"
+	PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindMETRICS                PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind = "METRICS"
+	PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindNOCODECONDITIONS       PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind = "NO_CODE_CONDITIONS"
+	PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindNULLS                  PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind = "NULLS"
+	PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindREFERENTIALINTEGRITY   PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind = "REFERENTIAL_INTEGRITY"
+	PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindROWLEVELDUPLICATES     PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindSCHEMACHANGE           PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind = "SCHEMA_CHANGE"
+	PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindSQLCONDITION           PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind = "SQL_CONDITION"
+	PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindSQLQUERY               PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind = "SQL_QUERY"
+	PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindUNIQUE                 PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind = "UNIQUE"
+	PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindVALUELISTVALIDATION    PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind = "VALUE_LIST_VALIDATION"
+	PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindVALUERANGE             PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind = "VALUE_RANGE"
+	PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindVOLUME                 PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind = "VOLUME"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind enum.
+func (e PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindCORRELATEDMETRICS:
+		return true
+	case PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindCUSTOMMETRICS:
+		return true
+	case PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindDBT:
+		return true
+	case PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindDISTRIBUTIONCHANGE:
+		return true
+	case PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindFRESHNESS:
+		return true
+	case PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindISEMAIL:
+		return true
+	case PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindISPHONENUMBER:
+		return true
+	case PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindISUUID:
+		return true
+	case PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindMATCHESREGEX:
+		return true
+	case PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindMETRICS:
+		return true
+	case PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindNOCODECONDITIONS:
+		return true
+	case PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindNULLS:
+		return true
+	case PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindSCHEMACHANGE:
+		return true
+	case PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindSQLCONDITION:
+		return true
+	case PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindSQLQUERY:
+		return true
+	case PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindUNIQUE:
+		return true
+	case PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindVALUELISTVALIDATION:
+		return true
+	case PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindVALUERANGE:
+		return true
+	case PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKindVOLUME:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsMatchesRegexDtoKind.
+const (
+	PublicMonitorV2ParamsMatchesRegexDtoKindCORRELATEDMETRICS      PublicMonitorV2ParamsMatchesRegexDtoKind = "CORRELATED_METRICS"
+	PublicMonitorV2ParamsMatchesRegexDtoKindCUSTOMMETRICS          PublicMonitorV2ParamsMatchesRegexDtoKind = "CUSTOM_METRICS"
+	PublicMonitorV2ParamsMatchesRegexDtoKindDBT                    PublicMonitorV2ParamsMatchesRegexDtoKind = "DBT"
+	PublicMonitorV2ParamsMatchesRegexDtoKindDISTRIBUTIONCHANGE     PublicMonitorV2ParamsMatchesRegexDtoKind = "DISTRIBUTION_CHANGE"
+	PublicMonitorV2ParamsMatchesRegexDtoKindDUPLICATES             PublicMonitorV2ParamsMatchesRegexDtoKind = "DUPLICATES"
+	PublicMonitorV2ParamsMatchesRegexDtoKindFRESHNESS              PublicMonitorV2ParamsMatchesRegexDtoKind = "FRESHNESS"
+	PublicMonitorV2ParamsMatchesRegexDtoKindFRESHNESSUPDATETIMEGAP PublicMonitorV2ParamsMatchesRegexDtoKind = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorV2ParamsMatchesRegexDtoKindISEMAIL                PublicMonitorV2ParamsMatchesRegexDtoKind = "IS_EMAIL"
+	PublicMonitorV2ParamsMatchesRegexDtoKindISPHONENUMBER          PublicMonitorV2ParamsMatchesRegexDtoKind = "IS_PHONE_NUMBER"
+	PublicMonitorV2ParamsMatchesRegexDtoKindISUUID                 PublicMonitorV2ParamsMatchesRegexDtoKind = "IS_UUID"
+	PublicMonitorV2ParamsMatchesRegexDtoKindMATCHESREGEX           PublicMonitorV2ParamsMatchesRegexDtoKind = "MATCHES_REGEX"
+	PublicMonitorV2ParamsMatchesRegexDtoKindMETRICS                PublicMonitorV2ParamsMatchesRegexDtoKind = "METRICS"
+	PublicMonitorV2ParamsMatchesRegexDtoKindNOCODECONDITIONS       PublicMonitorV2ParamsMatchesRegexDtoKind = "NO_CODE_CONDITIONS"
+	PublicMonitorV2ParamsMatchesRegexDtoKindNULLS                  PublicMonitorV2ParamsMatchesRegexDtoKind = "NULLS"
+	PublicMonitorV2ParamsMatchesRegexDtoKindREFERENTIALINTEGRITY   PublicMonitorV2ParamsMatchesRegexDtoKind = "REFERENTIAL_INTEGRITY"
+	PublicMonitorV2ParamsMatchesRegexDtoKindROWLEVELDUPLICATES     PublicMonitorV2ParamsMatchesRegexDtoKind = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorV2ParamsMatchesRegexDtoKindSCHEMACHANGE           PublicMonitorV2ParamsMatchesRegexDtoKind = "SCHEMA_CHANGE"
+	PublicMonitorV2ParamsMatchesRegexDtoKindSQLCONDITION           PublicMonitorV2ParamsMatchesRegexDtoKind = "SQL_CONDITION"
+	PublicMonitorV2ParamsMatchesRegexDtoKindSQLQUERY               PublicMonitorV2ParamsMatchesRegexDtoKind = "SQL_QUERY"
+	PublicMonitorV2ParamsMatchesRegexDtoKindUNIQUE                 PublicMonitorV2ParamsMatchesRegexDtoKind = "UNIQUE"
+	PublicMonitorV2ParamsMatchesRegexDtoKindVALUELISTVALIDATION    PublicMonitorV2ParamsMatchesRegexDtoKind = "VALUE_LIST_VALIDATION"
+	PublicMonitorV2ParamsMatchesRegexDtoKindVALUERANGE             PublicMonitorV2ParamsMatchesRegexDtoKind = "VALUE_RANGE"
+	PublicMonitorV2ParamsMatchesRegexDtoKindVOLUME                 PublicMonitorV2ParamsMatchesRegexDtoKind = "VOLUME"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsMatchesRegexDtoKind enum.
+func (e PublicMonitorV2ParamsMatchesRegexDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ParamsMatchesRegexDtoKindCORRELATEDMETRICS:
+		return true
+	case PublicMonitorV2ParamsMatchesRegexDtoKindCUSTOMMETRICS:
+		return true
+	case PublicMonitorV2ParamsMatchesRegexDtoKindDBT:
+		return true
+	case PublicMonitorV2ParamsMatchesRegexDtoKindDISTRIBUTIONCHANGE:
+		return true
+	case PublicMonitorV2ParamsMatchesRegexDtoKindDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsMatchesRegexDtoKindFRESHNESS:
+		return true
+	case PublicMonitorV2ParamsMatchesRegexDtoKindFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorV2ParamsMatchesRegexDtoKindISEMAIL:
+		return true
+	case PublicMonitorV2ParamsMatchesRegexDtoKindISPHONENUMBER:
+		return true
+	case PublicMonitorV2ParamsMatchesRegexDtoKindISUUID:
+		return true
+	case PublicMonitorV2ParamsMatchesRegexDtoKindMATCHESREGEX:
+		return true
+	case PublicMonitorV2ParamsMatchesRegexDtoKindMETRICS:
+		return true
+	case PublicMonitorV2ParamsMatchesRegexDtoKindNOCODECONDITIONS:
+		return true
+	case PublicMonitorV2ParamsMatchesRegexDtoKindNULLS:
+		return true
+	case PublicMonitorV2ParamsMatchesRegexDtoKindREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorV2ParamsMatchesRegexDtoKindROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsMatchesRegexDtoKindSCHEMACHANGE:
+		return true
+	case PublicMonitorV2ParamsMatchesRegexDtoKindSQLCONDITION:
+		return true
+	case PublicMonitorV2ParamsMatchesRegexDtoKindSQLQUERY:
+		return true
+	case PublicMonitorV2ParamsMatchesRegexDtoKindUNIQUE:
+		return true
+	case PublicMonitorV2ParamsMatchesRegexDtoKindVALUELISTVALIDATION:
+		return true
+	case PublicMonitorV2ParamsMatchesRegexDtoKindVALUERANGE:
+		return true
+	case PublicMonitorV2ParamsMatchesRegexDtoKindVOLUME:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsMetricsDtoKind.
+const (
+	PublicMonitorV2ParamsMetricsDtoKindCORRELATEDMETRICS      PublicMonitorV2ParamsMetricsDtoKind = "CORRELATED_METRICS"
+	PublicMonitorV2ParamsMetricsDtoKindCUSTOMMETRICS          PublicMonitorV2ParamsMetricsDtoKind = "CUSTOM_METRICS"
+	PublicMonitorV2ParamsMetricsDtoKindDBT                    PublicMonitorV2ParamsMetricsDtoKind = "DBT"
+	PublicMonitorV2ParamsMetricsDtoKindDISTRIBUTIONCHANGE     PublicMonitorV2ParamsMetricsDtoKind = "DISTRIBUTION_CHANGE"
+	PublicMonitorV2ParamsMetricsDtoKindDUPLICATES             PublicMonitorV2ParamsMetricsDtoKind = "DUPLICATES"
+	PublicMonitorV2ParamsMetricsDtoKindFRESHNESS              PublicMonitorV2ParamsMetricsDtoKind = "FRESHNESS"
+	PublicMonitorV2ParamsMetricsDtoKindFRESHNESSUPDATETIMEGAP PublicMonitorV2ParamsMetricsDtoKind = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorV2ParamsMetricsDtoKindISEMAIL                PublicMonitorV2ParamsMetricsDtoKind = "IS_EMAIL"
+	PublicMonitorV2ParamsMetricsDtoKindISPHONENUMBER          PublicMonitorV2ParamsMetricsDtoKind = "IS_PHONE_NUMBER"
+	PublicMonitorV2ParamsMetricsDtoKindISUUID                 PublicMonitorV2ParamsMetricsDtoKind = "IS_UUID"
+	PublicMonitorV2ParamsMetricsDtoKindMATCHESREGEX           PublicMonitorV2ParamsMetricsDtoKind = "MATCHES_REGEX"
+	PublicMonitorV2ParamsMetricsDtoKindMETRICS                PublicMonitorV2ParamsMetricsDtoKind = "METRICS"
+	PublicMonitorV2ParamsMetricsDtoKindNOCODECONDITIONS       PublicMonitorV2ParamsMetricsDtoKind = "NO_CODE_CONDITIONS"
+	PublicMonitorV2ParamsMetricsDtoKindNULLS                  PublicMonitorV2ParamsMetricsDtoKind = "NULLS"
+	PublicMonitorV2ParamsMetricsDtoKindREFERENTIALINTEGRITY   PublicMonitorV2ParamsMetricsDtoKind = "REFERENTIAL_INTEGRITY"
+	PublicMonitorV2ParamsMetricsDtoKindROWLEVELDUPLICATES     PublicMonitorV2ParamsMetricsDtoKind = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorV2ParamsMetricsDtoKindSCHEMACHANGE           PublicMonitorV2ParamsMetricsDtoKind = "SCHEMA_CHANGE"
+	PublicMonitorV2ParamsMetricsDtoKindSQLCONDITION           PublicMonitorV2ParamsMetricsDtoKind = "SQL_CONDITION"
+	PublicMonitorV2ParamsMetricsDtoKindSQLQUERY               PublicMonitorV2ParamsMetricsDtoKind = "SQL_QUERY"
+	PublicMonitorV2ParamsMetricsDtoKindUNIQUE                 PublicMonitorV2ParamsMetricsDtoKind = "UNIQUE"
+	PublicMonitorV2ParamsMetricsDtoKindVALUELISTVALIDATION    PublicMonitorV2ParamsMetricsDtoKind = "VALUE_LIST_VALIDATION"
+	PublicMonitorV2ParamsMetricsDtoKindVALUERANGE             PublicMonitorV2ParamsMetricsDtoKind = "VALUE_RANGE"
+	PublicMonitorV2ParamsMetricsDtoKindVOLUME                 PublicMonitorV2ParamsMetricsDtoKind = "VOLUME"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsMetricsDtoKind enum.
+func (e PublicMonitorV2ParamsMetricsDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ParamsMetricsDtoKindCORRELATEDMETRICS:
+		return true
+	case PublicMonitorV2ParamsMetricsDtoKindCUSTOMMETRICS:
+		return true
+	case PublicMonitorV2ParamsMetricsDtoKindDBT:
+		return true
+	case PublicMonitorV2ParamsMetricsDtoKindDISTRIBUTIONCHANGE:
+		return true
+	case PublicMonitorV2ParamsMetricsDtoKindDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsMetricsDtoKindFRESHNESS:
+		return true
+	case PublicMonitorV2ParamsMetricsDtoKindFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorV2ParamsMetricsDtoKindISEMAIL:
+		return true
+	case PublicMonitorV2ParamsMetricsDtoKindISPHONENUMBER:
+		return true
+	case PublicMonitorV2ParamsMetricsDtoKindISUUID:
+		return true
+	case PublicMonitorV2ParamsMetricsDtoKindMATCHESREGEX:
+		return true
+	case PublicMonitorV2ParamsMetricsDtoKindMETRICS:
+		return true
+	case PublicMonitorV2ParamsMetricsDtoKindNOCODECONDITIONS:
+		return true
+	case PublicMonitorV2ParamsMetricsDtoKindNULLS:
+		return true
+	case PublicMonitorV2ParamsMetricsDtoKindREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorV2ParamsMetricsDtoKindROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsMetricsDtoKindSCHEMACHANGE:
+		return true
+	case PublicMonitorV2ParamsMetricsDtoKindSQLCONDITION:
+		return true
+	case PublicMonitorV2ParamsMetricsDtoKindSQLQUERY:
+		return true
+	case PublicMonitorV2ParamsMetricsDtoKindUNIQUE:
+		return true
+	case PublicMonitorV2ParamsMetricsDtoKindVALUELISTVALIDATION:
+		return true
+	case PublicMonitorV2ParamsMetricsDtoKindVALUERANGE:
+		return true
+	case PublicMonitorV2ParamsMetricsDtoKindVOLUME:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsNoCodeConditionsDtoKind.
+const (
+	PublicMonitorV2ParamsNoCodeConditionsDtoKindCORRELATEDMETRICS      PublicMonitorV2ParamsNoCodeConditionsDtoKind = "CORRELATED_METRICS"
+	PublicMonitorV2ParamsNoCodeConditionsDtoKindCUSTOMMETRICS          PublicMonitorV2ParamsNoCodeConditionsDtoKind = "CUSTOM_METRICS"
+	PublicMonitorV2ParamsNoCodeConditionsDtoKindDBT                    PublicMonitorV2ParamsNoCodeConditionsDtoKind = "DBT"
+	PublicMonitorV2ParamsNoCodeConditionsDtoKindDISTRIBUTIONCHANGE     PublicMonitorV2ParamsNoCodeConditionsDtoKind = "DISTRIBUTION_CHANGE"
+	PublicMonitorV2ParamsNoCodeConditionsDtoKindDUPLICATES             PublicMonitorV2ParamsNoCodeConditionsDtoKind = "DUPLICATES"
+	PublicMonitorV2ParamsNoCodeConditionsDtoKindFRESHNESS              PublicMonitorV2ParamsNoCodeConditionsDtoKind = "FRESHNESS"
+	PublicMonitorV2ParamsNoCodeConditionsDtoKindFRESHNESSUPDATETIMEGAP PublicMonitorV2ParamsNoCodeConditionsDtoKind = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorV2ParamsNoCodeConditionsDtoKindISEMAIL                PublicMonitorV2ParamsNoCodeConditionsDtoKind = "IS_EMAIL"
+	PublicMonitorV2ParamsNoCodeConditionsDtoKindISPHONENUMBER          PublicMonitorV2ParamsNoCodeConditionsDtoKind = "IS_PHONE_NUMBER"
+	PublicMonitorV2ParamsNoCodeConditionsDtoKindISUUID                 PublicMonitorV2ParamsNoCodeConditionsDtoKind = "IS_UUID"
+	PublicMonitorV2ParamsNoCodeConditionsDtoKindMATCHESREGEX           PublicMonitorV2ParamsNoCodeConditionsDtoKind = "MATCHES_REGEX"
+	PublicMonitorV2ParamsNoCodeConditionsDtoKindMETRICS                PublicMonitorV2ParamsNoCodeConditionsDtoKind = "METRICS"
+	PublicMonitorV2ParamsNoCodeConditionsDtoKindNOCODECONDITIONS       PublicMonitorV2ParamsNoCodeConditionsDtoKind = "NO_CODE_CONDITIONS"
+	PublicMonitorV2ParamsNoCodeConditionsDtoKindNULLS                  PublicMonitorV2ParamsNoCodeConditionsDtoKind = "NULLS"
+	PublicMonitorV2ParamsNoCodeConditionsDtoKindREFERENTIALINTEGRITY   PublicMonitorV2ParamsNoCodeConditionsDtoKind = "REFERENTIAL_INTEGRITY"
+	PublicMonitorV2ParamsNoCodeConditionsDtoKindROWLEVELDUPLICATES     PublicMonitorV2ParamsNoCodeConditionsDtoKind = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorV2ParamsNoCodeConditionsDtoKindSCHEMACHANGE           PublicMonitorV2ParamsNoCodeConditionsDtoKind = "SCHEMA_CHANGE"
+	PublicMonitorV2ParamsNoCodeConditionsDtoKindSQLCONDITION           PublicMonitorV2ParamsNoCodeConditionsDtoKind = "SQL_CONDITION"
+	PublicMonitorV2ParamsNoCodeConditionsDtoKindSQLQUERY               PublicMonitorV2ParamsNoCodeConditionsDtoKind = "SQL_QUERY"
+	PublicMonitorV2ParamsNoCodeConditionsDtoKindUNIQUE                 PublicMonitorV2ParamsNoCodeConditionsDtoKind = "UNIQUE"
+	PublicMonitorV2ParamsNoCodeConditionsDtoKindVALUELISTVALIDATION    PublicMonitorV2ParamsNoCodeConditionsDtoKind = "VALUE_LIST_VALIDATION"
+	PublicMonitorV2ParamsNoCodeConditionsDtoKindVALUERANGE             PublicMonitorV2ParamsNoCodeConditionsDtoKind = "VALUE_RANGE"
+	PublicMonitorV2ParamsNoCodeConditionsDtoKindVOLUME                 PublicMonitorV2ParamsNoCodeConditionsDtoKind = "VOLUME"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsNoCodeConditionsDtoKind enum.
+func (e PublicMonitorV2ParamsNoCodeConditionsDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ParamsNoCodeConditionsDtoKindCORRELATEDMETRICS:
+		return true
+	case PublicMonitorV2ParamsNoCodeConditionsDtoKindCUSTOMMETRICS:
+		return true
+	case PublicMonitorV2ParamsNoCodeConditionsDtoKindDBT:
+		return true
+	case PublicMonitorV2ParamsNoCodeConditionsDtoKindDISTRIBUTIONCHANGE:
+		return true
+	case PublicMonitorV2ParamsNoCodeConditionsDtoKindDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsNoCodeConditionsDtoKindFRESHNESS:
+		return true
+	case PublicMonitorV2ParamsNoCodeConditionsDtoKindFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorV2ParamsNoCodeConditionsDtoKindISEMAIL:
+		return true
+	case PublicMonitorV2ParamsNoCodeConditionsDtoKindISPHONENUMBER:
+		return true
+	case PublicMonitorV2ParamsNoCodeConditionsDtoKindISUUID:
+		return true
+	case PublicMonitorV2ParamsNoCodeConditionsDtoKindMATCHESREGEX:
+		return true
+	case PublicMonitorV2ParamsNoCodeConditionsDtoKindMETRICS:
+		return true
+	case PublicMonitorV2ParamsNoCodeConditionsDtoKindNOCODECONDITIONS:
+		return true
+	case PublicMonitorV2ParamsNoCodeConditionsDtoKindNULLS:
+		return true
+	case PublicMonitorV2ParamsNoCodeConditionsDtoKindREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorV2ParamsNoCodeConditionsDtoKindROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsNoCodeConditionsDtoKindSCHEMACHANGE:
+		return true
+	case PublicMonitorV2ParamsNoCodeConditionsDtoKindSQLCONDITION:
+		return true
+	case PublicMonitorV2ParamsNoCodeConditionsDtoKindSQLQUERY:
+		return true
+	case PublicMonitorV2ParamsNoCodeConditionsDtoKindUNIQUE:
+		return true
+	case PublicMonitorV2ParamsNoCodeConditionsDtoKindVALUELISTVALIDATION:
+		return true
+	case PublicMonitorV2ParamsNoCodeConditionsDtoKindVALUERANGE:
+		return true
+	case PublicMonitorV2ParamsNoCodeConditionsDtoKindVOLUME:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsNullsDtoKind.
+const (
+	PublicMonitorV2ParamsNullsDtoKindCORRELATEDMETRICS      PublicMonitorV2ParamsNullsDtoKind = "CORRELATED_METRICS"
+	PublicMonitorV2ParamsNullsDtoKindCUSTOMMETRICS          PublicMonitorV2ParamsNullsDtoKind = "CUSTOM_METRICS"
+	PublicMonitorV2ParamsNullsDtoKindDBT                    PublicMonitorV2ParamsNullsDtoKind = "DBT"
+	PublicMonitorV2ParamsNullsDtoKindDISTRIBUTIONCHANGE     PublicMonitorV2ParamsNullsDtoKind = "DISTRIBUTION_CHANGE"
+	PublicMonitorV2ParamsNullsDtoKindDUPLICATES             PublicMonitorV2ParamsNullsDtoKind = "DUPLICATES"
+	PublicMonitorV2ParamsNullsDtoKindFRESHNESS              PublicMonitorV2ParamsNullsDtoKind = "FRESHNESS"
+	PublicMonitorV2ParamsNullsDtoKindFRESHNESSUPDATETIMEGAP PublicMonitorV2ParamsNullsDtoKind = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorV2ParamsNullsDtoKindISEMAIL                PublicMonitorV2ParamsNullsDtoKind = "IS_EMAIL"
+	PublicMonitorV2ParamsNullsDtoKindISPHONENUMBER          PublicMonitorV2ParamsNullsDtoKind = "IS_PHONE_NUMBER"
+	PublicMonitorV2ParamsNullsDtoKindISUUID                 PublicMonitorV2ParamsNullsDtoKind = "IS_UUID"
+	PublicMonitorV2ParamsNullsDtoKindMATCHESREGEX           PublicMonitorV2ParamsNullsDtoKind = "MATCHES_REGEX"
+	PublicMonitorV2ParamsNullsDtoKindMETRICS                PublicMonitorV2ParamsNullsDtoKind = "METRICS"
+	PublicMonitorV2ParamsNullsDtoKindNOCODECONDITIONS       PublicMonitorV2ParamsNullsDtoKind = "NO_CODE_CONDITIONS"
+	PublicMonitorV2ParamsNullsDtoKindNULLS                  PublicMonitorV2ParamsNullsDtoKind = "NULLS"
+	PublicMonitorV2ParamsNullsDtoKindREFERENTIALINTEGRITY   PublicMonitorV2ParamsNullsDtoKind = "REFERENTIAL_INTEGRITY"
+	PublicMonitorV2ParamsNullsDtoKindROWLEVELDUPLICATES     PublicMonitorV2ParamsNullsDtoKind = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorV2ParamsNullsDtoKindSCHEMACHANGE           PublicMonitorV2ParamsNullsDtoKind = "SCHEMA_CHANGE"
+	PublicMonitorV2ParamsNullsDtoKindSQLCONDITION           PublicMonitorV2ParamsNullsDtoKind = "SQL_CONDITION"
+	PublicMonitorV2ParamsNullsDtoKindSQLQUERY               PublicMonitorV2ParamsNullsDtoKind = "SQL_QUERY"
+	PublicMonitorV2ParamsNullsDtoKindUNIQUE                 PublicMonitorV2ParamsNullsDtoKind = "UNIQUE"
+	PublicMonitorV2ParamsNullsDtoKindVALUELISTVALIDATION    PublicMonitorV2ParamsNullsDtoKind = "VALUE_LIST_VALIDATION"
+	PublicMonitorV2ParamsNullsDtoKindVALUERANGE             PublicMonitorV2ParamsNullsDtoKind = "VALUE_RANGE"
+	PublicMonitorV2ParamsNullsDtoKindVOLUME                 PublicMonitorV2ParamsNullsDtoKind = "VOLUME"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsNullsDtoKind enum.
+func (e PublicMonitorV2ParamsNullsDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ParamsNullsDtoKindCORRELATEDMETRICS:
+		return true
+	case PublicMonitorV2ParamsNullsDtoKindCUSTOMMETRICS:
+		return true
+	case PublicMonitorV2ParamsNullsDtoKindDBT:
+		return true
+	case PublicMonitorV2ParamsNullsDtoKindDISTRIBUTIONCHANGE:
+		return true
+	case PublicMonitorV2ParamsNullsDtoKindDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsNullsDtoKindFRESHNESS:
+		return true
+	case PublicMonitorV2ParamsNullsDtoKindFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorV2ParamsNullsDtoKindISEMAIL:
+		return true
+	case PublicMonitorV2ParamsNullsDtoKindISPHONENUMBER:
+		return true
+	case PublicMonitorV2ParamsNullsDtoKindISUUID:
+		return true
+	case PublicMonitorV2ParamsNullsDtoKindMATCHESREGEX:
+		return true
+	case PublicMonitorV2ParamsNullsDtoKindMETRICS:
+		return true
+	case PublicMonitorV2ParamsNullsDtoKindNOCODECONDITIONS:
+		return true
+	case PublicMonitorV2ParamsNullsDtoKindNULLS:
+		return true
+	case PublicMonitorV2ParamsNullsDtoKindREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorV2ParamsNullsDtoKindROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsNullsDtoKindSCHEMACHANGE:
+		return true
+	case PublicMonitorV2ParamsNullsDtoKindSQLCONDITION:
+		return true
+	case PublicMonitorV2ParamsNullsDtoKindSQLQUERY:
+		return true
+	case PublicMonitorV2ParamsNullsDtoKindUNIQUE:
+		return true
+	case PublicMonitorV2ParamsNullsDtoKindVALUELISTVALIDATION:
+		return true
+	case PublicMonitorV2ParamsNullsDtoKindVALUERANGE:
+		return true
+	case PublicMonitorV2ParamsNullsDtoKindVOLUME:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsNullsDtoNullValues.
+const (
+	NULL                    PublicMonitorV2ParamsNullsDtoNullValues = "NULL"
+	NULLANDEMPTY            PublicMonitorV2ParamsNullsDtoNullValues = "NULL_AND_EMPTY"
+	NULLEMPTYANDWHITESPACES PublicMonitorV2ParamsNullsDtoNullValues = "NULL_EMPTY_AND_WHITESPACES"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsNullsDtoNullValues enum.
+func (e PublicMonitorV2ParamsNullsDtoNullValues) Valid() bool {
+	switch e {
+	case NULL:
+		return true
+	case NULLANDEMPTY:
+		return true
+	case NULLEMPTYANDWHITESPACES:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsPhoneFormatDtoKind.
+const (
+	PublicMonitorV2ParamsPhoneFormatDtoKindCORRELATEDMETRICS      PublicMonitorV2ParamsPhoneFormatDtoKind = "CORRELATED_METRICS"
+	PublicMonitorV2ParamsPhoneFormatDtoKindCUSTOMMETRICS          PublicMonitorV2ParamsPhoneFormatDtoKind = "CUSTOM_METRICS"
+	PublicMonitorV2ParamsPhoneFormatDtoKindDBT                    PublicMonitorV2ParamsPhoneFormatDtoKind = "DBT"
+	PublicMonitorV2ParamsPhoneFormatDtoKindDISTRIBUTIONCHANGE     PublicMonitorV2ParamsPhoneFormatDtoKind = "DISTRIBUTION_CHANGE"
+	PublicMonitorV2ParamsPhoneFormatDtoKindDUPLICATES             PublicMonitorV2ParamsPhoneFormatDtoKind = "DUPLICATES"
+	PublicMonitorV2ParamsPhoneFormatDtoKindFRESHNESS              PublicMonitorV2ParamsPhoneFormatDtoKind = "FRESHNESS"
+	PublicMonitorV2ParamsPhoneFormatDtoKindFRESHNESSUPDATETIMEGAP PublicMonitorV2ParamsPhoneFormatDtoKind = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorV2ParamsPhoneFormatDtoKindISEMAIL                PublicMonitorV2ParamsPhoneFormatDtoKind = "IS_EMAIL"
+	PublicMonitorV2ParamsPhoneFormatDtoKindISPHONENUMBER          PublicMonitorV2ParamsPhoneFormatDtoKind = "IS_PHONE_NUMBER"
+	PublicMonitorV2ParamsPhoneFormatDtoKindISUUID                 PublicMonitorV2ParamsPhoneFormatDtoKind = "IS_UUID"
+	PublicMonitorV2ParamsPhoneFormatDtoKindMATCHESREGEX           PublicMonitorV2ParamsPhoneFormatDtoKind = "MATCHES_REGEX"
+	PublicMonitorV2ParamsPhoneFormatDtoKindMETRICS                PublicMonitorV2ParamsPhoneFormatDtoKind = "METRICS"
+	PublicMonitorV2ParamsPhoneFormatDtoKindNOCODECONDITIONS       PublicMonitorV2ParamsPhoneFormatDtoKind = "NO_CODE_CONDITIONS"
+	PublicMonitorV2ParamsPhoneFormatDtoKindNULLS                  PublicMonitorV2ParamsPhoneFormatDtoKind = "NULLS"
+	PublicMonitorV2ParamsPhoneFormatDtoKindREFERENTIALINTEGRITY   PublicMonitorV2ParamsPhoneFormatDtoKind = "REFERENTIAL_INTEGRITY"
+	PublicMonitorV2ParamsPhoneFormatDtoKindROWLEVELDUPLICATES     PublicMonitorV2ParamsPhoneFormatDtoKind = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorV2ParamsPhoneFormatDtoKindSCHEMACHANGE           PublicMonitorV2ParamsPhoneFormatDtoKind = "SCHEMA_CHANGE"
+	PublicMonitorV2ParamsPhoneFormatDtoKindSQLCONDITION           PublicMonitorV2ParamsPhoneFormatDtoKind = "SQL_CONDITION"
+	PublicMonitorV2ParamsPhoneFormatDtoKindSQLQUERY               PublicMonitorV2ParamsPhoneFormatDtoKind = "SQL_QUERY"
+	PublicMonitorV2ParamsPhoneFormatDtoKindUNIQUE                 PublicMonitorV2ParamsPhoneFormatDtoKind = "UNIQUE"
+	PublicMonitorV2ParamsPhoneFormatDtoKindVALUELISTVALIDATION    PublicMonitorV2ParamsPhoneFormatDtoKind = "VALUE_LIST_VALIDATION"
+	PublicMonitorV2ParamsPhoneFormatDtoKindVALUERANGE             PublicMonitorV2ParamsPhoneFormatDtoKind = "VALUE_RANGE"
+	PublicMonitorV2ParamsPhoneFormatDtoKindVOLUME                 PublicMonitorV2ParamsPhoneFormatDtoKind = "VOLUME"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsPhoneFormatDtoKind enum.
+func (e PublicMonitorV2ParamsPhoneFormatDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ParamsPhoneFormatDtoKindCORRELATEDMETRICS:
+		return true
+	case PublicMonitorV2ParamsPhoneFormatDtoKindCUSTOMMETRICS:
+		return true
+	case PublicMonitorV2ParamsPhoneFormatDtoKindDBT:
+		return true
+	case PublicMonitorV2ParamsPhoneFormatDtoKindDISTRIBUTIONCHANGE:
+		return true
+	case PublicMonitorV2ParamsPhoneFormatDtoKindDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsPhoneFormatDtoKindFRESHNESS:
+		return true
+	case PublicMonitorV2ParamsPhoneFormatDtoKindFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorV2ParamsPhoneFormatDtoKindISEMAIL:
+		return true
+	case PublicMonitorV2ParamsPhoneFormatDtoKindISPHONENUMBER:
+		return true
+	case PublicMonitorV2ParamsPhoneFormatDtoKindISUUID:
+		return true
+	case PublicMonitorV2ParamsPhoneFormatDtoKindMATCHESREGEX:
+		return true
+	case PublicMonitorV2ParamsPhoneFormatDtoKindMETRICS:
+		return true
+	case PublicMonitorV2ParamsPhoneFormatDtoKindNOCODECONDITIONS:
+		return true
+	case PublicMonitorV2ParamsPhoneFormatDtoKindNULLS:
+		return true
+	case PublicMonitorV2ParamsPhoneFormatDtoKindREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorV2ParamsPhoneFormatDtoKindROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsPhoneFormatDtoKindSCHEMACHANGE:
+		return true
+	case PublicMonitorV2ParamsPhoneFormatDtoKindSQLCONDITION:
+		return true
+	case PublicMonitorV2ParamsPhoneFormatDtoKindSQLQUERY:
+		return true
+	case PublicMonitorV2ParamsPhoneFormatDtoKindUNIQUE:
+		return true
+	case PublicMonitorV2ParamsPhoneFormatDtoKindVALUELISTVALIDATION:
+		return true
+	case PublicMonitorV2ParamsPhoneFormatDtoKindVALUERANGE:
+		return true
+	case PublicMonitorV2ParamsPhoneFormatDtoKindVOLUME:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsReferentialIntegrityDtoKind.
+const (
+	PublicMonitorV2ParamsReferentialIntegrityDtoKindCORRELATEDMETRICS      PublicMonitorV2ParamsReferentialIntegrityDtoKind = "CORRELATED_METRICS"
+	PublicMonitorV2ParamsReferentialIntegrityDtoKindCUSTOMMETRICS          PublicMonitorV2ParamsReferentialIntegrityDtoKind = "CUSTOM_METRICS"
+	PublicMonitorV2ParamsReferentialIntegrityDtoKindDBT                    PublicMonitorV2ParamsReferentialIntegrityDtoKind = "DBT"
+	PublicMonitorV2ParamsReferentialIntegrityDtoKindDISTRIBUTIONCHANGE     PublicMonitorV2ParamsReferentialIntegrityDtoKind = "DISTRIBUTION_CHANGE"
+	PublicMonitorV2ParamsReferentialIntegrityDtoKindDUPLICATES             PublicMonitorV2ParamsReferentialIntegrityDtoKind = "DUPLICATES"
+	PublicMonitorV2ParamsReferentialIntegrityDtoKindFRESHNESS              PublicMonitorV2ParamsReferentialIntegrityDtoKind = "FRESHNESS"
+	PublicMonitorV2ParamsReferentialIntegrityDtoKindFRESHNESSUPDATETIMEGAP PublicMonitorV2ParamsReferentialIntegrityDtoKind = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorV2ParamsReferentialIntegrityDtoKindISEMAIL                PublicMonitorV2ParamsReferentialIntegrityDtoKind = "IS_EMAIL"
+	PublicMonitorV2ParamsReferentialIntegrityDtoKindISPHONENUMBER          PublicMonitorV2ParamsReferentialIntegrityDtoKind = "IS_PHONE_NUMBER"
+	PublicMonitorV2ParamsReferentialIntegrityDtoKindISUUID                 PublicMonitorV2ParamsReferentialIntegrityDtoKind = "IS_UUID"
+	PublicMonitorV2ParamsReferentialIntegrityDtoKindMATCHESREGEX           PublicMonitorV2ParamsReferentialIntegrityDtoKind = "MATCHES_REGEX"
+	PublicMonitorV2ParamsReferentialIntegrityDtoKindMETRICS                PublicMonitorV2ParamsReferentialIntegrityDtoKind = "METRICS"
+	PublicMonitorV2ParamsReferentialIntegrityDtoKindNOCODECONDITIONS       PublicMonitorV2ParamsReferentialIntegrityDtoKind = "NO_CODE_CONDITIONS"
+	PublicMonitorV2ParamsReferentialIntegrityDtoKindNULLS                  PublicMonitorV2ParamsReferentialIntegrityDtoKind = "NULLS"
+	PublicMonitorV2ParamsReferentialIntegrityDtoKindREFERENTIALINTEGRITY   PublicMonitorV2ParamsReferentialIntegrityDtoKind = "REFERENTIAL_INTEGRITY"
+	PublicMonitorV2ParamsReferentialIntegrityDtoKindROWLEVELDUPLICATES     PublicMonitorV2ParamsReferentialIntegrityDtoKind = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorV2ParamsReferentialIntegrityDtoKindSCHEMACHANGE           PublicMonitorV2ParamsReferentialIntegrityDtoKind = "SCHEMA_CHANGE"
+	PublicMonitorV2ParamsReferentialIntegrityDtoKindSQLCONDITION           PublicMonitorV2ParamsReferentialIntegrityDtoKind = "SQL_CONDITION"
+	PublicMonitorV2ParamsReferentialIntegrityDtoKindSQLQUERY               PublicMonitorV2ParamsReferentialIntegrityDtoKind = "SQL_QUERY"
+	PublicMonitorV2ParamsReferentialIntegrityDtoKindUNIQUE                 PublicMonitorV2ParamsReferentialIntegrityDtoKind = "UNIQUE"
+	PublicMonitorV2ParamsReferentialIntegrityDtoKindVALUELISTVALIDATION    PublicMonitorV2ParamsReferentialIntegrityDtoKind = "VALUE_LIST_VALIDATION"
+	PublicMonitorV2ParamsReferentialIntegrityDtoKindVALUERANGE             PublicMonitorV2ParamsReferentialIntegrityDtoKind = "VALUE_RANGE"
+	PublicMonitorV2ParamsReferentialIntegrityDtoKindVOLUME                 PublicMonitorV2ParamsReferentialIntegrityDtoKind = "VOLUME"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsReferentialIntegrityDtoKind enum.
+func (e PublicMonitorV2ParamsReferentialIntegrityDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ParamsReferentialIntegrityDtoKindCORRELATEDMETRICS:
+		return true
+	case PublicMonitorV2ParamsReferentialIntegrityDtoKindCUSTOMMETRICS:
+		return true
+	case PublicMonitorV2ParamsReferentialIntegrityDtoKindDBT:
+		return true
+	case PublicMonitorV2ParamsReferentialIntegrityDtoKindDISTRIBUTIONCHANGE:
+		return true
+	case PublicMonitorV2ParamsReferentialIntegrityDtoKindDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsReferentialIntegrityDtoKindFRESHNESS:
+		return true
+	case PublicMonitorV2ParamsReferentialIntegrityDtoKindFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorV2ParamsReferentialIntegrityDtoKindISEMAIL:
+		return true
+	case PublicMonitorV2ParamsReferentialIntegrityDtoKindISPHONENUMBER:
+		return true
+	case PublicMonitorV2ParamsReferentialIntegrityDtoKindISUUID:
+		return true
+	case PublicMonitorV2ParamsReferentialIntegrityDtoKindMATCHESREGEX:
+		return true
+	case PublicMonitorV2ParamsReferentialIntegrityDtoKindMETRICS:
+		return true
+	case PublicMonitorV2ParamsReferentialIntegrityDtoKindNOCODECONDITIONS:
+		return true
+	case PublicMonitorV2ParamsReferentialIntegrityDtoKindNULLS:
+		return true
+	case PublicMonitorV2ParamsReferentialIntegrityDtoKindREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorV2ParamsReferentialIntegrityDtoKindROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsReferentialIntegrityDtoKindSCHEMACHANGE:
+		return true
+	case PublicMonitorV2ParamsReferentialIntegrityDtoKindSQLCONDITION:
+		return true
+	case PublicMonitorV2ParamsReferentialIntegrityDtoKindSQLQUERY:
+		return true
+	case PublicMonitorV2ParamsReferentialIntegrityDtoKindUNIQUE:
+		return true
+	case PublicMonitorV2ParamsReferentialIntegrityDtoKindVALUELISTVALIDATION:
+		return true
+	case PublicMonitorV2ParamsReferentialIntegrityDtoKindVALUERANGE:
+		return true
+	case PublicMonitorV2ParamsReferentialIntegrityDtoKindVOLUME:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsReferentialIntegrityDtoMatchType.
+const (
+	FULL        PublicMonitorV2ParamsReferentialIntegrityDtoMatchType = "FULL"
+	LEFTONRIGHT PublicMonitorV2ParamsReferentialIntegrityDtoMatchType = "LEFT_ON_RIGHT"
+	RIGHTONLEFT PublicMonitorV2ParamsReferentialIntegrityDtoMatchType = "RIGHT_ON_LEFT"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsReferentialIntegrityDtoMatchType enum.
+func (e PublicMonitorV2ParamsReferentialIntegrityDtoMatchType) Valid() bool {
+	switch e {
+	case FULL:
+		return true
+	case LEFTONRIGHT:
+		return true
+	case RIGHTONLEFT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsRowLevelDuplicatesDtoKind.
+const (
+	PublicMonitorV2ParamsRowLevelDuplicatesDtoKindCORRELATEDMETRICS      PublicMonitorV2ParamsRowLevelDuplicatesDtoKind = "CORRELATED_METRICS"
+	PublicMonitorV2ParamsRowLevelDuplicatesDtoKindCUSTOMMETRICS          PublicMonitorV2ParamsRowLevelDuplicatesDtoKind = "CUSTOM_METRICS"
+	PublicMonitorV2ParamsRowLevelDuplicatesDtoKindDBT                    PublicMonitorV2ParamsRowLevelDuplicatesDtoKind = "DBT"
+	PublicMonitorV2ParamsRowLevelDuplicatesDtoKindDISTRIBUTIONCHANGE     PublicMonitorV2ParamsRowLevelDuplicatesDtoKind = "DISTRIBUTION_CHANGE"
+	PublicMonitorV2ParamsRowLevelDuplicatesDtoKindDUPLICATES             PublicMonitorV2ParamsRowLevelDuplicatesDtoKind = "DUPLICATES"
+	PublicMonitorV2ParamsRowLevelDuplicatesDtoKindFRESHNESS              PublicMonitorV2ParamsRowLevelDuplicatesDtoKind = "FRESHNESS"
+	PublicMonitorV2ParamsRowLevelDuplicatesDtoKindFRESHNESSUPDATETIMEGAP PublicMonitorV2ParamsRowLevelDuplicatesDtoKind = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorV2ParamsRowLevelDuplicatesDtoKindISEMAIL                PublicMonitorV2ParamsRowLevelDuplicatesDtoKind = "IS_EMAIL"
+	PublicMonitorV2ParamsRowLevelDuplicatesDtoKindISPHONENUMBER          PublicMonitorV2ParamsRowLevelDuplicatesDtoKind = "IS_PHONE_NUMBER"
+	PublicMonitorV2ParamsRowLevelDuplicatesDtoKindISUUID                 PublicMonitorV2ParamsRowLevelDuplicatesDtoKind = "IS_UUID"
+	PublicMonitorV2ParamsRowLevelDuplicatesDtoKindMATCHESREGEX           PublicMonitorV2ParamsRowLevelDuplicatesDtoKind = "MATCHES_REGEX"
+	PublicMonitorV2ParamsRowLevelDuplicatesDtoKindMETRICS                PublicMonitorV2ParamsRowLevelDuplicatesDtoKind = "METRICS"
+	PublicMonitorV2ParamsRowLevelDuplicatesDtoKindNOCODECONDITIONS       PublicMonitorV2ParamsRowLevelDuplicatesDtoKind = "NO_CODE_CONDITIONS"
+	PublicMonitorV2ParamsRowLevelDuplicatesDtoKindNULLS                  PublicMonitorV2ParamsRowLevelDuplicatesDtoKind = "NULLS"
+	PublicMonitorV2ParamsRowLevelDuplicatesDtoKindREFERENTIALINTEGRITY   PublicMonitorV2ParamsRowLevelDuplicatesDtoKind = "REFERENTIAL_INTEGRITY"
+	PublicMonitorV2ParamsRowLevelDuplicatesDtoKindROWLEVELDUPLICATES     PublicMonitorV2ParamsRowLevelDuplicatesDtoKind = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorV2ParamsRowLevelDuplicatesDtoKindSCHEMACHANGE           PublicMonitorV2ParamsRowLevelDuplicatesDtoKind = "SCHEMA_CHANGE"
+	PublicMonitorV2ParamsRowLevelDuplicatesDtoKindSQLCONDITION           PublicMonitorV2ParamsRowLevelDuplicatesDtoKind = "SQL_CONDITION"
+	PublicMonitorV2ParamsRowLevelDuplicatesDtoKindSQLQUERY               PublicMonitorV2ParamsRowLevelDuplicatesDtoKind = "SQL_QUERY"
+	PublicMonitorV2ParamsRowLevelDuplicatesDtoKindUNIQUE                 PublicMonitorV2ParamsRowLevelDuplicatesDtoKind = "UNIQUE"
+	PublicMonitorV2ParamsRowLevelDuplicatesDtoKindVALUELISTVALIDATION    PublicMonitorV2ParamsRowLevelDuplicatesDtoKind = "VALUE_LIST_VALIDATION"
+	PublicMonitorV2ParamsRowLevelDuplicatesDtoKindVALUERANGE             PublicMonitorV2ParamsRowLevelDuplicatesDtoKind = "VALUE_RANGE"
+	PublicMonitorV2ParamsRowLevelDuplicatesDtoKindVOLUME                 PublicMonitorV2ParamsRowLevelDuplicatesDtoKind = "VOLUME"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsRowLevelDuplicatesDtoKind enum.
+func (e PublicMonitorV2ParamsRowLevelDuplicatesDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ParamsRowLevelDuplicatesDtoKindCORRELATEDMETRICS:
+		return true
+	case PublicMonitorV2ParamsRowLevelDuplicatesDtoKindCUSTOMMETRICS:
+		return true
+	case PublicMonitorV2ParamsRowLevelDuplicatesDtoKindDBT:
+		return true
+	case PublicMonitorV2ParamsRowLevelDuplicatesDtoKindDISTRIBUTIONCHANGE:
+		return true
+	case PublicMonitorV2ParamsRowLevelDuplicatesDtoKindDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsRowLevelDuplicatesDtoKindFRESHNESS:
+		return true
+	case PublicMonitorV2ParamsRowLevelDuplicatesDtoKindFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorV2ParamsRowLevelDuplicatesDtoKindISEMAIL:
+		return true
+	case PublicMonitorV2ParamsRowLevelDuplicatesDtoKindISPHONENUMBER:
+		return true
+	case PublicMonitorV2ParamsRowLevelDuplicatesDtoKindISUUID:
+		return true
+	case PublicMonitorV2ParamsRowLevelDuplicatesDtoKindMATCHESREGEX:
+		return true
+	case PublicMonitorV2ParamsRowLevelDuplicatesDtoKindMETRICS:
+		return true
+	case PublicMonitorV2ParamsRowLevelDuplicatesDtoKindNOCODECONDITIONS:
+		return true
+	case PublicMonitorV2ParamsRowLevelDuplicatesDtoKindNULLS:
+		return true
+	case PublicMonitorV2ParamsRowLevelDuplicatesDtoKindREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorV2ParamsRowLevelDuplicatesDtoKindROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsRowLevelDuplicatesDtoKindSCHEMACHANGE:
+		return true
+	case PublicMonitorV2ParamsRowLevelDuplicatesDtoKindSQLCONDITION:
+		return true
+	case PublicMonitorV2ParamsRowLevelDuplicatesDtoKindSQLQUERY:
+		return true
+	case PublicMonitorV2ParamsRowLevelDuplicatesDtoKindUNIQUE:
+		return true
+	case PublicMonitorV2ParamsRowLevelDuplicatesDtoKindVALUELISTVALIDATION:
+		return true
+	case PublicMonitorV2ParamsRowLevelDuplicatesDtoKindVALUERANGE:
+		return true
+	case PublicMonitorV2ParamsRowLevelDuplicatesDtoKindVOLUME:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsSqlConditionDtoKind.
+const (
+	PublicMonitorV2ParamsSqlConditionDtoKindCORRELATEDMETRICS      PublicMonitorV2ParamsSqlConditionDtoKind = "CORRELATED_METRICS"
+	PublicMonitorV2ParamsSqlConditionDtoKindCUSTOMMETRICS          PublicMonitorV2ParamsSqlConditionDtoKind = "CUSTOM_METRICS"
+	PublicMonitorV2ParamsSqlConditionDtoKindDBT                    PublicMonitorV2ParamsSqlConditionDtoKind = "DBT"
+	PublicMonitorV2ParamsSqlConditionDtoKindDISTRIBUTIONCHANGE     PublicMonitorV2ParamsSqlConditionDtoKind = "DISTRIBUTION_CHANGE"
+	PublicMonitorV2ParamsSqlConditionDtoKindDUPLICATES             PublicMonitorV2ParamsSqlConditionDtoKind = "DUPLICATES"
+	PublicMonitorV2ParamsSqlConditionDtoKindFRESHNESS              PublicMonitorV2ParamsSqlConditionDtoKind = "FRESHNESS"
+	PublicMonitorV2ParamsSqlConditionDtoKindFRESHNESSUPDATETIMEGAP PublicMonitorV2ParamsSqlConditionDtoKind = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorV2ParamsSqlConditionDtoKindISEMAIL                PublicMonitorV2ParamsSqlConditionDtoKind = "IS_EMAIL"
+	PublicMonitorV2ParamsSqlConditionDtoKindISPHONENUMBER          PublicMonitorV2ParamsSqlConditionDtoKind = "IS_PHONE_NUMBER"
+	PublicMonitorV2ParamsSqlConditionDtoKindISUUID                 PublicMonitorV2ParamsSqlConditionDtoKind = "IS_UUID"
+	PublicMonitorV2ParamsSqlConditionDtoKindMATCHESREGEX           PublicMonitorV2ParamsSqlConditionDtoKind = "MATCHES_REGEX"
+	PublicMonitorV2ParamsSqlConditionDtoKindMETRICS                PublicMonitorV2ParamsSqlConditionDtoKind = "METRICS"
+	PublicMonitorV2ParamsSqlConditionDtoKindNOCODECONDITIONS       PublicMonitorV2ParamsSqlConditionDtoKind = "NO_CODE_CONDITIONS"
+	PublicMonitorV2ParamsSqlConditionDtoKindNULLS                  PublicMonitorV2ParamsSqlConditionDtoKind = "NULLS"
+	PublicMonitorV2ParamsSqlConditionDtoKindREFERENTIALINTEGRITY   PublicMonitorV2ParamsSqlConditionDtoKind = "REFERENTIAL_INTEGRITY"
+	PublicMonitorV2ParamsSqlConditionDtoKindROWLEVELDUPLICATES     PublicMonitorV2ParamsSqlConditionDtoKind = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorV2ParamsSqlConditionDtoKindSCHEMACHANGE           PublicMonitorV2ParamsSqlConditionDtoKind = "SCHEMA_CHANGE"
+	PublicMonitorV2ParamsSqlConditionDtoKindSQLCONDITION           PublicMonitorV2ParamsSqlConditionDtoKind = "SQL_CONDITION"
+	PublicMonitorV2ParamsSqlConditionDtoKindSQLQUERY               PublicMonitorV2ParamsSqlConditionDtoKind = "SQL_QUERY"
+	PublicMonitorV2ParamsSqlConditionDtoKindUNIQUE                 PublicMonitorV2ParamsSqlConditionDtoKind = "UNIQUE"
+	PublicMonitorV2ParamsSqlConditionDtoKindVALUELISTVALIDATION    PublicMonitorV2ParamsSqlConditionDtoKind = "VALUE_LIST_VALIDATION"
+	PublicMonitorV2ParamsSqlConditionDtoKindVALUERANGE             PublicMonitorV2ParamsSqlConditionDtoKind = "VALUE_RANGE"
+	PublicMonitorV2ParamsSqlConditionDtoKindVOLUME                 PublicMonitorV2ParamsSqlConditionDtoKind = "VOLUME"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsSqlConditionDtoKind enum.
+func (e PublicMonitorV2ParamsSqlConditionDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ParamsSqlConditionDtoKindCORRELATEDMETRICS:
+		return true
+	case PublicMonitorV2ParamsSqlConditionDtoKindCUSTOMMETRICS:
+		return true
+	case PublicMonitorV2ParamsSqlConditionDtoKindDBT:
+		return true
+	case PublicMonitorV2ParamsSqlConditionDtoKindDISTRIBUTIONCHANGE:
+		return true
+	case PublicMonitorV2ParamsSqlConditionDtoKindDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsSqlConditionDtoKindFRESHNESS:
+		return true
+	case PublicMonitorV2ParamsSqlConditionDtoKindFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorV2ParamsSqlConditionDtoKindISEMAIL:
+		return true
+	case PublicMonitorV2ParamsSqlConditionDtoKindISPHONENUMBER:
+		return true
+	case PublicMonitorV2ParamsSqlConditionDtoKindISUUID:
+		return true
+	case PublicMonitorV2ParamsSqlConditionDtoKindMATCHESREGEX:
+		return true
+	case PublicMonitorV2ParamsSqlConditionDtoKindMETRICS:
+		return true
+	case PublicMonitorV2ParamsSqlConditionDtoKindNOCODECONDITIONS:
+		return true
+	case PublicMonitorV2ParamsSqlConditionDtoKindNULLS:
+		return true
+	case PublicMonitorV2ParamsSqlConditionDtoKindREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorV2ParamsSqlConditionDtoKindROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsSqlConditionDtoKindSCHEMACHANGE:
+		return true
+	case PublicMonitorV2ParamsSqlConditionDtoKindSQLCONDITION:
+		return true
+	case PublicMonitorV2ParamsSqlConditionDtoKindSQLQUERY:
+		return true
+	case PublicMonitorV2ParamsSqlConditionDtoKindUNIQUE:
+		return true
+	case PublicMonitorV2ParamsSqlConditionDtoKindVALUELISTVALIDATION:
+		return true
+	case PublicMonitorV2ParamsSqlConditionDtoKindVALUERANGE:
+		return true
+	case PublicMonitorV2ParamsSqlConditionDtoKindVOLUME:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsSqlQueryDtoKind.
+const (
+	PublicMonitorV2ParamsSqlQueryDtoKindCORRELATEDMETRICS      PublicMonitorV2ParamsSqlQueryDtoKind = "CORRELATED_METRICS"
+	PublicMonitorV2ParamsSqlQueryDtoKindCUSTOMMETRICS          PublicMonitorV2ParamsSqlQueryDtoKind = "CUSTOM_METRICS"
+	PublicMonitorV2ParamsSqlQueryDtoKindDBT                    PublicMonitorV2ParamsSqlQueryDtoKind = "DBT"
+	PublicMonitorV2ParamsSqlQueryDtoKindDISTRIBUTIONCHANGE     PublicMonitorV2ParamsSqlQueryDtoKind = "DISTRIBUTION_CHANGE"
+	PublicMonitorV2ParamsSqlQueryDtoKindDUPLICATES             PublicMonitorV2ParamsSqlQueryDtoKind = "DUPLICATES"
+	PublicMonitorV2ParamsSqlQueryDtoKindFRESHNESS              PublicMonitorV2ParamsSqlQueryDtoKind = "FRESHNESS"
+	PublicMonitorV2ParamsSqlQueryDtoKindFRESHNESSUPDATETIMEGAP PublicMonitorV2ParamsSqlQueryDtoKind = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorV2ParamsSqlQueryDtoKindISEMAIL                PublicMonitorV2ParamsSqlQueryDtoKind = "IS_EMAIL"
+	PublicMonitorV2ParamsSqlQueryDtoKindISPHONENUMBER          PublicMonitorV2ParamsSqlQueryDtoKind = "IS_PHONE_NUMBER"
+	PublicMonitorV2ParamsSqlQueryDtoKindISUUID                 PublicMonitorV2ParamsSqlQueryDtoKind = "IS_UUID"
+	PublicMonitorV2ParamsSqlQueryDtoKindMATCHESREGEX           PublicMonitorV2ParamsSqlQueryDtoKind = "MATCHES_REGEX"
+	PublicMonitorV2ParamsSqlQueryDtoKindMETRICS                PublicMonitorV2ParamsSqlQueryDtoKind = "METRICS"
+	PublicMonitorV2ParamsSqlQueryDtoKindNOCODECONDITIONS       PublicMonitorV2ParamsSqlQueryDtoKind = "NO_CODE_CONDITIONS"
+	PublicMonitorV2ParamsSqlQueryDtoKindNULLS                  PublicMonitorV2ParamsSqlQueryDtoKind = "NULLS"
+	PublicMonitorV2ParamsSqlQueryDtoKindREFERENTIALINTEGRITY   PublicMonitorV2ParamsSqlQueryDtoKind = "REFERENTIAL_INTEGRITY"
+	PublicMonitorV2ParamsSqlQueryDtoKindROWLEVELDUPLICATES     PublicMonitorV2ParamsSqlQueryDtoKind = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorV2ParamsSqlQueryDtoKindSCHEMACHANGE           PublicMonitorV2ParamsSqlQueryDtoKind = "SCHEMA_CHANGE"
+	PublicMonitorV2ParamsSqlQueryDtoKindSQLCONDITION           PublicMonitorV2ParamsSqlQueryDtoKind = "SQL_CONDITION"
+	PublicMonitorV2ParamsSqlQueryDtoKindSQLQUERY               PublicMonitorV2ParamsSqlQueryDtoKind = "SQL_QUERY"
+	PublicMonitorV2ParamsSqlQueryDtoKindUNIQUE                 PublicMonitorV2ParamsSqlQueryDtoKind = "UNIQUE"
+	PublicMonitorV2ParamsSqlQueryDtoKindVALUELISTVALIDATION    PublicMonitorV2ParamsSqlQueryDtoKind = "VALUE_LIST_VALIDATION"
+	PublicMonitorV2ParamsSqlQueryDtoKindVALUERANGE             PublicMonitorV2ParamsSqlQueryDtoKind = "VALUE_RANGE"
+	PublicMonitorV2ParamsSqlQueryDtoKindVOLUME                 PublicMonitorV2ParamsSqlQueryDtoKind = "VOLUME"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsSqlQueryDtoKind enum.
+func (e PublicMonitorV2ParamsSqlQueryDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ParamsSqlQueryDtoKindCORRELATEDMETRICS:
+		return true
+	case PublicMonitorV2ParamsSqlQueryDtoKindCUSTOMMETRICS:
+		return true
+	case PublicMonitorV2ParamsSqlQueryDtoKindDBT:
+		return true
+	case PublicMonitorV2ParamsSqlQueryDtoKindDISTRIBUTIONCHANGE:
+		return true
+	case PublicMonitorV2ParamsSqlQueryDtoKindDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsSqlQueryDtoKindFRESHNESS:
+		return true
+	case PublicMonitorV2ParamsSqlQueryDtoKindFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorV2ParamsSqlQueryDtoKindISEMAIL:
+		return true
+	case PublicMonitorV2ParamsSqlQueryDtoKindISPHONENUMBER:
+		return true
+	case PublicMonitorV2ParamsSqlQueryDtoKindISUUID:
+		return true
+	case PublicMonitorV2ParamsSqlQueryDtoKindMATCHESREGEX:
+		return true
+	case PublicMonitorV2ParamsSqlQueryDtoKindMETRICS:
+		return true
+	case PublicMonitorV2ParamsSqlQueryDtoKindNOCODECONDITIONS:
+		return true
+	case PublicMonitorV2ParamsSqlQueryDtoKindNULLS:
+		return true
+	case PublicMonitorV2ParamsSqlQueryDtoKindREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorV2ParamsSqlQueryDtoKindROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsSqlQueryDtoKindSCHEMACHANGE:
+		return true
+	case PublicMonitorV2ParamsSqlQueryDtoKindSQLCONDITION:
+		return true
+	case PublicMonitorV2ParamsSqlQueryDtoKindSQLQUERY:
+		return true
+	case PublicMonitorV2ParamsSqlQueryDtoKindUNIQUE:
+		return true
+	case PublicMonitorV2ParamsSqlQueryDtoKindVALUELISTVALIDATION:
+		return true
+	case PublicMonitorV2ParamsSqlQueryDtoKindVALUERANGE:
+		return true
+	case PublicMonitorV2ParamsSqlQueryDtoKindVOLUME:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsUniqueDtoKind.
+const (
+	PublicMonitorV2ParamsUniqueDtoKindCORRELATEDMETRICS      PublicMonitorV2ParamsUniqueDtoKind = "CORRELATED_METRICS"
+	PublicMonitorV2ParamsUniqueDtoKindCUSTOMMETRICS          PublicMonitorV2ParamsUniqueDtoKind = "CUSTOM_METRICS"
+	PublicMonitorV2ParamsUniqueDtoKindDBT                    PublicMonitorV2ParamsUniqueDtoKind = "DBT"
+	PublicMonitorV2ParamsUniqueDtoKindDISTRIBUTIONCHANGE     PublicMonitorV2ParamsUniqueDtoKind = "DISTRIBUTION_CHANGE"
+	PublicMonitorV2ParamsUniqueDtoKindDUPLICATES             PublicMonitorV2ParamsUniqueDtoKind = "DUPLICATES"
+	PublicMonitorV2ParamsUniqueDtoKindFRESHNESS              PublicMonitorV2ParamsUniqueDtoKind = "FRESHNESS"
+	PublicMonitorV2ParamsUniqueDtoKindFRESHNESSUPDATETIMEGAP PublicMonitorV2ParamsUniqueDtoKind = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorV2ParamsUniqueDtoKindISEMAIL                PublicMonitorV2ParamsUniqueDtoKind = "IS_EMAIL"
+	PublicMonitorV2ParamsUniqueDtoKindISPHONENUMBER          PublicMonitorV2ParamsUniqueDtoKind = "IS_PHONE_NUMBER"
+	PublicMonitorV2ParamsUniqueDtoKindISUUID                 PublicMonitorV2ParamsUniqueDtoKind = "IS_UUID"
+	PublicMonitorV2ParamsUniqueDtoKindMATCHESREGEX           PublicMonitorV2ParamsUniqueDtoKind = "MATCHES_REGEX"
+	PublicMonitorV2ParamsUniqueDtoKindMETRICS                PublicMonitorV2ParamsUniqueDtoKind = "METRICS"
+	PublicMonitorV2ParamsUniqueDtoKindNOCODECONDITIONS       PublicMonitorV2ParamsUniqueDtoKind = "NO_CODE_CONDITIONS"
+	PublicMonitorV2ParamsUniqueDtoKindNULLS                  PublicMonitorV2ParamsUniqueDtoKind = "NULLS"
+	PublicMonitorV2ParamsUniqueDtoKindREFERENTIALINTEGRITY   PublicMonitorV2ParamsUniqueDtoKind = "REFERENTIAL_INTEGRITY"
+	PublicMonitorV2ParamsUniqueDtoKindROWLEVELDUPLICATES     PublicMonitorV2ParamsUniqueDtoKind = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorV2ParamsUniqueDtoKindSCHEMACHANGE           PublicMonitorV2ParamsUniqueDtoKind = "SCHEMA_CHANGE"
+	PublicMonitorV2ParamsUniqueDtoKindSQLCONDITION           PublicMonitorV2ParamsUniqueDtoKind = "SQL_CONDITION"
+	PublicMonitorV2ParamsUniqueDtoKindSQLQUERY               PublicMonitorV2ParamsUniqueDtoKind = "SQL_QUERY"
+	PublicMonitorV2ParamsUniqueDtoKindUNIQUE                 PublicMonitorV2ParamsUniqueDtoKind = "UNIQUE"
+	PublicMonitorV2ParamsUniqueDtoKindVALUELISTVALIDATION    PublicMonitorV2ParamsUniqueDtoKind = "VALUE_LIST_VALIDATION"
+	PublicMonitorV2ParamsUniqueDtoKindVALUERANGE             PublicMonitorV2ParamsUniqueDtoKind = "VALUE_RANGE"
+	PublicMonitorV2ParamsUniqueDtoKindVOLUME                 PublicMonitorV2ParamsUniqueDtoKind = "VOLUME"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsUniqueDtoKind enum.
+func (e PublicMonitorV2ParamsUniqueDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ParamsUniqueDtoKindCORRELATEDMETRICS:
+		return true
+	case PublicMonitorV2ParamsUniqueDtoKindCUSTOMMETRICS:
+		return true
+	case PublicMonitorV2ParamsUniqueDtoKindDBT:
+		return true
+	case PublicMonitorV2ParamsUniqueDtoKindDISTRIBUTIONCHANGE:
+		return true
+	case PublicMonitorV2ParamsUniqueDtoKindDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsUniqueDtoKindFRESHNESS:
+		return true
+	case PublicMonitorV2ParamsUniqueDtoKindFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorV2ParamsUniqueDtoKindISEMAIL:
+		return true
+	case PublicMonitorV2ParamsUniqueDtoKindISPHONENUMBER:
+		return true
+	case PublicMonitorV2ParamsUniqueDtoKindISUUID:
+		return true
+	case PublicMonitorV2ParamsUniqueDtoKindMATCHESREGEX:
+		return true
+	case PublicMonitorV2ParamsUniqueDtoKindMETRICS:
+		return true
+	case PublicMonitorV2ParamsUniqueDtoKindNOCODECONDITIONS:
+		return true
+	case PublicMonitorV2ParamsUniqueDtoKindNULLS:
+		return true
+	case PublicMonitorV2ParamsUniqueDtoKindREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorV2ParamsUniqueDtoKindROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsUniqueDtoKindSCHEMACHANGE:
+		return true
+	case PublicMonitorV2ParamsUniqueDtoKindSQLCONDITION:
+		return true
+	case PublicMonitorV2ParamsUniqueDtoKindSQLQUERY:
+		return true
+	case PublicMonitorV2ParamsUniqueDtoKindUNIQUE:
+		return true
+	case PublicMonitorV2ParamsUniqueDtoKindVALUELISTVALIDATION:
+		return true
+	case PublicMonitorV2ParamsUniqueDtoKindVALUERANGE:
+		return true
+	case PublicMonitorV2ParamsUniqueDtoKindVOLUME:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsUuidFormatDtoKind.
+const (
+	PublicMonitorV2ParamsUuidFormatDtoKindCORRELATEDMETRICS      PublicMonitorV2ParamsUuidFormatDtoKind = "CORRELATED_METRICS"
+	PublicMonitorV2ParamsUuidFormatDtoKindCUSTOMMETRICS          PublicMonitorV2ParamsUuidFormatDtoKind = "CUSTOM_METRICS"
+	PublicMonitorV2ParamsUuidFormatDtoKindDBT                    PublicMonitorV2ParamsUuidFormatDtoKind = "DBT"
+	PublicMonitorV2ParamsUuidFormatDtoKindDISTRIBUTIONCHANGE     PublicMonitorV2ParamsUuidFormatDtoKind = "DISTRIBUTION_CHANGE"
+	PublicMonitorV2ParamsUuidFormatDtoKindDUPLICATES             PublicMonitorV2ParamsUuidFormatDtoKind = "DUPLICATES"
+	PublicMonitorV2ParamsUuidFormatDtoKindFRESHNESS              PublicMonitorV2ParamsUuidFormatDtoKind = "FRESHNESS"
+	PublicMonitorV2ParamsUuidFormatDtoKindFRESHNESSUPDATETIMEGAP PublicMonitorV2ParamsUuidFormatDtoKind = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorV2ParamsUuidFormatDtoKindISEMAIL                PublicMonitorV2ParamsUuidFormatDtoKind = "IS_EMAIL"
+	PublicMonitorV2ParamsUuidFormatDtoKindISPHONENUMBER          PublicMonitorV2ParamsUuidFormatDtoKind = "IS_PHONE_NUMBER"
+	PublicMonitorV2ParamsUuidFormatDtoKindISUUID                 PublicMonitorV2ParamsUuidFormatDtoKind = "IS_UUID"
+	PublicMonitorV2ParamsUuidFormatDtoKindMATCHESREGEX           PublicMonitorV2ParamsUuidFormatDtoKind = "MATCHES_REGEX"
+	PublicMonitorV2ParamsUuidFormatDtoKindMETRICS                PublicMonitorV2ParamsUuidFormatDtoKind = "METRICS"
+	PublicMonitorV2ParamsUuidFormatDtoKindNOCODECONDITIONS       PublicMonitorV2ParamsUuidFormatDtoKind = "NO_CODE_CONDITIONS"
+	PublicMonitorV2ParamsUuidFormatDtoKindNULLS                  PublicMonitorV2ParamsUuidFormatDtoKind = "NULLS"
+	PublicMonitorV2ParamsUuidFormatDtoKindREFERENTIALINTEGRITY   PublicMonitorV2ParamsUuidFormatDtoKind = "REFERENTIAL_INTEGRITY"
+	PublicMonitorV2ParamsUuidFormatDtoKindROWLEVELDUPLICATES     PublicMonitorV2ParamsUuidFormatDtoKind = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorV2ParamsUuidFormatDtoKindSCHEMACHANGE           PublicMonitorV2ParamsUuidFormatDtoKind = "SCHEMA_CHANGE"
+	PublicMonitorV2ParamsUuidFormatDtoKindSQLCONDITION           PublicMonitorV2ParamsUuidFormatDtoKind = "SQL_CONDITION"
+	PublicMonitorV2ParamsUuidFormatDtoKindSQLQUERY               PublicMonitorV2ParamsUuidFormatDtoKind = "SQL_QUERY"
+	PublicMonitorV2ParamsUuidFormatDtoKindUNIQUE                 PublicMonitorV2ParamsUuidFormatDtoKind = "UNIQUE"
+	PublicMonitorV2ParamsUuidFormatDtoKindVALUELISTVALIDATION    PublicMonitorV2ParamsUuidFormatDtoKind = "VALUE_LIST_VALIDATION"
+	PublicMonitorV2ParamsUuidFormatDtoKindVALUERANGE             PublicMonitorV2ParamsUuidFormatDtoKind = "VALUE_RANGE"
+	PublicMonitorV2ParamsUuidFormatDtoKindVOLUME                 PublicMonitorV2ParamsUuidFormatDtoKind = "VOLUME"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsUuidFormatDtoKind enum.
+func (e PublicMonitorV2ParamsUuidFormatDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ParamsUuidFormatDtoKindCORRELATEDMETRICS:
+		return true
+	case PublicMonitorV2ParamsUuidFormatDtoKindCUSTOMMETRICS:
+		return true
+	case PublicMonitorV2ParamsUuidFormatDtoKindDBT:
+		return true
+	case PublicMonitorV2ParamsUuidFormatDtoKindDISTRIBUTIONCHANGE:
+		return true
+	case PublicMonitorV2ParamsUuidFormatDtoKindDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsUuidFormatDtoKindFRESHNESS:
+		return true
+	case PublicMonitorV2ParamsUuidFormatDtoKindFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorV2ParamsUuidFormatDtoKindISEMAIL:
+		return true
+	case PublicMonitorV2ParamsUuidFormatDtoKindISPHONENUMBER:
+		return true
+	case PublicMonitorV2ParamsUuidFormatDtoKindISUUID:
+		return true
+	case PublicMonitorV2ParamsUuidFormatDtoKindMATCHESREGEX:
+		return true
+	case PublicMonitorV2ParamsUuidFormatDtoKindMETRICS:
+		return true
+	case PublicMonitorV2ParamsUuidFormatDtoKindNOCODECONDITIONS:
+		return true
+	case PublicMonitorV2ParamsUuidFormatDtoKindNULLS:
+		return true
+	case PublicMonitorV2ParamsUuidFormatDtoKindREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorV2ParamsUuidFormatDtoKindROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsUuidFormatDtoKindSCHEMACHANGE:
+		return true
+	case PublicMonitorV2ParamsUuidFormatDtoKindSQLCONDITION:
+		return true
+	case PublicMonitorV2ParamsUuidFormatDtoKindSQLQUERY:
+		return true
+	case PublicMonitorV2ParamsUuidFormatDtoKindUNIQUE:
+		return true
+	case PublicMonitorV2ParamsUuidFormatDtoKindVALUELISTVALIDATION:
+		return true
+	case PublicMonitorV2ParamsUuidFormatDtoKindVALUERANGE:
+		return true
+	case PublicMonitorV2ParamsUuidFormatDtoKindVOLUME:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsValueListValidationDtoKind.
+const (
+	PublicMonitorV2ParamsValueListValidationDtoKindCORRELATEDMETRICS      PublicMonitorV2ParamsValueListValidationDtoKind = "CORRELATED_METRICS"
+	PublicMonitorV2ParamsValueListValidationDtoKindCUSTOMMETRICS          PublicMonitorV2ParamsValueListValidationDtoKind = "CUSTOM_METRICS"
+	PublicMonitorV2ParamsValueListValidationDtoKindDBT                    PublicMonitorV2ParamsValueListValidationDtoKind = "DBT"
+	PublicMonitorV2ParamsValueListValidationDtoKindDISTRIBUTIONCHANGE     PublicMonitorV2ParamsValueListValidationDtoKind = "DISTRIBUTION_CHANGE"
+	PublicMonitorV2ParamsValueListValidationDtoKindDUPLICATES             PublicMonitorV2ParamsValueListValidationDtoKind = "DUPLICATES"
+	PublicMonitorV2ParamsValueListValidationDtoKindFRESHNESS              PublicMonitorV2ParamsValueListValidationDtoKind = "FRESHNESS"
+	PublicMonitorV2ParamsValueListValidationDtoKindFRESHNESSUPDATETIMEGAP PublicMonitorV2ParamsValueListValidationDtoKind = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorV2ParamsValueListValidationDtoKindISEMAIL                PublicMonitorV2ParamsValueListValidationDtoKind = "IS_EMAIL"
+	PublicMonitorV2ParamsValueListValidationDtoKindISPHONENUMBER          PublicMonitorV2ParamsValueListValidationDtoKind = "IS_PHONE_NUMBER"
+	PublicMonitorV2ParamsValueListValidationDtoKindISUUID                 PublicMonitorV2ParamsValueListValidationDtoKind = "IS_UUID"
+	PublicMonitorV2ParamsValueListValidationDtoKindMATCHESREGEX           PublicMonitorV2ParamsValueListValidationDtoKind = "MATCHES_REGEX"
+	PublicMonitorV2ParamsValueListValidationDtoKindMETRICS                PublicMonitorV2ParamsValueListValidationDtoKind = "METRICS"
+	PublicMonitorV2ParamsValueListValidationDtoKindNOCODECONDITIONS       PublicMonitorV2ParamsValueListValidationDtoKind = "NO_CODE_CONDITIONS"
+	PublicMonitorV2ParamsValueListValidationDtoKindNULLS                  PublicMonitorV2ParamsValueListValidationDtoKind = "NULLS"
+	PublicMonitorV2ParamsValueListValidationDtoKindREFERENTIALINTEGRITY   PublicMonitorV2ParamsValueListValidationDtoKind = "REFERENTIAL_INTEGRITY"
+	PublicMonitorV2ParamsValueListValidationDtoKindROWLEVELDUPLICATES     PublicMonitorV2ParamsValueListValidationDtoKind = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorV2ParamsValueListValidationDtoKindSCHEMACHANGE           PublicMonitorV2ParamsValueListValidationDtoKind = "SCHEMA_CHANGE"
+	PublicMonitorV2ParamsValueListValidationDtoKindSQLCONDITION           PublicMonitorV2ParamsValueListValidationDtoKind = "SQL_CONDITION"
+	PublicMonitorV2ParamsValueListValidationDtoKindSQLQUERY               PublicMonitorV2ParamsValueListValidationDtoKind = "SQL_QUERY"
+	PublicMonitorV2ParamsValueListValidationDtoKindUNIQUE                 PublicMonitorV2ParamsValueListValidationDtoKind = "UNIQUE"
+	PublicMonitorV2ParamsValueListValidationDtoKindVALUELISTVALIDATION    PublicMonitorV2ParamsValueListValidationDtoKind = "VALUE_LIST_VALIDATION"
+	PublicMonitorV2ParamsValueListValidationDtoKindVALUERANGE             PublicMonitorV2ParamsValueListValidationDtoKind = "VALUE_RANGE"
+	PublicMonitorV2ParamsValueListValidationDtoKindVOLUME                 PublicMonitorV2ParamsValueListValidationDtoKind = "VOLUME"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsValueListValidationDtoKind enum.
+func (e PublicMonitorV2ParamsValueListValidationDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ParamsValueListValidationDtoKindCORRELATEDMETRICS:
+		return true
+	case PublicMonitorV2ParamsValueListValidationDtoKindCUSTOMMETRICS:
+		return true
+	case PublicMonitorV2ParamsValueListValidationDtoKindDBT:
+		return true
+	case PublicMonitorV2ParamsValueListValidationDtoKindDISTRIBUTIONCHANGE:
+		return true
+	case PublicMonitorV2ParamsValueListValidationDtoKindDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsValueListValidationDtoKindFRESHNESS:
+		return true
+	case PublicMonitorV2ParamsValueListValidationDtoKindFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorV2ParamsValueListValidationDtoKindISEMAIL:
+		return true
+	case PublicMonitorV2ParamsValueListValidationDtoKindISPHONENUMBER:
+		return true
+	case PublicMonitorV2ParamsValueListValidationDtoKindISUUID:
+		return true
+	case PublicMonitorV2ParamsValueListValidationDtoKindMATCHESREGEX:
+		return true
+	case PublicMonitorV2ParamsValueListValidationDtoKindMETRICS:
+		return true
+	case PublicMonitorV2ParamsValueListValidationDtoKindNOCODECONDITIONS:
+		return true
+	case PublicMonitorV2ParamsValueListValidationDtoKindNULLS:
+		return true
+	case PublicMonitorV2ParamsValueListValidationDtoKindREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorV2ParamsValueListValidationDtoKindROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsValueListValidationDtoKindSCHEMACHANGE:
+		return true
+	case PublicMonitorV2ParamsValueListValidationDtoKindSQLCONDITION:
+		return true
+	case PublicMonitorV2ParamsValueListValidationDtoKindSQLQUERY:
+		return true
+	case PublicMonitorV2ParamsValueListValidationDtoKindUNIQUE:
+		return true
+	case PublicMonitorV2ParamsValueListValidationDtoKindVALUELISTVALIDATION:
+		return true
+	case PublicMonitorV2ParamsValueListValidationDtoKindVALUERANGE:
+		return true
+	case PublicMonitorV2ParamsValueListValidationDtoKindVOLUME:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsValueRangeDtoKind.
+const (
+	PublicMonitorV2ParamsValueRangeDtoKindCORRELATEDMETRICS      PublicMonitorV2ParamsValueRangeDtoKind = "CORRELATED_METRICS"
+	PublicMonitorV2ParamsValueRangeDtoKindCUSTOMMETRICS          PublicMonitorV2ParamsValueRangeDtoKind = "CUSTOM_METRICS"
+	PublicMonitorV2ParamsValueRangeDtoKindDBT                    PublicMonitorV2ParamsValueRangeDtoKind = "DBT"
+	PublicMonitorV2ParamsValueRangeDtoKindDISTRIBUTIONCHANGE     PublicMonitorV2ParamsValueRangeDtoKind = "DISTRIBUTION_CHANGE"
+	PublicMonitorV2ParamsValueRangeDtoKindDUPLICATES             PublicMonitorV2ParamsValueRangeDtoKind = "DUPLICATES"
+	PublicMonitorV2ParamsValueRangeDtoKindFRESHNESS              PublicMonitorV2ParamsValueRangeDtoKind = "FRESHNESS"
+	PublicMonitorV2ParamsValueRangeDtoKindFRESHNESSUPDATETIMEGAP PublicMonitorV2ParamsValueRangeDtoKind = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorV2ParamsValueRangeDtoKindISEMAIL                PublicMonitorV2ParamsValueRangeDtoKind = "IS_EMAIL"
+	PublicMonitorV2ParamsValueRangeDtoKindISPHONENUMBER          PublicMonitorV2ParamsValueRangeDtoKind = "IS_PHONE_NUMBER"
+	PublicMonitorV2ParamsValueRangeDtoKindISUUID                 PublicMonitorV2ParamsValueRangeDtoKind = "IS_UUID"
+	PublicMonitorV2ParamsValueRangeDtoKindMATCHESREGEX           PublicMonitorV2ParamsValueRangeDtoKind = "MATCHES_REGEX"
+	PublicMonitorV2ParamsValueRangeDtoKindMETRICS                PublicMonitorV2ParamsValueRangeDtoKind = "METRICS"
+	PublicMonitorV2ParamsValueRangeDtoKindNOCODECONDITIONS       PublicMonitorV2ParamsValueRangeDtoKind = "NO_CODE_CONDITIONS"
+	PublicMonitorV2ParamsValueRangeDtoKindNULLS                  PublicMonitorV2ParamsValueRangeDtoKind = "NULLS"
+	PublicMonitorV2ParamsValueRangeDtoKindREFERENTIALINTEGRITY   PublicMonitorV2ParamsValueRangeDtoKind = "REFERENTIAL_INTEGRITY"
+	PublicMonitorV2ParamsValueRangeDtoKindROWLEVELDUPLICATES     PublicMonitorV2ParamsValueRangeDtoKind = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorV2ParamsValueRangeDtoKindSCHEMACHANGE           PublicMonitorV2ParamsValueRangeDtoKind = "SCHEMA_CHANGE"
+	PublicMonitorV2ParamsValueRangeDtoKindSQLCONDITION           PublicMonitorV2ParamsValueRangeDtoKind = "SQL_CONDITION"
+	PublicMonitorV2ParamsValueRangeDtoKindSQLQUERY               PublicMonitorV2ParamsValueRangeDtoKind = "SQL_QUERY"
+	PublicMonitorV2ParamsValueRangeDtoKindUNIQUE                 PublicMonitorV2ParamsValueRangeDtoKind = "UNIQUE"
+	PublicMonitorV2ParamsValueRangeDtoKindVALUELISTVALIDATION    PublicMonitorV2ParamsValueRangeDtoKind = "VALUE_LIST_VALIDATION"
+	PublicMonitorV2ParamsValueRangeDtoKindVALUERANGE             PublicMonitorV2ParamsValueRangeDtoKind = "VALUE_RANGE"
+	PublicMonitorV2ParamsValueRangeDtoKindVOLUME                 PublicMonitorV2ParamsValueRangeDtoKind = "VOLUME"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsValueRangeDtoKind enum.
+func (e PublicMonitorV2ParamsValueRangeDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ParamsValueRangeDtoKindCORRELATEDMETRICS:
+		return true
+	case PublicMonitorV2ParamsValueRangeDtoKindCUSTOMMETRICS:
+		return true
+	case PublicMonitorV2ParamsValueRangeDtoKindDBT:
+		return true
+	case PublicMonitorV2ParamsValueRangeDtoKindDISTRIBUTIONCHANGE:
+		return true
+	case PublicMonitorV2ParamsValueRangeDtoKindDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsValueRangeDtoKindFRESHNESS:
+		return true
+	case PublicMonitorV2ParamsValueRangeDtoKindFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorV2ParamsValueRangeDtoKindISEMAIL:
+		return true
+	case PublicMonitorV2ParamsValueRangeDtoKindISPHONENUMBER:
+		return true
+	case PublicMonitorV2ParamsValueRangeDtoKindISUUID:
+		return true
+	case PublicMonitorV2ParamsValueRangeDtoKindMATCHESREGEX:
+		return true
+	case PublicMonitorV2ParamsValueRangeDtoKindMETRICS:
+		return true
+	case PublicMonitorV2ParamsValueRangeDtoKindNOCODECONDITIONS:
+		return true
+	case PublicMonitorV2ParamsValueRangeDtoKindNULLS:
+		return true
+	case PublicMonitorV2ParamsValueRangeDtoKindREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorV2ParamsValueRangeDtoKindROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsValueRangeDtoKindSCHEMACHANGE:
+		return true
+	case PublicMonitorV2ParamsValueRangeDtoKindSQLCONDITION:
+		return true
+	case PublicMonitorV2ParamsValueRangeDtoKindSQLQUERY:
+		return true
+	case PublicMonitorV2ParamsValueRangeDtoKindUNIQUE:
+		return true
+	case PublicMonitorV2ParamsValueRangeDtoKindVALUELISTVALIDATION:
+		return true
+	case PublicMonitorV2ParamsValueRangeDtoKindVALUERANGE:
+		return true
+	case PublicMonitorV2ParamsValueRangeDtoKindVOLUME:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ParamsVolumeDtoKind.
+const (
+	PublicMonitorV2ParamsVolumeDtoKindCORRELATEDMETRICS      PublicMonitorV2ParamsVolumeDtoKind = "CORRELATED_METRICS"
+	PublicMonitorV2ParamsVolumeDtoKindCUSTOMMETRICS          PublicMonitorV2ParamsVolumeDtoKind = "CUSTOM_METRICS"
+	PublicMonitorV2ParamsVolumeDtoKindDBT                    PublicMonitorV2ParamsVolumeDtoKind = "DBT"
+	PublicMonitorV2ParamsVolumeDtoKindDISTRIBUTIONCHANGE     PublicMonitorV2ParamsVolumeDtoKind = "DISTRIBUTION_CHANGE"
+	PublicMonitorV2ParamsVolumeDtoKindDUPLICATES             PublicMonitorV2ParamsVolumeDtoKind = "DUPLICATES"
+	PublicMonitorV2ParamsVolumeDtoKindFRESHNESS              PublicMonitorV2ParamsVolumeDtoKind = "FRESHNESS"
+	PublicMonitorV2ParamsVolumeDtoKindFRESHNESSUPDATETIMEGAP PublicMonitorV2ParamsVolumeDtoKind = "FRESHNESS_UPDATE_TIME_GAP"
+	PublicMonitorV2ParamsVolumeDtoKindISEMAIL                PublicMonitorV2ParamsVolumeDtoKind = "IS_EMAIL"
+	PublicMonitorV2ParamsVolumeDtoKindISPHONENUMBER          PublicMonitorV2ParamsVolumeDtoKind = "IS_PHONE_NUMBER"
+	PublicMonitorV2ParamsVolumeDtoKindISUUID                 PublicMonitorV2ParamsVolumeDtoKind = "IS_UUID"
+	PublicMonitorV2ParamsVolumeDtoKindMATCHESREGEX           PublicMonitorV2ParamsVolumeDtoKind = "MATCHES_REGEX"
+	PublicMonitorV2ParamsVolumeDtoKindMETRICS                PublicMonitorV2ParamsVolumeDtoKind = "METRICS"
+	PublicMonitorV2ParamsVolumeDtoKindNOCODECONDITIONS       PublicMonitorV2ParamsVolumeDtoKind = "NO_CODE_CONDITIONS"
+	PublicMonitorV2ParamsVolumeDtoKindNULLS                  PublicMonitorV2ParamsVolumeDtoKind = "NULLS"
+	PublicMonitorV2ParamsVolumeDtoKindREFERENTIALINTEGRITY   PublicMonitorV2ParamsVolumeDtoKind = "REFERENTIAL_INTEGRITY"
+	PublicMonitorV2ParamsVolumeDtoKindROWLEVELDUPLICATES     PublicMonitorV2ParamsVolumeDtoKind = "ROW_LEVEL_DUPLICATES"
+	PublicMonitorV2ParamsVolumeDtoKindSCHEMACHANGE           PublicMonitorV2ParamsVolumeDtoKind = "SCHEMA_CHANGE"
+	PublicMonitorV2ParamsVolumeDtoKindSQLCONDITION           PublicMonitorV2ParamsVolumeDtoKind = "SQL_CONDITION"
+	PublicMonitorV2ParamsVolumeDtoKindSQLQUERY               PublicMonitorV2ParamsVolumeDtoKind = "SQL_QUERY"
+	PublicMonitorV2ParamsVolumeDtoKindUNIQUE                 PublicMonitorV2ParamsVolumeDtoKind = "UNIQUE"
+	PublicMonitorV2ParamsVolumeDtoKindVALUELISTVALIDATION    PublicMonitorV2ParamsVolumeDtoKind = "VALUE_LIST_VALIDATION"
+	PublicMonitorV2ParamsVolumeDtoKindVALUERANGE             PublicMonitorV2ParamsVolumeDtoKind = "VALUE_RANGE"
+	PublicMonitorV2ParamsVolumeDtoKindVOLUME                 PublicMonitorV2ParamsVolumeDtoKind = "VOLUME"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ParamsVolumeDtoKind enum.
+func (e PublicMonitorV2ParamsVolumeDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ParamsVolumeDtoKindCORRELATEDMETRICS:
+		return true
+	case PublicMonitorV2ParamsVolumeDtoKindCUSTOMMETRICS:
+		return true
+	case PublicMonitorV2ParamsVolumeDtoKindDBT:
+		return true
+	case PublicMonitorV2ParamsVolumeDtoKindDISTRIBUTIONCHANGE:
+		return true
+	case PublicMonitorV2ParamsVolumeDtoKindDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsVolumeDtoKindFRESHNESS:
+		return true
+	case PublicMonitorV2ParamsVolumeDtoKindFRESHNESSUPDATETIMEGAP:
+		return true
+	case PublicMonitorV2ParamsVolumeDtoKindISEMAIL:
+		return true
+	case PublicMonitorV2ParamsVolumeDtoKindISPHONENUMBER:
+		return true
+	case PublicMonitorV2ParamsVolumeDtoKindISUUID:
+		return true
+	case PublicMonitorV2ParamsVolumeDtoKindMATCHESREGEX:
+		return true
+	case PublicMonitorV2ParamsVolumeDtoKindMETRICS:
+		return true
+	case PublicMonitorV2ParamsVolumeDtoKindNOCODECONDITIONS:
+		return true
+	case PublicMonitorV2ParamsVolumeDtoKindNULLS:
+		return true
+	case PublicMonitorV2ParamsVolumeDtoKindREFERENTIALINTEGRITY:
+		return true
+	case PublicMonitorV2ParamsVolumeDtoKindROWLEVELDUPLICATES:
+		return true
+	case PublicMonitorV2ParamsVolumeDtoKindSCHEMACHANGE:
+		return true
+	case PublicMonitorV2ParamsVolumeDtoKindSQLCONDITION:
+		return true
+	case PublicMonitorV2ParamsVolumeDtoKindSQLQUERY:
+		return true
+	case PublicMonitorV2ParamsVolumeDtoKindUNIQUE:
+		return true
+	case PublicMonitorV2ParamsVolumeDtoKindVALUELISTVALIDATION:
+		return true
+	case PublicMonitorV2ParamsVolumeDtoKindVALUERANGE:
+		return true
+	case PublicMonitorV2ParamsVolumeDtoKindVOLUME:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2PartitionDtoKind.
+const (
+	PublicMonitorV2PartitionDtoKindINGESTIONTIME  PublicMonitorV2PartitionDtoKind = "INGESTION_TIME"
+	PublicMonitorV2PartitionDtoKindINTEGERRANGE   PublicMonitorV2PartitionDtoKind = "INTEGER_RANGE"
+	PublicMonitorV2PartitionDtoKindTIMEUNITCOLUMN PublicMonitorV2PartitionDtoKind = "TIME_UNIT_COLUMN"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2PartitionDtoKind enum.
+func (e PublicMonitorV2PartitionDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2PartitionDtoKindINGESTIONTIME:
+		return true
+	case PublicMonitorV2PartitionDtoKindINTEGERRANGE:
+		return true
+	case PublicMonitorV2PartitionDtoKindTIMEUNITCOLUMN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2PartitionIngestionTimeDtoKind.
+const (
+	PublicMonitorV2PartitionIngestionTimeDtoKindINGESTIONTIME  PublicMonitorV2PartitionIngestionTimeDtoKind = "INGESTION_TIME"
+	PublicMonitorV2PartitionIngestionTimeDtoKindINTEGERRANGE   PublicMonitorV2PartitionIngestionTimeDtoKind = "INTEGER_RANGE"
+	PublicMonitorV2PartitionIngestionTimeDtoKindTIMEUNITCOLUMN PublicMonitorV2PartitionIngestionTimeDtoKind = "TIME_UNIT_COLUMN"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2PartitionIngestionTimeDtoKind enum.
+func (e PublicMonitorV2PartitionIngestionTimeDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2PartitionIngestionTimeDtoKindINGESTIONTIME:
+		return true
+	case PublicMonitorV2PartitionIngestionTimeDtoKindINTEGERRANGE:
+		return true
+	case PublicMonitorV2PartitionIngestionTimeDtoKindTIMEUNITCOLUMN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2PartitionIntegerRangeDtoKind.
+const (
+	PublicMonitorV2PartitionIntegerRangeDtoKindINGESTIONTIME  PublicMonitorV2PartitionIntegerRangeDtoKind = "INGESTION_TIME"
+	PublicMonitorV2PartitionIntegerRangeDtoKindINTEGERRANGE   PublicMonitorV2PartitionIntegerRangeDtoKind = "INTEGER_RANGE"
+	PublicMonitorV2PartitionIntegerRangeDtoKindTIMEUNITCOLUMN PublicMonitorV2PartitionIntegerRangeDtoKind = "TIME_UNIT_COLUMN"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2PartitionIntegerRangeDtoKind enum.
+func (e PublicMonitorV2PartitionIntegerRangeDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2PartitionIntegerRangeDtoKindINGESTIONTIME:
+		return true
+	case PublicMonitorV2PartitionIntegerRangeDtoKindINTEGERRANGE:
+		return true
+	case PublicMonitorV2PartitionIntegerRangeDtoKindTIMEUNITCOLUMN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2PartitionIntervalDtoUnit.
+const (
+	PublicMonitorV2PartitionIntervalDtoUnitDAYS   PublicMonitorV2PartitionIntervalDtoUnit = "DAYS"
+	PublicMonitorV2PartitionIntervalDtoUnitHOURS  PublicMonitorV2PartitionIntervalDtoUnit = "HOURS"
+	PublicMonitorV2PartitionIntervalDtoUnitMONTHS PublicMonitorV2PartitionIntervalDtoUnit = "MONTHS"
+	PublicMonitorV2PartitionIntervalDtoUnitYEARS  PublicMonitorV2PartitionIntervalDtoUnit = "YEARS"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2PartitionIntervalDtoUnit enum.
+func (e PublicMonitorV2PartitionIntervalDtoUnit) Valid() bool {
+	switch e {
+	case PublicMonitorV2PartitionIntervalDtoUnitDAYS:
+		return true
+	case PublicMonitorV2PartitionIntervalDtoUnitHOURS:
+		return true
+	case PublicMonitorV2PartitionIntervalDtoUnitMONTHS:
+		return true
+	case PublicMonitorV2PartitionIntervalDtoUnitYEARS:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2PartitionTimeUnitColumnDtoKind.
+const (
+	PublicMonitorV2PartitionTimeUnitColumnDtoKindINGESTIONTIME  PublicMonitorV2PartitionTimeUnitColumnDtoKind = "INGESTION_TIME"
+	PublicMonitorV2PartitionTimeUnitColumnDtoKindINTEGERRANGE   PublicMonitorV2PartitionTimeUnitColumnDtoKind = "INTEGER_RANGE"
+	PublicMonitorV2PartitionTimeUnitColumnDtoKindTIMEUNITCOLUMN PublicMonitorV2PartitionTimeUnitColumnDtoKind = "TIME_UNIT_COLUMN"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2PartitionTimeUnitColumnDtoKind enum.
+func (e PublicMonitorV2PartitionTimeUnitColumnDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2PartitionTimeUnitColumnDtoKindINGESTIONTIME:
+		return true
+	case PublicMonitorV2PartitionTimeUnitColumnDtoKindINTEGERRANGE:
+		return true
+	case PublicMonitorV2PartitionTimeUnitColumnDtoKindTIMEUNITCOLUMN:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PublicMonitorV2ProviderDtoType.
 const (
 	PublicMonitorV2ProviderDtoTypeACCESSTOKEN PublicMonitorV2ProviderDtoType = "ACCESS_TOKEN"
@@ -16876,6 +19729,753 @@ func (e PublicMonitorV2ProviderDtoType) Valid() bool {
 	case PublicMonitorV2ProviderDtoTypeSOURCE:
 		return true
 	case PublicMonitorV2ProviderDtoTypeUSER:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2QuantileMetricDtoAggregation.
+const (
+	PublicMonitorV2QuantileMetricDtoAggregationAVERAGE           PublicMonitorV2QuantileMetricDtoAggregation = "AVERAGE"
+	PublicMonitorV2QuantileMetricDtoAggregationDISTINCTCOUNT     PublicMonitorV2QuantileMetricDtoAggregation = "DISTINCT_COUNT"
+	PublicMonitorV2QuantileMetricDtoAggregationMAX               PublicMonitorV2QuantileMetricDtoAggregation = "MAX"
+	PublicMonitorV2QuantileMetricDtoAggregationMIN               PublicMonitorV2QuantileMetricDtoAggregation = "MIN"
+	PublicMonitorV2QuantileMetricDtoAggregationNORMALIZEDAVERAGE PublicMonitorV2QuantileMetricDtoAggregation = "NORMALIZED_AVERAGE"
+	PublicMonitorV2QuantileMetricDtoAggregationQUANTILE          PublicMonitorV2QuantileMetricDtoAggregation = "QUANTILE"
+	PublicMonitorV2QuantileMetricDtoAggregationSTANDARDDEVIATION PublicMonitorV2QuantileMetricDtoAggregation = "STANDARD_DEVIATION"
+	PublicMonitorV2QuantileMetricDtoAggregationSUM               PublicMonitorV2QuantileMetricDtoAggregation = "SUM"
+	PublicMonitorV2QuantileMetricDtoAggregationVARIANCE          PublicMonitorV2QuantileMetricDtoAggregation = "VARIANCE"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2QuantileMetricDtoAggregation enum.
+func (e PublicMonitorV2QuantileMetricDtoAggregation) Valid() bool {
+	switch e {
+	case PublicMonitorV2QuantileMetricDtoAggregationAVERAGE:
+		return true
+	case PublicMonitorV2QuantileMetricDtoAggregationDISTINCTCOUNT:
+		return true
+	case PublicMonitorV2QuantileMetricDtoAggregationMAX:
+		return true
+	case PublicMonitorV2QuantileMetricDtoAggregationMIN:
+		return true
+	case PublicMonitorV2QuantileMetricDtoAggregationNORMALIZEDAVERAGE:
+		return true
+	case PublicMonitorV2QuantileMetricDtoAggregationQUANTILE:
+		return true
+	case PublicMonitorV2QuantileMetricDtoAggregationSTANDARDDEVIATION:
+		return true
+	case PublicMonitorV2QuantileMetricDtoAggregationSUM:
+		return true
+	case PublicMonitorV2QuantileMetricDtoAggregationVARIANCE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2RollingAggregationDurationDtoUnit.
+const (
+	PublicMonitorV2RollingAggregationDurationDtoUnitDAYS    PublicMonitorV2RollingAggregationDurationDtoUnit = "DAYS"
+	PublicMonitorV2RollingAggregationDurationDtoUnitHOURS   PublicMonitorV2RollingAggregationDurationDtoUnit = "HOURS"
+	PublicMonitorV2RollingAggregationDurationDtoUnitMINUTES PublicMonitorV2RollingAggregationDurationDtoUnit = "MINUTES"
+	PublicMonitorV2RollingAggregationDurationDtoUnitMONTHS  PublicMonitorV2RollingAggregationDurationDtoUnit = "MONTHS"
+	PublicMonitorV2RollingAggregationDurationDtoUnitSECONDS PublicMonitorV2RollingAggregationDurationDtoUnit = "SECONDS"
+	PublicMonitorV2RollingAggregationDurationDtoUnitWEEKS   PublicMonitorV2RollingAggregationDurationDtoUnit = "WEEKS"
+	PublicMonitorV2RollingAggregationDurationDtoUnitYEARS   PublicMonitorV2RollingAggregationDurationDtoUnit = "YEARS"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2RollingAggregationDurationDtoUnit enum.
+func (e PublicMonitorV2RollingAggregationDurationDtoUnit) Valid() bool {
+	switch e {
+	case PublicMonitorV2RollingAggregationDurationDtoUnitDAYS:
+		return true
+	case PublicMonitorV2RollingAggregationDurationDtoUnitHOURS:
+		return true
+	case PublicMonitorV2RollingAggregationDurationDtoUnitMINUTES:
+		return true
+	case PublicMonitorV2RollingAggregationDurationDtoUnitMONTHS:
+		return true
+	case PublicMonitorV2RollingAggregationDurationDtoUnitSECONDS:
+		return true
+	case PublicMonitorV2RollingAggregationDurationDtoUnitWEEKS:
+		return true
+	case PublicMonitorV2RollingAggregationDurationDtoUnitYEARS:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2RunDtoStatus.
+const (
+	PublicMonitorV2RunDtoStatusFAILED                PublicMonitorV2RunDtoStatus = "FAILED"
+	PublicMonitorV2RunDtoStatusPENDING               PublicMonitorV2RunDtoStatus = "PENDING"
+	PublicMonitorV2RunDtoStatusREQUIRESYOURATTENTION PublicMonitorV2RunDtoStatus = "REQUIRES_YOUR_ATTENTION"
+	PublicMonitorV2RunDtoStatusRUNNING               PublicMonitorV2RunDtoStatus = "RUNNING"
+	PublicMonitorV2RunDtoStatusSUCCESS               PublicMonitorV2RunDtoStatus = "SUCCESS"
+	PublicMonitorV2RunDtoStatusTECHNICALERROR        PublicMonitorV2RunDtoStatus = "TECHNICAL_ERROR"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2RunDtoStatus enum.
+func (e PublicMonitorV2RunDtoStatus) Valid() bool {
+	switch e {
+	case PublicMonitorV2RunDtoStatusFAILED:
+		return true
+	case PublicMonitorV2RunDtoStatusPENDING:
+		return true
+	case PublicMonitorV2RunDtoStatusREQUIRESYOURATTENTION:
+		return true
+	case PublicMonitorV2RunDtoStatusRUNNING:
+		return true
+	case PublicMonitorV2RunDtoStatusSUCCESS:
+		return true
+	case PublicMonitorV2RunDtoStatusTECHNICALERROR:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2RunDtoType.
+const (
+	PublicMonitorV2RunDtoTypeDBT       PublicMonitorV2RunDtoType = "DBT"
+	PublicMonitorV2RunDtoTypeMANUAL    PublicMonitorV2RunDtoType = "MANUAL"
+	PublicMonitorV2RunDtoTypeSCHEDULED PublicMonitorV2RunDtoType = "SCHEDULED"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2RunDtoType enum.
+func (e PublicMonitorV2RunDtoType) Valid() bool {
+	switch e {
+	case PublicMonitorV2RunDtoTypeDBT:
+		return true
+	case PublicMonitorV2RunDtoTypeMANUAL:
+		return true
+	case PublicMonitorV2RunDtoTypeSCHEDULED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2RunIncidentDtoStatus.
+const (
+	PublicMonitorV2RunIncidentDtoStatusCLOSED     PublicMonitorV2RunIncidentDtoStatus = "CLOSED"
+	PublicMonitorV2RunIncidentDtoStatusINPROGRESS PublicMonitorV2RunIncidentDtoStatus = "IN_PROGRESS"
+	PublicMonitorV2RunIncidentDtoStatusOPEN       PublicMonitorV2RunIncidentDtoStatus = "OPEN"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2RunIncidentDtoStatus enum.
+func (e PublicMonitorV2RunIncidentDtoStatus) Valid() bool {
+	switch e {
+	case PublicMonitorV2RunIncidentDtoStatusCLOSED:
+		return true
+	case PublicMonitorV2RunIncidentDtoStatusINPROGRESS:
+		return true
+	case PublicMonitorV2RunIncidentDtoStatusOPEN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ThresholdDistributionRelativeDtoComparisonMode.
+const (
+	PublicMonitorV2ThresholdDistributionRelativeDtoComparisonModeDIFFERENCE           PublicMonitorV2ThresholdDistributionRelativeDtoComparisonMode = "DIFFERENCE"
+	PublicMonitorV2ThresholdDistributionRelativeDtoComparisonModePERCENTAGEDIFFERENCE PublicMonitorV2ThresholdDistributionRelativeDtoComparisonMode = "PERCENTAGE_DIFFERENCE"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ThresholdDistributionRelativeDtoComparisonMode enum.
+func (e PublicMonitorV2ThresholdDistributionRelativeDtoComparisonMode) Valid() bool {
+	switch e {
+	case PublicMonitorV2ThresholdDistributionRelativeDtoComparisonModeDIFFERENCE:
+		return true
+	case PublicMonitorV2ThresholdDistributionRelativeDtoComparisonModePERCENTAGEDIFFERENCE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ThresholdDistributionRelativeDtoKind.
+const (
+	PublicMonitorV2ThresholdDistributionRelativeDtoKindDYNAMIC  PublicMonitorV2ThresholdDistributionRelativeDtoKind = "DYNAMIC"
+	PublicMonitorV2ThresholdDistributionRelativeDtoKindEXACT    PublicMonitorV2ThresholdDistributionRelativeDtoKind = "EXACT"
+	PublicMonitorV2ThresholdDistributionRelativeDtoKindRELATIVE PublicMonitorV2ThresholdDistributionRelativeDtoKind = "RELATIVE"
+	PublicMonitorV2ThresholdDistributionRelativeDtoKindSTATIC   PublicMonitorV2ThresholdDistributionRelativeDtoKind = "STATIC"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ThresholdDistributionRelativeDtoKind enum.
+func (e PublicMonitorV2ThresholdDistributionRelativeDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ThresholdDistributionRelativeDtoKindDYNAMIC:
+		return true
+	case PublicMonitorV2ThresholdDistributionRelativeDtoKindEXACT:
+		return true
+	case PublicMonitorV2ThresholdDistributionRelativeDtoKindRELATIVE:
+		return true
+	case PublicMonitorV2ThresholdDistributionRelativeDtoKindSTATIC:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ThresholdDistributionRelativeDtoValueMode.
+const (
+	PublicMonitorV2ThresholdDistributionRelativeDtoValueModeCOUNT      PublicMonitorV2ThresholdDistributionRelativeDtoValueMode = "COUNT"
+	PublicMonitorV2ThresholdDistributionRelativeDtoValueModePERCENTAGE PublicMonitorV2ThresholdDistributionRelativeDtoValueMode = "PERCENTAGE"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ThresholdDistributionRelativeDtoValueMode enum.
+func (e PublicMonitorV2ThresholdDistributionRelativeDtoValueMode) Valid() bool {
+	switch e {
+	case PublicMonitorV2ThresholdDistributionRelativeDtoValueModeCOUNT:
+		return true
+	case PublicMonitorV2ThresholdDistributionRelativeDtoValueModePERCENTAGE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ThresholdDtoKind.
+const (
+	PublicMonitorV2ThresholdDtoKindDYNAMIC  PublicMonitorV2ThresholdDtoKind = "DYNAMIC"
+	PublicMonitorV2ThresholdDtoKindEXACT    PublicMonitorV2ThresholdDtoKind = "EXACT"
+	PublicMonitorV2ThresholdDtoKindRELATIVE PublicMonitorV2ThresholdDtoKind = "RELATIVE"
+	PublicMonitorV2ThresholdDtoKindSTATIC   PublicMonitorV2ThresholdDtoKind = "STATIC"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ThresholdDtoKind enum.
+func (e PublicMonitorV2ThresholdDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ThresholdDtoKindDYNAMIC:
+		return true
+	case PublicMonitorV2ThresholdDtoKindEXACT:
+		return true
+	case PublicMonitorV2ThresholdDtoKindRELATIVE:
+		return true
+	case PublicMonitorV2ThresholdDtoKindSTATIC:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ThresholdDtoValueMode.
+const (
+	PublicMonitorV2ThresholdDtoValueModeCOUNT      PublicMonitorV2ThresholdDtoValueMode = "COUNT"
+	PublicMonitorV2ThresholdDtoValueModePERCENTAGE PublicMonitorV2ThresholdDtoValueMode = "PERCENTAGE"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ThresholdDtoValueMode enum.
+func (e PublicMonitorV2ThresholdDtoValueMode) Valid() bool {
+	switch e {
+	case PublicMonitorV2ThresholdDtoValueModeCOUNT:
+		return true
+	case PublicMonitorV2ThresholdDtoValueModePERCENTAGE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ThresholdDynamicDtoBounds.
+const (
+	MAXONLY   PublicMonitorV2ThresholdDynamicDtoBounds = "MAX_ONLY"
+	MINANDMAX PublicMonitorV2ThresholdDynamicDtoBounds = "MIN_AND_MAX"
+	MINONLY   PublicMonitorV2ThresholdDynamicDtoBounds = "MIN_ONLY"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ThresholdDynamicDtoBounds enum.
+func (e PublicMonitorV2ThresholdDynamicDtoBounds) Valid() bool {
+	switch e {
+	case MAXONLY:
+		return true
+	case MINANDMAX:
+		return true
+	case MINONLY:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ThresholdDynamicDtoValueMode.
+const (
+	PublicMonitorV2ThresholdDynamicDtoValueModeCOUNT      PublicMonitorV2ThresholdDynamicDtoValueMode = "COUNT"
+	PublicMonitorV2ThresholdDynamicDtoValueModePERCENTAGE PublicMonitorV2ThresholdDynamicDtoValueMode = "PERCENTAGE"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ThresholdDynamicDtoValueMode enum.
+func (e PublicMonitorV2ThresholdDynamicDtoValueMode) Valid() bool {
+	switch e {
+	case PublicMonitorV2ThresholdDynamicDtoValueModeCOUNT:
+		return true
+	case PublicMonitorV2ThresholdDynamicDtoValueModePERCENTAGE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ThresholdExactDtoKind.
+const (
+	PublicMonitorV2ThresholdExactDtoKindDYNAMIC  PublicMonitorV2ThresholdExactDtoKind = "DYNAMIC"
+	PublicMonitorV2ThresholdExactDtoKindEXACT    PublicMonitorV2ThresholdExactDtoKind = "EXACT"
+	PublicMonitorV2ThresholdExactDtoKindRELATIVE PublicMonitorV2ThresholdExactDtoKind = "RELATIVE"
+	PublicMonitorV2ThresholdExactDtoKindSTATIC   PublicMonitorV2ThresholdExactDtoKind = "STATIC"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ThresholdExactDtoKind enum.
+func (e PublicMonitorV2ThresholdExactDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ThresholdExactDtoKindDYNAMIC:
+		return true
+	case PublicMonitorV2ThresholdExactDtoKindEXACT:
+		return true
+	case PublicMonitorV2ThresholdExactDtoKindRELATIVE:
+		return true
+	case PublicMonitorV2ThresholdExactDtoKindSTATIC:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ThresholdFreshnessStaticDtoKind.
+const (
+	PublicMonitorV2ThresholdFreshnessStaticDtoKindDYNAMIC  PublicMonitorV2ThresholdFreshnessStaticDtoKind = "DYNAMIC"
+	PublicMonitorV2ThresholdFreshnessStaticDtoKindEXACT    PublicMonitorV2ThresholdFreshnessStaticDtoKind = "EXACT"
+	PublicMonitorV2ThresholdFreshnessStaticDtoKindRELATIVE PublicMonitorV2ThresholdFreshnessStaticDtoKind = "RELATIVE"
+	PublicMonitorV2ThresholdFreshnessStaticDtoKindSTATIC   PublicMonitorV2ThresholdFreshnessStaticDtoKind = "STATIC"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ThresholdFreshnessStaticDtoKind enum.
+func (e PublicMonitorV2ThresholdFreshnessStaticDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ThresholdFreshnessStaticDtoKindDYNAMIC:
+		return true
+	case PublicMonitorV2ThresholdFreshnessStaticDtoKindEXACT:
+		return true
+	case PublicMonitorV2ThresholdFreshnessStaticDtoKindRELATIVE:
+		return true
+	case PublicMonitorV2ThresholdFreshnessStaticDtoKindSTATIC:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ThresholdFreshnessStaticDtoValueMode.
+const (
+	PublicMonitorV2ThresholdFreshnessStaticDtoValueModeCOUNT      PublicMonitorV2ThresholdFreshnessStaticDtoValueMode = "COUNT"
+	PublicMonitorV2ThresholdFreshnessStaticDtoValueModePERCENTAGE PublicMonitorV2ThresholdFreshnessStaticDtoValueMode = "PERCENTAGE"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ThresholdFreshnessStaticDtoValueMode enum.
+func (e PublicMonitorV2ThresholdFreshnessStaticDtoValueMode) Valid() bool {
+	switch e {
+	case PublicMonitorV2ThresholdFreshnessStaticDtoValueModeCOUNT:
+		return true
+	case PublicMonitorV2ThresholdFreshnessStaticDtoValueModePERCENTAGE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ThresholdRelativeDtoComparisonMode.
+const (
+	PublicMonitorV2ThresholdRelativeDtoComparisonModeDIFFERENCE           PublicMonitorV2ThresholdRelativeDtoComparisonMode = "DIFFERENCE"
+	PublicMonitorV2ThresholdRelativeDtoComparisonModePERCENTAGEDIFFERENCE PublicMonitorV2ThresholdRelativeDtoComparisonMode = "PERCENTAGE_DIFFERENCE"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ThresholdRelativeDtoComparisonMode enum.
+func (e PublicMonitorV2ThresholdRelativeDtoComparisonMode) Valid() bool {
+	switch e {
+	case PublicMonitorV2ThresholdRelativeDtoComparisonModeDIFFERENCE:
+		return true
+	case PublicMonitorV2ThresholdRelativeDtoComparisonModePERCENTAGEDIFFERENCE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ThresholdRelativeDtoKind.
+const (
+	PublicMonitorV2ThresholdRelativeDtoKindDYNAMIC  PublicMonitorV2ThresholdRelativeDtoKind = "DYNAMIC"
+	PublicMonitorV2ThresholdRelativeDtoKindEXACT    PublicMonitorV2ThresholdRelativeDtoKind = "EXACT"
+	PublicMonitorV2ThresholdRelativeDtoKindRELATIVE PublicMonitorV2ThresholdRelativeDtoKind = "RELATIVE"
+	PublicMonitorV2ThresholdRelativeDtoKindSTATIC   PublicMonitorV2ThresholdRelativeDtoKind = "STATIC"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ThresholdRelativeDtoKind enum.
+func (e PublicMonitorV2ThresholdRelativeDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ThresholdRelativeDtoKindDYNAMIC:
+		return true
+	case PublicMonitorV2ThresholdRelativeDtoKindEXACT:
+		return true
+	case PublicMonitorV2ThresholdRelativeDtoKindRELATIVE:
+		return true
+	case PublicMonitorV2ThresholdRelativeDtoKindSTATIC:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ThresholdRelativeDtoValueMode.
+const (
+	PublicMonitorV2ThresholdRelativeDtoValueModeCOUNT      PublicMonitorV2ThresholdRelativeDtoValueMode = "COUNT"
+	PublicMonitorV2ThresholdRelativeDtoValueModePERCENTAGE PublicMonitorV2ThresholdRelativeDtoValueMode = "PERCENTAGE"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ThresholdRelativeDtoValueMode enum.
+func (e PublicMonitorV2ThresholdRelativeDtoValueMode) Valid() bool {
+	switch e {
+	case PublicMonitorV2ThresholdRelativeDtoValueModeCOUNT:
+		return true
+	case PublicMonitorV2ThresholdRelativeDtoValueModePERCENTAGE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ThresholdStaticDtoKind.
+const (
+	PublicMonitorV2ThresholdStaticDtoKindDYNAMIC  PublicMonitorV2ThresholdStaticDtoKind = "DYNAMIC"
+	PublicMonitorV2ThresholdStaticDtoKindEXACT    PublicMonitorV2ThresholdStaticDtoKind = "EXACT"
+	PublicMonitorV2ThresholdStaticDtoKindRELATIVE PublicMonitorV2ThresholdStaticDtoKind = "RELATIVE"
+	PublicMonitorV2ThresholdStaticDtoKindSTATIC   PublicMonitorV2ThresholdStaticDtoKind = "STATIC"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ThresholdStaticDtoKind enum.
+func (e PublicMonitorV2ThresholdStaticDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ThresholdStaticDtoKindDYNAMIC:
+		return true
+	case PublicMonitorV2ThresholdStaticDtoKindEXACT:
+		return true
+	case PublicMonitorV2ThresholdStaticDtoKindRELATIVE:
+		return true
+	case PublicMonitorV2ThresholdStaticDtoKindSTATIC:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ThresholdStaticDtoValueMode.
+const (
+	PublicMonitorV2ThresholdStaticDtoValueModeCOUNT      PublicMonitorV2ThresholdStaticDtoValueMode = "COUNT"
+	PublicMonitorV2ThresholdStaticDtoValueModePERCENTAGE PublicMonitorV2ThresholdStaticDtoValueMode = "PERCENTAGE"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ThresholdStaticDtoValueMode enum.
+func (e PublicMonitorV2ThresholdStaticDtoValueMode) Valid() bool {
+	switch e {
+	case PublicMonitorV2ThresholdStaticDtoValueModeCOUNT:
+		return true
+	case PublicMonitorV2ThresholdStaticDtoValueModePERCENTAGE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2ThresholdWithExactDtoKind.
+const (
+	PublicMonitorV2ThresholdWithExactDtoKindDYNAMIC  PublicMonitorV2ThresholdWithExactDtoKind = "DYNAMIC"
+	PublicMonitorV2ThresholdWithExactDtoKindEXACT    PublicMonitorV2ThresholdWithExactDtoKind = "EXACT"
+	PublicMonitorV2ThresholdWithExactDtoKindRELATIVE PublicMonitorV2ThresholdWithExactDtoKind = "RELATIVE"
+	PublicMonitorV2ThresholdWithExactDtoKindSTATIC   PublicMonitorV2ThresholdWithExactDtoKind = "STATIC"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2ThresholdWithExactDtoKind enum.
+func (e PublicMonitorV2ThresholdWithExactDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2ThresholdWithExactDtoKindDYNAMIC:
+		return true
+	case PublicMonitorV2ThresholdWithExactDtoKindEXACT:
+		return true
+	case PublicMonitorV2ThresholdWithExactDtoKindRELATIVE:
+		return true
+	case PublicMonitorV2ThresholdWithExactDtoKindSTATIC:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2TimePeriodConditionDtoKind.
+const (
+	PublicMonitorV2TimePeriodConditionDtoKindCONTAINS                 PublicMonitorV2TimePeriodConditionDtoKind = "CONTAINS"
+	PublicMonitorV2TimePeriodConditionDtoKindEQUALS                   PublicMonitorV2TimePeriodConditionDtoKind = "EQUALS"
+	PublicMonitorV2TimePeriodConditionDtoKindGREATERTHAN              PublicMonitorV2TimePeriodConditionDtoKind = "GREATER_THAN"
+	PublicMonitorV2TimePeriodConditionDtoKindGREATERTHANOREQUALS      PublicMonitorV2TimePeriodConditionDtoKind = "GREATER_THAN_OR_EQUALS"
+	PublicMonitorV2TimePeriodConditionDtoKindISATIMEPERIODGREATERTHAN PublicMonitorV2TimePeriodConditionDtoKind = "IS_A_TIME_PERIOD_GREATER_THAN"
+	PublicMonitorV2TimePeriodConditionDtoKindISATIMEPERIODLOWERTHAN   PublicMonitorV2TimePeriodConditionDtoKind = "IS_A_TIME_PERIOD_LOWER_THAN"
+	PublicMonitorV2TimePeriodConditionDtoKindISFALSE                  PublicMonitorV2TimePeriodConditionDtoKind = "IS_FALSE"
+	PublicMonitorV2TimePeriodConditionDtoKindISNOTNULL                PublicMonitorV2TimePeriodConditionDtoKind = "IS_NOT_NULL"
+	PublicMonitorV2TimePeriodConditionDtoKindISNULL                   PublicMonitorV2TimePeriodConditionDtoKind = "IS_NULL"
+	PublicMonitorV2TimePeriodConditionDtoKindISTRUE                   PublicMonitorV2TimePeriodConditionDtoKind = "IS_TRUE"
+	PublicMonitorV2TimePeriodConditionDtoKindLESSTHAN                 PublicMonitorV2TimePeriodConditionDtoKind = "LESS_THAN"
+	PublicMonitorV2TimePeriodConditionDtoKindLESSTHANOREQUALS         PublicMonitorV2TimePeriodConditionDtoKind = "LESS_THAN_OR_EQUALS"
+	PublicMonitorV2TimePeriodConditionDtoKindNOTCONTAINS              PublicMonitorV2TimePeriodConditionDtoKind = "NOT_CONTAINS"
+	PublicMonitorV2TimePeriodConditionDtoKindNOTEQUALS                PublicMonitorV2TimePeriodConditionDtoKind = "NOT_EQUALS"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2TimePeriodConditionDtoKind enum.
+func (e PublicMonitorV2TimePeriodConditionDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2TimePeriodConditionDtoKindCONTAINS:
+		return true
+	case PublicMonitorV2TimePeriodConditionDtoKindEQUALS:
+		return true
+	case PublicMonitorV2TimePeriodConditionDtoKindGREATERTHAN:
+		return true
+	case PublicMonitorV2TimePeriodConditionDtoKindGREATERTHANOREQUALS:
+		return true
+	case PublicMonitorV2TimePeriodConditionDtoKindISATIMEPERIODGREATERTHAN:
+		return true
+	case PublicMonitorV2TimePeriodConditionDtoKindISATIMEPERIODLOWERTHAN:
+		return true
+	case PublicMonitorV2TimePeriodConditionDtoKindISFALSE:
+		return true
+	case PublicMonitorV2TimePeriodConditionDtoKindISNOTNULL:
+		return true
+	case PublicMonitorV2TimePeriodConditionDtoKindISNULL:
+		return true
+	case PublicMonitorV2TimePeriodConditionDtoKindISTRUE:
+		return true
+	case PublicMonitorV2TimePeriodConditionDtoKindLESSTHAN:
+		return true
+	case PublicMonitorV2TimePeriodConditionDtoKindLESSTHANOREQUALS:
+		return true
+	case PublicMonitorV2TimePeriodConditionDtoKindNOTCONTAINS:
+		return true
+	case PublicMonitorV2TimePeriodConditionDtoKindNOTEQUALS:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2TimeSettingsFullScanDtoKind.
+const (
+	PublicMonitorV2TimeSettingsFullScanDtoKindFULLSCAN        PublicMonitorV2TimeSettingsFullScanDtoKind = "FULL_SCAN"
+	PublicMonitorV2TimeSettingsFullScanDtoKindINCREMENTALSCAN PublicMonitorV2TimeSettingsFullScanDtoKind = "INCREMENTAL_SCAN"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2TimeSettingsFullScanDtoKind enum.
+func (e PublicMonitorV2TimeSettingsFullScanDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2TimeSettingsFullScanDtoKindFULLSCAN:
+		return true
+	case PublicMonitorV2TimeSettingsFullScanDtoKindINCREMENTALSCAN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2TimeSettingsFullScanWithoutFieldDtoKind.
+const (
+	PublicMonitorV2TimeSettingsFullScanWithoutFieldDtoKindFULLSCAN        PublicMonitorV2TimeSettingsFullScanWithoutFieldDtoKind = "FULL_SCAN"
+	PublicMonitorV2TimeSettingsFullScanWithoutFieldDtoKindINCREMENTALSCAN PublicMonitorV2TimeSettingsFullScanWithoutFieldDtoKind = "INCREMENTAL_SCAN"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2TimeSettingsFullScanWithoutFieldDtoKind enum.
+func (e PublicMonitorV2TimeSettingsFullScanWithoutFieldDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2TimeSettingsFullScanWithoutFieldDtoKindFULLSCAN:
+		return true
+	case PublicMonitorV2TimeSettingsFullScanWithoutFieldDtoKindINCREMENTALSCAN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriod.
+const (
+	PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriodDAILY          PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriod = "DAILY"
+	PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriodEVERY10MINUTES PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriod = "EVERY_10_MINUTES"
+	PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriodEVERY15MINUTES PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriod = "EVERY_15_MINUTES"
+	PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriodEVERY20MINUTES PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriod = "EVERY_20_MINUTES"
+	PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriodEVERY30MINUTES PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriod = "EVERY_30_MINUTES"
+	PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriodHOURLY         PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriod = "HOURLY"
+	PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriodMONTHLY        PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriod = "MONTHLY"
+	PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriodWEEKLY         PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriod = "WEEKLY"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriod enum.
+func (e PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriod) Valid() bool {
+	switch e {
+	case PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriodDAILY:
+		return true
+	case PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriodEVERY10MINUTES:
+		return true
+	case PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriodEVERY15MINUTES:
+		return true
+	case PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriodEVERY20MINUTES:
+		return true
+	case PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriodEVERY30MINUTES:
+		return true
+	case PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriodHOURLY:
+		return true
+	case PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriodMONTHLY:
+		return true
+	case PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriodWEEKLY:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2TimeSettingsIncrementalScanDtoKind.
+const (
+	PublicMonitorV2TimeSettingsIncrementalScanDtoKindFULLSCAN        PublicMonitorV2TimeSettingsIncrementalScanDtoKind = "FULL_SCAN"
+	PublicMonitorV2TimeSettingsIncrementalScanDtoKindINCREMENTALSCAN PublicMonitorV2TimeSettingsIncrementalScanDtoKind = "INCREMENTAL_SCAN"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2TimeSettingsIncrementalScanDtoKind enum.
+func (e PublicMonitorV2TimeSettingsIncrementalScanDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2TimeSettingsIncrementalScanDtoKindFULLSCAN:
+		return true
+	case PublicMonitorV2TimeSettingsIncrementalScanDtoKindINCREMENTALSCAN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriod.
+const (
+	PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriodDAILY          PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriod = "DAILY"
+	PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriodEVERY10MINUTES PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriod = "EVERY_10_MINUTES"
+	PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriodEVERY15MINUTES PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriod = "EVERY_15_MINUTES"
+	PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriodEVERY20MINUTES PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriod = "EVERY_20_MINUTES"
+	PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriodEVERY30MINUTES PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriod = "EVERY_30_MINUTES"
+	PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriodHOURLY         PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriod = "HOURLY"
+	PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriodMONTHLY        PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriod = "MONTHLY"
+	PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriodWEEKLY         PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriod = "WEEKLY"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriod enum.
+func (e PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriod) Valid() bool {
+	switch e {
+	case PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriodDAILY:
+		return true
+	case PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriodEVERY10MINUTES:
+		return true
+	case PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriodEVERY15MINUTES:
+		return true
+	case PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriodEVERY20MINUTES:
+		return true
+	case PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriodEVERY30MINUTES:
+		return true
+	case PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriodHOURLY:
+		return true
+	case PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriodMONTHLY:
+		return true
+	case PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriodWEEKLY:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoKind.
+const (
+	PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoKindFULLSCAN        PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoKind = "FULL_SCAN"
+	PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoKindINCREMENTALSCAN PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoKind = "INCREMENTAL_SCAN"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoKind enum.
+func (e PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoKindFULLSCAN:
+		return true
+	case PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoKindINCREMENTALSCAN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2TimeSettingsWithoutFieldDtoKind.
+const (
+	PublicMonitorV2TimeSettingsWithoutFieldDtoKindFULLSCAN        PublicMonitorV2TimeSettingsWithoutFieldDtoKind = "FULL_SCAN"
+	PublicMonitorV2TimeSettingsWithoutFieldDtoKindINCREMENTALSCAN PublicMonitorV2TimeSettingsWithoutFieldDtoKind = "INCREMENTAL_SCAN"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2TimeSettingsWithoutFieldDtoKind enum.
+func (e PublicMonitorV2TimeSettingsWithoutFieldDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2TimeSettingsWithoutFieldDtoKindFULLSCAN:
+		return true
+	case PublicMonitorV2TimeSettingsWithoutFieldDtoKindINCREMENTALSCAN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicMonitorV2UnaryConditionDtoKind.
+const (
+	PublicMonitorV2UnaryConditionDtoKindCONTAINS                 PublicMonitorV2UnaryConditionDtoKind = "CONTAINS"
+	PublicMonitorV2UnaryConditionDtoKindEQUALS                   PublicMonitorV2UnaryConditionDtoKind = "EQUALS"
+	PublicMonitorV2UnaryConditionDtoKindGREATERTHAN              PublicMonitorV2UnaryConditionDtoKind = "GREATER_THAN"
+	PublicMonitorV2UnaryConditionDtoKindGREATERTHANOREQUALS      PublicMonitorV2UnaryConditionDtoKind = "GREATER_THAN_OR_EQUALS"
+	PublicMonitorV2UnaryConditionDtoKindISATIMEPERIODGREATERTHAN PublicMonitorV2UnaryConditionDtoKind = "IS_A_TIME_PERIOD_GREATER_THAN"
+	PublicMonitorV2UnaryConditionDtoKindISATIMEPERIODLOWERTHAN   PublicMonitorV2UnaryConditionDtoKind = "IS_A_TIME_PERIOD_LOWER_THAN"
+	PublicMonitorV2UnaryConditionDtoKindISFALSE                  PublicMonitorV2UnaryConditionDtoKind = "IS_FALSE"
+	PublicMonitorV2UnaryConditionDtoKindISNOTNULL                PublicMonitorV2UnaryConditionDtoKind = "IS_NOT_NULL"
+	PublicMonitorV2UnaryConditionDtoKindISNULL                   PublicMonitorV2UnaryConditionDtoKind = "IS_NULL"
+	PublicMonitorV2UnaryConditionDtoKindISTRUE                   PublicMonitorV2UnaryConditionDtoKind = "IS_TRUE"
+	PublicMonitorV2UnaryConditionDtoKindLESSTHAN                 PublicMonitorV2UnaryConditionDtoKind = "LESS_THAN"
+	PublicMonitorV2UnaryConditionDtoKindLESSTHANOREQUALS         PublicMonitorV2UnaryConditionDtoKind = "LESS_THAN_OR_EQUALS"
+	PublicMonitorV2UnaryConditionDtoKindNOTCONTAINS              PublicMonitorV2UnaryConditionDtoKind = "NOT_CONTAINS"
+	PublicMonitorV2UnaryConditionDtoKindNOTEQUALS                PublicMonitorV2UnaryConditionDtoKind = "NOT_EQUALS"
+)
+
+// Valid indicates whether the value is a known member of the PublicMonitorV2UnaryConditionDtoKind enum.
+func (e PublicMonitorV2UnaryConditionDtoKind) Valid() bool {
+	switch e {
+	case PublicMonitorV2UnaryConditionDtoKindCONTAINS:
+		return true
+	case PublicMonitorV2UnaryConditionDtoKindEQUALS:
+		return true
+	case PublicMonitorV2UnaryConditionDtoKindGREATERTHAN:
+		return true
+	case PublicMonitorV2UnaryConditionDtoKindGREATERTHANOREQUALS:
+		return true
+	case PublicMonitorV2UnaryConditionDtoKindISATIMEPERIODGREATERTHAN:
+		return true
+	case PublicMonitorV2UnaryConditionDtoKindISATIMEPERIODLOWERTHAN:
+		return true
+	case PublicMonitorV2UnaryConditionDtoKindISFALSE:
+		return true
+	case PublicMonitorV2UnaryConditionDtoKindISNOTNULL:
+		return true
+	case PublicMonitorV2UnaryConditionDtoKindISNULL:
+		return true
+	case PublicMonitorV2UnaryConditionDtoKindISTRUE:
+		return true
+	case PublicMonitorV2UnaryConditionDtoKindLESSTHAN:
+		return true
+	case PublicMonitorV2UnaryConditionDtoKindLESSTHANOREQUALS:
+		return true
+	case PublicMonitorV2UnaryConditionDtoKindNOTCONTAINS:
+		return true
+	case PublicMonitorV2UnaryConditionDtoKindNOTEQUALS:
 		return true
 	default:
 		return false
@@ -17359,6 +20959,78 @@ func (e PublicPowerBiParametersDtoType) Valid() bool {
 	case PublicPowerBiParametersDtoTypeTABLEAU:
 		return true
 	case PublicPowerBiParametersDtoTypeUnderscoreUNKNOWN:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicQualifyMonitorV2DatapointsDtoAnomalyStatus.
+const (
+	PublicQualifyMonitorV2DatapointsDtoAnomalyStatusANOMALY    PublicQualifyMonitorV2DatapointsDtoAnomalyStatus = "ANOMALY"
+	PublicQualifyMonitorV2DatapointsDtoAnomalyStatusNOTANOMALY PublicQualifyMonitorV2DatapointsDtoAnomalyStatus = "NOT_ANOMALY"
+)
+
+// Valid indicates whether the value is a known member of the PublicQualifyMonitorV2DatapointsDtoAnomalyStatus enum.
+func (e PublicQualifyMonitorV2DatapointsDtoAnomalyStatus) Valid() bool {
+	switch e {
+	case PublicQualifyMonitorV2DatapointsDtoAnomalyStatusANOMALY:
+		return true
+	case PublicQualifyMonitorV2DatapointsDtoAnomalyStatusNOTANOMALY:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicQualifyMonitorV2DatapointsDtoReviewStatus.
+const (
+	PublicQualifyMonitorV2DatapointsDtoReviewStatusPENDING  PublicQualifyMonitorV2DatapointsDtoReviewStatus = "PENDING"
+	PublicQualifyMonitorV2DatapointsDtoReviewStatusREVIEWED PublicQualifyMonitorV2DatapointsDtoReviewStatus = "REVIEWED"
+)
+
+// Valid indicates whether the value is a known member of the PublicQualifyMonitorV2DatapointsDtoReviewStatus enum.
+func (e PublicQualifyMonitorV2DatapointsDtoReviewStatus) Valid() bool {
+	switch e {
+	case PublicQualifyMonitorV2DatapointsDtoReviewStatusPENDING:
+		return true
+	case PublicQualifyMonitorV2DatapointsDtoReviewStatusREVIEWED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicQualifyMonitorV2DtoAnomalyStatus.
+const (
+	PublicQualifyMonitorV2DtoAnomalyStatusANOMALY    PublicQualifyMonitorV2DtoAnomalyStatus = "ANOMALY"
+	PublicQualifyMonitorV2DtoAnomalyStatusNOTANOMALY PublicQualifyMonitorV2DtoAnomalyStatus = "NOT_ANOMALY"
+)
+
+// Valid indicates whether the value is a known member of the PublicQualifyMonitorV2DtoAnomalyStatus enum.
+func (e PublicQualifyMonitorV2DtoAnomalyStatus) Valid() bool {
+	switch e {
+	case PublicQualifyMonitorV2DtoAnomalyStatusANOMALY:
+		return true
+	case PublicQualifyMonitorV2DtoAnomalyStatusNOTANOMALY:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicQualifyMonitorV2DtoReviewStatus.
+const (
+	PublicQualifyMonitorV2DtoReviewStatusPENDING  PublicQualifyMonitorV2DtoReviewStatus = "PENDING"
+	PublicQualifyMonitorV2DtoReviewStatusREVIEWED PublicQualifyMonitorV2DtoReviewStatus = "REVIEWED"
+)
+
+// Valid indicates whether the value is a known member of the PublicQualifyMonitorV2DtoReviewStatus enum.
+func (e PublicQualifyMonitorV2DtoReviewStatus) Valid() bool {
+	switch e {
+	case PublicQualifyMonitorV2DtoReviewStatusPENDING:
+		return true
+	case PublicQualifyMonitorV2DtoReviewStatusREVIEWED:
 		return true
 	default:
 		return false
@@ -21780,22 +25452,22 @@ func (e RuleInfoDtoLastRunStatus) Valid() bool {
 
 // Defines values for RuleInfoDtoMutingMode.
 const (
-	INDEFINITE              RuleInfoDtoMutingMode = "INDEFINITE"
-	NOTMUTED                RuleInfoDtoMutingMode = "NOT_MUTED"
-	UNTILDATE               RuleInfoDtoMutingMode = "UNTIL_DATE"
-	UNTILNEXTSTATUSIMPROVES RuleInfoDtoMutingMode = "UNTIL_NEXT_STATUS_IMPROVES"
+	RuleInfoDtoMutingModeINDEFINITE              RuleInfoDtoMutingMode = "INDEFINITE"
+	RuleInfoDtoMutingModeNOTMUTED                RuleInfoDtoMutingMode = "NOT_MUTED"
+	RuleInfoDtoMutingModeUNTILDATE               RuleInfoDtoMutingMode = "UNTIL_DATE"
+	RuleInfoDtoMutingModeUNTILNEXTSTATUSIMPROVES RuleInfoDtoMutingMode = "UNTIL_NEXT_STATUS_IMPROVES"
 )
 
 // Valid indicates whether the value is a known member of the RuleInfoDtoMutingMode enum.
 func (e RuleInfoDtoMutingMode) Valid() bool {
 	switch e {
-	case INDEFINITE:
+	case RuleInfoDtoMutingModeINDEFINITE:
 		return true
-	case NOTMUTED:
+	case RuleInfoDtoMutingModeNOTMUTED:
 		return true
-	case UNTILDATE:
+	case RuleInfoDtoMutingModeUNTILDATE:
 		return true
-	case UNTILNEXTSTATUSIMPROVES:
+	case RuleInfoDtoMutingModeUNTILNEXTSTATUSIMPROVES:
 		return true
 	default:
 		return false
@@ -21942,31 +25614,31 @@ func (e RuleStatusDtoRuleStatus) Valid() bool {
 
 // Defines values for SimpleDurationUnit.
 const (
-	DAYS    SimpleDurationUnit = "DAYS"
-	HOURS   SimpleDurationUnit = "HOURS"
-	MINUTES SimpleDurationUnit = "MINUTES"
-	MONTHS  SimpleDurationUnit = "MONTHS"
-	SECONDS SimpleDurationUnit = "SECONDS"
-	WEEKS   SimpleDurationUnit = "WEEKS"
-	YEARS   SimpleDurationUnit = "YEARS"
+	SimpleDurationUnitDAYS    SimpleDurationUnit = "DAYS"
+	SimpleDurationUnitHOURS   SimpleDurationUnit = "HOURS"
+	SimpleDurationUnitMINUTES SimpleDurationUnit = "MINUTES"
+	SimpleDurationUnitMONTHS  SimpleDurationUnit = "MONTHS"
+	SimpleDurationUnitSECONDS SimpleDurationUnit = "SECONDS"
+	SimpleDurationUnitWEEKS   SimpleDurationUnit = "WEEKS"
+	SimpleDurationUnitYEARS   SimpleDurationUnit = "YEARS"
 )
 
 // Valid indicates whether the value is a known member of the SimpleDurationUnit enum.
 func (e SimpleDurationUnit) Valid() bool {
 	switch e {
-	case DAYS:
+	case SimpleDurationUnitDAYS:
 		return true
-	case HOURS:
+	case SimpleDurationUnitHOURS:
 		return true
-	case MINUTES:
+	case SimpleDurationUnitMINUTES:
 		return true
-	case MONTHS:
+	case SimpleDurationUnitMONTHS:
 		return true
-	case SECONDS:
+	case SimpleDurationUnitSECONDS:
 		return true
-	case WEEKS:
+	case SimpleDurationUnitWEEKS:
 		return true
-	case YEARS:
+	case SimpleDurationUnitYEARS:
 		return true
 	default:
 		return false
@@ -22321,6 +25993,36 @@ const (
 func (e GetSiffletRuleRunParamsExpand) Valid() bool {
 	switch e {
 	case VALUES:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicGetMonitorV2RunsParamsStatus.
+const (
+	PublicGetMonitorV2RunsParamsStatusFAILED                PublicGetMonitorV2RunsParamsStatus = "FAILED"
+	PublicGetMonitorV2RunsParamsStatusPENDING               PublicGetMonitorV2RunsParamsStatus = "PENDING"
+	PublicGetMonitorV2RunsParamsStatusREQUIRESYOURATTENTION PublicGetMonitorV2RunsParamsStatus = "REQUIRES_YOUR_ATTENTION"
+	PublicGetMonitorV2RunsParamsStatusRUNNING               PublicGetMonitorV2RunsParamsStatus = "RUNNING"
+	PublicGetMonitorV2RunsParamsStatusSUCCESS               PublicGetMonitorV2RunsParamsStatus = "SUCCESS"
+	PublicGetMonitorV2RunsParamsStatusTECHNICALERROR        PublicGetMonitorV2RunsParamsStatus = "TECHNICAL_ERROR"
+)
+
+// Valid indicates whether the value is a known member of the PublicGetMonitorV2RunsParamsStatus enum.
+func (e PublicGetMonitorV2RunsParamsStatus) Valid() bool {
+	switch e {
+	case PublicGetMonitorV2RunsParamsStatusFAILED:
+		return true
+	case PublicGetMonitorV2RunsParamsStatusPENDING:
+		return true
+	case PublicGetMonitorV2RunsParamsStatusREQUIRESYOURATTENTION:
+		return true
+	case PublicGetMonitorV2RunsParamsStatusRUNNING:
+		return true
+	case PublicGetMonitorV2RunsParamsStatusSUCCESS:
+		return true
+	case PublicGetMonitorV2RunsParamsStatusTECHNICALERROR:
 		return true
 	default:
 		return false
@@ -24954,6 +28656,59 @@ type PublicCreateMicrostrategySourceV2Dto struct {
 // PublicCreateMicrostrategySourceV2DtoType Source type
 type PublicCreateMicrostrategySourceV2DtoType string
 
+// PublicCreateMonitorV2Dto defines model for PublicCreateMonitorV2Dto.
+type PublicCreateMonitorV2Dto struct {
+	// BusinessTerms Business glossary terms linked to the monitor, referenced by id or name
+	BusinessTerms []PublicReferenceByIdOrNameDto `json:"businessTerms"`
+
+	// CustomMetadata Custom metadata entries linked to the monitor
+	CustomMetadata []PublicCreateMonitorV2Dto_CustomMetadata_Item `json:"customMetadata"`
+
+	// Datasets Datasets linked to the monitor. Every dataset referenced in the parameters or used in the joins must be listed here
+	Datasets []PublicMonitorV2DatasetReferenceDto `json:"datasets"`
+
+	// Description Monitor description
+	Description *string `json:"description,omitempty"`
+
+	// IncidentSettings Incident configuration
+	IncidentSettings PublicMonitorV2IncidentSettingsDto `json:"incidentSettings"`
+
+	// Joins Join parameters for multi-dataset monitors. The datasets used in the joins must be listed in the datasets
+	Joins *PublicMonitorV2JoinParamsDto `json:"joins,omitempty"`
+
+	// Muting Muting configuration
+	Muting PublicMonitorV2MutingDto `json:"muting"`
+
+	// Name Monitor name
+	Name string `json:"name"`
+
+	// NotificationSettings Notification configuration
+	NotificationSettings PublicMonitorV2NotificationDto      `json:"notificationSettings"`
+	Parameters           PublicCreateMonitorV2Dto_Parameters `json:"parameters"`
+
+	// Schedule Schedule of the monitor
+	Schedule *PublicMonitorV2ScheduleDto `json:"schedule,omitempty"`
+
+	// Severity Severity level
+	Severity PublicCreateMonitorV2DtoSeverity `json:"severity"`
+
+	// Tags Tags linked to the monitor
+	Tags []PublicTagReferenceDto `json:"tags"`
+}
+
+// PublicCreateMonitorV2Dto_CustomMetadata_Item defines model for PublicCreateMonitorV2Dto.customMetadata.Item.
+type PublicCreateMonitorV2Dto_CustomMetadata_Item struct {
+	union json.RawMessage
+}
+
+// PublicCreateMonitorV2Dto_Parameters defines model for PublicCreateMonitorV2Dto.Parameters.
+type PublicCreateMonitorV2Dto_Parameters struct {
+	union json.RawMessage
+}
+
+// PublicCreateMonitorV2DtoSeverity Severity level
+type PublicCreateMonitorV2DtoSeverity string
+
 // PublicCreateMssqlSourceV2Dto defines model for PublicCreateMssqlSourceV2Dto.
 type PublicCreateMssqlSourceV2Dto struct {
 	// Credentials Credentials of the source
@@ -25349,7 +29104,7 @@ type PublicCustomMetadataEntryLabelReferenceDto struct {
 // PublicCustomMetadataEntryLabelReferenceDtoType defines model for PublicCustomMetadataEntryLabelReferenceDto.Type.
 type PublicCustomMetadataEntryLabelReferenceDtoType string
 
-// PublicCustomMetadataEntryReferenceDto Custom metadata entries to be associated with the declared asset
+// PublicCustomMetadataEntryReferenceDto Custom metadata entries linked to the monitor
 type PublicCustomMetadataEntryReferenceDto struct {
 	// CustomMetadataName Name of the referenced custom metadata
 	CustomMetadataName string                                    `json:"customMetadataName"`
@@ -26127,7 +29882,7 @@ type PublicGetBigQuerySourceV2Dto struct {
 // PublicGetBigQuerySourceV2DtoType Source type
 type PublicGetBigQuerySourceV2DtoType string
 
-// PublicGetCustomMetadataEntryDto Custom metadata values of the asset
+// PublicGetCustomMetadataEntryDto Custom metadata values associated with the monitor
 type PublicGetCustomMetadataEntryDto struct {
 	// CustomMetadataName Name of the referenced custom metadata
 	CustomMetadataName string                              `json:"customMetadataName"`
@@ -26428,6 +30183,68 @@ type PublicGetMonitorV2DatapointsDto struct {
 	// RunId ID of the monitor run that computed the datapoints
 	RunId *openapi_types.UUID `json:"runId,omitempty"`
 }
+
+// PublicGetMonitorV2Dto defines model for PublicGetMonitorV2Dto.
+type PublicGetMonitorV2Dto struct {
+	// BusinessTerms Business glossary terms associated with the monitor
+	BusinessTerms *[]PublicReferenceByIdOrNameDto `json:"businessTerms,omitempty"`
+
+	// CustomMetadata Custom metadata values associated with the monitor
+	CustomMetadata *[]PublicGetMonitorV2Dto_CustomMetadata_Item `json:"customMetadata,omitempty"`
+
+	// Datasets List of datasets
+	Datasets *[]PublicMonitorV2DatasetDto `json:"datasets,omitempty"`
+
+	// Description Monitor description
+	Description *string `json:"description,omitempty"`
+
+	// Id Monitor ID
+	Id *openapi_types.UUID `json:"id,omitempty"`
+
+	// IncidentSettings Incident configuration
+	IncidentSettings *PublicMonitorV2IncidentSettingsDto `json:"incidentSettings,omitempty"`
+
+	// Joins Join parameters for multi-dataset monitors. The datasets used in the joins must be listed in the datasets
+	Joins *PublicMonitorV2JoinParamsDto `json:"joins,omitempty"`
+
+	// LastIncident Last incident
+	LastIncident *PublicMonitorV2IncidentLightDto `json:"lastIncident,omitempty"`
+
+	// Metadata Monitor metadata
+	Metadata *PublicMonitorV2MetadataDto `json:"metadata,omitempty"`
+
+	// Muting Muting configuration
+	Muting *PublicMonitorV2MutingDto `json:"muting,omitempty"`
+
+	// Name Monitor name
+	Name *string `json:"name,omitempty"`
+
+	// NotificationSettings Notification configuration
+	NotificationSettings *PublicMonitorV2NotificationDto   `json:"notificationSettings,omitempty"`
+	Parameters           *PublicGetMonitorV2Dto_Parameters `json:"parameters,omitempty"`
+
+	// Schedule Schedule of the monitor
+	Schedule *PublicMonitorV2ScheduleDto `json:"schedule,omitempty"`
+
+	// Severity Severity level
+	Severity *PublicGetMonitorV2DtoSeverity `json:"severity,omitempty"`
+
+	// Tags Tags associated with the monitor
+	Tags *[]PublicTagReferenceDto `json:"tags,omitempty"`
+}
+
+// PublicGetMonitorV2Dto_CustomMetadata_Item defines model for PublicGetMonitorV2Dto.customMetadata.Item.
+type PublicGetMonitorV2Dto_CustomMetadata_Item struct {
+	union json.RawMessage
+}
+
+// PublicGetMonitorV2Dto_Parameters defines model for PublicGetMonitorV2Dto.Parameters.
+type PublicGetMonitorV2Dto_Parameters struct {
+	union json.RawMessage
+}
+
+// PublicGetMonitorV2DtoSeverity Severity level
+type PublicGetMonitorV2DtoSeverity string
 
 // PublicGetMonitorV2GroupDatapointsDto Datapoints of one group of a monitor with a group by
 type PublicGetMonitorV2GroupDatapointsDto struct {
@@ -26963,6 +30780,317 @@ type PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoOperator
 // PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoType Type of the condition
 type PublicMonitorTemplateFilterNotificationRuleMonitorScopeConditionDtoType string
 
+// PublicMonitorV2AggregationMetricDto Metric computed by an aggregation without any parameter
+type PublicMonitorV2AggregationMetricDto struct {
+	// Aggregation Aggregation applied to the field
+	Aggregation PublicMonitorV2AggregationMetricDtoAggregation `json:"aggregation"`
+
+	// Field Reference to a column of a dataset
+	Field PublicMonitorV2FieldReferenceDto `json:"field"`
+}
+
+// PublicMonitorV2AggregationMetricDtoAggregation Aggregation applied to the field
+type PublicMonitorV2AggregationMetricDtoAggregation string
+
+// PublicMonitorV2CalendarReferenceDto Reference to a calendar
+type PublicMonitorV2CalendarReferenceDto struct {
+	// Id Calendar ID
+	Id openapi_types.UUID `json:"id"`
+}
+
+// PublicMonitorV2ComparedToColumnDto Another field
+type PublicMonitorV2ComparedToColumnDto struct {
+	// Field Reference to a column of a dataset
+	Field PublicMonitorV2FieldReferenceDto `json:"field"`
+
+	// Kind Kind of comparison
+	Kind PublicMonitorV2ComparedToColumnDtoKind `json:"kind"`
+}
+
+// PublicMonitorV2ComparedToColumnDtoKind Kind of comparison
+type PublicMonitorV2ComparedToColumnDtoKind string
+
+// PublicMonitorV2ComparedToDto Value or field a field is compared to
+type PublicMonitorV2ComparedToDto struct {
+	// Kind Kind of comparison
+	Kind PublicMonitorV2ComparedToDtoKind `json:"kind"`
+}
+
+// PublicMonitorV2ComparedToDtoKind Kind of comparison
+type PublicMonitorV2ComparedToDtoKind string
+
+// PublicMonitorV2ComparedToValueDto A constant value
+type PublicMonitorV2ComparedToValueDto struct {
+	// Kind Kind of comparison
+	Kind PublicMonitorV2ComparedToValueDtoKind `json:"kind"`
+
+	// Value Value compared to
+	//
+	// Example: FR
+	Value string `json:"value"`
+}
+
+// PublicMonitorV2ComparedToValueDtoKind Kind of comparison
+type PublicMonitorV2ComparedToValueDtoKind string
+
+// PublicMonitorV2ComparisonConditionDto Compares the field to a value or to another field
+type PublicMonitorV2ComparisonConditionDto struct {
+	ComparedTo PublicMonitorV2ComparisonConditionDto_ComparedTo `json:"comparedTo"`
+
+	// Field Reference to a column of a dataset
+	Field PublicMonitorV2FieldReferenceDto `json:"field"`
+
+	// Kind Kind of condition
+	Kind PublicMonitorV2ComparisonConditionDtoKind `json:"kind"`
+}
+
+// PublicMonitorV2ComparisonConditionDto_ComparedTo defines model for PublicMonitorV2ComparisonConditionDto.ComparedTo.
+type PublicMonitorV2ComparisonConditionDto_ComparedTo struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ComparisonConditionDtoKind Kind of condition
+type PublicMonitorV2ComparisonConditionDtoKind string
+
+// PublicMonitorV2ConditionDto Condition on the value of a field
+type PublicMonitorV2ConditionDto struct {
+	// Field Reference to a column of a dataset
+	Field PublicMonitorV2FieldReferenceDto `json:"field"`
+
+	// Kind Kind of condition
+	Kind PublicMonitorV2ConditionDtoKind `json:"kind"`
+}
+
+// PublicMonitorV2ConditionDtoKind Kind of condition
+type PublicMonitorV2ConditionDtoKind string
+
+// PublicMonitorV2ConditionGroupDto Conditions combined with a logical operator
+type PublicMonitorV2ConditionGroupDto struct {
+	// Conditions Conditions of the group
+	Conditions []PublicMonitorV2ConditionGroupDto_Conditions_Item `json:"conditions"`
+
+	// LogicalOperator Logical operator combining the conditions. Required when there are several conditions
+	LogicalOperator *PublicMonitorV2ConditionGroupDtoLogicalOperator `json:"logicalOperator,omitempty"`
+}
+
+// PublicMonitorV2ConditionGroupDto_Conditions_Item defines model for PublicMonitorV2ConditionGroupDto.conditions.Item.
+type PublicMonitorV2ConditionGroupDto_Conditions_Item struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ConditionGroupDtoLogicalOperator Logical operator combining the conditions. Required when there are several conditions
+type PublicMonitorV2ConditionGroupDtoLogicalOperator string
+
+// PublicMonitorV2ConditionTimePeriodDto Time period elapsed since the value of a time field
+type PublicMonitorV2ConditionTimePeriodDto struct {
+	// Unit Time period unit
+	Unit PublicMonitorV2ConditionTimePeriodDtoUnit `json:"unit"`
+
+	// Value Time period value
+	//
+	// Example: 3
+	Value int32 `json:"value"`
+}
+
+// PublicMonitorV2ConditionTimePeriodDtoUnit Time period unit
+type PublicMonitorV2ConditionTimePeriodDtoUnit string
+
+// PublicMonitorV2ConditionTreeDto Groups of conditions combined with a logical operator
+type PublicMonitorV2ConditionTreeDto struct {
+	// ConditionGroups Groups of conditions
+	ConditionGroups []PublicMonitorV2ConditionGroupDto `json:"conditionGroups"`
+
+	// LogicalOperator Logical operator combining the groups. Required when there are several groups
+	LogicalOperator *PublicMonitorV2ConditionTreeDtoLogicalOperator `json:"logicalOperator,omitempty"`
+}
+
+// PublicMonitorV2ConditionTreeDtoLogicalOperator Logical operator combining the groups. Required when there are several groups
+type PublicMonitorV2ConditionTreeDtoLogicalOperator string
+
+// PublicMonitorV2CorrelatedAggregationMetricDto Correlated metric computed by an aggregation without any parameter
+type PublicMonitorV2CorrelatedAggregationMetricDto struct {
+	// Aggregation Aggregation applied to the field
+	Aggregation PublicMonitorV2CorrelatedAggregationMetricDtoAggregation `json:"aggregation"`
+
+	// Field Reference to a column of a dataset
+	Field   PublicMonitorV2FieldReferenceDto                       `json:"field"`
+	GroupBy *PublicMonitorV2CorrelatedAggregationMetricDto_GroupBy `json:"groupBy,omitempty"`
+
+	// Name Name of the metric. Generated if not provided
+	//
+	// Example: Orders count
+	Name      *string                                                  `json:"name,omitempty"`
+	Partition *PublicMonitorV2CorrelatedAggregationMetricDto_Partition `json:"partition,omitempty"`
+
+	// TimeWindowField Either the string "auto" or a field reference
+	TimeWindowField *PublicMonitorV2FieldReferenceOrAutoDto `json:"timeWindowField,omitempty"`
+
+	// WhereStatement SQL WHERE clause to filter the rows of the dataset, without the WHERE keyword
+	//
+	// Example: country = 'FR'
+	WhereStatement *string `json:"whereStatement,omitempty"`
+}
+
+// PublicMonitorV2CorrelatedAggregationMetricDtoAggregation Aggregation applied to the field
+type PublicMonitorV2CorrelatedAggregationMetricDtoAggregation string
+
+// PublicMonitorV2CorrelatedAggregationMetricDto_GroupBy defines model for PublicMonitorV2CorrelatedAggregationMetricDto.GroupBy.
+type PublicMonitorV2CorrelatedAggregationMetricDto_GroupBy struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2CorrelatedAggregationMetricDto_Partition defines model for PublicMonitorV2CorrelatedAggregationMetricDto.Partition.
+type PublicMonitorV2CorrelatedAggregationMetricDto_Partition struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2CorrelatedCountAllRowsMetricDto Correlated metric counting the rows of the dataset, which does not apply to any field
+type PublicMonitorV2CorrelatedCountAllRowsMetricDto struct {
+	// Aggregation Aggregation applied to the field
+	Aggregation PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregation `json:"aggregation"`
+
+	// Dataset Reference to a dataset, by ID or URI
+	Dataset PublicMonitorV2DatasetReferenceDto                      `json:"dataset"`
+	GroupBy *PublicMonitorV2CorrelatedCountAllRowsMetricDto_GroupBy `json:"groupBy,omitempty"`
+
+	// Name Name of the metric. Generated if not provided
+	//
+	// Example: Orders count
+	Name      *string                                                   `json:"name,omitempty"`
+	Partition *PublicMonitorV2CorrelatedCountAllRowsMetricDto_Partition `json:"partition,omitempty"`
+
+	// TimeWindowField Either the string "auto" or a field reference
+	TimeWindowField *PublicMonitorV2FieldReferenceOrAutoDto `json:"timeWindowField,omitempty"`
+
+	// WhereStatement SQL WHERE clause to filter the rows of the dataset, without the WHERE keyword
+	//
+	// Example: country = 'FR'
+	WhereStatement *string `json:"whereStatement,omitempty"`
+}
+
+// PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregation Aggregation applied to the field
+type PublicMonitorV2CorrelatedCountAllRowsMetricDtoAggregation string
+
+// PublicMonitorV2CorrelatedCountAllRowsMetricDto_GroupBy defines model for PublicMonitorV2CorrelatedCountAllRowsMetricDto.GroupBy.
+type PublicMonitorV2CorrelatedCountAllRowsMetricDto_GroupBy struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2CorrelatedCountAllRowsMetricDto_Partition defines model for PublicMonitorV2CorrelatedCountAllRowsMetricDto.Partition.
+type PublicMonitorV2CorrelatedCountAllRowsMetricDto_Partition struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2CorrelatedMetricDto Metric computed on one dataset, to be compared with the other metrics
+type PublicMonitorV2CorrelatedMetricDto struct {
+	// Aggregation Aggregation applied to the field
+	Aggregation PublicMonitorV2CorrelatedMetricDtoAggregation `json:"aggregation"`
+	GroupBy     *PublicMonitorV2CorrelatedMetricDto_GroupBy   `json:"groupBy,omitempty"`
+
+	// Name Name of the metric. Generated if not provided
+	//
+	// Example: Orders count
+	Name      *string                                       `json:"name,omitempty"`
+	Partition *PublicMonitorV2CorrelatedMetricDto_Partition `json:"partition,omitempty"`
+
+	// TimeWindowField Either the string "auto" or a field reference
+	TimeWindowField *PublicMonitorV2FieldReferenceOrAutoDto `json:"timeWindowField,omitempty"`
+
+	// WhereStatement SQL WHERE clause to filter the rows of the dataset, without the WHERE keyword
+	//
+	// Example: country = 'FR'
+	WhereStatement *string `json:"whereStatement,omitempty"`
+}
+
+// PublicMonitorV2CorrelatedMetricDtoAggregation Aggregation applied to the field
+type PublicMonitorV2CorrelatedMetricDtoAggregation string
+
+// PublicMonitorV2CorrelatedMetricDto_GroupBy defines model for PublicMonitorV2CorrelatedMetricDto.GroupBy.
+type PublicMonitorV2CorrelatedMetricDto_GroupBy struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2CorrelatedMetricDto_Partition defines model for PublicMonitorV2CorrelatedMetricDto.Partition.
+type PublicMonitorV2CorrelatedMetricDto_Partition struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2CorrelatedQuantileMetricDto Correlated metric computing a quantile of the values of a field
+type PublicMonitorV2CorrelatedQuantileMetricDto struct {
+	// Aggregation Aggregation applied to the field
+	Aggregation PublicMonitorV2CorrelatedQuantileMetricDtoAggregation `json:"aggregation"`
+
+	// Field Reference to a column of a dataset
+	Field   PublicMonitorV2FieldReferenceDto                    `json:"field"`
+	GroupBy *PublicMonitorV2CorrelatedQuantileMetricDto_GroupBy `json:"groupBy,omitempty"`
+
+	// Name Name of the metric. Generated if not provided
+	//
+	// Example: Orders count
+	Name      *string                                               `json:"name,omitempty"`
+	Partition *PublicMonitorV2CorrelatedQuantileMetricDto_Partition `json:"partition,omitempty"`
+
+	// Quantile Quantile to compute, between 0 and 1
+	//
+	// Example: 0.9
+	Quantile float64 `json:"quantile"`
+
+	// TimeWindowField Either the string "auto" or a field reference
+	TimeWindowField *PublicMonitorV2FieldReferenceOrAutoDto `json:"timeWindowField,omitempty"`
+
+	// WhereStatement SQL WHERE clause to filter the rows of the dataset, without the WHERE keyword
+	//
+	// Example: country = 'FR'
+	WhereStatement *string `json:"whereStatement,omitempty"`
+}
+
+// PublicMonitorV2CorrelatedQuantileMetricDtoAggregation Aggregation applied to the field
+type PublicMonitorV2CorrelatedQuantileMetricDtoAggregation string
+
+// PublicMonitorV2CorrelatedQuantileMetricDto_GroupBy defines model for PublicMonitorV2CorrelatedQuantileMetricDto.GroupBy.
+type PublicMonitorV2CorrelatedQuantileMetricDto_GroupBy struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2CorrelatedQuantileMetricDto_Partition defines model for PublicMonitorV2CorrelatedQuantileMetricDto.Partition.
+type PublicMonitorV2CorrelatedQuantileMetricDto_Partition struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2CustomMetricsTimeWindowDto Time window configuration of a custom metrics monitor
+type PublicMonitorV2CustomMetricsTimeWindowDto struct {
+	// ExcludedCalendars Calendars to exclude from the time window
+	ExcludedCalendars []PublicMonitorV2CalendarReferenceDto `json:"excludedCalendars"`
+
+	// OffsetPeriods Number of periods to offset from the current time. The period is detected from the datapoints returned by the SQL query
+	OffsetPeriods int32 `json:"offsetPeriods"`
+}
+
+// PublicMonitorV2CustomNotificationsDto Custom notification settings (destinations, message, email subject)
+type PublicMonitorV2CustomNotificationsDto struct {
+	// CustomEmailSubject Custom email subject for email notifications
+	CustomEmailSubject *string `json:"customEmailSubject,omitempty"`
+
+	// Message Custom notification message included in alerts
+	Message *string `json:"message,omitempty"`
+
+	// NotificationDestinations Custom notification destinations for this monitor
+	NotificationDestinations *[]PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item `json:"notificationDestinations,omitempty"`
+
+	// TicketingDestinations Custom ticketing destinations for this monitor
+	TicketingDestinations *[]PublicMonitorV2CustomNotificationsDto_TicketingDestinations_Item `json:"ticketingDestinations,omitempty"`
+}
+
+// PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item defines model for PublicMonitorV2CustomNotificationsDto.notificationDestinations.Item.
+type PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2CustomNotificationsDto_TicketingDestinations_Item defines model for PublicMonitorV2CustomNotificationsDto.ticketingDestinations.Item.
+type PublicMonitorV2CustomNotificationsDto_TicketingDestinations_Item struct {
+	union json.RawMessage
+}
+
 // PublicMonitorV2DatapointDto Datapoint of a monitor
 type PublicMonitorV2DatapointDto struct {
 	// AnomalyStatus Anomaly status given by the model. It is never overwritten by a user qualification
@@ -27014,13 +31142,17 @@ type PublicMonitorV2DatapointQualificationDto struct {
 	AnomalyStatus PublicMonitorV2DatapointQualificationDtoAnomalyStatus `json:"anomalyStatus"`
 
 	// Comment Example: Expected: monthly batch reload
-	Comment   *string                     `json:"comment,omitempty"`
-	CreatedAt *time.Time                  `json:"createdAt,omitempty"`
+	Comment   *string    `json:"comment,omitempty"`
+	CreatedAt *time.Time `json:"createdAt,omitempty"`
+
+	// CreatedBy Who last modified the monitor from a user-facing action (user, API token, or datasource integration)
 	CreatedBy *PublicMonitorV2ProviderDto `json:"createdBy,omitempty"`
 
 	// Id Qualification ID
-	Id           openapi_types.UUID                                   `json:"id"`
-	ModifiedAt   *time.Time                                           `json:"modifiedAt,omitempty"`
+	Id         openapi_types.UUID `json:"id"`
+	ModifiedAt *time.Time         `json:"modifiedAt,omitempty"`
+
+	// ModifiedBy Who last modified the monitor from a user-facing action (user, API token, or datasource integration)
 	ModifiedBy   *PublicMonitorV2ProviderDto                          `json:"modifiedBy,omitempty"`
 	ReviewStatus PublicMonitorV2DatapointQualificationDtoReviewStatus `json:"reviewStatus"`
 }
@@ -27085,6 +31217,23 @@ type PublicMonitorV2DatapointsMetaDto struct {
 	Total int32 `json:"total"`
 }
 
+// PublicMonitorV2DatasetDto Dataset used by a monitor
+type PublicMonitorV2DatasetDto struct {
+	// Id Dataset ID
+	Id *openapi_types.UUID `json:"id,omitempty"`
+
+	// Name Dataset name
+	Name *string `json:"name,omitempty"`
+
+	// Source Source of a dataset
+	Source *PublicMonitorV2SourceDto `json:"source,omitempty"`
+
+	// Uri Dataset URI
+	//
+	// Example: bigquery:project.dataset.table
+	Uri *string `json:"uri,omitempty"`
+}
+
 // PublicMonitorV2DatasetReferenceDto Reference to a dataset, by ID or URI
 type PublicMonitorV2DatasetReferenceDto struct {
 	// Id Dataset ID
@@ -27096,6 +31245,24 @@ type PublicMonitorV2DatasetReferenceDto struct {
 	Uri *string `json:"uri,omitempty"`
 }
 
+// PublicMonitorV2DistributionThresholdDto Threshold configuration
+type PublicMonitorV2DistributionThresholdDto struct {
+	Kind      string                                            `json:"kind"`
+	ValueMode *PublicMonitorV2DistributionThresholdDtoValueMode `json:"valueMode,omitempty"`
+}
+
+// PublicMonitorV2DistributionThresholdDtoValueMode defines model for PublicMonitorV2DistributionThresholdDto.ValueMode.
+type PublicMonitorV2DistributionThresholdDtoValueMode string
+
+// PublicMonitorV2ExplicitFieldDto Reference to a column of a dataset
+type PublicMonitorV2ExplicitFieldDto struct {
+	// Column Column name
+	Column string `json:"column"`
+
+	// Dataset Reference to a dataset, by ID or URI
+	Dataset PublicMonitorV2DatasetReferenceDto `json:"dataset"`
+}
+
 // PublicMonitorV2FieldReferenceDto Reference to a column of a dataset
 type PublicMonitorV2FieldReferenceDto struct {
 	// Column Column name
@@ -27105,7 +31272,1156 @@ type PublicMonitorV2FieldReferenceDto struct {
 	Dataset PublicMonitorV2DatasetReferenceDto `json:"dataset"`
 }
 
-// PublicMonitorV2ProviderDto defines model for PublicMonitorV2ProviderDto.
+// PublicMonitorV2FieldReferenceOrAutoDto Either the string "auto" or a field reference
+type PublicMonitorV2FieldReferenceOrAutoDto struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2FieldReferenceOrAutoDto1 Example: auto
+type PublicMonitorV2FieldReferenceOrAutoDto1 string
+
+// PublicMonitorV2FirstRunDurationDto Time window for the first run
+type PublicMonitorV2FirstRunDurationDto struct {
+	// Unit Duration unit
+	Unit PublicMonitorV2FirstRunDurationDtoUnit `json:"unit"`
+
+	// Value Duration value
+	Value int32 `json:"value"`
+}
+
+// PublicMonitorV2FirstRunDurationDtoUnit Duration unit
+type PublicMonitorV2FirstRunDurationDtoUnit string
+
+// PublicMonitorV2FreshnessThresholdDto Threshold configuration
+type PublicMonitorV2FreshnessThresholdDto struct {
+	Kind      string                                         `json:"kind"`
+	ValueMode *PublicMonitorV2FreshnessThresholdDtoValueMode `json:"valueMode,omitempty"`
+}
+
+// PublicMonitorV2FreshnessThresholdDtoValueMode defines model for PublicMonitorV2FreshnessThresholdDto.ValueMode.
+type PublicMonitorV2FreshnessThresholdDtoValueMode string
+
+// PublicMonitorV2GlobalNotificationRuleDto Global notification rule that matches the monitor, with its destinations
+type PublicMonitorV2GlobalNotificationRuleDto struct {
+	// Id Notification rule ID
+	Id *openapi_types.UUID `json:"id,omitempty"`
+}
+
+// PublicMonitorV2GroupByDto Group by configuration
+type PublicMonitorV2GroupByDto struct {
+	// Kind Group by kind
+	Kind *PublicMonitorV2GroupByDtoKind `json:"kind,omitempty"`
+}
+
+// PublicMonitorV2GroupByDtoKind Group by kind
+type PublicMonitorV2GroupByDtoKind string
+
+// PublicMonitorV2GroupByFlatDto defines model for PublicMonitorV2GroupByFlatDto.
+type PublicMonitorV2GroupByFlatDto struct {
+	// Fields Fields to group results by
+	Fields []PublicMonitorV2FieldReferenceDto `json:"fields"`
+
+	// Kind Group by kind
+	Kind *PublicMonitorV2GroupByFlatDtoKind `json:"kind,omitempty"`
+}
+
+// PublicMonitorV2GroupByFlatDtoKind Group by kind
+type PublicMonitorV2GroupByFlatDtoKind string
+
+// PublicMonitorV2IncidentLightDto Last incident
+type PublicMonitorV2IncidentLightDto struct {
+	// CompromisedAssets Number of compromised assets
+	CompromisedAssets *int32 `json:"compromisedAssets,omitempty"`
+
+	// Id Incident ID
+	Id *openapi_types.UUID `json:"id,omitempty"`
+
+	// IssueNo Incident issue number
+	IssueNo *int32 `json:"issueNo,omitempty"`
+
+	// LastOccurredDate Last occurred date
+	LastOccurredDate *int64 `json:"lastOccurredDate,omitempty"`
+
+	// Name Incident name
+	Name *string `json:"name,omitempty"`
+
+	// Qualification Incident qualification
+	Qualification *PublicMonitorV2IncidentLightDtoQualification `json:"qualification,omitempty"`
+
+	// Severity Severity level
+	Severity *PublicMonitorV2IncidentLightDtoSeverity `json:"severity,omitempty"`
+
+	// Status Incident status
+	Status *PublicMonitorV2IncidentLightDtoStatus `json:"status,omitempty"`
+
+	// TriggerTime Trigger time
+	TriggerTime *int64 `json:"triggerTime,omitempty"`
+}
+
+// PublicMonitorV2IncidentLightDtoQualification Incident qualification
+type PublicMonitorV2IncidentLightDtoQualification string
+
+// PublicMonitorV2IncidentLightDtoSeverity Severity level
+type PublicMonitorV2IncidentLightDtoSeverity string
+
+// PublicMonitorV2IncidentLightDtoStatus Incident status
+type PublicMonitorV2IncidentLightDtoStatus string
+
+// PublicMonitorV2IncidentSettingsDto Incident configuration
+type PublicMonitorV2IncidentSettingsDto struct {
+	// CreateOnFailure Whether to create an incident on failure, defaults to true
+	CreateOnFailure *bool `json:"createOnFailure,omitempty"`
+}
+
+// PublicMonitorV2JoinFieldPairDto Pair of fields compared in a join condition
+type PublicMonitorV2JoinFieldPairDto struct {
+	// LeftField Reference to a column of a dataset
+	LeftField PublicMonitorV2FieldReferenceDto `json:"leftField"`
+
+	// RightField Reference to a column of a dataset
+	RightField PublicMonitorV2FieldReferenceDto `json:"rightField"`
+}
+
+// PublicMonitorV2JoinParamsDto Join parameters for multi-dataset monitors. The datasets used in the joins must be listed in the datasets
+type PublicMonitorV2JoinParamsDto struct {
+	// BaseDataset Reference to a dataset, by ID or URI
+	BaseDataset PublicMonitorV2DatasetReferenceDto `json:"baseDataset"`
+
+	// JoinSteps Join steps
+	JoinSteps []PublicMonitorV2JoinStepDto `json:"joinSteps"`
+}
+
+// PublicMonitorV2JoinStepDto Join of a dataset to the base dataset
+type PublicMonitorV2JoinStepDto struct {
+	// Dataset Reference to a dataset, by ID or URI
+	Dataset PublicMonitorV2DatasetReferenceDto `json:"dataset"`
+
+	// FieldPairs Field pairs for the join condition
+	FieldPairs []PublicMonitorV2JoinFieldPairDto `json:"fieldPairs"`
+
+	// JoinType Join type
+	JoinType PublicMonitorV2JoinStepDtoJoinType `json:"joinType"`
+}
+
+// PublicMonitorV2JoinStepDtoJoinType Join type
+type PublicMonitorV2JoinStepDtoJoinType string
+
+// PublicMonitorV2MetadataDto Monitor metadata
+type PublicMonitorV2MetadataDto struct {
+	// CreatedByProvider Who last modified the monitor from a user-facing action (user, API token, or datasource integration)
+	CreatedByProvider *PublicMonitorV2ProviderDto `json:"createdByProvider,omitempty"`
+
+	// CreatedDate Creation date
+	CreatedDate *int64 `json:"createdDate,omitempty"`
+
+	// CreationMethod How the monitor was created
+	CreationMethod *PublicMonitorV2MetadataDtoCreationMethod `json:"creationMethod,omitempty"`
+
+	// LastModifiedDate Last modification date
+	LastModifiedDate *int64 `json:"lastModifiedDate,omitempty"`
+
+	// LastRunDate Date of the last run
+	LastRunDate *int64 `json:"lastRunDate,omitempty"`
+
+	// LastRunStatus Status of the last run
+	LastRunStatus *PublicMonitorV2MetadataDtoLastRunStatus `json:"lastRunStatus,omitempty"`
+
+	// ModifiedByProvider Who last modified the monitor from a user-facing action (user, API token, or datasource integration)
+	ModifiedByProvider *PublicMonitorV2ProviderDto `json:"modifiedByProvider,omitempty"`
+
+	// MonitorStatus Current monitor status
+	MonitorStatus *PublicMonitorV2MetadataDtoMonitorStatus `json:"monitorStatus,omitempty"`
+
+	// PendingAnomalyCount Number of anomalies of the latest run that are pending review. Null when it has not been computed yet, or when the monitor is not based on anomalies
+	PendingAnomalyCount *int32 `json:"pendingAnomalyCount,omitempty"`
+
+	// SourcePlatform Source platform
+	SourcePlatform *PublicMonitorV2MetadataDtoSourcePlatform `json:"sourcePlatform,omitempty"`
+
+	// Workspace Workspace the monitor belongs to
+	Workspace *PublicMonitorV2WorkspaceDto `json:"workspace,omitempty"`
+}
+
+// PublicMonitorV2MetadataDtoCreationMethod How the monitor was created
+type PublicMonitorV2MetadataDtoCreationMethod string
+
+// PublicMonitorV2MetadataDtoLastRunStatus Status of the last run
+type PublicMonitorV2MetadataDtoLastRunStatus string
+
+// PublicMonitorV2MetadataDtoMonitorStatus Current monitor status
+type PublicMonitorV2MetadataDtoMonitorStatus string
+
+// PublicMonitorV2MetadataDtoSourcePlatform Source platform
+type PublicMonitorV2MetadataDtoSourcePlatform string
+
+// PublicMonitorV2MetricDto Metric computed by aggregating the values of a field
+type PublicMonitorV2MetricDto struct {
+	// Aggregation Aggregation applied to the field
+	Aggregation PublicMonitorV2MetricDtoAggregation `json:"aggregation"`
+
+	// Field Reference to a column of a dataset
+	Field PublicMonitorV2FieldReferenceDto `json:"field"`
+}
+
+// PublicMonitorV2MetricDtoAggregation Aggregation applied to the field
+type PublicMonitorV2MetricDtoAggregation string
+
+// PublicMonitorV2MutingDto Muting configuration
+type PublicMonitorV2MutingDto struct {
+	// Mode Muting mode
+	Mode PublicMonitorV2MutingDtoMode `json:"mode"`
+
+	// Until Muted until date in ISO 8601 format (applicable when mode is UNTIL_DATE)
+	Until *int64 `json:"until,omitempty"`
+}
+
+// PublicMonitorV2MutingDtoMode Muting mode
+type PublicMonitorV2MutingDtoMode string
+
+// PublicMonitorV2NotificationDto Notification configuration
+type PublicMonitorV2NotificationDto struct {
+	// CustomNotifications Custom notification settings (destinations, message, email subject)
+	CustomNotifications *PublicMonitorV2CustomNotificationsDto `json:"customNotifications,omitempty"`
+
+	// DisablesGlobalNotifications Whether global notification rules are disabled for this monitor
+	DisablesGlobalNotifications *bool `json:"disablesGlobalNotifications,omitempty"`
+
+	// GlobalNotificationRules Global notification rules that match this monitor and their destinations
+	GlobalNotificationRules *[]PublicMonitorV2GlobalNotificationRuleDto `json:"globalNotificationRules,omitempty"`
+}
+
+// PublicMonitorV2ParamsCorrelatedMetricsDto defines model for PublicMonitorV2ParamsCorrelatedMetricsDto.
+type PublicMonitorV2ParamsCorrelatedMetricsDto struct {
+	// Kind Monitor kind
+	Kind *PublicMonitorV2ParamsCorrelatedMetricsDtoKind `json:"kind,omitempty"`
+
+	// MetadataBased Whether the rows are counted from the metadata of the datasets instead of querying them. Can only be set when the first dataset is an Oracle table and all the metrics are COUNT_ALL_ROWS without where statement nor group by, with a FULL_SCAN time window
+	MetadataBased *bool `json:"metadataBased,omitempty"`
+
+	// Metrics The two metrics to compare
+	Metrics    []PublicMonitorV2ParamsCorrelatedMetricsDto_Metrics_Item `json:"metrics"`
+	Threshold  *PublicMonitorV2ParamsCorrelatedMetricsDto_Threshold     `json:"threshold,omitempty"`
+	TimeWindow PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow     `json:"timeWindow"`
+}
+
+// PublicMonitorV2ParamsCorrelatedMetricsDtoKind Monitor kind
+type PublicMonitorV2ParamsCorrelatedMetricsDtoKind string
+
+// PublicMonitorV2ParamsCorrelatedMetricsDto_Metrics_Item defines model for PublicMonitorV2ParamsCorrelatedMetricsDto.metrics.Item.
+type PublicMonitorV2ParamsCorrelatedMetricsDto_Metrics_Item struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsCorrelatedMetricsDto_Threshold defines model for PublicMonitorV2ParamsCorrelatedMetricsDto.Threshold.
+type PublicMonitorV2ParamsCorrelatedMetricsDto_Threshold struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow defines model for PublicMonitorV2ParamsCorrelatedMetricsDto.TimeWindow.
+type PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsCustomMetricsDto defines model for PublicMonitorV2ParamsCustomMetricsDto.
+type PublicMonitorV2ParamsCustomMetricsDto struct {
+	// EmptyMeansZero Whether a period without datapoint is considered as a value of 0
+	EmptyMeansZero *bool `json:"emptyMeansZero,omitempty"`
+
+	// Kind Monitor kind
+	Kind *PublicMonitorV2ParamsCustomMetricsDtoKind `json:"kind,omitempty"`
+
+	// Sql SQL query run on the data source, returning one datapoint per row: a timestamp and a numeric value, and optionally a sifflet_monitoring_dimension column to group the datapoints by
+	//
+	// Example: SELECT DATE_TRUNC('day', created_at) AS day, SUM(amount) AS total FROM orders GROUP BY 1
+	Sql       string                                          `json:"sql"`
+	Threshold PublicMonitorV2ParamsCustomMetricsDto_Threshold `json:"threshold"`
+
+	// TimeWindow Time window configuration of a custom metrics monitor
+	TimeWindow PublicMonitorV2CustomMetricsTimeWindowDto `json:"timeWindow"`
+}
+
+// PublicMonitorV2ParamsCustomMetricsDtoKind Monitor kind
+type PublicMonitorV2ParamsCustomMetricsDtoKind string
+
+// PublicMonitorV2ParamsCustomMetricsDto_Threshold defines model for PublicMonitorV2ParamsCustomMetricsDto.Threshold.
+type PublicMonitorV2ParamsCustomMetricsDto_Threshold struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsDbtDto defines model for PublicMonitorV2ParamsDbtDto.
+type PublicMonitorV2ParamsDbtDto struct {
+	// CompiledSql Compiled SQL query of the dbt test
+	//
+	// Example: select id from analytics.orders where id is null
+	CompiledSql *string `json:"compiledSql,omitempty"`
+
+	// ErrorIf Condition on the failures for the dbt test to raise an error
+	//
+	// Example: != 0
+	ErrorIf *string `json:"errorIf,omitempty"`
+
+	// FailCalc SQL expression computing the failures of the dbt test
+	//
+	// Example: count(*)
+	FailCalc *string `json:"failCalc,omitempty"`
+
+	// Field Column tested by the dbt test, if any
+	//
+	// Example: id
+	Field *string `json:"field,omitempty"`
+
+	// Kind Monitor kind
+	Kind *PublicMonitorV2ParamsDbtDtoKind `json:"kind,omitempty"`
+
+	// OriginalDatasourceId Id of the source on which the dbt test runs
+	OriginalDatasourceId *openapi_types.UUID `json:"originalDatasourceId,omitempty"`
+}
+
+// PublicMonitorV2ParamsDbtDtoKind Monitor kind
+type PublicMonitorV2ParamsDbtDtoKind string
+
+// PublicMonitorV2ParamsDistributionChangeDto defines model for PublicMonitorV2ParamsDistributionChangeDto.
+type PublicMonitorV2ParamsDistributionChangeDto struct {
+	// AlertIfCategoryDisappeared Whether a disappeared category raises an anomaly
+	AlertIfCategoryDisappeared *bool `json:"alertIfCategoryDisappeared,omitempty"`
+
+	// AlertIfNewCategory Whether a new category raises an anomaly
+	AlertIfNewCategory *bool `json:"alertIfNewCategory,omitempty"`
+
+	// Fields Fields whose combined values are the categories of the distribution
+	Fields []PublicMonitorV2FieldReferenceDto `json:"fields"`
+
+	// Kind Monitor kind
+	Kind       *PublicMonitorV2ParamsDistributionChangeDtoKind       `json:"kind,omitempty"`
+	Partition  *PublicMonitorV2ParamsDistributionChangeDto_Partition `json:"partition,omitempty"`
+	Threshold  PublicMonitorV2ParamsDistributionChangeDto_Threshold  `json:"threshold"`
+	TimeWindow PublicMonitorV2ParamsDistributionChangeDto_TimeWindow `json:"timeWindow"`
+
+	// WhereStatement SQL WHERE clause to filter monitored data, without the WHERE keyword
+	//
+	// Example: country = 'FR'
+	WhereStatement *string `json:"whereStatement,omitempty"`
+}
+
+// PublicMonitorV2ParamsDistributionChangeDtoKind Monitor kind
+type PublicMonitorV2ParamsDistributionChangeDtoKind string
+
+// PublicMonitorV2ParamsDistributionChangeDto_Partition defines model for PublicMonitorV2ParamsDistributionChangeDto.Partition.
+type PublicMonitorV2ParamsDistributionChangeDto_Partition struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsDistributionChangeDto_Threshold defines model for PublicMonitorV2ParamsDistributionChangeDto.Threshold.
+type PublicMonitorV2ParamsDistributionChangeDto_Threshold struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsDistributionChangeDto_TimeWindow defines model for PublicMonitorV2ParamsDistributionChangeDto.TimeWindow.
+type PublicMonitorV2ParamsDistributionChangeDto_TimeWindow struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsDto Kind-specific monitor parameters
+type PublicMonitorV2ParamsDto struct {
+	// Kind Monitor kind
+	Kind *PublicMonitorV2ParamsDtoKind `json:"kind,omitempty"`
+}
+
+// PublicMonitorV2ParamsDtoKind Monitor kind
+type PublicMonitorV2ParamsDtoKind string
+
+// PublicMonitorV2ParamsDuplicatesDto defines model for PublicMonitorV2ParamsDuplicatesDto.
+type PublicMonitorV2ParamsDuplicatesDto struct {
+	// Fields Fields whose combined values are checked for duplicates
+	Fields  []PublicMonitorV2FieldReferenceDto          `json:"fields"`
+	GroupBy *PublicMonitorV2ParamsDuplicatesDto_GroupBy `json:"groupBy,omitempty"`
+
+	// Kind Monitor kind
+	Kind       *PublicMonitorV2ParamsDuplicatesDtoKind       `json:"kind,omitempty"`
+	Partition  *PublicMonitorV2ParamsDuplicatesDto_Partition `json:"partition,omitempty"`
+	Threshold  PublicMonitorV2ParamsDuplicatesDto_Threshold  `json:"threshold"`
+	TimeWindow PublicMonitorV2ParamsDuplicatesDto_TimeWindow `json:"timeWindow"`
+
+	// WhereStatement SQL WHERE clause to filter monitored data, without the WHERE keyword
+	//
+	// Example: country = 'FR'
+	WhereStatement *string `json:"whereStatement,omitempty"`
+}
+
+// PublicMonitorV2ParamsDuplicatesDto_GroupBy defines model for PublicMonitorV2ParamsDuplicatesDto.GroupBy.
+type PublicMonitorV2ParamsDuplicatesDto_GroupBy struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsDuplicatesDtoKind Monitor kind
+type PublicMonitorV2ParamsDuplicatesDtoKind string
+
+// PublicMonitorV2ParamsDuplicatesDto_Partition defines model for PublicMonitorV2ParamsDuplicatesDto.Partition.
+type PublicMonitorV2ParamsDuplicatesDto_Partition struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsDuplicatesDto_Threshold defines model for PublicMonitorV2ParamsDuplicatesDto.Threshold.
+type PublicMonitorV2ParamsDuplicatesDto_Threshold struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsDuplicatesDto_TimeWindow defines model for PublicMonitorV2ParamsDuplicatesDto.TimeWindow.
+type PublicMonitorV2ParamsDuplicatesDto_TimeWindow struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsEmailFormatDto defines model for PublicMonitorV2ParamsEmailFormatDto.
+type PublicMonitorV2ParamsEmailFormatDto struct {
+	// Field Reference to a column of a dataset
+	Field   PublicMonitorV2FieldReferenceDto             `json:"field"`
+	GroupBy *PublicMonitorV2ParamsEmailFormatDto_GroupBy `json:"groupBy,omitempty"`
+
+	// Kind Monitor kind
+	Kind       *PublicMonitorV2ParamsEmailFormatDtoKind       `json:"kind,omitempty"`
+	Partition  *PublicMonitorV2ParamsEmailFormatDto_Partition `json:"partition,omitempty"`
+	Threshold  PublicMonitorV2ParamsEmailFormatDto_Threshold  `json:"threshold"`
+	TimeWindow PublicMonitorV2ParamsEmailFormatDto_TimeWindow `json:"timeWindow"`
+
+	// WhereStatement SQL WHERE clause to filter monitored data, without the WHERE keyword
+	//
+	// Example: country = 'FR'
+	WhereStatement *string `json:"whereStatement,omitempty"`
+}
+
+// PublicMonitorV2ParamsEmailFormatDto_GroupBy defines model for PublicMonitorV2ParamsEmailFormatDto.GroupBy.
+type PublicMonitorV2ParamsEmailFormatDto_GroupBy struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsEmailFormatDtoKind Monitor kind
+type PublicMonitorV2ParamsEmailFormatDtoKind string
+
+// PublicMonitorV2ParamsEmailFormatDto_Partition defines model for PublicMonitorV2ParamsEmailFormatDto.Partition.
+type PublicMonitorV2ParamsEmailFormatDto_Partition struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsEmailFormatDto_Threshold defines model for PublicMonitorV2ParamsEmailFormatDto.Threshold.
+type PublicMonitorV2ParamsEmailFormatDto_Threshold struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsEmailFormatDto_TimeWindow defines model for PublicMonitorV2ParamsEmailFormatDto.TimeWindow.
+type PublicMonitorV2ParamsEmailFormatDto_TimeWindow struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsFreshnessDto defines model for PublicMonitorV2ParamsFreshnessDto.
+type PublicMonitorV2ParamsFreshnessDto struct {
+	GroupBy *PublicMonitorV2ParamsFreshnessDto_GroupBy `json:"groupBy,omitempty"`
+
+	// Kind Monitor kind
+	Kind       *PublicMonitorV2ParamsFreshnessDtoKind       `json:"kind,omitempty"`
+	Partition  *PublicMonitorV2ParamsFreshnessDto_Partition `json:"partition,omitempty"`
+	Threshold  *PublicMonitorV2ParamsFreshnessDto_Threshold `json:"threshold,omitempty"`
+	TimeWindow PublicMonitorV2ParamsFreshnessDto_TimeWindow `json:"timeWindow"`
+
+	// WhereStatement SQL WHERE clause to filter monitored data, without the WHERE keyword
+	//
+	// Example: country = 'FR'
+	WhereStatement *string `json:"whereStatement,omitempty"`
+}
+
+// PublicMonitorV2ParamsFreshnessDto_GroupBy defines model for PublicMonitorV2ParamsFreshnessDto.GroupBy.
+type PublicMonitorV2ParamsFreshnessDto_GroupBy struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsFreshnessDtoKind Monitor kind
+type PublicMonitorV2ParamsFreshnessDtoKind string
+
+// PublicMonitorV2ParamsFreshnessDto_Partition defines model for PublicMonitorV2ParamsFreshnessDto.Partition.
+type PublicMonitorV2ParamsFreshnessDto_Partition struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsFreshnessDto_Threshold defines model for PublicMonitorV2ParamsFreshnessDto.Threshold.
+type PublicMonitorV2ParamsFreshnessDto_Threshold struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsFreshnessDto_TimeWindow defines model for PublicMonitorV2ParamsFreshnessDto.TimeWindow.
+type PublicMonitorV2ParamsFreshnessDto_TimeWindow struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsFreshnessUpdateTimeGapDto defines model for PublicMonitorV2ParamsFreshnessUpdateTimeGapDto.
+type PublicMonitorV2ParamsFreshnessUpdateTimeGapDto struct {
+	// ExcludedCalendars Calendars to exclude from the monitoring
+	ExcludedCalendars []PublicMonitorV2CalendarReferenceDto `json:"excludedCalendars"`
+
+	// Kind Monitor kind
+	Kind      *PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind       `json:"kind,omitempty"`
+	Threshold *PublicMonitorV2ParamsFreshnessUpdateTimeGapDto_Threshold `json:"threshold,omitempty"`
+}
+
+// PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind Monitor kind
+type PublicMonitorV2ParamsFreshnessUpdateTimeGapDtoKind string
+
+// PublicMonitorV2ParamsFreshnessUpdateTimeGapDto_Threshold defines model for PublicMonitorV2ParamsFreshnessUpdateTimeGapDto.Threshold.
+type PublicMonitorV2ParamsFreshnessUpdateTimeGapDto_Threshold struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsMatchesRegexDto defines model for PublicMonitorV2ParamsMatchesRegexDto.
+type PublicMonitorV2ParamsMatchesRegexDto struct {
+	// Field Reference to a column of a dataset
+	Field   PublicMonitorV2FieldReferenceDto              `json:"field"`
+	GroupBy *PublicMonitorV2ParamsMatchesRegexDto_GroupBy `json:"groupBy,omitempty"`
+
+	// Kind Monitor kind
+	Kind      *PublicMonitorV2ParamsMatchesRegexDtoKind       `json:"kind,omitempty"`
+	Partition *PublicMonitorV2ParamsMatchesRegexDto_Partition `json:"partition,omitempty"`
+
+	// Regex Regular expression the values of the field must match, in the syntax of the data source
+	//
+	// Example: ^[A-Z]{2}-[0-9]{4}$
+	Regex      string                                          `json:"regex"`
+	Threshold  PublicMonitorV2ParamsMatchesRegexDto_Threshold  `json:"threshold"`
+	TimeWindow PublicMonitorV2ParamsMatchesRegexDto_TimeWindow `json:"timeWindow"`
+
+	// WhereStatement SQL WHERE clause to filter monitored data, without the WHERE keyword
+	//
+	// Example: country = 'FR'
+	WhereStatement *string `json:"whereStatement,omitempty"`
+}
+
+// PublicMonitorV2ParamsMatchesRegexDto_GroupBy defines model for PublicMonitorV2ParamsMatchesRegexDto.GroupBy.
+type PublicMonitorV2ParamsMatchesRegexDto_GroupBy struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsMatchesRegexDtoKind Monitor kind
+type PublicMonitorV2ParamsMatchesRegexDtoKind string
+
+// PublicMonitorV2ParamsMatchesRegexDto_Partition defines model for PublicMonitorV2ParamsMatchesRegexDto.Partition.
+type PublicMonitorV2ParamsMatchesRegexDto_Partition struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsMatchesRegexDto_Threshold defines model for PublicMonitorV2ParamsMatchesRegexDto.Threshold.
+type PublicMonitorV2ParamsMatchesRegexDto_Threshold struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsMatchesRegexDto_TimeWindow defines model for PublicMonitorV2ParamsMatchesRegexDto.TimeWindow.
+type PublicMonitorV2ParamsMatchesRegexDto_TimeWindow struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsMetricsDto defines model for PublicMonitorV2ParamsMetricsDto.
+type PublicMonitorV2ParamsMetricsDto struct {
+	GroupBy *PublicMonitorV2ParamsMetricsDto_GroupBy `json:"groupBy,omitempty"`
+
+	// Kind Monitor kind
+	Kind       *PublicMonitorV2ParamsMetricsDtoKind       `json:"kind,omitempty"`
+	Metric     PublicMonitorV2ParamsMetricsDto_Metric     `json:"metric"`
+	Partition  *PublicMonitorV2ParamsMetricsDto_Partition `json:"partition,omitempty"`
+	Threshold  PublicMonitorV2ParamsMetricsDto_Threshold  `json:"threshold"`
+	TimeWindow PublicMonitorV2ParamsMetricsDto_TimeWindow `json:"timeWindow"`
+
+	// WhereStatement SQL WHERE clause to filter monitored data, without the WHERE keyword
+	//
+	// Example: country = 'FR'
+	WhereStatement *string `json:"whereStatement,omitempty"`
+}
+
+// PublicMonitorV2ParamsMetricsDto_GroupBy defines model for PublicMonitorV2ParamsMetricsDto.GroupBy.
+type PublicMonitorV2ParamsMetricsDto_GroupBy struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsMetricsDtoKind Monitor kind
+type PublicMonitorV2ParamsMetricsDtoKind string
+
+// PublicMonitorV2ParamsMetricsDto_Metric defines model for PublicMonitorV2ParamsMetricsDto.Metric.
+type PublicMonitorV2ParamsMetricsDto_Metric struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsMetricsDto_Partition defines model for PublicMonitorV2ParamsMetricsDto.Partition.
+type PublicMonitorV2ParamsMetricsDto_Partition struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsMetricsDto_Threshold defines model for PublicMonitorV2ParamsMetricsDto.Threshold.
+type PublicMonitorV2ParamsMetricsDto_Threshold struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsMetricsDto_TimeWindow defines model for PublicMonitorV2ParamsMetricsDto.TimeWindow.
+type PublicMonitorV2ParamsMetricsDto_TimeWindow struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsNoCodeConditionsDto defines model for PublicMonitorV2ParamsNoCodeConditionsDto.
+type PublicMonitorV2ParamsNoCodeConditionsDto struct {
+	// Condition Groups of conditions combined with a logical operator
+	Condition PublicMonitorV2ConditionTreeDto                   `json:"condition"`
+	GroupBy   *PublicMonitorV2ParamsNoCodeConditionsDto_GroupBy `json:"groupBy,omitempty"`
+
+	// Kind Monitor kind
+	Kind       *PublicMonitorV2ParamsNoCodeConditionsDtoKind       `json:"kind,omitempty"`
+	Partition  *PublicMonitorV2ParamsNoCodeConditionsDto_Partition `json:"partition,omitempty"`
+	Threshold  PublicMonitorV2ParamsNoCodeConditionsDto_Threshold  `json:"threshold"`
+	TimeWindow PublicMonitorV2ParamsNoCodeConditionsDto_TimeWindow `json:"timeWindow"`
+
+	// WhereStatement SQL WHERE clause to filter monitored data, without the WHERE keyword
+	//
+	// Example: country = 'FR'
+	WhereStatement *string `json:"whereStatement,omitempty"`
+}
+
+// PublicMonitorV2ParamsNoCodeConditionsDto_GroupBy defines model for PublicMonitorV2ParamsNoCodeConditionsDto.GroupBy.
+type PublicMonitorV2ParamsNoCodeConditionsDto_GroupBy struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsNoCodeConditionsDtoKind Monitor kind
+type PublicMonitorV2ParamsNoCodeConditionsDtoKind string
+
+// PublicMonitorV2ParamsNoCodeConditionsDto_Partition defines model for PublicMonitorV2ParamsNoCodeConditionsDto.Partition.
+type PublicMonitorV2ParamsNoCodeConditionsDto_Partition struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsNoCodeConditionsDto_Threshold defines model for PublicMonitorV2ParamsNoCodeConditionsDto.Threshold.
+type PublicMonitorV2ParamsNoCodeConditionsDto_Threshold struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsNoCodeConditionsDto_TimeWindow defines model for PublicMonitorV2ParamsNoCodeConditionsDto.TimeWindow.
+type PublicMonitorV2ParamsNoCodeConditionsDto_TimeWindow struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsNullsDto defines model for PublicMonitorV2ParamsNullsDto.
+type PublicMonitorV2ParamsNullsDto struct {
+	// Field Reference to a column of a dataset
+	Field   PublicMonitorV2FieldReferenceDto       `json:"field"`
+	GroupBy *PublicMonitorV2ParamsNullsDto_GroupBy `json:"groupBy,omitempty"`
+
+	// Kind Monitor kind
+	Kind *PublicMonitorV2ParamsNullsDtoKind `json:"kind,omitempty"`
+
+	// NullValues Values counted as nulls: only NULL values, NULL and empty strings, or NULL, empty and whitespace-only strings
+	NullValues PublicMonitorV2ParamsNullsDtoNullValues  `json:"nullValues"`
+	Partition  *PublicMonitorV2ParamsNullsDto_Partition `json:"partition,omitempty"`
+	Threshold  PublicMonitorV2ParamsNullsDto_Threshold  `json:"threshold"`
+	TimeWindow PublicMonitorV2ParamsNullsDto_TimeWindow `json:"timeWindow"`
+
+	// WhereStatement SQL WHERE clause to filter monitored data, without the WHERE keyword
+	//
+	// Example: country = 'FR'
+	WhereStatement *string `json:"whereStatement,omitempty"`
+}
+
+// PublicMonitorV2ParamsNullsDto_GroupBy defines model for PublicMonitorV2ParamsNullsDto.GroupBy.
+type PublicMonitorV2ParamsNullsDto_GroupBy struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsNullsDtoKind Monitor kind
+type PublicMonitorV2ParamsNullsDtoKind string
+
+// PublicMonitorV2ParamsNullsDtoNullValues Values counted as nulls: only NULL values, NULL and empty strings, or NULL, empty and whitespace-only strings
+type PublicMonitorV2ParamsNullsDtoNullValues string
+
+// PublicMonitorV2ParamsNullsDto_Partition defines model for PublicMonitorV2ParamsNullsDto.Partition.
+type PublicMonitorV2ParamsNullsDto_Partition struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsNullsDto_Threshold defines model for PublicMonitorV2ParamsNullsDto.Threshold.
+type PublicMonitorV2ParamsNullsDto_Threshold struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsNullsDto_TimeWindow defines model for PublicMonitorV2ParamsNullsDto.TimeWindow.
+type PublicMonitorV2ParamsNullsDto_TimeWindow struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsPhoneFormatDto defines model for PublicMonitorV2ParamsPhoneFormatDto.
+type PublicMonitorV2ParamsPhoneFormatDto struct {
+	// Field Reference to a column of a dataset
+	Field   PublicMonitorV2FieldReferenceDto             `json:"field"`
+	GroupBy *PublicMonitorV2ParamsPhoneFormatDto_GroupBy `json:"groupBy,omitempty"`
+
+	// Kind Monitor kind
+	Kind       *PublicMonitorV2ParamsPhoneFormatDtoKind       `json:"kind,omitempty"`
+	Partition  *PublicMonitorV2ParamsPhoneFormatDto_Partition `json:"partition,omitempty"`
+	Threshold  PublicMonitorV2ParamsPhoneFormatDto_Threshold  `json:"threshold"`
+	TimeWindow PublicMonitorV2ParamsPhoneFormatDto_TimeWindow `json:"timeWindow"`
+
+	// WhereStatement SQL WHERE clause to filter monitored data, without the WHERE keyword
+	//
+	// Example: country = 'FR'
+	WhereStatement *string `json:"whereStatement,omitempty"`
+}
+
+// PublicMonitorV2ParamsPhoneFormatDto_GroupBy defines model for PublicMonitorV2ParamsPhoneFormatDto.GroupBy.
+type PublicMonitorV2ParamsPhoneFormatDto_GroupBy struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsPhoneFormatDtoKind Monitor kind
+type PublicMonitorV2ParamsPhoneFormatDtoKind string
+
+// PublicMonitorV2ParamsPhoneFormatDto_Partition defines model for PublicMonitorV2ParamsPhoneFormatDto.Partition.
+type PublicMonitorV2ParamsPhoneFormatDto_Partition struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsPhoneFormatDto_Threshold defines model for PublicMonitorV2ParamsPhoneFormatDto.Threshold.
+type PublicMonitorV2ParamsPhoneFormatDto_Threshold struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsPhoneFormatDto_TimeWindow defines model for PublicMonitorV2ParamsPhoneFormatDto.TimeWindow.
+type PublicMonitorV2ParamsPhoneFormatDto_TimeWindow struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsReferentialIntegrityDto defines model for PublicMonitorV2ParamsReferentialIntegrityDto.
+type PublicMonitorV2ParamsReferentialIntegrityDto struct {
+	GroupBy *PublicMonitorV2ParamsReferentialIntegrityDto_GroupBy `json:"groupBy,omitempty"`
+
+	// Kind Monitor kind
+	Kind *PublicMonitorV2ParamsReferentialIntegrityDtoKind `json:"kind,omitempty"`
+
+	// Left One side of a referential integrity check
+	Left PublicMonitorV2ReferentialIntegritySideDto `json:"left"`
+
+	// MatchType LEFT_ON_RIGHT: left values must be found in the right columns. RIGHT_ON_LEFT: right values must be found in the left columns. FULL: both
+	MatchType PublicMonitorV2ParamsReferentialIntegrityDtoMatchType   `json:"matchType"`
+	Partition *PublicMonitorV2ParamsReferentialIntegrityDto_Partition `json:"partition,omitempty"`
+
+	// Right One side of a referential integrity check
+	Right      PublicMonitorV2ReferentialIntegritySideDto              `json:"right"`
+	Threshold  PublicMonitorV2ParamsReferentialIntegrityDto_Threshold  `json:"threshold"`
+	TimeWindow PublicMonitorV2ParamsReferentialIntegrityDto_TimeWindow `json:"timeWindow"`
+}
+
+// PublicMonitorV2ParamsReferentialIntegrityDto_GroupBy defines model for PublicMonitorV2ParamsReferentialIntegrityDto.GroupBy.
+type PublicMonitorV2ParamsReferentialIntegrityDto_GroupBy struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsReferentialIntegrityDtoKind Monitor kind
+type PublicMonitorV2ParamsReferentialIntegrityDtoKind string
+
+// PublicMonitorV2ParamsReferentialIntegrityDtoMatchType LEFT_ON_RIGHT: left values must be found in the right columns. RIGHT_ON_LEFT: right values must be found in the left columns. FULL: both
+type PublicMonitorV2ParamsReferentialIntegrityDtoMatchType string
+
+// PublicMonitorV2ParamsReferentialIntegrityDto_Partition defines model for PublicMonitorV2ParamsReferentialIntegrityDto.Partition.
+type PublicMonitorV2ParamsReferentialIntegrityDto_Partition struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsReferentialIntegrityDto_Threshold defines model for PublicMonitorV2ParamsReferentialIntegrityDto.Threshold.
+type PublicMonitorV2ParamsReferentialIntegrityDto_Threshold struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsReferentialIntegrityDto_TimeWindow defines model for PublicMonitorV2ParamsReferentialIntegrityDto.TimeWindow.
+type PublicMonitorV2ParamsReferentialIntegrityDto_TimeWindow struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsRowLevelDuplicatesDto defines model for PublicMonitorV2ParamsRowLevelDuplicatesDto.
+type PublicMonitorV2ParamsRowLevelDuplicatesDto struct {
+	GroupBy *PublicMonitorV2ParamsRowLevelDuplicatesDto_GroupBy `json:"groupBy,omitempty"`
+
+	// Kind Monitor kind
+	Kind       *PublicMonitorV2ParamsRowLevelDuplicatesDtoKind       `json:"kind,omitempty"`
+	Partition  *PublicMonitorV2ParamsRowLevelDuplicatesDto_Partition `json:"partition,omitempty"`
+	Threshold  PublicMonitorV2ParamsRowLevelDuplicatesDto_Threshold  `json:"threshold"`
+	TimeWindow PublicMonitorV2ParamsRowLevelDuplicatesDto_TimeWindow `json:"timeWindow"`
+
+	// WhereStatement SQL WHERE clause to filter monitored data, without the WHERE keyword
+	//
+	// Example: country = 'FR'
+	WhereStatement *string `json:"whereStatement,omitempty"`
+}
+
+// PublicMonitorV2ParamsRowLevelDuplicatesDto_GroupBy defines model for PublicMonitorV2ParamsRowLevelDuplicatesDto.GroupBy.
+type PublicMonitorV2ParamsRowLevelDuplicatesDto_GroupBy struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsRowLevelDuplicatesDtoKind Monitor kind
+type PublicMonitorV2ParamsRowLevelDuplicatesDtoKind string
+
+// PublicMonitorV2ParamsRowLevelDuplicatesDto_Partition defines model for PublicMonitorV2ParamsRowLevelDuplicatesDto.Partition.
+type PublicMonitorV2ParamsRowLevelDuplicatesDto_Partition struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsRowLevelDuplicatesDto_Threshold defines model for PublicMonitorV2ParamsRowLevelDuplicatesDto.Threshold.
+type PublicMonitorV2ParamsRowLevelDuplicatesDto_Threshold struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsRowLevelDuplicatesDto_TimeWindow defines model for PublicMonitorV2ParamsRowLevelDuplicatesDto.TimeWindow.
+type PublicMonitorV2ParamsRowLevelDuplicatesDto_TimeWindow struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsSchemaChangeDto Kind-specific monitor parameters
+type PublicMonitorV2ParamsSchemaChangeDto = PublicMonitorV2ParamsDto
+
+// PublicMonitorV2ParamsSqlConditionDto defines model for PublicMonitorV2ParamsSqlConditionDto.
+type PublicMonitorV2ParamsSqlConditionDto struct {
+	GroupBy *PublicMonitorV2ParamsSqlConditionDto_GroupBy `json:"groupBy,omitempty"`
+
+	// Kind Monitor kind
+	Kind      *PublicMonitorV2ParamsSqlConditionDtoKind       `json:"kind,omitempty"`
+	Partition *PublicMonitorV2ParamsSqlConditionDto_Partition `json:"partition,omitempty"`
+
+	// Sql SQL condition the rows must match, without the WHERE keyword. It must not query other tables. A column can be prefixed by the ID of its dataset, as <datasetId>:<column>, to reference a column of a joined dataset
+	//
+	// Example: amount < 0 AND status = 'PAID'
+	Sql        string                                          `json:"sql"`
+	Threshold  PublicMonitorV2ParamsSqlConditionDto_Threshold  `json:"threshold"`
+	TimeWindow PublicMonitorV2ParamsSqlConditionDto_TimeWindow `json:"timeWindow"`
+
+	// WhereStatement SQL WHERE clause to filter monitored data, without the WHERE keyword
+	//
+	// Example: country = 'FR'
+	WhereStatement *string `json:"whereStatement,omitempty"`
+}
+
+// PublicMonitorV2ParamsSqlConditionDto_GroupBy defines model for PublicMonitorV2ParamsSqlConditionDto.GroupBy.
+type PublicMonitorV2ParamsSqlConditionDto_GroupBy struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsSqlConditionDtoKind Monitor kind
+type PublicMonitorV2ParamsSqlConditionDtoKind string
+
+// PublicMonitorV2ParamsSqlConditionDto_Partition defines model for PublicMonitorV2ParamsSqlConditionDto.Partition.
+type PublicMonitorV2ParamsSqlConditionDto_Partition struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsSqlConditionDto_Threshold defines model for PublicMonitorV2ParamsSqlConditionDto.Threshold.
+type PublicMonitorV2ParamsSqlConditionDto_Threshold struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsSqlConditionDto_TimeWindow defines model for PublicMonitorV2ParamsSqlConditionDto.TimeWindow.
+type PublicMonitorV2ParamsSqlConditionDto_TimeWindow struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsSqlQueryDto defines model for PublicMonitorV2ParamsSqlQueryDto.
+type PublicMonitorV2ParamsSqlQueryDto struct {
+	// Kind Monitor kind
+	Kind *PublicMonitorV2ParamsSqlQueryDtoKind `json:"kind,omitempty"`
+
+	// Sql SQL query run on the data source. The threshold applies to the number of rows it returns
+	//
+	// Example: SELECT * FROM orders WHERE amount < 0
+	Sql       string                                     `json:"sql"`
+	Threshold PublicMonitorV2ParamsSqlQueryDto_Threshold `json:"threshold"`
+}
+
+// PublicMonitorV2ParamsSqlQueryDtoKind Monitor kind
+type PublicMonitorV2ParamsSqlQueryDtoKind string
+
+// PublicMonitorV2ParamsSqlQueryDto_Threshold defines model for PublicMonitorV2ParamsSqlQueryDto.Threshold.
+type PublicMonitorV2ParamsSqlQueryDto_Threshold struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsUniqueDto defines model for PublicMonitorV2ParamsUniqueDto.
+type PublicMonitorV2ParamsUniqueDto struct {
+	// Fields Fields whose combined values must be unique
+	Fields  []PublicMonitorV2FieldReferenceDto      `json:"fields"`
+	GroupBy *PublicMonitorV2ParamsUniqueDto_GroupBy `json:"groupBy,omitempty"`
+
+	// Kind Monitor kind
+	Kind       *PublicMonitorV2ParamsUniqueDtoKind       `json:"kind,omitempty"`
+	Partition  *PublicMonitorV2ParamsUniqueDto_Partition `json:"partition,omitempty"`
+	TimeWindow PublicMonitorV2ParamsUniqueDto_TimeWindow `json:"timeWindow"`
+
+	// WhereStatement SQL WHERE clause to filter monitored data, without the WHERE keyword
+	//
+	// Example: country = 'FR'
+	WhereStatement *string `json:"whereStatement,omitempty"`
+}
+
+// PublicMonitorV2ParamsUniqueDto_GroupBy defines model for PublicMonitorV2ParamsUniqueDto.GroupBy.
+type PublicMonitorV2ParamsUniqueDto_GroupBy struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsUniqueDtoKind Monitor kind
+type PublicMonitorV2ParamsUniqueDtoKind string
+
+// PublicMonitorV2ParamsUniqueDto_Partition defines model for PublicMonitorV2ParamsUniqueDto.Partition.
+type PublicMonitorV2ParamsUniqueDto_Partition struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsUniqueDto_TimeWindow defines model for PublicMonitorV2ParamsUniqueDto.TimeWindow.
+type PublicMonitorV2ParamsUniqueDto_TimeWindow struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsUuidFormatDto defines model for PublicMonitorV2ParamsUuidFormatDto.
+type PublicMonitorV2ParamsUuidFormatDto struct {
+	// Field Reference to a column of a dataset
+	Field   PublicMonitorV2FieldReferenceDto            `json:"field"`
+	GroupBy *PublicMonitorV2ParamsUuidFormatDto_GroupBy `json:"groupBy,omitempty"`
+
+	// Kind Monitor kind
+	Kind       *PublicMonitorV2ParamsUuidFormatDtoKind       `json:"kind,omitempty"`
+	Partition  *PublicMonitorV2ParamsUuidFormatDto_Partition `json:"partition,omitempty"`
+	Threshold  PublicMonitorV2ParamsUuidFormatDto_Threshold  `json:"threshold"`
+	TimeWindow PublicMonitorV2ParamsUuidFormatDto_TimeWindow `json:"timeWindow"`
+
+	// WhereStatement SQL WHERE clause to filter monitored data, without the WHERE keyword
+	//
+	// Example: country = 'FR'
+	WhereStatement *string `json:"whereStatement,omitempty"`
+}
+
+// PublicMonitorV2ParamsUuidFormatDto_GroupBy defines model for PublicMonitorV2ParamsUuidFormatDto.GroupBy.
+type PublicMonitorV2ParamsUuidFormatDto_GroupBy struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsUuidFormatDtoKind Monitor kind
+type PublicMonitorV2ParamsUuidFormatDtoKind string
+
+// PublicMonitorV2ParamsUuidFormatDto_Partition defines model for PublicMonitorV2ParamsUuidFormatDto.Partition.
+type PublicMonitorV2ParamsUuidFormatDto_Partition struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsUuidFormatDto_Threshold defines model for PublicMonitorV2ParamsUuidFormatDto.Threshold.
+type PublicMonitorV2ParamsUuidFormatDto_Threshold struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsUuidFormatDto_TimeWindow defines model for PublicMonitorV2ParamsUuidFormatDto.TimeWindow.
+type PublicMonitorV2ParamsUuidFormatDto_TimeWindow struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsValueListValidationDto defines model for PublicMonitorV2ParamsValueListValidationDto.
+type PublicMonitorV2ParamsValueListValidationDto struct {
+	// Field Reference to a column of a dataset
+	Field   PublicMonitorV2FieldReferenceDto                     `json:"field"`
+	GroupBy *PublicMonitorV2ParamsValueListValidationDto_GroupBy `json:"groupBy,omitempty"`
+
+	// Kind Monitor kind
+	Kind       *PublicMonitorV2ParamsValueListValidationDtoKind       `json:"kind,omitempty"`
+	Partition  *PublicMonitorV2ParamsValueListValidationDto_Partition `json:"partition,omitempty"`
+	Threshold  PublicMonitorV2ParamsValueListValidationDto_Threshold  `json:"threshold"`
+	TimeWindow PublicMonitorV2ParamsValueListValidationDto_TimeWindow `json:"timeWindow"`
+
+	// Values Accepted values of the field
+	//
+	// Example: ["ACTIVE","INACTIVE"]
+	Values []string `json:"values"`
+
+	// WhereStatement SQL WHERE clause to filter monitored data, without the WHERE keyword
+	//
+	// Example: country = 'FR'
+	WhereStatement *string `json:"whereStatement,omitempty"`
+}
+
+// PublicMonitorV2ParamsValueListValidationDto_GroupBy defines model for PublicMonitorV2ParamsValueListValidationDto.GroupBy.
+type PublicMonitorV2ParamsValueListValidationDto_GroupBy struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsValueListValidationDtoKind Monitor kind
+type PublicMonitorV2ParamsValueListValidationDtoKind string
+
+// PublicMonitorV2ParamsValueListValidationDto_Partition defines model for PublicMonitorV2ParamsValueListValidationDto.Partition.
+type PublicMonitorV2ParamsValueListValidationDto_Partition struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsValueListValidationDto_Threshold defines model for PublicMonitorV2ParamsValueListValidationDto.Threshold.
+type PublicMonitorV2ParamsValueListValidationDto_Threshold struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsValueListValidationDto_TimeWindow defines model for PublicMonitorV2ParamsValueListValidationDto.TimeWindow.
+type PublicMonitorV2ParamsValueListValidationDto_TimeWindow struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsValueRangeDto defines model for PublicMonitorV2ParamsValueRangeDto.
+type PublicMonitorV2ParamsValueRangeDto struct {
+	// Field Reference to a column of a dataset
+	Field   PublicMonitorV2FieldReferenceDto            `json:"field"`
+	GroupBy *PublicMonitorV2ParamsValueRangeDto_GroupBy `json:"groupBy,omitempty"`
+
+	// Kind Monitor kind
+	Kind      *PublicMonitorV2ParamsValueRangeDtoKind       `json:"kind,omitempty"`
+	Partition *PublicMonitorV2ParamsValueRangeDto_Partition `json:"partition,omitempty"`
+
+	// Range Range of accepted values, bounded by a min, a max, or both
+	Range      PublicMonitorV2ValueRangeDto                  `json:"range"`
+	Threshold  PublicMonitorV2ParamsValueRangeDto_Threshold  `json:"threshold"`
+	TimeWindow PublicMonitorV2ParamsValueRangeDto_TimeWindow `json:"timeWindow"`
+
+	// WhereStatement SQL WHERE clause to filter monitored data, without the WHERE keyword
+	//
+	// Example: country = 'FR'
+	WhereStatement *string `json:"whereStatement,omitempty"`
+}
+
+// PublicMonitorV2ParamsValueRangeDto_GroupBy defines model for PublicMonitorV2ParamsValueRangeDto.GroupBy.
+type PublicMonitorV2ParamsValueRangeDto_GroupBy struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsValueRangeDtoKind Monitor kind
+type PublicMonitorV2ParamsValueRangeDtoKind string
+
+// PublicMonitorV2ParamsValueRangeDto_Partition defines model for PublicMonitorV2ParamsValueRangeDto.Partition.
+type PublicMonitorV2ParamsValueRangeDto_Partition struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsValueRangeDto_Threshold defines model for PublicMonitorV2ParamsValueRangeDto.Threshold.
+type PublicMonitorV2ParamsValueRangeDto_Threshold struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsValueRangeDto_TimeWindow defines model for PublicMonitorV2ParamsValueRangeDto.TimeWindow.
+type PublicMonitorV2ParamsValueRangeDto_TimeWindow struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsVolumeDto defines model for PublicMonitorV2ParamsVolumeDto.
+type PublicMonitorV2ParamsVolumeDto struct {
+	GroupBy *PublicMonitorV2ParamsVolumeDto_GroupBy `json:"groupBy,omitempty"`
+
+	// Kind Monitor kind
+	Kind *PublicMonitorV2ParamsVolumeDtoKind `json:"kind,omitempty"`
+
+	// MetadataBased Whether the rows are counted from the metadata of the dataset instead of querying it. Can only be set on an Oracle table, without where statement nor group by, with a FULL_SCAN time window
+	MetadataBased *bool                                     `json:"metadataBased,omitempty"`
+	Partition     *PublicMonitorV2ParamsVolumeDto_Partition `json:"partition,omitempty"`
+	Threshold     PublicMonitorV2ParamsVolumeDto_Threshold  `json:"threshold"`
+	TimeWindow    PublicMonitorV2ParamsVolumeDto_TimeWindow `json:"timeWindow"`
+
+	// WhereStatement SQL WHERE clause to filter monitored data, without the WHERE keyword
+	//
+	// Example: country = 'FR'
+	WhereStatement *string `json:"whereStatement,omitempty"`
+}
+
+// PublicMonitorV2ParamsVolumeDto_GroupBy defines model for PublicMonitorV2ParamsVolumeDto.GroupBy.
+type PublicMonitorV2ParamsVolumeDto_GroupBy struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsVolumeDtoKind Monitor kind
+type PublicMonitorV2ParamsVolumeDtoKind string
+
+// PublicMonitorV2ParamsVolumeDto_Partition defines model for PublicMonitorV2ParamsVolumeDto.Partition.
+type PublicMonitorV2ParamsVolumeDto_Partition struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsVolumeDto_Threshold defines model for PublicMonitorV2ParamsVolumeDto.Threshold.
+type PublicMonitorV2ParamsVolumeDto_Threshold struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2ParamsVolumeDto_TimeWindow defines model for PublicMonitorV2ParamsVolumeDto.TimeWindow.
+type PublicMonitorV2ParamsVolumeDto_TimeWindow struct {
+	union json.RawMessage
+}
+
+// PublicMonitorV2PartitionDto Partition configuration
+type PublicMonitorV2PartitionDto struct {
+	// Field Reference to a column of a dataset
+	Field *PublicMonitorV2FieldReferenceDto `json:"field,omitempty"`
+
+	// Kind Partition kind
+	Kind PublicMonitorV2PartitionDtoKind `json:"kind"`
+}
+
+// PublicMonitorV2PartitionDtoKind Partition kind
+type PublicMonitorV2PartitionDtoKind string
+
+// PublicMonitorV2PartitionIngestionTimeDto defines model for PublicMonitorV2PartitionIngestionTimeDto.
+type PublicMonitorV2PartitionIngestionTimeDto struct {
+	// Field Reference to a column of a dataset
+	Field *PublicMonitorV2FieldReferenceDto `json:"field,omitempty"`
+
+	// Interval Partition interval
+	Interval PublicMonitorV2PartitionIntervalDto `json:"interval"`
+
+	// Kind Partition kind
+	Kind PublicMonitorV2PartitionIngestionTimeDtoKind `json:"kind"`
+}
+
+// PublicMonitorV2PartitionIngestionTimeDtoKind Partition kind
+type PublicMonitorV2PartitionIngestionTimeDtoKind string
+
+// PublicMonitorV2PartitionIntegerRangeDto defines model for PublicMonitorV2PartitionIntegerRangeDto.
+type PublicMonitorV2PartitionIntegerRangeDto struct {
+	// EndValue End value of the integer range
+	EndValue int32 `json:"endValue"`
+
+	// Field Reference to a column of a dataset
+	Field *PublicMonitorV2FieldReferenceDto `json:"field,omitempty"`
+
+	// Kind Partition kind
+	Kind PublicMonitorV2PartitionIntegerRangeDtoKind `json:"kind"`
+
+	// StartValue Start value of the integer range
+	StartValue int32 `json:"startValue"`
+}
+
+// PublicMonitorV2PartitionIntegerRangeDtoKind Partition kind
+type PublicMonitorV2PartitionIntegerRangeDtoKind string
+
+// PublicMonitorV2PartitionIntervalDto Partition interval
+type PublicMonitorV2PartitionIntervalDto struct {
+	// Unit Interval unit
+	Unit PublicMonitorV2PartitionIntervalDtoUnit `json:"unit"`
+
+	// Value Interval value
+	Value int32 `json:"value"`
+}
+
+// PublicMonitorV2PartitionIntervalDtoUnit Interval unit
+type PublicMonitorV2PartitionIntervalDtoUnit string
+
+// PublicMonitorV2PartitionTimeUnitColumnDto defines model for PublicMonitorV2PartitionTimeUnitColumnDto.
+type PublicMonitorV2PartitionTimeUnitColumnDto struct {
+	// Field Reference to a column of a dataset
+	Field *PublicMonitorV2FieldReferenceDto `json:"field,omitempty"`
+
+	// Interval Partition interval
+	Interval *PublicMonitorV2PartitionIntervalDto `json:"interval,omitempty"`
+
+	// Kind Partition kind
+	Kind PublicMonitorV2PartitionTimeUnitColumnDtoKind `json:"kind"`
+}
+
+// PublicMonitorV2PartitionTimeUnitColumnDtoKind Partition kind
+type PublicMonitorV2PartitionTimeUnitColumnDtoKind string
+
+// PublicMonitorV2ProviderDto Who last modified the monitor from a user-facing action (user, API token, or datasource integration)
 type PublicMonitorV2ProviderDto struct {
 	// Name Display name of the user, API token, or source
 	Name *string `json:"name,omitempty"`
@@ -27116,6 +32432,423 @@ type PublicMonitorV2ProviderDto struct {
 
 // PublicMonitorV2ProviderDtoType Provider type
 type PublicMonitorV2ProviderDtoType string
+
+// PublicMonitorV2QuantileMetricDto Quantile of the values of a field
+type PublicMonitorV2QuantileMetricDto struct {
+	// Aggregation Aggregation applied to the field
+	Aggregation PublicMonitorV2QuantileMetricDtoAggregation `json:"aggregation"`
+
+	// Field Reference to a column of a dataset
+	Field PublicMonitorV2FieldReferenceDto `json:"field"`
+
+	// Quantile Quantile to compute, between 0 and 1
+	//
+	// Example: 0.9
+	Quantile float64 `json:"quantile"`
+}
+
+// PublicMonitorV2QuantileMetricDtoAggregation Aggregation applied to the field
+type PublicMonitorV2QuantileMetricDtoAggregation string
+
+// PublicMonitorV2ReferentialIntegritySideDto One side of a referential integrity check
+type PublicMonitorV2ReferentialIntegritySideDto struct {
+	// Columns Columns of the dataset of this side, compared by position with the columns of the other side
+	Columns []string `json:"columns"`
+
+	// Dataset Reference to a dataset, by ID or URI
+	Dataset PublicMonitorV2DatasetReferenceDto `json:"dataset"`
+
+	// WhereStatement SQL WHERE clause to filter the rows of this side, without the WHERE keyword
+	//
+	// Example: country = 'FR'
+	WhereStatement *string `json:"whereStatement,omitempty"`
+}
+
+// PublicMonitorV2RollingAggregationDurationDto Time window for rolling aggregation
+type PublicMonitorV2RollingAggregationDurationDto struct {
+	// Unit Duration unit
+	Unit PublicMonitorV2RollingAggregationDurationDtoUnit `json:"unit"`
+
+	// Value Duration value
+	Value int32 `json:"value"`
+}
+
+// PublicMonitorV2RollingAggregationDurationDtoUnit Duration unit
+type PublicMonitorV2RollingAggregationDurationDtoUnit string
+
+// PublicMonitorV2RunDto Run of a monitor
+type PublicMonitorV2RunDto struct {
+	// CreatedBy User or system that created the run
+	CreatedBy *string `json:"createdBy,omitempty"`
+
+	// CreatedDate Date the run was created
+	CreatedDate int64 `json:"createdDate"`
+
+	// EndDate Date the run ended, null while the run is not finished
+	EndDate *int64 `json:"endDate,omitempty"`
+
+	// Id Run ID
+	Id openapi_types.UUID `json:"id"`
+
+	// Incident Incident created or updated by a monitor run
+	Incident *PublicMonitorV2RunIncidentDto `json:"incident,omitempty"`
+
+	// MonitorId Monitor ID
+	MonitorId openapi_types.UUID `json:"monitorId"`
+
+	// Result Human readable result of the run
+	Result *string `json:"result,omitempty"`
+
+	// Status Run status
+	Status PublicMonitorV2RunDtoStatus `json:"status"`
+
+	// Type What triggered the run
+	Type PublicMonitorV2RunDtoType `json:"type"`
+}
+
+// PublicMonitorV2RunDtoStatus Run status
+type PublicMonitorV2RunDtoStatus string
+
+// PublicMonitorV2RunDtoType What triggered the run
+type PublicMonitorV2RunDtoType string
+
+// PublicMonitorV2RunIncidentDto Incident created or updated by a monitor run
+type PublicMonitorV2RunIncidentDto struct {
+	// IssueNo Incident issue number
+	IssueNo int32 `json:"issueNo"`
+
+	// Name Incident name
+	Name string `json:"name"`
+
+	// Status Incident status
+	Status PublicMonitorV2RunIncidentDtoStatus `json:"status"`
+}
+
+// PublicMonitorV2RunIncidentDtoStatus Incident status
+type PublicMonitorV2RunIncidentDtoStatus string
+
+// PublicMonitorV2ScheduleDto Schedule of the monitor
+type PublicMonitorV2ScheduleDto struct {
+	// CronExpression Cron expression for the monitor schedule
+	CronExpression string `json:"cronExpression"`
+
+	// Timezone Timezone for the schedule
+	//
+	// Example: Europe/Paris
+	Timezone *string `json:"timezone,omitempty"`
+}
+
+// PublicMonitorV2SourceDto Source of a dataset
+type PublicMonitorV2SourceDto struct {
+	// Id Source ID
+	Id openapi_types.UUID `json:"id"`
+
+	// Uri Source URI
+	//
+	// Example: bigquery:my-project
+	Uri *string `json:"uri,omitempty"`
+}
+
+// PublicMonitorV2ThresholdDistributionRelativeDto defines model for PublicMonitorV2ThresholdDistributionRelativeDto.
+type PublicMonitorV2ThresholdDistributionRelativeDto struct {
+	// ComparisonMode Comparison mode
+	ComparisonMode PublicMonitorV2ThresholdDistributionRelativeDtoComparisonMode `json:"comparisonMode"`
+
+	// Kind Threshold kind
+	Kind PublicMonitorV2ThresholdDistributionRelativeDtoKind `json:"kind"`
+
+	// Max Maximum variation, not inclusive, of the number of rows of a category
+	Max       float32                                                   `json:"max"`
+	ValueMode *PublicMonitorV2ThresholdDistributionRelativeDtoValueMode `json:"valueMode,omitempty"`
+}
+
+// PublicMonitorV2ThresholdDistributionRelativeDtoComparisonMode Comparison mode
+type PublicMonitorV2ThresholdDistributionRelativeDtoComparisonMode string
+
+// PublicMonitorV2ThresholdDistributionRelativeDtoKind Threshold kind
+type PublicMonitorV2ThresholdDistributionRelativeDtoKind string
+
+// PublicMonitorV2ThresholdDistributionRelativeDtoValueMode defines model for PublicMonitorV2ThresholdDistributionRelativeDto.ValueMode.
+type PublicMonitorV2ThresholdDistributionRelativeDtoValueMode string
+
+// PublicMonitorV2ThresholdDto Threshold configuration
+type PublicMonitorV2ThresholdDto struct {
+	// Kind Threshold kind
+	Kind      *PublicMonitorV2ThresholdDtoKind      `json:"kind,omitempty"`
+	ValueMode *PublicMonitorV2ThresholdDtoValueMode `json:"valueMode,omitempty"`
+}
+
+// PublicMonitorV2ThresholdDtoKind Threshold kind
+type PublicMonitorV2ThresholdDtoKind string
+
+// PublicMonitorV2ThresholdDtoValueMode defines model for PublicMonitorV2ThresholdDto.ValueMode.
+type PublicMonitorV2ThresholdDtoValueMode string
+
+// PublicMonitorV2ThresholdDynamicDto defines model for PublicMonitorV2ThresholdDynamicDto.
+type PublicMonitorV2ThresholdDynamicDto struct {
+	// Bounds Which bounds to apply
+	Bounds PublicMonitorV2ThresholdDynamicDtoBounds `json:"bounds"`
+	Kind   string                                   `json:"kind"`
+
+	// Sensitivity Sensitivity from 0 (least sensitive) to 100 (most sensitive)
+	Sensitivity *int32 `json:"sensitivity,omitempty"`
+
+	// ValueMode Value mode for the threshold metric
+	ValueMode PublicMonitorV2ThresholdDynamicDtoValueMode `json:"valueMode"`
+}
+
+// PublicMonitorV2ThresholdDynamicDtoBounds Which bounds to apply
+type PublicMonitorV2ThresholdDynamicDtoBounds string
+
+// PublicMonitorV2ThresholdDynamicDtoValueMode Value mode for the threshold metric
+type PublicMonitorV2ThresholdDynamicDtoValueMode string
+
+// PublicMonitorV2ThresholdExactDto defines model for PublicMonitorV2ThresholdExactDto.
+type PublicMonitorV2ThresholdExactDto struct {
+	// Kind Threshold kind
+	Kind *PublicMonitorV2ThresholdExactDtoKind `json:"kind,omitempty"`
+}
+
+// PublicMonitorV2ThresholdExactDtoKind Threshold kind
+type PublicMonitorV2ThresholdExactDtoKind string
+
+// PublicMonitorV2ThresholdFreshnessStaticDto defines model for PublicMonitorV2ThresholdFreshnessStaticDto.
+type PublicMonitorV2ThresholdFreshnessStaticDto struct {
+	// Kind Threshold kind
+	Kind      PublicMonitorV2ThresholdFreshnessStaticDtoKind       `json:"kind"`
+	ValueMode *PublicMonitorV2ThresholdFreshnessStaticDtoValueMode `json:"valueMode,omitempty"`
+}
+
+// PublicMonitorV2ThresholdFreshnessStaticDtoKind Threshold kind
+type PublicMonitorV2ThresholdFreshnessStaticDtoKind string
+
+// PublicMonitorV2ThresholdFreshnessStaticDtoValueMode defines model for PublicMonitorV2ThresholdFreshnessStaticDto.ValueMode.
+type PublicMonitorV2ThresholdFreshnessStaticDtoValueMode string
+
+// PublicMonitorV2ThresholdRelativeDto defines model for PublicMonitorV2ThresholdRelativeDto.
+type PublicMonitorV2ThresholdRelativeDto struct {
+	// ComparisonMode Comparison mode
+	ComparisonMode *PublicMonitorV2ThresholdRelativeDtoComparisonMode `json:"comparisonMode,omitempty"`
+
+	// IsMaxInclusive Whether the maximum boundary is inclusive
+	IsMaxInclusive *bool `json:"isMaxInclusive,omitempty"`
+
+	// IsMinInclusive Whether the minimum boundary is inclusive
+	IsMinInclusive *bool `json:"isMinInclusive,omitempty"`
+
+	// Kind Threshold kind
+	Kind *PublicMonitorV2ThresholdRelativeDtoKind `json:"kind,omitempty"`
+
+	// Max Maximum threshold value
+	Max *float32 `json:"max,omitempty"`
+
+	// Min Minimum threshold value
+	Min *float32 `json:"min,omitempty"`
+
+	// ValueMode Value mode for the threshold metric
+	ValueMode PublicMonitorV2ThresholdRelativeDtoValueMode `json:"valueMode"`
+}
+
+// PublicMonitorV2ThresholdRelativeDtoComparisonMode Comparison mode
+type PublicMonitorV2ThresholdRelativeDtoComparisonMode string
+
+// PublicMonitorV2ThresholdRelativeDtoKind Threshold kind
+type PublicMonitorV2ThresholdRelativeDtoKind string
+
+// PublicMonitorV2ThresholdRelativeDtoValueMode Value mode for the threshold metric
+type PublicMonitorV2ThresholdRelativeDtoValueMode string
+
+// PublicMonitorV2ThresholdStaticDto defines model for PublicMonitorV2ThresholdStaticDto.
+type PublicMonitorV2ThresholdStaticDto struct {
+	// IsMaxInclusive Whether the maximum boundary is inclusive
+	IsMaxInclusive *bool `json:"isMaxInclusive,omitempty"`
+
+	// IsMinInclusive Whether the minimum boundary is inclusive
+	IsMinInclusive *bool `json:"isMinInclusive,omitempty"`
+
+	// Kind Threshold kind
+	Kind *PublicMonitorV2ThresholdStaticDtoKind `json:"kind,omitempty"`
+
+	// Max Maximum threshold value
+	Max *float32 `json:"max,omitempty"`
+
+	// Min Minimum threshold value
+	Min *float32 `json:"min,omitempty"`
+
+	// ValueMode Value mode for the threshold metric
+	ValueMode PublicMonitorV2ThresholdStaticDtoValueMode `json:"valueMode"`
+}
+
+// PublicMonitorV2ThresholdStaticDtoKind Threshold kind
+type PublicMonitorV2ThresholdStaticDtoKind string
+
+// PublicMonitorV2ThresholdStaticDtoValueMode Value mode for the threshold metric
+type PublicMonitorV2ThresholdStaticDtoValueMode string
+
+// PublicMonitorV2ThresholdWithExactDto Threshold configuration
+type PublicMonitorV2ThresholdWithExactDto struct {
+	Kind *PublicMonitorV2ThresholdWithExactDtoKind `json:"kind,omitempty"`
+}
+
+// PublicMonitorV2ThresholdWithExactDtoKind defines model for PublicMonitorV2ThresholdWithExactDto.Kind.
+type PublicMonitorV2ThresholdWithExactDtoKind string
+
+// PublicMonitorV2TimePeriodConditionDto Compares the time period elapsed since the value of a time field to a time period
+type PublicMonitorV2TimePeriodConditionDto struct {
+	// Field Reference to a column of a dataset
+	Field PublicMonitorV2FieldReferenceDto `json:"field"`
+
+	// Kind Kind of condition
+	Kind PublicMonitorV2TimePeriodConditionDtoKind `json:"kind"`
+
+	// Period Time period elapsed since the value of a time field
+	Period PublicMonitorV2ConditionTimePeriodDto `json:"period"`
+}
+
+// PublicMonitorV2TimePeriodConditionDtoKind Kind of condition
+type PublicMonitorV2TimePeriodConditionDtoKind string
+
+// PublicMonitorV2TimeSettingsFullScanDto defines model for PublicMonitorV2TimeSettingsFullScanDto.
+type PublicMonitorV2TimeSettingsFullScanDto struct {
+	// ExcludedCalendars Calendars to exclude from the time window
+	ExcludedCalendars []PublicMonitorV2CalendarReferenceDto `json:"excludedCalendars"`
+
+	// Kind Time window kind
+	Kind *PublicMonitorV2TimeSettingsFullScanDtoKind `json:"kind,omitempty"`
+}
+
+// PublicMonitorV2TimeSettingsFullScanDtoKind Time window kind
+type PublicMonitorV2TimeSettingsFullScanDtoKind string
+
+// PublicMonitorV2TimeSettingsFullScanWithoutFieldDto defines model for PublicMonitorV2TimeSettingsFullScanWithoutFieldDto.
+type PublicMonitorV2TimeSettingsFullScanWithoutFieldDto struct {
+	// ExcludedCalendars Calendars to exclude from the time window
+	ExcludedCalendars []PublicMonitorV2CalendarReferenceDto `json:"excludedCalendars"`
+
+	// Kind Time window kind
+	Kind *PublicMonitorV2TimeSettingsFullScanWithoutFieldDtoKind `json:"kind,omitempty"`
+}
+
+// PublicMonitorV2TimeSettingsFullScanWithoutFieldDtoKind Time window kind
+type PublicMonitorV2TimeSettingsFullScanWithoutFieldDtoKind string
+
+// PublicMonitorV2TimeSettingsIncrementalScanDto defines model for PublicMonitorV2TimeSettingsIncrementalScanDto.
+type PublicMonitorV2TimeSettingsIncrementalScanDto struct {
+	// BasePeriod Base period of the time window
+	BasePeriod PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriod `json:"basePeriod"`
+
+	// ExcludedCalendars Calendars to exclude from the time window
+	ExcludedCalendars []PublicMonitorV2CalendarReferenceDto `json:"excludedCalendars"`
+
+	// Field Either the string "auto" or a field reference
+	Field PublicMonitorV2FieldReferenceOrAutoDto `json:"field"`
+
+	// FirstRunTimeWindow Time window for the first run
+	FirstRunTimeWindow PublicMonitorV2FirstRunDurationDto `json:"firstRunTimeWindow"`
+
+	// Kind Time window kind
+	Kind *PublicMonitorV2TimeSettingsIncrementalScanDtoKind `json:"kind,omitempty"`
+
+	// LookbackPeriods Number of periods to look back for incremental querying
+	LookbackPeriods int32 `json:"lookbackPeriods"`
+
+	// OffsetPeriods Number of periods to offset from the current time
+	OffsetPeriods int32 `json:"offsetPeriods"`
+
+	// RollingAggregationTimeWindow Time window for rolling aggregation
+	RollingAggregationTimeWindow *PublicMonitorV2RollingAggregationDurationDto `json:"rollingAggregationTimeWindow,omitempty"`
+}
+
+// PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriod Base period of the time window
+type PublicMonitorV2TimeSettingsIncrementalScanDtoBasePeriod string
+
+// PublicMonitorV2TimeSettingsIncrementalScanDtoKind Time window kind
+type PublicMonitorV2TimeSettingsIncrementalScanDtoKind string
+
+// PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDto defines model for PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDto.
+type PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDto struct {
+	// BasePeriod Base period of the time window
+	BasePeriod PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriod `json:"basePeriod"`
+
+	// ExcludedCalendars Calendars to exclude from the time window
+	ExcludedCalendars []PublicMonitorV2CalendarReferenceDto `json:"excludedCalendars"`
+
+	// FirstRunTimeWindow Time window for the first run
+	FirstRunTimeWindow PublicMonitorV2FirstRunDurationDto `json:"firstRunTimeWindow"`
+
+	// Kind Time window kind
+	Kind *PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoKind `json:"kind,omitempty"`
+
+	// LookbackPeriods Number of periods to look back for incremental querying
+	LookbackPeriods int32 `json:"lookbackPeriods"`
+
+	// OffsetPeriods Number of periods to offset from the current time
+	OffsetPeriods int32 `json:"offsetPeriods"`
+
+	// RollingAggregationTimeWindow Time window for rolling aggregation
+	RollingAggregationTimeWindow *PublicMonitorV2RollingAggregationDurationDto `json:"rollingAggregationTimeWindow,omitempty"`
+}
+
+// PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriod Base period of the time window
+type PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoBasePeriod string
+
+// PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoKind Time window kind
+type PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDtoKind string
+
+// PublicMonitorV2TimeSettingsWithoutFieldDto Time window configuration, without time window field
+type PublicMonitorV2TimeSettingsWithoutFieldDto struct {
+	// ExcludedCalendars Calendars to exclude from the time window
+	ExcludedCalendars []PublicMonitorV2CalendarReferenceDto `json:"excludedCalendars"`
+
+	// Kind Time window kind
+	Kind *PublicMonitorV2TimeSettingsWithoutFieldDtoKind `json:"kind,omitempty"`
+}
+
+// PublicMonitorV2TimeSettingsWithoutFieldDtoKind Time window kind
+type PublicMonitorV2TimeSettingsWithoutFieldDtoKind string
+
+// PublicMonitorV2UnaryConditionDto Checks the field is null, not null, true or false
+type PublicMonitorV2UnaryConditionDto struct {
+	// Field Reference to a column of a dataset
+	Field PublicMonitorV2FieldReferenceDto `json:"field"`
+
+	// Kind Kind of condition
+	Kind PublicMonitorV2UnaryConditionDtoKind `json:"kind"`
+}
+
+// PublicMonitorV2UnaryConditionDtoKind Kind of condition
+type PublicMonitorV2UnaryConditionDtoKind string
+
+// PublicMonitorV2ValueRangeDto Range of accepted values, bounded by a min, a max, or both
+type PublicMonitorV2ValueRangeDto struct {
+	// IsMaxInclusive Whether the maximum value is accepted
+	IsMaxInclusive *bool `json:"isMaxInclusive,omitempty"`
+
+	// IsMinInclusive Whether the minimum value is accepted
+	IsMinInclusive *bool `json:"isMinInclusive,omitempty"`
+
+	// Max Maximum accepted value
+	//
+	// Example: 100
+	Max *float64 `json:"max,omitempty"`
+
+	// Min Minimum accepted value
+	//
+	// Example: 0
+	Min *float64 `json:"min,omitempty"`
+}
+
+// PublicMonitorV2WorkspaceDto Workspace the monitor belongs to
+type PublicMonitorV2WorkspaceDto struct {
+	// Description Workspace description
+	Description *string `json:"description,omitempty"`
+
+	// Id Workspace ID
+	Id *openapi_types.UUID `json:"id,omitempty"`
+
+	// Name Workspace name
+	Name *string `json:"name,omitempty"`
+}
 
 // PublicMsTeamsNotificationDestinationReferenceDto defines model for PublicMsTeamsNotificationDestinationReferenceDto.
 type PublicMsTeamsNotificationDestinationReferenceDto struct {
@@ -27195,7 +32928,7 @@ type PublicNamedElementExternalMetadataDto struct {
 	Name string `json:"name"`
 }
 
-// PublicNotificationDestinationReferenceDto Notification destination of the notification rule, like Slack or emails
+// PublicNotificationDestinationReferenceDto Custom notification destinations for this monitor
 type PublicNotificationDestinationReferenceDto struct {
 	Type PublicNotificationDestinationReferenceDtoType `json:"type"`
 }
@@ -27320,6 +33053,12 @@ type PublicPageDtoPublicGetTeamDto struct {
 	TotalCount *int64             `json:"totalCount,omitempty"`
 }
 
+// PublicPageDtoPublicMonitorV2RunDto defines model for PublicPageDtoPublicMonitorV2RunDto.
+type PublicPageDtoPublicMonitorV2RunDto struct {
+	Data       []PublicMonitorV2RunDto `json:"data"`
+	TotalCount *int64                  `json:"totalCount,omitempty"`
+}
+
 // PublicPageDtoPublicUserGetDto defines model for PublicPageDtoPublicUserGetDto.
 type PublicPageDtoPublicUserGetDto struct {
 	Data       []PublicUserGetDto `json:"data"`
@@ -27374,6 +33113,45 @@ type PublicPowerBiParametersDto struct {
 
 // PublicPowerBiParametersDtoType defines model for PublicPowerBiParametersDto.Type.
 type PublicPowerBiParametersDtoType string
+
+// PublicQualifyMonitorV2DatapointsDto Qualification to apply to datapoints of a monitor
+type PublicQualifyMonitorV2DatapointsDto struct {
+	// AnomalyStatus Anomaly status given by the user. Can only be omitted when reviewStatus is omitted, the current anomaly status of each datapoint is then kept
+	AnomalyStatus *PublicQualifyMonitorV2DatapointsDtoAnomalyStatus `json:"anomalyStatus,omitempty"`
+
+	// Comment Example: Expected: monthly batch reload
+	Comment *string `json:"comment,omitempty"`
+
+	// ReviewStatus Review status given by the user. Is always REVIEWED for a NOT_ANOMALY anomalyStatus
+	ReviewStatus *PublicQualifyMonitorV2DatapointsDtoReviewStatus `json:"reviewStatus,omitempty"`
+
+	// Timestamps Timestamps of the datapoints to qualify
+	Timestamps []time.Time `json:"timestamps"`
+}
+
+// PublicQualifyMonitorV2DatapointsDtoAnomalyStatus Anomaly status given by the user. Can only be omitted when reviewStatus is omitted, the current anomaly status of each datapoint is then kept
+type PublicQualifyMonitorV2DatapointsDtoAnomalyStatus string
+
+// PublicQualifyMonitorV2DatapointsDtoReviewStatus Review status given by the user. Is always REVIEWED for a NOT_ANOMALY anomalyStatus
+type PublicQualifyMonitorV2DatapointsDtoReviewStatus string
+
+// PublicQualifyMonitorV2Dto Qualification to apply to the pending anomalies of a monitor
+type PublicQualifyMonitorV2Dto struct {
+	// AnomalyStatus Anomaly status given by the user
+	AnomalyStatus PublicQualifyMonitorV2DtoAnomalyStatus `json:"anomalyStatus"`
+
+	// Comment Example: Expected: monthly batch reload
+	Comment *string `json:"comment,omitempty"`
+
+	// ReviewStatus Review status given by the user. Can only be PENDING when anomalyStatus is ANOMALY
+	ReviewStatus PublicQualifyMonitorV2DtoReviewStatus `json:"reviewStatus"`
+}
+
+// PublicQualifyMonitorV2DtoAnomalyStatus Anomaly status given by the user
+type PublicQualifyMonitorV2DtoAnomalyStatus string
+
+// PublicQualifyMonitorV2DtoReviewStatus Review status given by the user. Can only be PENDING when anomalyStatus is ANOMALY
+type PublicQualifyMonitorV2DtoReviewStatus string
 
 // PublicQuicksightParametersDto defines model for PublicQuicksightParametersDto.
 type PublicQuicksightParametersDto struct {
@@ -28039,7 +33817,7 @@ type PublicTestSynapseSubsourceConnectionV2Dto struct {
 // PublicTestSynapseSubsourceConnectionV2DtoType The type of subsource to test
 type PublicTestSynapseSubsourceConnectionV2DtoType string
 
-// PublicTicketingDestinationParamsDto Ticketing destination of the notification rule, like Jira or ServiceNow
+// PublicTicketingDestinationParamsDto Custom ticketing destinations for this monitor
 type PublicTicketingDestinationParamsDto struct {
 	// TemplateName Name of the referenced template
 	TemplateName string                                  `json:"templateName"`
@@ -29299,6 +35077,12 @@ type GetSiffletRuleRunsParams struct {
 	// Status Filter by run status
 	Status *[]GetSiffletRuleRunsParamsStatus `form:"status,omitempty" json:"status,omitempty"`
 
+	// CreatedAfter Only return the runs created strictly after this date (ISO 8601)
+	CreatedAfter *int64 `form:"createdAfter,omitempty" json:"createdAfter,omitempty"`
+
+	// CreatedBefore Only return the runs created strictly before this date (ISO 8601)
+	CreatedBefore *int64 `form:"createdBefore,omitempty" json:"createdBefore,omitempty"`
+
 	// Page The requested page number. Zero-based page index (0..N)
 	Page *int32 `form:"page,omitempty" json:"page,omitempty"`
 
@@ -29349,6 +35133,30 @@ type PublicGetMonitorV2GroupDatapointsParams struct {
 	// RunId Run to scope the datapoints to. Defaults to the latest run
 	RunId *openapi_types.UUID `form:"runId,omitempty" json:"runId,omitempty"`
 }
+
+// PublicGetMonitorV2RunsParams defines parameters for PublicGetMonitorV2Runs.
+type PublicGetMonitorV2RunsParams struct {
+	// Page Zero-based page index
+	Page *int32 `form:"page,omitempty" json:"page,omitempty"`
+
+	// ItemsPerPage Number of runs per page
+	ItemsPerPage *int32 `form:"itemsPerPage,omitempty" json:"itemsPerPage,omitempty"`
+
+	// Sort Sort to apply, format: field,ASC|DESC. Sortable fields: createdDate, endDate, status
+	Sort *string `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Status Only return the runs with one of these statuses
+	Status *[]PublicGetMonitorV2RunsParamsStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// CreatedAfter Only return the runs created strictly after this date (ISO 8601)
+	CreatedAfter *int64 `form:"createdAfter,omitempty" json:"createdAfter,omitempty"`
+
+	// CreatedBefore Only return the runs created strictly before this date (ISO 8601)
+	CreatedBefore *int64 `form:"createdBefore,omitempty" json:"createdBefore,omitempty"`
+}
+
+// PublicGetMonitorV2RunsParamsStatus defines parameters for PublicGetMonitorV2Runs.
+type PublicGetMonitorV2RunsParamsStatus string
 
 // PublicCreateSourceV2JSONBody defines body for PublicCreateSourceV2 for application/json ContentType.
 type PublicCreateSourceV2JSONBody struct {
@@ -29458,6 +35266,24 @@ type PublicCreateUserJSONRequestBody = PublicUserCreateDto
 
 // PublicUpdateUserJSONRequestBody defines body for PublicUpdateUser for application/json ContentType.
 type PublicUpdateUserJSONRequestBody = PublicUserUpdateDto
+
+// PublicCreateMonitorV2JSONRequestBody defines body for PublicCreateMonitorV2 for application/json ContentType.
+type PublicCreateMonitorV2JSONRequestBody = PublicCreateMonitorV2Dto
+
+// PublicUpdateMonitorV2JSONRequestBody defines body for PublicUpdateMonitorV2 for application/json ContentType.
+type PublicUpdateMonitorV2JSONRequestBody = PublicCreateMonitorV2Dto
+
+// PublicQualifyMonitorV2DatapointsJSONRequestBody defines body for PublicQualifyMonitorV2Datapoints for application/json ContentType.
+type PublicQualifyMonitorV2DatapointsJSONRequestBody = PublicQualifyMonitorV2DatapointsDto
+
+// PublicQualifyMonitorV2GroupDatapointsJSONRequestBody defines body for PublicQualifyMonitorV2GroupDatapoints for application/json ContentType.
+type PublicQualifyMonitorV2GroupDatapointsJSONRequestBody = PublicQualifyMonitorV2DatapointsDto
+
+// PublicQualifyMonitorV2GroupJSONRequestBody defines body for PublicQualifyMonitorV2Group for application/json ContentType.
+type PublicQualifyMonitorV2GroupJSONRequestBody = PublicQualifyMonitorV2Dto
+
+// PublicQualifyMonitorV2JSONRequestBody defines body for PublicQualifyMonitorV2 for application/json ContentType.
+type PublicQualifyMonitorV2JSONRequestBody = PublicQualifyMonitorV2Dto
 
 // PublicCreateSourceV2JSONRequestBody defines body for PublicCreateSourceV2 for application/json ContentType.
 type PublicCreateSourceV2JSONRequestBody PublicCreateSourceV2JSONBody
@@ -35473,6 +41299,728 @@ func (t *PublicCreateDomainDto_AssetContentDefinition) UnmarshalJSON(b []byte) e
 	return err
 }
 
+// AsPublicCustomMetadataEntryLabelReferenceDto returns the union data inside the PublicCreateMonitorV2Dto_CustomMetadata_Item as a PublicCustomMetadataEntryLabelReferenceDto
+func (t PublicCreateMonitorV2Dto_CustomMetadata_Item) AsPublicCustomMetadataEntryLabelReferenceDto() (PublicCustomMetadataEntryLabelReferenceDto, error) {
+	var body PublicCustomMetadataEntryLabelReferenceDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCustomMetadataEntryLabelReferenceDto overwrites any union data inside the PublicCreateMonitorV2Dto_CustomMetadata_Item as the provided PublicCustomMetadataEntryLabelReferenceDto
+func (t *PublicCreateMonitorV2Dto_CustomMetadata_Item) FromPublicCustomMetadataEntryLabelReferenceDto(v PublicCustomMetadataEntryLabelReferenceDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCustomMetadataEntryLabelReferenceDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_CustomMetadata_Item, using the provided PublicCustomMetadataEntryLabelReferenceDto
+func (t *PublicCreateMonitorV2Dto_CustomMetadata_Item) MergePublicCustomMetadataEntryLabelReferenceDto(v PublicCustomMetadataEntryLabelReferenceDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCustomMetadataEntryStringReferenceDto returns the union data inside the PublicCreateMonitorV2Dto_CustomMetadata_Item as a PublicCustomMetadataEntryStringReferenceDto
+func (t PublicCreateMonitorV2Dto_CustomMetadata_Item) AsPublicCustomMetadataEntryStringReferenceDto() (PublicCustomMetadataEntryStringReferenceDto, error) {
+	var body PublicCustomMetadataEntryStringReferenceDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCustomMetadataEntryStringReferenceDto overwrites any union data inside the PublicCreateMonitorV2Dto_CustomMetadata_Item as the provided PublicCustomMetadataEntryStringReferenceDto
+func (t *PublicCreateMonitorV2Dto_CustomMetadata_Item) FromPublicCustomMetadataEntryStringReferenceDto(v PublicCustomMetadataEntryStringReferenceDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCustomMetadataEntryStringReferenceDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_CustomMetadata_Item, using the provided PublicCustomMetadataEntryStringReferenceDto
+func (t *PublicCreateMonitorV2Dto_CustomMetadata_Item) MergePublicCustomMetadataEntryStringReferenceDto(v PublicCustomMetadataEntryStringReferenceDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCustomMetadataEntryTeamReferenceDto returns the union data inside the PublicCreateMonitorV2Dto_CustomMetadata_Item as a PublicCustomMetadataEntryTeamReferenceDto
+func (t PublicCreateMonitorV2Dto_CustomMetadata_Item) AsPublicCustomMetadataEntryTeamReferenceDto() (PublicCustomMetadataEntryTeamReferenceDto, error) {
+	var body PublicCustomMetadataEntryTeamReferenceDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCustomMetadataEntryTeamReferenceDto overwrites any union data inside the PublicCreateMonitorV2Dto_CustomMetadata_Item as the provided PublicCustomMetadataEntryTeamReferenceDto
+func (t *PublicCreateMonitorV2Dto_CustomMetadata_Item) FromPublicCustomMetadataEntryTeamReferenceDto(v PublicCustomMetadataEntryTeamReferenceDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCustomMetadataEntryTeamReferenceDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_CustomMetadata_Item, using the provided PublicCustomMetadataEntryTeamReferenceDto
+func (t *PublicCreateMonitorV2Dto_CustomMetadata_Item) MergePublicCustomMetadataEntryTeamReferenceDto(v PublicCustomMetadataEntryTeamReferenceDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicCustomMetadataEntryUserReferenceDto returns the union data inside the PublicCreateMonitorV2Dto_CustomMetadata_Item as a PublicCustomMetadataEntryUserReferenceDto
+func (t PublicCreateMonitorV2Dto_CustomMetadata_Item) AsPublicCustomMetadataEntryUserReferenceDto() (PublicCustomMetadataEntryUserReferenceDto, error) {
+	var body PublicCustomMetadataEntryUserReferenceDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicCustomMetadataEntryUserReferenceDto overwrites any union data inside the PublicCreateMonitorV2Dto_CustomMetadata_Item as the provided PublicCustomMetadataEntryUserReferenceDto
+func (t *PublicCreateMonitorV2Dto_CustomMetadata_Item) FromPublicCustomMetadataEntryUserReferenceDto(v PublicCustomMetadataEntryUserReferenceDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicCustomMetadataEntryUserReferenceDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_CustomMetadata_Item, using the provided PublicCustomMetadataEntryUserReferenceDto
+func (t *PublicCreateMonitorV2Dto_CustomMetadata_Item) MergePublicCustomMetadataEntryUserReferenceDto(v PublicCustomMetadataEntryUserReferenceDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicCreateMonitorV2Dto_CustomMetadata_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicCreateMonitorV2Dto_CustomMetadata_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ParamsCorrelatedMetricsDto returns the union data inside the PublicCreateMonitorV2Dto_Parameters as a PublicMonitorV2ParamsCorrelatedMetricsDto
+func (t PublicCreateMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsCorrelatedMetricsDto() (PublicMonitorV2ParamsCorrelatedMetricsDto, error) {
+	var body PublicMonitorV2ParamsCorrelatedMetricsDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsCorrelatedMetricsDto overwrites any union data inside the PublicCreateMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsCorrelatedMetricsDto
+func (t *PublicCreateMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsCorrelatedMetricsDto(v PublicMonitorV2ParamsCorrelatedMetricsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsCorrelatedMetricsDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsCorrelatedMetricsDto
+func (t *PublicCreateMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsCorrelatedMetricsDto(v PublicMonitorV2ParamsCorrelatedMetricsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsCustomMetricsDto returns the union data inside the PublicCreateMonitorV2Dto_Parameters as a PublicMonitorV2ParamsCustomMetricsDto
+func (t PublicCreateMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsCustomMetricsDto() (PublicMonitorV2ParamsCustomMetricsDto, error) {
+	var body PublicMonitorV2ParamsCustomMetricsDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsCustomMetricsDto overwrites any union data inside the PublicCreateMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsCustomMetricsDto
+func (t *PublicCreateMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsCustomMetricsDto(v PublicMonitorV2ParamsCustomMetricsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsCustomMetricsDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsCustomMetricsDto
+func (t *PublicCreateMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsCustomMetricsDto(v PublicMonitorV2ParamsCustomMetricsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsDbtDto returns the union data inside the PublicCreateMonitorV2Dto_Parameters as a PublicMonitorV2ParamsDbtDto
+func (t PublicCreateMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsDbtDto() (PublicMonitorV2ParamsDbtDto, error) {
+	var body PublicMonitorV2ParamsDbtDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsDbtDto overwrites any union data inside the PublicCreateMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsDbtDto
+func (t *PublicCreateMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsDbtDto(v PublicMonitorV2ParamsDbtDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsDbtDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsDbtDto
+func (t *PublicCreateMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsDbtDto(v PublicMonitorV2ParamsDbtDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsDistributionChangeDto returns the union data inside the PublicCreateMonitorV2Dto_Parameters as a PublicMonitorV2ParamsDistributionChangeDto
+func (t PublicCreateMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsDistributionChangeDto() (PublicMonitorV2ParamsDistributionChangeDto, error) {
+	var body PublicMonitorV2ParamsDistributionChangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsDistributionChangeDto overwrites any union data inside the PublicCreateMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsDistributionChangeDto
+func (t *PublicCreateMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsDistributionChangeDto(v PublicMonitorV2ParamsDistributionChangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsDistributionChangeDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsDistributionChangeDto
+func (t *PublicCreateMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsDistributionChangeDto(v PublicMonitorV2ParamsDistributionChangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsDuplicatesDto returns the union data inside the PublicCreateMonitorV2Dto_Parameters as a PublicMonitorV2ParamsDuplicatesDto
+func (t PublicCreateMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsDuplicatesDto() (PublicMonitorV2ParamsDuplicatesDto, error) {
+	var body PublicMonitorV2ParamsDuplicatesDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsDuplicatesDto overwrites any union data inside the PublicCreateMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsDuplicatesDto
+func (t *PublicCreateMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsDuplicatesDto(v PublicMonitorV2ParamsDuplicatesDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsDuplicatesDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsDuplicatesDto
+func (t *PublicCreateMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsDuplicatesDto(v PublicMonitorV2ParamsDuplicatesDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsEmailFormatDto returns the union data inside the PublicCreateMonitorV2Dto_Parameters as a PublicMonitorV2ParamsEmailFormatDto
+func (t PublicCreateMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsEmailFormatDto() (PublicMonitorV2ParamsEmailFormatDto, error) {
+	var body PublicMonitorV2ParamsEmailFormatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsEmailFormatDto overwrites any union data inside the PublicCreateMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsEmailFormatDto
+func (t *PublicCreateMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsEmailFormatDto(v PublicMonitorV2ParamsEmailFormatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsEmailFormatDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsEmailFormatDto
+func (t *PublicCreateMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsEmailFormatDto(v PublicMonitorV2ParamsEmailFormatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsFreshnessDto returns the union data inside the PublicCreateMonitorV2Dto_Parameters as a PublicMonitorV2ParamsFreshnessDto
+func (t PublicCreateMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsFreshnessDto() (PublicMonitorV2ParamsFreshnessDto, error) {
+	var body PublicMonitorV2ParamsFreshnessDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsFreshnessDto overwrites any union data inside the PublicCreateMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsFreshnessDto
+func (t *PublicCreateMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsFreshnessDto(v PublicMonitorV2ParamsFreshnessDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsFreshnessDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsFreshnessDto
+func (t *PublicCreateMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsFreshnessDto(v PublicMonitorV2ParamsFreshnessDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsFreshnessUpdateTimeGapDto returns the union data inside the PublicCreateMonitorV2Dto_Parameters as a PublicMonitorV2ParamsFreshnessUpdateTimeGapDto
+func (t PublicCreateMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsFreshnessUpdateTimeGapDto() (PublicMonitorV2ParamsFreshnessUpdateTimeGapDto, error) {
+	var body PublicMonitorV2ParamsFreshnessUpdateTimeGapDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsFreshnessUpdateTimeGapDto overwrites any union data inside the PublicCreateMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsFreshnessUpdateTimeGapDto
+func (t *PublicCreateMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsFreshnessUpdateTimeGapDto(v PublicMonitorV2ParamsFreshnessUpdateTimeGapDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsFreshnessUpdateTimeGapDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsFreshnessUpdateTimeGapDto
+func (t *PublicCreateMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsFreshnessUpdateTimeGapDto(v PublicMonitorV2ParamsFreshnessUpdateTimeGapDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsMatchesRegexDto returns the union data inside the PublicCreateMonitorV2Dto_Parameters as a PublicMonitorV2ParamsMatchesRegexDto
+func (t PublicCreateMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsMatchesRegexDto() (PublicMonitorV2ParamsMatchesRegexDto, error) {
+	var body PublicMonitorV2ParamsMatchesRegexDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsMatchesRegexDto overwrites any union data inside the PublicCreateMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsMatchesRegexDto
+func (t *PublicCreateMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsMatchesRegexDto(v PublicMonitorV2ParamsMatchesRegexDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsMatchesRegexDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsMatchesRegexDto
+func (t *PublicCreateMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsMatchesRegexDto(v PublicMonitorV2ParamsMatchesRegexDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsMetricsDto returns the union data inside the PublicCreateMonitorV2Dto_Parameters as a PublicMonitorV2ParamsMetricsDto
+func (t PublicCreateMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsMetricsDto() (PublicMonitorV2ParamsMetricsDto, error) {
+	var body PublicMonitorV2ParamsMetricsDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsMetricsDto overwrites any union data inside the PublicCreateMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsMetricsDto
+func (t *PublicCreateMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsMetricsDto(v PublicMonitorV2ParamsMetricsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsMetricsDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsMetricsDto
+func (t *PublicCreateMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsMetricsDto(v PublicMonitorV2ParamsMetricsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsNoCodeConditionsDto returns the union data inside the PublicCreateMonitorV2Dto_Parameters as a PublicMonitorV2ParamsNoCodeConditionsDto
+func (t PublicCreateMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsNoCodeConditionsDto() (PublicMonitorV2ParamsNoCodeConditionsDto, error) {
+	var body PublicMonitorV2ParamsNoCodeConditionsDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsNoCodeConditionsDto overwrites any union data inside the PublicCreateMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsNoCodeConditionsDto
+func (t *PublicCreateMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsNoCodeConditionsDto(v PublicMonitorV2ParamsNoCodeConditionsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsNoCodeConditionsDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsNoCodeConditionsDto
+func (t *PublicCreateMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsNoCodeConditionsDto(v PublicMonitorV2ParamsNoCodeConditionsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsNullsDto returns the union data inside the PublicCreateMonitorV2Dto_Parameters as a PublicMonitorV2ParamsNullsDto
+func (t PublicCreateMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsNullsDto() (PublicMonitorV2ParamsNullsDto, error) {
+	var body PublicMonitorV2ParamsNullsDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsNullsDto overwrites any union data inside the PublicCreateMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsNullsDto
+func (t *PublicCreateMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsNullsDto(v PublicMonitorV2ParamsNullsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsNullsDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsNullsDto
+func (t *PublicCreateMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsNullsDto(v PublicMonitorV2ParamsNullsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsPhoneFormatDto returns the union data inside the PublicCreateMonitorV2Dto_Parameters as a PublicMonitorV2ParamsPhoneFormatDto
+func (t PublicCreateMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsPhoneFormatDto() (PublicMonitorV2ParamsPhoneFormatDto, error) {
+	var body PublicMonitorV2ParamsPhoneFormatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsPhoneFormatDto overwrites any union data inside the PublicCreateMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsPhoneFormatDto
+func (t *PublicCreateMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsPhoneFormatDto(v PublicMonitorV2ParamsPhoneFormatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsPhoneFormatDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsPhoneFormatDto
+func (t *PublicCreateMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsPhoneFormatDto(v PublicMonitorV2ParamsPhoneFormatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsReferentialIntegrityDto returns the union data inside the PublicCreateMonitorV2Dto_Parameters as a PublicMonitorV2ParamsReferentialIntegrityDto
+func (t PublicCreateMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsReferentialIntegrityDto() (PublicMonitorV2ParamsReferentialIntegrityDto, error) {
+	var body PublicMonitorV2ParamsReferentialIntegrityDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsReferentialIntegrityDto overwrites any union data inside the PublicCreateMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsReferentialIntegrityDto
+func (t *PublicCreateMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsReferentialIntegrityDto(v PublicMonitorV2ParamsReferentialIntegrityDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsReferentialIntegrityDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsReferentialIntegrityDto
+func (t *PublicCreateMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsReferentialIntegrityDto(v PublicMonitorV2ParamsReferentialIntegrityDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsRowLevelDuplicatesDto returns the union data inside the PublicCreateMonitorV2Dto_Parameters as a PublicMonitorV2ParamsRowLevelDuplicatesDto
+func (t PublicCreateMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsRowLevelDuplicatesDto() (PublicMonitorV2ParamsRowLevelDuplicatesDto, error) {
+	var body PublicMonitorV2ParamsRowLevelDuplicatesDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsRowLevelDuplicatesDto overwrites any union data inside the PublicCreateMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsRowLevelDuplicatesDto
+func (t *PublicCreateMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsRowLevelDuplicatesDto(v PublicMonitorV2ParamsRowLevelDuplicatesDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsRowLevelDuplicatesDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsRowLevelDuplicatesDto
+func (t *PublicCreateMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsRowLevelDuplicatesDto(v PublicMonitorV2ParamsRowLevelDuplicatesDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsSchemaChangeDto returns the union data inside the PublicCreateMonitorV2Dto_Parameters as a PublicMonitorV2ParamsSchemaChangeDto
+func (t PublicCreateMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsSchemaChangeDto() (PublicMonitorV2ParamsSchemaChangeDto, error) {
+	var body PublicMonitorV2ParamsSchemaChangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsSchemaChangeDto overwrites any union data inside the PublicCreateMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsSchemaChangeDto
+func (t *PublicCreateMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsSchemaChangeDto(v PublicMonitorV2ParamsSchemaChangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsSchemaChangeDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsSchemaChangeDto
+func (t *PublicCreateMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsSchemaChangeDto(v PublicMonitorV2ParamsSchemaChangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsSqlConditionDto returns the union data inside the PublicCreateMonitorV2Dto_Parameters as a PublicMonitorV2ParamsSqlConditionDto
+func (t PublicCreateMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsSqlConditionDto() (PublicMonitorV2ParamsSqlConditionDto, error) {
+	var body PublicMonitorV2ParamsSqlConditionDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsSqlConditionDto overwrites any union data inside the PublicCreateMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsSqlConditionDto
+func (t *PublicCreateMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsSqlConditionDto(v PublicMonitorV2ParamsSqlConditionDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsSqlConditionDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsSqlConditionDto
+func (t *PublicCreateMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsSqlConditionDto(v PublicMonitorV2ParamsSqlConditionDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsSqlQueryDto returns the union data inside the PublicCreateMonitorV2Dto_Parameters as a PublicMonitorV2ParamsSqlQueryDto
+func (t PublicCreateMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsSqlQueryDto() (PublicMonitorV2ParamsSqlQueryDto, error) {
+	var body PublicMonitorV2ParamsSqlQueryDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsSqlQueryDto overwrites any union data inside the PublicCreateMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsSqlQueryDto
+func (t *PublicCreateMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsSqlQueryDto(v PublicMonitorV2ParamsSqlQueryDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsSqlQueryDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsSqlQueryDto
+func (t *PublicCreateMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsSqlQueryDto(v PublicMonitorV2ParamsSqlQueryDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsUniqueDto returns the union data inside the PublicCreateMonitorV2Dto_Parameters as a PublicMonitorV2ParamsUniqueDto
+func (t PublicCreateMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsUniqueDto() (PublicMonitorV2ParamsUniqueDto, error) {
+	var body PublicMonitorV2ParamsUniqueDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsUniqueDto overwrites any union data inside the PublicCreateMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsUniqueDto
+func (t *PublicCreateMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsUniqueDto(v PublicMonitorV2ParamsUniqueDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsUniqueDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsUniqueDto
+func (t *PublicCreateMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsUniqueDto(v PublicMonitorV2ParamsUniqueDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsUuidFormatDto returns the union data inside the PublicCreateMonitorV2Dto_Parameters as a PublicMonitorV2ParamsUuidFormatDto
+func (t PublicCreateMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsUuidFormatDto() (PublicMonitorV2ParamsUuidFormatDto, error) {
+	var body PublicMonitorV2ParamsUuidFormatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsUuidFormatDto overwrites any union data inside the PublicCreateMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsUuidFormatDto
+func (t *PublicCreateMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsUuidFormatDto(v PublicMonitorV2ParamsUuidFormatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsUuidFormatDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsUuidFormatDto
+func (t *PublicCreateMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsUuidFormatDto(v PublicMonitorV2ParamsUuidFormatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsValueListValidationDto returns the union data inside the PublicCreateMonitorV2Dto_Parameters as a PublicMonitorV2ParamsValueListValidationDto
+func (t PublicCreateMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsValueListValidationDto() (PublicMonitorV2ParamsValueListValidationDto, error) {
+	var body PublicMonitorV2ParamsValueListValidationDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsValueListValidationDto overwrites any union data inside the PublicCreateMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsValueListValidationDto
+func (t *PublicCreateMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsValueListValidationDto(v PublicMonitorV2ParamsValueListValidationDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsValueListValidationDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsValueListValidationDto
+func (t *PublicCreateMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsValueListValidationDto(v PublicMonitorV2ParamsValueListValidationDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsValueRangeDto returns the union data inside the PublicCreateMonitorV2Dto_Parameters as a PublicMonitorV2ParamsValueRangeDto
+func (t PublicCreateMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsValueRangeDto() (PublicMonitorV2ParamsValueRangeDto, error) {
+	var body PublicMonitorV2ParamsValueRangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsValueRangeDto overwrites any union data inside the PublicCreateMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsValueRangeDto
+func (t *PublicCreateMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsValueRangeDto(v PublicMonitorV2ParamsValueRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsValueRangeDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsValueRangeDto
+func (t *PublicCreateMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsValueRangeDto(v PublicMonitorV2ParamsValueRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsVolumeDto returns the union data inside the PublicCreateMonitorV2Dto_Parameters as a PublicMonitorV2ParamsVolumeDto
+func (t PublicCreateMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsVolumeDto() (PublicMonitorV2ParamsVolumeDto, error) {
+	var body PublicMonitorV2ParamsVolumeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsVolumeDto overwrites any union data inside the PublicCreateMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsVolumeDto
+func (t *PublicCreateMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsVolumeDto(v PublicMonitorV2ParamsVolumeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsVolumeDto performs a merge with any union data inside the PublicCreateMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsVolumeDto
+func (t *PublicCreateMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsVolumeDto(v PublicMonitorV2ParamsVolumeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicCreateMonitorV2Dto_Parameters) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicCreateMonitorV2Dto_Parameters) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsPublicMailNotificationDestinationReferenceDto returns the union data inside the PublicCreateNotificationRuleDto_NotificationDestinations_Item as a PublicMailNotificationDestinationReferenceDto
 func (t PublicCreateNotificationRuleDto_NotificationDestinations_Item) AsPublicMailNotificationDestinationReferenceDto() (PublicMailNotificationDestinationReferenceDto, error) {
 	var body PublicMailNotificationDestinationReferenceDto
@@ -36733,6 +43281,728 @@ func (t *PublicGetDomainDto_AssetContentDefinition) UnmarshalJSON(b []byte) erro
 	return err
 }
 
+// AsPublicGetCustomMetadataEntryLabelDto returns the union data inside the PublicGetMonitorV2Dto_CustomMetadata_Item as a PublicGetCustomMetadataEntryLabelDto
+func (t PublicGetMonitorV2Dto_CustomMetadata_Item) AsPublicGetCustomMetadataEntryLabelDto() (PublicGetCustomMetadataEntryLabelDto, error) {
+	var body PublicGetCustomMetadataEntryLabelDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicGetCustomMetadataEntryLabelDto overwrites any union data inside the PublicGetMonitorV2Dto_CustomMetadata_Item as the provided PublicGetCustomMetadataEntryLabelDto
+func (t *PublicGetMonitorV2Dto_CustomMetadata_Item) FromPublicGetCustomMetadataEntryLabelDto(v PublicGetCustomMetadataEntryLabelDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicGetCustomMetadataEntryLabelDto performs a merge with any union data inside the PublicGetMonitorV2Dto_CustomMetadata_Item, using the provided PublicGetCustomMetadataEntryLabelDto
+func (t *PublicGetMonitorV2Dto_CustomMetadata_Item) MergePublicGetCustomMetadataEntryLabelDto(v PublicGetCustomMetadataEntryLabelDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicGetCustomMetadataEntryStringDto returns the union data inside the PublicGetMonitorV2Dto_CustomMetadata_Item as a PublicGetCustomMetadataEntryStringDto
+func (t PublicGetMonitorV2Dto_CustomMetadata_Item) AsPublicGetCustomMetadataEntryStringDto() (PublicGetCustomMetadataEntryStringDto, error) {
+	var body PublicGetCustomMetadataEntryStringDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicGetCustomMetadataEntryStringDto overwrites any union data inside the PublicGetMonitorV2Dto_CustomMetadata_Item as the provided PublicGetCustomMetadataEntryStringDto
+func (t *PublicGetMonitorV2Dto_CustomMetadata_Item) FromPublicGetCustomMetadataEntryStringDto(v PublicGetCustomMetadataEntryStringDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicGetCustomMetadataEntryStringDto performs a merge with any union data inside the PublicGetMonitorV2Dto_CustomMetadata_Item, using the provided PublicGetCustomMetadataEntryStringDto
+func (t *PublicGetMonitorV2Dto_CustomMetadata_Item) MergePublicGetCustomMetadataEntryStringDto(v PublicGetCustomMetadataEntryStringDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicGetCustomMetadataEntryTeamDto returns the union data inside the PublicGetMonitorV2Dto_CustomMetadata_Item as a PublicGetCustomMetadataEntryTeamDto
+func (t PublicGetMonitorV2Dto_CustomMetadata_Item) AsPublicGetCustomMetadataEntryTeamDto() (PublicGetCustomMetadataEntryTeamDto, error) {
+	var body PublicGetCustomMetadataEntryTeamDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicGetCustomMetadataEntryTeamDto overwrites any union data inside the PublicGetMonitorV2Dto_CustomMetadata_Item as the provided PublicGetCustomMetadataEntryTeamDto
+func (t *PublicGetMonitorV2Dto_CustomMetadata_Item) FromPublicGetCustomMetadataEntryTeamDto(v PublicGetCustomMetadataEntryTeamDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicGetCustomMetadataEntryTeamDto performs a merge with any union data inside the PublicGetMonitorV2Dto_CustomMetadata_Item, using the provided PublicGetCustomMetadataEntryTeamDto
+func (t *PublicGetMonitorV2Dto_CustomMetadata_Item) MergePublicGetCustomMetadataEntryTeamDto(v PublicGetCustomMetadataEntryTeamDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicGetCustomMetadataEntryUserDto returns the union data inside the PublicGetMonitorV2Dto_CustomMetadata_Item as a PublicGetCustomMetadataEntryUserDto
+func (t PublicGetMonitorV2Dto_CustomMetadata_Item) AsPublicGetCustomMetadataEntryUserDto() (PublicGetCustomMetadataEntryUserDto, error) {
+	var body PublicGetCustomMetadataEntryUserDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicGetCustomMetadataEntryUserDto overwrites any union data inside the PublicGetMonitorV2Dto_CustomMetadata_Item as the provided PublicGetCustomMetadataEntryUserDto
+func (t *PublicGetMonitorV2Dto_CustomMetadata_Item) FromPublicGetCustomMetadataEntryUserDto(v PublicGetCustomMetadataEntryUserDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicGetCustomMetadataEntryUserDto performs a merge with any union data inside the PublicGetMonitorV2Dto_CustomMetadata_Item, using the provided PublicGetCustomMetadataEntryUserDto
+func (t *PublicGetMonitorV2Dto_CustomMetadata_Item) MergePublicGetCustomMetadataEntryUserDto(v PublicGetCustomMetadataEntryUserDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicGetMonitorV2Dto_CustomMetadata_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicGetMonitorV2Dto_CustomMetadata_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ParamsCorrelatedMetricsDto returns the union data inside the PublicGetMonitorV2Dto_Parameters as a PublicMonitorV2ParamsCorrelatedMetricsDto
+func (t PublicGetMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsCorrelatedMetricsDto() (PublicMonitorV2ParamsCorrelatedMetricsDto, error) {
+	var body PublicMonitorV2ParamsCorrelatedMetricsDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsCorrelatedMetricsDto overwrites any union data inside the PublicGetMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsCorrelatedMetricsDto
+func (t *PublicGetMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsCorrelatedMetricsDto(v PublicMonitorV2ParamsCorrelatedMetricsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsCorrelatedMetricsDto performs a merge with any union data inside the PublicGetMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsCorrelatedMetricsDto
+func (t *PublicGetMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsCorrelatedMetricsDto(v PublicMonitorV2ParamsCorrelatedMetricsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsCustomMetricsDto returns the union data inside the PublicGetMonitorV2Dto_Parameters as a PublicMonitorV2ParamsCustomMetricsDto
+func (t PublicGetMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsCustomMetricsDto() (PublicMonitorV2ParamsCustomMetricsDto, error) {
+	var body PublicMonitorV2ParamsCustomMetricsDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsCustomMetricsDto overwrites any union data inside the PublicGetMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsCustomMetricsDto
+func (t *PublicGetMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsCustomMetricsDto(v PublicMonitorV2ParamsCustomMetricsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsCustomMetricsDto performs a merge with any union data inside the PublicGetMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsCustomMetricsDto
+func (t *PublicGetMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsCustomMetricsDto(v PublicMonitorV2ParamsCustomMetricsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsDbtDto returns the union data inside the PublicGetMonitorV2Dto_Parameters as a PublicMonitorV2ParamsDbtDto
+func (t PublicGetMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsDbtDto() (PublicMonitorV2ParamsDbtDto, error) {
+	var body PublicMonitorV2ParamsDbtDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsDbtDto overwrites any union data inside the PublicGetMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsDbtDto
+func (t *PublicGetMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsDbtDto(v PublicMonitorV2ParamsDbtDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsDbtDto performs a merge with any union data inside the PublicGetMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsDbtDto
+func (t *PublicGetMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsDbtDto(v PublicMonitorV2ParamsDbtDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsDistributionChangeDto returns the union data inside the PublicGetMonitorV2Dto_Parameters as a PublicMonitorV2ParamsDistributionChangeDto
+func (t PublicGetMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsDistributionChangeDto() (PublicMonitorV2ParamsDistributionChangeDto, error) {
+	var body PublicMonitorV2ParamsDistributionChangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsDistributionChangeDto overwrites any union data inside the PublicGetMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsDistributionChangeDto
+func (t *PublicGetMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsDistributionChangeDto(v PublicMonitorV2ParamsDistributionChangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsDistributionChangeDto performs a merge with any union data inside the PublicGetMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsDistributionChangeDto
+func (t *PublicGetMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsDistributionChangeDto(v PublicMonitorV2ParamsDistributionChangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsDuplicatesDto returns the union data inside the PublicGetMonitorV2Dto_Parameters as a PublicMonitorV2ParamsDuplicatesDto
+func (t PublicGetMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsDuplicatesDto() (PublicMonitorV2ParamsDuplicatesDto, error) {
+	var body PublicMonitorV2ParamsDuplicatesDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsDuplicatesDto overwrites any union data inside the PublicGetMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsDuplicatesDto
+func (t *PublicGetMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsDuplicatesDto(v PublicMonitorV2ParamsDuplicatesDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsDuplicatesDto performs a merge with any union data inside the PublicGetMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsDuplicatesDto
+func (t *PublicGetMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsDuplicatesDto(v PublicMonitorV2ParamsDuplicatesDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsEmailFormatDto returns the union data inside the PublicGetMonitorV2Dto_Parameters as a PublicMonitorV2ParamsEmailFormatDto
+func (t PublicGetMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsEmailFormatDto() (PublicMonitorV2ParamsEmailFormatDto, error) {
+	var body PublicMonitorV2ParamsEmailFormatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsEmailFormatDto overwrites any union data inside the PublicGetMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsEmailFormatDto
+func (t *PublicGetMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsEmailFormatDto(v PublicMonitorV2ParamsEmailFormatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsEmailFormatDto performs a merge with any union data inside the PublicGetMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsEmailFormatDto
+func (t *PublicGetMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsEmailFormatDto(v PublicMonitorV2ParamsEmailFormatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsFreshnessDto returns the union data inside the PublicGetMonitorV2Dto_Parameters as a PublicMonitorV2ParamsFreshnessDto
+func (t PublicGetMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsFreshnessDto() (PublicMonitorV2ParamsFreshnessDto, error) {
+	var body PublicMonitorV2ParamsFreshnessDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsFreshnessDto overwrites any union data inside the PublicGetMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsFreshnessDto
+func (t *PublicGetMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsFreshnessDto(v PublicMonitorV2ParamsFreshnessDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsFreshnessDto performs a merge with any union data inside the PublicGetMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsFreshnessDto
+func (t *PublicGetMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsFreshnessDto(v PublicMonitorV2ParamsFreshnessDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsFreshnessUpdateTimeGapDto returns the union data inside the PublicGetMonitorV2Dto_Parameters as a PublicMonitorV2ParamsFreshnessUpdateTimeGapDto
+func (t PublicGetMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsFreshnessUpdateTimeGapDto() (PublicMonitorV2ParamsFreshnessUpdateTimeGapDto, error) {
+	var body PublicMonitorV2ParamsFreshnessUpdateTimeGapDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsFreshnessUpdateTimeGapDto overwrites any union data inside the PublicGetMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsFreshnessUpdateTimeGapDto
+func (t *PublicGetMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsFreshnessUpdateTimeGapDto(v PublicMonitorV2ParamsFreshnessUpdateTimeGapDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsFreshnessUpdateTimeGapDto performs a merge with any union data inside the PublicGetMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsFreshnessUpdateTimeGapDto
+func (t *PublicGetMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsFreshnessUpdateTimeGapDto(v PublicMonitorV2ParamsFreshnessUpdateTimeGapDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsMatchesRegexDto returns the union data inside the PublicGetMonitorV2Dto_Parameters as a PublicMonitorV2ParamsMatchesRegexDto
+func (t PublicGetMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsMatchesRegexDto() (PublicMonitorV2ParamsMatchesRegexDto, error) {
+	var body PublicMonitorV2ParamsMatchesRegexDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsMatchesRegexDto overwrites any union data inside the PublicGetMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsMatchesRegexDto
+func (t *PublicGetMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsMatchesRegexDto(v PublicMonitorV2ParamsMatchesRegexDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsMatchesRegexDto performs a merge with any union data inside the PublicGetMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsMatchesRegexDto
+func (t *PublicGetMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsMatchesRegexDto(v PublicMonitorV2ParamsMatchesRegexDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsMetricsDto returns the union data inside the PublicGetMonitorV2Dto_Parameters as a PublicMonitorV2ParamsMetricsDto
+func (t PublicGetMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsMetricsDto() (PublicMonitorV2ParamsMetricsDto, error) {
+	var body PublicMonitorV2ParamsMetricsDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsMetricsDto overwrites any union data inside the PublicGetMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsMetricsDto
+func (t *PublicGetMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsMetricsDto(v PublicMonitorV2ParamsMetricsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsMetricsDto performs a merge with any union data inside the PublicGetMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsMetricsDto
+func (t *PublicGetMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsMetricsDto(v PublicMonitorV2ParamsMetricsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsNoCodeConditionsDto returns the union data inside the PublicGetMonitorV2Dto_Parameters as a PublicMonitorV2ParamsNoCodeConditionsDto
+func (t PublicGetMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsNoCodeConditionsDto() (PublicMonitorV2ParamsNoCodeConditionsDto, error) {
+	var body PublicMonitorV2ParamsNoCodeConditionsDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsNoCodeConditionsDto overwrites any union data inside the PublicGetMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsNoCodeConditionsDto
+func (t *PublicGetMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsNoCodeConditionsDto(v PublicMonitorV2ParamsNoCodeConditionsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsNoCodeConditionsDto performs a merge with any union data inside the PublicGetMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsNoCodeConditionsDto
+func (t *PublicGetMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsNoCodeConditionsDto(v PublicMonitorV2ParamsNoCodeConditionsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsNullsDto returns the union data inside the PublicGetMonitorV2Dto_Parameters as a PublicMonitorV2ParamsNullsDto
+func (t PublicGetMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsNullsDto() (PublicMonitorV2ParamsNullsDto, error) {
+	var body PublicMonitorV2ParamsNullsDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsNullsDto overwrites any union data inside the PublicGetMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsNullsDto
+func (t *PublicGetMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsNullsDto(v PublicMonitorV2ParamsNullsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsNullsDto performs a merge with any union data inside the PublicGetMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsNullsDto
+func (t *PublicGetMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsNullsDto(v PublicMonitorV2ParamsNullsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsPhoneFormatDto returns the union data inside the PublicGetMonitorV2Dto_Parameters as a PublicMonitorV2ParamsPhoneFormatDto
+func (t PublicGetMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsPhoneFormatDto() (PublicMonitorV2ParamsPhoneFormatDto, error) {
+	var body PublicMonitorV2ParamsPhoneFormatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsPhoneFormatDto overwrites any union data inside the PublicGetMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsPhoneFormatDto
+func (t *PublicGetMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsPhoneFormatDto(v PublicMonitorV2ParamsPhoneFormatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsPhoneFormatDto performs a merge with any union data inside the PublicGetMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsPhoneFormatDto
+func (t *PublicGetMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsPhoneFormatDto(v PublicMonitorV2ParamsPhoneFormatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsReferentialIntegrityDto returns the union data inside the PublicGetMonitorV2Dto_Parameters as a PublicMonitorV2ParamsReferentialIntegrityDto
+func (t PublicGetMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsReferentialIntegrityDto() (PublicMonitorV2ParamsReferentialIntegrityDto, error) {
+	var body PublicMonitorV2ParamsReferentialIntegrityDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsReferentialIntegrityDto overwrites any union data inside the PublicGetMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsReferentialIntegrityDto
+func (t *PublicGetMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsReferentialIntegrityDto(v PublicMonitorV2ParamsReferentialIntegrityDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsReferentialIntegrityDto performs a merge with any union data inside the PublicGetMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsReferentialIntegrityDto
+func (t *PublicGetMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsReferentialIntegrityDto(v PublicMonitorV2ParamsReferentialIntegrityDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsRowLevelDuplicatesDto returns the union data inside the PublicGetMonitorV2Dto_Parameters as a PublicMonitorV2ParamsRowLevelDuplicatesDto
+func (t PublicGetMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsRowLevelDuplicatesDto() (PublicMonitorV2ParamsRowLevelDuplicatesDto, error) {
+	var body PublicMonitorV2ParamsRowLevelDuplicatesDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsRowLevelDuplicatesDto overwrites any union data inside the PublicGetMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsRowLevelDuplicatesDto
+func (t *PublicGetMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsRowLevelDuplicatesDto(v PublicMonitorV2ParamsRowLevelDuplicatesDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsRowLevelDuplicatesDto performs a merge with any union data inside the PublicGetMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsRowLevelDuplicatesDto
+func (t *PublicGetMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsRowLevelDuplicatesDto(v PublicMonitorV2ParamsRowLevelDuplicatesDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsSchemaChangeDto returns the union data inside the PublicGetMonitorV2Dto_Parameters as a PublicMonitorV2ParamsSchemaChangeDto
+func (t PublicGetMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsSchemaChangeDto() (PublicMonitorV2ParamsSchemaChangeDto, error) {
+	var body PublicMonitorV2ParamsSchemaChangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsSchemaChangeDto overwrites any union data inside the PublicGetMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsSchemaChangeDto
+func (t *PublicGetMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsSchemaChangeDto(v PublicMonitorV2ParamsSchemaChangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsSchemaChangeDto performs a merge with any union data inside the PublicGetMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsSchemaChangeDto
+func (t *PublicGetMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsSchemaChangeDto(v PublicMonitorV2ParamsSchemaChangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsSqlConditionDto returns the union data inside the PublicGetMonitorV2Dto_Parameters as a PublicMonitorV2ParamsSqlConditionDto
+func (t PublicGetMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsSqlConditionDto() (PublicMonitorV2ParamsSqlConditionDto, error) {
+	var body PublicMonitorV2ParamsSqlConditionDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsSqlConditionDto overwrites any union data inside the PublicGetMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsSqlConditionDto
+func (t *PublicGetMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsSqlConditionDto(v PublicMonitorV2ParamsSqlConditionDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsSqlConditionDto performs a merge with any union data inside the PublicGetMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsSqlConditionDto
+func (t *PublicGetMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsSqlConditionDto(v PublicMonitorV2ParamsSqlConditionDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsSqlQueryDto returns the union data inside the PublicGetMonitorV2Dto_Parameters as a PublicMonitorV2ParamsSqlQueryDto
+func (t PublicGetMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsSqlQueryDto() (PublicMonitorV2ParamsSqlQueryDto, error) {
+	var body PublicMonitorV2ParamsSqlQueryDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsSqlQueryDto overwrites any union data inside the PublicGetMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsSqlQueryDto
+func (t *PublicGetMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsSqlQueryDto(v PublicMonitorV2ParamsSqlQueryDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsSqlQueryDto performs a merge with any union data inside the PublicGetMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsSqlQueryDto
+func (t *PublicGetMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsSqlQueryDto(v PublicMonitorV2ParamsSqlQueryDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsUniqueDto returns the union data inside the PublicGetMonitorV2Dto_Parameters as a PublicMonitorV2ParamsUniqueDto
+func (t PublicGetMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsUniqueDto() (PublicMonitorV2ParamsUniqueDto, error) {
+	var body PublicMonitorV2ParamsUniqueDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsUniqueDto overwrites any union data inside the PublicGetMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsUniqueDto
+func (t *PublicGetMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsUniqueDto(v PublicMonitorV2ParamsUniqueDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsUniqueDto performs a merge with any union data inside the PublicGetMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsUniqueDto
+func (t *PublicGetMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsUniqueDto(v PublicMonitorV2ParamsUniqueDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsUuidFormatDto returns the union data inside the PublicGetMonitorV2Dto_Parameters as a PublicMonitorV2ParamsUuidFormatDto
+func (t PublicGetMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsUuidFormatDto() (PublicMonitorV2ParamsUuidFormatDto, error) {
+	var body PublicMonitorV2ParamsUuidFormatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsUuidFormatDto overwrites any union data inside the PublicGetMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsUuidFormatDto
+func (t *PublicGetMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsUuidFormatDto(v PublicMonitorV2ParamsUuidFormatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsUuidFormatDto performs a merge with any union data inside the PublicGetMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsUuidFormatDto
+func (t *PublicGetMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsUuidFormatDto(v PublicMonitorV2ParamsUuidFormatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsValueListValidationDto returns the union data inside the PublicGetMonitorV2Dto_Parameters as a PublicMonitorV2ParamsValueListValidationDto
+func (t PublicGetMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsValueListValidationDto() (PublicMonitorV2ParamsValueListValidationDto, error) {
+	var body PublicMonitorV2ParamsValueListValidationDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsValueListValidationDto overwrites any union data inside the PublicGetMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsValueListValidationDto
+func (t *PublicGetMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsValueListValidationDto(v PublicMonitorV2ParamsValueListValidationDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsValueListValidationDto performs a merge with any union data inside the PublicGetMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsValueListValidationDto
+func (t *PublicGetMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsValueListValidationDto(v PublicMonitorV2ParamsValueListValidationDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsValueRangeDto returns the union data inside the PublicGetMonitorV2Dto_Parameters as a PublicMonitorV2ParamsValueRangeDto
+func (t PublicGetMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsValueRangeDto() (PublicMonitorV2ParamsValueRangeDto, error) {
+	var body PublicMonitorV2ParamsValueRangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsValueRangeDto overwrites any union data inside the PublicGetMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsValueRangeDto
+func (t *PublicGetMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsValueRangeDto(v PublicMonitorV2ParamsValueRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsValueRangeDto performs a merge with any union data inside the PublicGetMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsValueRangeDto
+func (t *PublicGetMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsValueRangeDto(v PublicMonitorV2ParamsValueRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ParamsVolumeDto returns the union data inside the PublicGetMonitorV2Dto_Parameters as a PublicMonitorV2ParamsVolumeDto
+func (t PublicGetMonitorV2Dto_Parameters) AsPublicMonitorV2ParamsVolumeDto() (PublicMonitorV2ParamsVolumeDto, error) {
+	var body PublicMonitorV2ParamsVolumeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ParamsVolumeDto overwrites any union data inside the PublicGetMonitorV2Dto_Parameters as the provided PublicMonitorV2ParamsVolumeDto
+func (t *PublicGetMonitorV2Dto_Parameters) FromPublicMonitorV2ParamsVolumeDto(v PublicMonitorV2ParamsVolumeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ParamsVolumeDto performs a merge with any union data inside the PublicGetMonitorV2Dto_Parameters, using the provided PublicMonitorV2ParamsVolumeDto
+func (t *PublicGetMonitorV2Dto_Parameters) MergePublicMonitorV2ParamsVolumeDto(v PublicMonitorV2ParamsVolumeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicGetMonitorV2Dto_Parameters) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicGetMonitorV2Dto_Parameters) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsPublicMailNotificationDestinationReferenceDto returns the union data inside the PublicGetNotificationRuleDto_NotificationDestinations_Item as a PublicMailNotificationDestinationReferenceDto
 func (t PublicGetNotificationRuleDto_NotificationDestinations_Item) AsPublicMailNotificationDestinationReferenceDto() (PublicMailNotificationDestinationReferenceDto, error) {
 	var body PublicMailNotificationDestinationReferenceDto
@@ -37409,6 +44679,5988 @@ func (t PublicGetSourceDto_Parameters) MarshalJSON() ([]byte, error) {
 }
 
 func (t *PublicGetSourceDto_Parameters) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ComparedToColumnDto returns the union data inside the PublicMonitorV2ComparisonConditionDto_ComparedTo as a PublicMonitorV2ComparedToColumnDto
+func (t PublicMonitorV2ComparisonConditionDto_ComparedTo) AsPublicMonitorV2ComparedToColumnDto() (PublicMonitorV2ComparedToColumnDto, error) {
+	var body PublicMonitorV2ComparedToColumnDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ComparedToColumnDto overwrites any union data inside the PublicMonitorV2ComparisonConditionDto_ComparedTo as the provided PublicMonitorV2ComparedToColumnDto
+func (t *PublicMonitorV2ComparisonConditionDto_ComparedTo) FromPublicMonitorV2ComparedToColumnDto(v PublicMonitorV2ComparedToColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ComparedToColumnDto performs a merge with any union data inside the PublicMonitorV2ComparisonConditionDto_ComparedTo, using the provided PublicMonitorV2ComparedToColumnDto
+func (t *PublicMonitorV2ComparisonConditionDto_ComparedTo) MergePublicMonitorV2ComparedToColumnDto(v PublicMonitorV2ComparedToColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ComparedToValueDto returns the union data inside the PublicMonitorV2ComparisonConditionDto_ComparedTo as a PublicMonitorV2ComparedToValueDto
+func (t PublicMonitorV2ComparisonConditionDto_ComparedTo) AsPublicMonitorV2ComparedToValueDto() (PublicMonitorV2ComparedToValueDto, error) {
+	var body PublicMonitorV2ComparedToValueDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ComparedToValueDto overwrites any union data inside the PublicMonitorV2ComparisonConditionDto_ComparedTo as the provided PublicMonitorV2ComparedToValueDto
+func (t *PublicMonitorV2ComparisonConditionDto_ComparedTo) FromPublicMonitorV2ComparedToValueDto(v PublicMonitorV2ComparedToValueDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ComparedToValueDto performs a merge with any union data inside the PublicMonitorV2ComparisonConditionDto_ComparedTo, using the provided PublicMonitorV2ComparedToValueDto
+func (t *PublicMonitorV2ComparisonConditionDto_ComparedTo) MergePublicMonitorV2ComparedToValueDto(v PublicMonitorV2ComparedToValueDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ComparisonConditionDto_ComparedTo) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ComparisonConditionDto_ComparedTo) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ComparisonConditionDto returns the union data inside the PublicMonitorV2ConditionGroupDto_Conditions_Item as a PublicMonitorV2ComparisonConditionDto
+func (t PublicMonitorV2ConditionGroupDto_Conditions_Item) AsPublicMonitorV2ComparisonConditionDto() (PublicMonitorV2ComparisonConditionDto, error) {
+	var body PublicMonitorV2ComparisonConditionDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ComparisonConditionDto overwrites any union data inside the PublicMonitorV2ConditionGroupDto_Conditions_Item as the provided PublicMonitorV2ComparisonConditionDto
+func (t *PublicMonitorV2ConditionGroupDto_Conditions_Item) FromPublicMonitorV2ComparisonConditionDto(v PublicMonitorV2ComparisonConditionDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ComparisonConditionDto performs a merge with any union data inside the PublicMonitorV2ConditionGroupDto_Conditions_Item, using the provided PublicMonitorV2ComparisonConditionDto
+func (t *PublicMonitorV2ConditionGroupDto_Conditions_Item) MergePublicMonitorV2ComparisonConditionDto(v PublicMonitorV2ComparisonConditionDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2TimePeriodConditionDto returns the union data inside the PublicMonitorV2ConditionGroupDto_Conditions_Item as a PublicMonitorV2TimePeriodConditionDto
+func (t PublicMonitorV2ConditionGroupDto_Conditions_Item) AsPublicMonitorV2TimePeriodConditionDto() (PublicMonitorV2TimePeriodConditionDto, error) {
+	var body PublicMonitorV2TimePeriodConditionDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimePeriodConditionDto overwrites any union data inside the PublicMonitorV2ConditionGroupDto_Conditions_Item as the provided PublicMonitorV2TimePeriodConditionDto
+func (t *PublicMonitorV2ConditionGroupDto_Conditions_Item) FromPublicMonitorV2TimePeriodConditionDto(v PublicMonitorV2TimePeriodConditionDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimePeriodConditionDto performs a merge with any union data inside the PublicMonitorV2ConditionGroupDto_Conditions_Item, using the provided PublicMonitorV2TimePeriodConditionDto
+func (t *PublicMonitorV2ConditionGroupDto_Conditions_Item) MergePublicMonitorV2TimePeriodConditionDto(v PublicMonitorV2TimePeriodConditionDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2UnaryConditionDto returns the union data inside the PublicMonitorV2ConditionGroupDto_Conditions_Item as a PublicMonitorV2UnaryConditionDto
+func (t PublicMonitorV2ConditionGroupDto_Conditions_Item) AsPublicMonitorV2UnaryConditionDto() (PublicMonitorV2UnaryConditionDto, error) {
+	var body PublicMonitorV2UnaryConditionDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2UnaryConditionDto overwrites any union data inside the PublicMonitorV2ConditionGroupDto_Conditions_Item as the provided PublicMonitorV2UnaryConditionDto
+func (t *PublicMonitorV2ConditionGroupDto_Conditions_Item) FromPublicMonitorV2UnaryConditionDto(v PublicMonitorV2UnaryConditionDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2UnaryConditionDto performs a merge with any union data inside the PublicMonitorV2ConditionGroupDto_Conditions_Item, using the provided PublicMonitorV2UnaryConditionDto
+func (t *PublicMonitorV2ConditionGroupDto_Conditions_Item) MergePublicMonitorV2UnaryConditionDto(v PublicMonitorV2UnaryConditionDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ConditionGroupDto_Conditions_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ConditionGroupDto_Conditions_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2GroupByFlatDto returns the union data inside the PublicMonitorV2CorrelatedAggregationMetricDto_GroupBy as a PublicMonitorV2GroupByFlatDto
+func (t PublicMonitorV2CorrelatedAggregationMetricDto_GroupBy) AsPublicMonitorV2GroupByFlatDto() (PublicMonitorV2GroupByFlatDto, error) {
+	var body PublicMonitorV2GroupByFlatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2GroupByFlatDto overwrites any union data inside the PublicMonitorV2CorrelatedAggregationMetricDto_GroupBy as the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2CorrelatedAggregationMetricDto_GroupBy) FromPublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2GroupByFlatDto performs a merge with any union data inside the PublicMonitorV2CorrelatedAggregationMetricDto_GroupBy, using the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2CorrelatedAggregationMetricDto_GroupBy) MergePublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2CorrelatedAggregationMetricDto_GroupBy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2CorrelatedAggregationMetricDto_GroupBy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2PartitionIngestionTimeDto returns the union data inside the PublicMonitorV2CorrelatedAggregationMetricDto_Partition as a PublicMonitorV2PartitionIngestionTimeDto
+func (t PublicMonitorV2CorrelatedAggregationMetricDto_Partition) AsPublicMonitorV2PartitionIngestionTimeDto() (PublicMonitorV2PartitionIngestionTimeDto, error) {
+	var body PublicMonitorV2PartitionIngestionTimeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIngestionTimeDto overwrites any union data inside the PublicMonitorV2CorrelatedAggregationMetricDto_Partition as the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2CorrelatedAggregationMetricDto_Partition) FromPublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIngestionTimeDto performs a merge with any union data inside the PublicMonitorV2CorrelatedAggregationMetricDto_Partition, using the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2CorrelatedAggregationMetricDto_Partition) MergePublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionIntegerRangeDto returns the union data inside the PublicMonitorV2CorrelatedAggregationMetricDto_Partition as a PublicMonitorV2PartitionIntegerRangeDto
+func (t PublicMonitorV2CorrelatedAggregationMetricDto_Partition) AsPublicMonitorV2PartitionIntegerRangeDto() (PublicMonitorV2PartitionIntegerRangeDto, error) {
+	var body PublicMonitorV2PartitionIntegerRangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIntegerRangeDto overwrites any union data inside the PublicMonitorV2CorrelatedAggregationMetricDto_Partition as the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2CorrelatedAggregationMetricDto_Partition) FromPublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIntegerRangeDto performs a merge with any union data inside the PublicMonitorV2CorrelatedAggregationMetricDto_Partition, using the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2CorrelatedAggregationMetricDto_Partition) MergePublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionTimeUnitColumnDto returns the union data inside the PublicMonitorV2CorrelatedAggregationMetricDto_Partition as a PublicMonitorV2PartitionTimeUnitColumnDto
+func (t PublicMonitorV2CorrelatedAggregationMetricDto_Partition) AsPublicMonitorV2PartitionTimeUnitColumnDto() (PublicMonitorV2PartitionTimeUnitColumnDto, error) {
+	var body PublicMonitorV2PartitionTimeUnitColumnDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionTimeUnitColumnDto overwrites any union data inside the PublicMonitorV2CorrelatedAggregationMetricDto_Partition as the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2CorrelatedAggregationMetricDto_Partition) FromPublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionTimeUnitColumnDto performs a merge with any union data inside the PublicMonitorV2CorrelatedAggregationMetricDto_Partition, using the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2CorrelatedAggregationMetricDto_Partition) MergePublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2CorrelatedAggregationMetricDto_Partition) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2CorrelatedAggregationMetricDto_Partition) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2GroupByFlatDto returns the union data inside the PublicMonitorV2CorrelatedCountAllRowsMetricDto_GroupBy as a PublicMonitorV2GroupByFlatDto
+func (t PublicMonitorV2CorrelatedCountAllRowsMetricDto_GroupBy) AsPublicMonitorV2GroupByFlatDto() (PublicMonitorV2GroupByFlatDto, error) {
+	var body PublicMonitorV2GroupByFlatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2GroupByFlatDto overwrites any union data inside the PublicMonitorV2CorrelatedCountAllRowsMetricDto_GroupBy as the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2CorrelatedCountAllRowsMetricDto_GroupBy) FromPublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2GroupByFlatDto performs a merge with any union data inside the PublicMonitorV2CorrelatedCountAllRowsMetricDto_GroupBy, using the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2CorrelatedCountAllRowsMetricDto_GroupBy) MergePublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2CorrelatedCountAllRowsMetricDto_GroupBy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2CorrelatedCountAllRowsMetricDto_GroupBy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2PartitionIngestionTimeDto returns the union data inside the PublicMonitorV2CorrelatedCountAllRowsMetricDto_Partition as a PublicMonitorV2PartitionIngestionTimeDto
+func (t PublicMonitorV2CorrelatedCountAllRowsMetricDto_Partition) AsPublicMonitorV2PartitionIngestionTimeDto() (PublicMonitorV2PartitionIngestionTimeDto, error) {
+	var body PublicMonitorV2PartitionIngestionTimeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIngestionTimeDto overwrites any union data inside the PublicMonitorV2CorrelatedCountAllRowsMetricDto_Partition as the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2CorrelatedCountAllRowsMetricDto_Partition) FromPublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIngestionTimeDto performs a merge with any union data inside the PublicMonitorV2CorrelatedCountAllRowsMetricDto_Partition, using the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2CorrelatedCountAllRowsMetricDto_Partition) MergePublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionIntegerRangeDto returns the union data inside the PublicMonitorV2CorrelatedCountAllRowsMetricDto_Partition as a PublicMonitorV2PartitionIntegerRangeDto
+func (t PublicMonitorV2CorrelatedCountAllRowsMetricDto_Partition) AsPublicMonitorV2PartitionIntegerRangeDto() (PublicMonitorV2PartitionIntegerRangeDto, error) {
+	var body PublicMonitorV2PartitionIntegerRangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIntegerRangeDto overwrites any union data inside the PublicMonitorV2CorrelatedCountAllRowsMetricDto_Partition as the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2CorrelatedCountAllRowsMetricDto_Partition) FromPublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIntegerRangeDto performs a merge with any union data inside the PublicMonitorV2CorrelatedCountAllRowsMetricDto_Partition, using the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2CorrelatedCountAllRowsMetricDto_Partition) MergePublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionTimeUnitColumnDto returns the union data inside the PublicMonitorV2CorrelatedCountAllRowsMetricDto_Partition as a PublicMonitorV2PartitionTimeUnitColumnDto
+func (t PublicMonitorV2CorrelatedCountAllRowsMetricDto_Partition) AsPublicMonitorV2PartitionTimeUnitColumnDto() (PublicMonitorV2PartitionTimeUnitColumnDto, error) {
+	var body PublicMonitorV2PartitionTimeUnitColumnDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionTimeUnitColumnDto overwrites any union data inside the PublicMonitorV2CorrelatedCountAllRowsMetricDto_Partition as the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2CorrelatedCountAllRowsMetricDto_Partition) FromPublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionTimeUnitColumnDto performs a merge with any union data inside the PublicMonitorV2CorrelatedCountAllRowsMetricDto_Partition, using the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2CorrelatedCountAllRowsMetricDto_Partition) MergePublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2CorrelatedCountAllRowsMetricDto_Partition) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2CorrelatedCountAllRowsMetricDto_Partition) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2GroupByFlatDto returns the union data inside the PublicMonitorV2CorrelatedMetricDto_GroupBy as a PublicMonitorV2GroupByFlatDto
+func (t PublicMonitorV2CorrelatedMetricDto_GroupBy) AsPublicMonitorV2GroupByFlatDto() (PublicMonitorV2GroupByFlatDto, error) {
+	var body PublicMonitorV2GroupByFlatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2GroupByFlatDto overwrites any union data inside the PublicMonitorV2CorrelatedMetricDto_GroupBy as the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2CorrelatedMetricDto_GroupBy) FromPublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2GroupByFlatDto performs a merge with any union data inside the PublicMonitorV2CorrelatedMetricDto_GroupBy, using the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2CorrelatedMetricDto_GroupBy) MergePublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2CorrelatedMetricDto_GroupBy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2CorrelatedMetricDto_GroupBy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2PartitionIngestionTimeDto returns the union data inside the PublicMonitorV2CorrelatedMetricDto_Partition as a PublicMonitorV2PartitionIngestionTimeDto
+func (t PublicMonitorV2CorrelatedMetricDto_Partition) AsPublicMonitorV2PartitionIngestionTimeDto() (PublicMonitorV2PartitionIngestionTimeDto, error) {
+	var body PublicMonitorV2PartitionIngestionTimeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIngestionTimeDto overwrites any union data inside the PublicMonitorV2CorrelatedMetricDto_Partition as the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2CorrelatedMetricDto_Partition) FromPublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIngestionTimeDto performs a merge with any union data inside the PublicMonitorV2CorrelatedMetricDto_Partition, using the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2CorrelatedMetricDto_Partition) MergePublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionIntegerRangeDto returns the union data inside the PublicMonitorV2CorrelatedMetricDto_Partition as a PublicMonitorV2PartitionIntegerRangeDto
+func (t PublicMonitorV2CorrelatedMetricDto_Partition) AsPublicMonitorV2PartitionIntegerRangeDto() (PublicMonitorV2PartitionIntegerRangeDto, error) {
+	var body PublicMonitorV2PartitionIntegerRangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIntegerRangeDto overwrites any union data inside the PublicMonitorV2CorrelatedMetricDto_Partition as the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2CorrelatedMetricDto_Partition) FromPublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIntegerRangeDto performs a merge with any union data inside the PublicMonitorV2CorrelatedMetricDto_Partition, using the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2CorrelatedMetricDto_Partition) MergePublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionTimeUnitColumnDto returns the union data inside the PublicMonitorV2CorrelatedMetricDto_Partition as a PublicMonitorV2PartitionTimeUnitColumnDto
+func (t PublicMonitorV2CorrelatedMetricDto_Partition) AsPublicMonitorV2PartitionTimeUnitColumnDto() (PublicMonitorV2PartitionTimeUnitColumnDto, error) {
+	var body PublicMonitorV2PartitionTimeUnitColumnDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionTimeUnitColumnDto overwrites any union data inside the PublicMonitorV2CorrelatedMetricDto_Partition as the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2CorrelatedMetricDto_Partition) FromPublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionTimeUnitColumnDto performs a merge with any union data inside the PublicMonitorV2CorrelatedMetricDto_Partition, using the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2CorrelatedMetricDto_Partition) MergePublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2CorrelatedMetricDto_Partition) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2CorrelatedMetricDto_Partition) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2GroupByFlatDto returns the union data inside the PublicMonitorV2CorrelatedQuantileMetricDto_GroupBy as a PublicMonitorV2GroupByFlatDto
+func (t PublicMonitorV2CorrelatedQuantileMetricDto_GroupBy) AsPublicMonitorV2GroupByFlatDto() (PublicMonitorV2GroupByFlatDto, error) {
+	var body PublicMonitorV2GroupByFlatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2GroupByFlatDto overwrites any union data inside the PublicMonitorV2CorrelatedQuantileMetricDto_GroupBy as the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2CorrelatedQuantileMetricDto_GroupBy) FromPublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2GroupByFlatDto performs a merge with any union data inside the PublicMonitorV2CorrelatedQuantileMetricDto_GroupBy, using the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2CorrelatedQuantileMetricDto_GroupBy) MergePublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2CorrelatedQuantileMetricDto_GroupBy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2CorrelatedQuantileMetricDto_GroupBy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2PartitionIngestionTimeDto returns the union data inside the PublicMonitorV2CorrelatedQuantileMetricDto_Partition as a PublicMonitorV2PartitionIngestionTimeDto
+func (t PublicMonitorV2CorrelatedQuantileMetricDto_Partition) AsPublicMonitorV2PartitionIngestionTimeDto() (PublicMonitorV2PartitionIngestionTimeDto, error) {
+	var body PublicMonitorV2PartitionIngestionTimeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIngestionTimeDto overwrites any union data inside the PublicMonitorV2CorrelatedQuantileMetricDto_Partition as the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2CorrelatedQuantileMetricDto_Partition) FromPublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIngestionTimeDto performs a merge with any union data inside the PublicMonitorV2CorrelatedQuantileMetricDto_Partition, using the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2CorrelatedQuantileMetricDto_Partition) MergePublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionIntegerRangeDto returns the union data inside the PublicMonitorV2CorrelatedQuantileMetricDto_Partition as a PublicMonitorV2PartitionIntegerRangeDto
+func (t PublicMonitorV2CorrelatedQuantileMetricDto_Partition) AsPublicMonitorV2PartitionIntegerRangeDto() (PublicMonitorV2PartitionIntegerRangeDto, error) {
+	var body PublicMonitorV2PartitionIntegerRangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIntegerRangeDto overwrites any union data inside the PublicMonitorV2CorrelatedQuantileMetricDto_Partition as the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2CorrelatedQuantileMetricDto_Partition) FromPublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIntegerRangeDto performs a merge with any union data inside the PublicMonitorV2CorrelatedQuantileMetricDto_Partition, using the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2CorrelatedQuantileMetricDto_Partition) MergePublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionTimeUnitColumnDto returns the union data inside the PublicMonitorV2CorrelatedQuantileMetricDto_Partition as a PublicMonitorV2PartitionTimeUnitColumnDto
+func (t PublicMonitorV2CorrelatedQuantileMetricDto_Partition) AsPublicMonitorV2PartitionTimeUnitColumnDto() (PublicMonitorV2PartitionTimeUnitColumnDto, error) {
+	var body PublicMonitorV2PartitionTimeUnitColumnDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionTimeUnitColumnDto overwrites any union data inside the PublicMonitorV2CorrelatedQuantileMetricDto_Partition as the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2CorrelatedQuantileMetricDto_Partition) FromPublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionTimeUnitColumnDto performs a merge with any union data inside the PublicMonitorV2CorrelatedQuantileMetricDto_Partition, using the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2CorrelatedQuantileMetricDto_Partition) MergePublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2CorrelatedQuantileMetricDto_Partition) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2CorrelatedQuantileMetricDto_Partition) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMailNotificationDestinationReferenceDto returns the union data inside the PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item as a PublicMailNotificationDestinationReferenceDto
+func (t PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item) AsPublicMailNotificationDestinationReferenceDto() (PublicMailNotificationDestinationReferenceDto, error) {
+	var body PublicMailNotificationDestinationReferenceDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMailNotificationDestinationReferenceDto overwrites any union data inside the PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item as the provided PublicMailNotificationDestinationReferenceDto
+func (t *PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item) FromPublicMailNotificationDestinationReferenceDto(v PublicMailNotificationDestinationReferenceDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMailNotificationDestinationReferenceDto performs a merge with any union data inside the PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item, using the provided PublicMailNotificationDestinationReferenceDto
+func (t *PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item) MergePublicMailNotificationDestinationReferenceDto(v PublicMailNotificationDestinationReferenceDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMsTeamsNotificationDestinationReferenceDto returns the union data inside the PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item as a PublicMsTeamsNotificationDestinationReferenceDto
+func (t PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item) AsPublicMsTeamsNotificationDestinationReferenceDto() (PublicMsTeamsNotificationDestinationReferenceDto, error) {
+	var body PublicMsTeamsNotificationDestinationReferenceDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMsTeamsNotificationDestinationReferenceDto overwrites any union data inside the PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item as the provided PublicMsTeamsNotificationDestinationReferenceDto
+func (t *PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item) FromPublicMsTeamsNotificationDestinationReferenceDto(v PublicMsTeamsNotificationDestinationReferenceDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMsTeamsNotificationDestinationReferenceDto performs a merge with any union data inside the PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item, using the provided PublicMsTeamsNotificationDestinationReferenceDto
+func (t *PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item) MergePublicMsTeamsNotificationDestinationReferenceDto(v PublicMsTeamsNotificationDestinationReferenceDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicSlackNotificationDestinationReferenceDto returns the union data inside the PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item as a PublicSlackNotificationDestinationReferenceDto
+func (t PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item) AsPublicSlackNotificationDestinationReferenceDto() (PublicSlackNotificationDestinationReferenceDto, error) {
+	var body PublicSlackNotificationDestinationReferenceDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicSlackNotificationDestinationReferenceDto overwrites any union data inside the PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item as the provided PublicSlackNotificationDestinationReferenceDto
+func (t *PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item) FromPublicSlackNotificationDestinationReferenceDto(v PublicSlackNotificationDestinationReferenceDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicSlackNotificationDestinationReferenceDto performs a merge with any union data inside the PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item, using the provided PublicSlackNotificationDestinationReferenceDto
+func (t *PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item) MergePublicSlackNotificationDestinationReferenceDto(v PublicSlackNotificationDestinationReferenceDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicWebhookNotificationDestinationReferenceDto returns the union data inside the PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item as a PublicWebhookNotificationDestinationReferenceDto
+func (t PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item) AsPublicWebhookNotificationDestinationReferenceDto() (PublicWebhookNotificationDestinationReferenceDto, error) {
+	var body PublicWebhookNotificationDestinationReferenceDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicWebhookNotificationDestinationReferenceDto overwrites any union data inside the PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item as the provided PublicWebhookNotificationDestinationReferenceDto
+func (t *PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item) FromPublicWebhookNotificationDestinationReferenceDto(v PublicWebhookNotificationDestinationReferenceDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicWebhookNotificationDestinationReferenceDto performs a merge with any union data inside the PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item, using the provided PublicWebhookNotificationDestinationReferenceDto
+func (t *PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item) MergePublicWebhookNotificationDestinationReferenceDto(v PublicWebhookNotificationDestinationReferenceDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2CustomNotificationsDto_NotificationDestinations_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicJiraTicketingDestinationParamsDto returns the union data inside the PublicMonitorV2CustomNotificationsDto_TicketingDestinations_Item as a PublicJiraTicketingDestinationParamsDto
+func (t PublicMonitorV2CustomNotificationsDto_TicketingDestinations_Item) AsPublicJiraTicketingDestinationParamsDto() (PublicJiraTicketingDestinationParamsDto, error) {
+	var body PublicJiraTicketingDestinationParamsDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicJiraTicketingDestinationParamsDto overwrites any union data inside the PublicMonitorV2CustomNotificationsDto_TicketingDestinations_Item as the provided PublicJiraTicketingDestinationParamsDto
+func (t *PublicMonitorV2CustomNotificationsDto_TicketingDestinations_Item) FromPublicJiraTicketingDestinationParamsDto(v PublicJiraTicketingDestinationParamsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicJiraTicketingDestinationParamsDto performs a merge with any union data inside the PublicMonitorV2CustomNotificationsDto_TicketingDestinations_Item, using the provided PublicJiraTicketingDestinationParamsDto
+func (t *PublicMonitorV2CustomNotificationsDto_TicketingDestinations_Item) MergePublicJiraTicketingDestinationParamsDto(v PublicJiraTicketingDestinationParamsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicServiceNowTicketingDestinationParamsDto returns the union data inside the PublicMonitorV2CustomNotificationsDto_TicketingDestinations_Item as a PublicServiceNowTicketingDestinationParamsDto
+func (t PublicMonitorV2CustomNotificationsDto_TicketingDestinations_Item) AsPublicServiceNowTicketingDestinationParamsDto() (PublicServiceNowTicketingDestinationParamsDto, error) {
+	var body PublicServiceNowTicketingDestinationParamsDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicServiceNowTicketingDestinationParamsDto overwrites any union data inside the PublicMonitorV2CustomNotificationsDto_TicketingDestinations_Item as the provided PublicServiceNowTicketingDestinationParamsDto
+func (t *PublicMonitorV2CustomNotificationsDto_TicketingDestinations_Item) FromPublicServiceNowTicketingDestinationParamsDto(v PublicServiceNowTicketingDestinationParamsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicServiceNowTicketingDestinationParamsDto performs a merge with any union data inside the PublicMonitorV2CustomNotificationsDto_TicketingDestinations_Item, using the provided PublicServiceNowTicketingDestinationParamsDto
+func (t *PublicMonitorV2CustomNotificationsDto_TicketingDestinations_Item) MergePublicServiceNowTicketingDestinationParamsDto(v PublicServiceNowTicketingDestinationParamsDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2CustomNotificationsDto_TicketingDestinations_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2CustomNotificationsDto_TicketingDestinations_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ExplicitFieldDto returns the union data inside the PublicMonitorV2FieldReferenceOrAutoDto as a PublicMonitorV2ExplicitFieldDto
+func (t PublicMonitorV2FieldReferenceOrAutoDto) AsPublicMonitorV2ExplicitFieldDto() (PublicMonitorV2ExplicitFieldDto, error) {
+	var body PublicMonitorV2ExplicitFieldDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ExplicitFieldDto overwrites any union data inside the PublicMonitorV2FieldReferenceOrAutoDto as the provided PublicMonitorV2ExplicitFieldDto
+func (t *PublicMonitorV2FieldReferenceOrAutoDto) FromPublicMonitorV2ExplicitFieldDto(v PublicMonitorV2ExplicitFieldDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ExplicitFieldDto performs a merge with any union data inside the PublicMonitorV2FieldReferenceOrAutoDto, using the provided PublicMonitorV2ExplicitFieldDto
+func (t *PublicMonitorV2FieldReferenceOrAutoDto) MergePublicMonitorV2ExplicitFieldDto(v PublicMonitorV2ExplicitFieldDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2FieldReferenceOrAutoDto1 returns the union data inside the PublicMonitorV2FieldReferenceOrAutoDto as a PublicMonitorV2FieldReferenceOrAutoDto1
+func (t PublicMonitorV2FieldReferenceOrAutoDto) AsPublicMonitorV2FieldReferenceOrAutoDto1() (PublicMonitorV2FieldReferenceOrAutoDto1, error) {
+	var body PublicMonitorV2FieldReferenceOrAutoDto1
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2FieldReferenceOrAutoDto1 overwrites any union data inside the PublicMonitorV2FieldReferenceOrAutoDto as the provided PublicMonitorV2FieldReferenceOrAutoDto1
+func (t *PublicMonitorV2FieldReferenceOrAutoDto) FromPublicMonitorV2FieldReferenceOrAutoDto1(v PublicMonitorV2FieldReferenceOrAutoDto1) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2FieldReferenceOrAutoDto1 performs a merge with any union data inside the PublicMonitorV2FieldReferenceOrAutoDto, using the provided PublicMonitorV2FieldReferenceOrAutoDto1
+func (t *PublicMonitorV2FieldReferenceOrAutoDto) MergePublicMonitorV2FieldReferenceOrAutoDto1(v PublicMonitorV2FieldReferenceOrAutoDto1) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2FieldReferenceOrAutoDto) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2FieldReferenceOrAutoDto) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2CorrelatedAggregationMetricDto returns the union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_Metrics_Item as a PublicMonitorV2CorrelatedAggregationMetricDto
+func (t PublicMonitorV2ParamsCorrelatedMetricsDto_Metrics_Item) AsPublicMonitorV2CorrelatedAggregationMetricDto() (PublicMonitorV2CorrelatedAggregationMetricDto, error) {
+	var body PublicMonitorV2CorrelatedAggregationMetricDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2CorrelatedAggregationMetricDto overwrites any union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_Metrics_Item as the provided PublicMonitorV2CorrelatedAggregationMetricDto
+func (t *PublicMonitorV2ParamsCorrelatedMetricsDto_Metrics_Item) FromPublicMonitorV2CorrelatedAggregationMetricDto(v PublicMonitorV2CorrelatedAggregationMetricDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2CorrelatedAggregationMetricDto performs a merge with any union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_Metrics_Item, using the provided PublicMonitorV2CorrelatedAggregationMetricDto
+func (t *PublicMonitorV2ParamsCorrelatedMetricsDto_Metrics_Item) MergePublicMonitorV2CorrelatedAggregationMetricDto(v PublicMonitorV2CorrelatedAggregationMetricDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2CorrelatedCountAllRowsMetricDto returns the union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_Metrics_Item as a PublicMonitorV2CorrelatedCountAllRowsMetricDto
+func (t PublicMonitorV2ParamsCorrelatedMetricsDto_Metrics_Item) AsPublicMonitorV2CorrelatedCountAllRowsMetricDto() (PublicMonitorV2CorrelatedCountAllRowsMetricDto, error) {
+	var body PublicMonitorV2CorrelatedCountAllRowsMetricDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2CorrelatedCountAllRowsMetricDto overwrites any union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_Metrics_Item as the provided PublicMonitorV2CorrelatedCountAllRowsMetricDto
+func (t *PublicMonitorV2ParamsCorrelatedMetricsDto_Metrics_Item) FromPublicMonitorV2CorrelatedCountAllRowsMetricDto(v PublicMonitorV2CorrelatedCountAllRowsMetricDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2CorrelatedCountAllRowsMetricDto performs a merge with any union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_Metrics_Item, using the provided PublicMonitorV2CorrelatedCountAllRowsMetricDto
+func (t *PublicMonitorV2ParamsCorrelatedMetricsDto_Metrics_Item) MergePublicMonitorV2CorrelatedCountAllRowsMetricDto(v PublicMonitorV2CorrelatedCountAllRowsMetricDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2CorrelatedQuantileMetricDto returns the union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_Metrics_Item as a PublicMonitorV2CorrelatedQuantileMetricDto
+func (t PublicMonitorV2ParamsCorrelatedMetricsDto_Metrics_Item) AsPublicMonitorV2CorrelatedQuantileMetricDto() (PublicMonitorV2CorrelatedQuantileMetricDto, error) {
+	var body PublicMonitorV2CorrelatedQuantileMetricDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2CorrelatedQuantileMetricDto overwrites any union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_Metrics_Item as the provided PublicMonitorV2CorrelatedQuantileMetricDto
+func (t *PublicMonitorV2ParamsCorrelatedMetricsDto_Metrics_Item) FromPublicMonitorV2CorrelatedQuantileMetricDto(v PublicMonitorV2CorrelatedQuantileMetricDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2CorrelatedQuantileMetricDto performs a merge with any union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_Metrics_Item, using the provided PublicMonitorV2CorrelatedQuantileMetricDto
+func (t *PublicMonitorV2ParamsCorrelatedMetricsDto_Metrics_Item) MergePublicMonitorV2CorrelatedQuantileMetricDto(v PublicMonitorV2CorrelatedQuantileMetricDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsCorrelatedMetricsDto_Metrics_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsCorrelatedMetricsDto_Metrics_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ThresholdDynamicDto returns the union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_Threshold as a PublicMonitorV2ThresholdDynamicDto
+func (t PublicMonitorV2ParamsCorrelatedMetricsDto_Threshold) AsPublicMonitorV2ThresholdDynamicDto() (PublicMonitorV2ThresholdDynamicDto, error) {
+	var body PublicMonitorV2ThresholdDynamicDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdDynamicDto overwrites any union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_Threshold as the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsCorrelatedMetricsDto_Threshold) FromPublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdDynamicDto performs a merge with any union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_Threshold, using the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsCorrelatedMetricsDto_Threshold) MergePublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdExactDto returns the union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_Threshold as a PublicMonitorV2ThresholdExactDto
+func (t PublicMonitorV2ParamsCorrelatedMetricsDto_Threshold) AsPublicMonitorV2ThresholdExactDto() (PublicMonitorV2ThresholdExactDto, error) {
+	var body PublicMonitorV2ThresholdExactDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdExactDto overwrites any union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_Threshold as the provided PublicMonitorV2ThresholdExactDto
+func (t *PublicMonitorV2ParamsCorrelatedMetricsDto_Threshold) FromPublicMonitorV2ThresholdExactDto(v PublicMonitorV2ThresholdExactDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdExactDto performs a merge with any union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_Threshold, using the provided PublicMonitorV2ThresholdExactDto
+func (t *PublicMonitorV2ParamsCorrelatedMetricsDto_Threshold) MergePublicMonitorV2ThresholdExactDto(v PublicMonitorV2ThresholdExactDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdStaticDto returns the union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_Threshold as a PublicMonitorV2ThresholdStaticDto
+func (t PublicMonitorV2ParamsCorrelatedMetricsDto_Threshold) AsPublicMonitorV2ThresholdStaticDto() (PublicMonitorV2ThresholdStaticDto, error) {
+	var body PublicMonitorV2ThresholdStaticDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdStaticDto overwrites any union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_Threshold as the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsCorrelatedMetricsDto_Threshold) FromPublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdStaticDto performs a merge with any union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_Threshold, using the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsCorrelatedMetricsDto_Threshold) MergePublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsCorrelatedMetricsDto_Threshold) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsCorrelatedMetricsDto_Threshold) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsFullScanWithoutFieldDto returns the union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow as a PublicMonitorV2TimeSettingsFullScanWithoutFieldDto
+func (t PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow) AsPublicMonitorV2TimeSettingsFullScanWithoutFieldDto() (PublicMonitorV2TimeSettingsFullScanWithoutFieldDto, error) {
+	var body PublicMonitorV2TimeSettingsFullScanWithoutFieldDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsFullScanWithoutFieldDto overwrites any union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow as the provided PublicMonitorV2TimeSettingsFullScanWithoutFieldDto
+func (t *PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow) FromPublicMonitorV2TimeSettingsFullScanWithoutFieldDto(v PublicMonitorV2TimeSettingsFullScanWithoutFieldDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsFullScanWithoutFieldDto performs a merge with any union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsFullScanWithoutFieldDto
+func (t *PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow) MergePublicMonitorV2TimeSettingsFullScanWithoutFieldDto(v PublicMonitorV2TimeSettingsFullScanWithoutFieldDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDto returns the union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow as a PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDto
+func (t PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow) AsPublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDto() (PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDto, error) {
+	var body PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDto overwrites any union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow as the provided PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDto
+func (t *PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow) FromPublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDto(v PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDto performs a merge with any union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDto
+func (t *PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow) MergePublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDto(v PublicMonitorV2TimeSettingsIncrementalScanWithoutFieldDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsFullScanDto returns the union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow as a PublicMonitorV2TimeSettingsFullScanDto
+func (t PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow) AsPublicMonitorV2TimeSettingsFullScanDto() (PublicMonitorV2TimeSettingsFullScanDto, error) {
+	var body PublicMonitorV2TimeSettingsFullScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsFullScanDto overwrites any union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow as the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow) FromPublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsFullScanDto performs a merge with any union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow) MergePublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsIncrementalScanDto returns the union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow as a PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow) AsPublicMonitorV2TimeSettingsIncrementalScanDto() (PublicMonitorV2TimeSettingsIncrementalScanDto, error) {
+	var body PublicMonitorV2TimeSettingsIncrementalScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsIncrementalScanDto overwrites any union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow as the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow) FromPublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsIncrementalScanDto performs a merge with any union data inside the PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow) MergePublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsCorrelatedMetricsDto_TimeWindow) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ThresholdDynamicDto returns the union data inside the PublicMonitorV2ParamsCustomMetricsDto_Threshold as a PublicMonitorV2ThresholdDynamicDto
+func (t PublicMonitorV2ParamsCustomMetricsDto_Threshold) AsPublicMonitorV2ThresholdDynamicDto() (PublicMonitorV2ThresholdDynamicDto, error) {
+	var body PublicMonitorV2ThresholdDynamicDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdDynamicDto overwrites any union data inside the PublicMonitorV2ParamsCustomMetricsDto_Threshold as the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsCustomMetricsDto_Threshold) FromPublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdDynamicDto performs a merge with any union data inside the PublicMonitorV2ParamsCustomMetricsDto_Threshold, using the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsCustomMetricsDto_Threshold) MergePublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdRelativeDto returns the union data inside the PublicMonitorV2ParamsCustomMetricsDto_Threshold as a PublicMonitorV2ThresholdRelativeDto
+func (t PublicMonitorV2ParamsCustomMetricsDto_Threshold) AsPublicMonitorV2ThresholdRelativeDto() (PublicMonitorV2ThresholdRelativeDto, error) {
+	var body PublicMonitorV2ThresholdRelativeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdRelativeDto overwrites any union data inside the PublicMonitorV2ParamsCustomMetricsDto_Threshold as the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsCustomMetricsDto_Threshold) FromPublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdRelativeDto performs a merge with any union data inside the PublicMonitorV2ParamsCustomMetricsDto_Threshold, using the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsCustomMetricsDto_Threshold) MergePublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdStaticDto returns the union data inside the PublicMonitorV2ParamsCustomMetricsDto_Threshold as a PublicMonitorV2ThresholdStaticDto
+func (t PublicMonitorV2ParamsCustomMetricsDto_Threshold) AsPublicMonitorV2ThresholdStaticDto() (PublicMonitorV2ThresholdStaticDto, error) {
+	var body PublicMonitorV2ThresholdStaticDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdStaticDto overwrites any union data inside the PublicMonitorV2ParamsCustomMetricsDto_Threshold as the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsCustomMetricsDto_Threshold) FromPublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdStaticDto performs a merge with any union data inside the PublicMonitorV2ParamsCustomMetricsDto_Threshold, using the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsCustomMetricsDto_Threshold) MergePublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsCustomMetricsDto_Threshold) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsCustomMetricsDto_Threshold) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2PartitionIngestionTimeDto returns the union data inside the PublicMonitorV2ParamsDistributionChangeDto_Partition as a PublicMonitorV2PartitionIngestionTimeDto
+func (t PublicMonitorV2ParamsDistributionChangeDto_Partition) AsPublicMonitorV2PartitionIngestionTimeDto() (PublicMonitorV2PartitionIngestionTimeDto, error) {
+	var body PublicMonitorV2PartitionIngestionTimeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIngestionTimeDto overwrites any union data inside the PublicMonitorV2ParamsDistributionChangeDto_Partition as the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsDistributionChangeDto_Partition) FromPublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIngestionTimeDto performs a merge with any union data inside the PublicMonitorV2ParamsDistributionChangeDto_Partition, using the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsDistributionChangeDto_Partition) MergePublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionIntegerRangeDto returns the union data inside the PublicMonitorV2ParamsDistributionChangeDto_Partition as a PublicMonitorV2PartitionIntegerRangeDto
+func (t PublicMonitorV2ParamsDistributionChangeDto_Partition) AsPublicMonitorV2PartitionIntegerRangeDto() (PublicMonitorV2PartitionIntegerRangeDto, error) {
+	var body PublicMonitorV2PartitionIntegerRangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIntegerRangeDto overwrites any union data inside the PublicMonitorV2ParamsDistributionChangeDto_Partition as the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsDistributionChangeDto_Partition) FromPublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIntegerRangeDto performs a merge with any union data inside the PublicMonitorV2ParamsDistributionChangeDto_Partition, using the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsDistributionChangeDto_Partition) MergePublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionTimeUnitColumnDto returns the union data inside the PublicMonitorV2ParamsDistributionChangeDto_Partition as a PublicMonitorV2PartitionTimeUnitColumnDto
+func (t PublicMonitorV2ParamsDistributionChangeDto_Partition) AsPublicMonitorV2PartitionTimeUnitColumnDto() (PublicMonitorV2PartitionTimeUnitColumnDto, error) {
+	var body PublicMonitorV2PartitionTimeUnitColumnDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionTimeUnitColumnDto overwrites any union data inside the PublicMonitorV2ParamsDistributionChangeDto_Partition as the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsDistributionChangeDto_Partition) FromPublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionTimeUnitColumnDto performs a merge with any union data inside the PublicMonitorV2ParamsDistributionChangeDto_Partition, using the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsDistributionChangeDto_Partition) MergePublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsDistributionChangeDto_Partition) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsDistributionChangeDto_Partition) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ThresholdDistributionRelativeDto returns the union data inside the PublicMonitorV2ParamsDistributionChangeDto_Threshold as a PublicMonitorV2ThresholdDistributionRelativeDto
+func (t PublicMonitorV2ParamsDistributionChangeDto_Threshold) AsPublicMonitorV2ThresholdDistributionRelativeDto() (PublicMonitorV2ThresholdDistributionRelativeDto, error) {
+	var body PublicMonitorV2ThresholdDistributionRelativeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdDistributionRelativeDto overwrites any union data inside the PublicMonitorV2ParamsDistributionChangeDto_Threshold as the provided PublicMonitorV2ThresholdDistributionRelativeDto
+func (t *PublicMonitorV2ParamsDistributionChangeDto_Threshold) FromPublicMonitorV2ThresholdDistributionRelativeDto(v PublicMonitorV2ThresholdDistributionRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdDistributionRelativeDto performs a merge with any union data inside the PublicMonitorV2ParamsDistributionChangeDto_Threshold, using the provided PublicMonitorV2ThresholdDistributionRelativeDto
+func (t *PublicMonitorV2ParamsDistributionChangeDto_Threshold) MergePublicMonitorV2ThresholdDistributionRelativeDto(v PublicMonitorV2ThresholdDistributionRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdDynamicDto returns the union data inside the PublicMonitorV2ParamsDistributionChangeDto_Threshold as a PublicMonitorV2ThresholdDynamicDto
+func (t PublicMonitorV2ParamsDistributionChangeDto_Threshold) AsPublicMonitorV2ThresholdDynamicDto() (PublicMonitorV2ThresholdDynamicDto, error) {
+	var body PublicMonitorV2ThresholdDynamicDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdDynamicDto overwrites any union data inside the PublicMonitorV2ParamsDistributionChangeDto_Threshold as the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsDistributionChangeDto_Threshold) FromPublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdDynamicDto performs a merge with any union data inside the PublicMonitorV2ParamsDistributionChangeDto_Threshold, using the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsDistributionChangeDto_Threshold) MergePublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdStaticDto returns the union data inside the PublicMonitorV2ParamsDistributionChangeDto_Threshold as a PublicMonitorV2ThresholdStaticDto
+func (t PublicMonitorV2ParamsDistributionChangeDto_Threshold) AsPublicMonitorV2ThresholdStaticDto() (PublicMonitorV2ThresholdStaticDto, error) {
+	var body PublicMonitorV2ThresholdStaticDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdStaticDto overwrites any union data inside the PublicMonitorV2ParamsDistributionChangeDto_Threshold as the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsDistributionChangeDto_Threshold) FromPublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdStaticDto performs a merge with any union data inside the PublicMonitorV2ParamsDistributionChangeDto_Threshold, using the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsDistributionChangeDto_Threshold) MergePublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsDistributionChangeDto_Threshold) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsDistributionChangeDto_Threshold) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsFullScanDto returns the union data inside the PublicMonitorV2ParamsDistributionChangeDto_TimeWindow as a PublicMonitorV2TimeSettingsFullScanDto
+func (t PublicMonitorV2ParamsDistributionChangeDto_TimeWindow) AsPublicMonitorV2TimeSettingsFullScanDto() (PublicMonitorV2TimeSettingsFullScanDto, error) {
+	var body PublicMonitorV2TimeSettingsFullScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsFullScanDto overwrites any union data inside the PublicMonitorV2ParamsDistributionChangeDto_TimeWindow as the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsDistributionChangeDto_TimeWindow) FromPublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsFullScanDto performs a merge with any union data inside the PublicMonitorV2ParamsDistributionChangeDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsDistributionChangeDto_TimeWindow) MergePublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsIncrementalScanDto returns the union data inside the PublicMonitorV2ParamsDistributionChangeDto_TimeWindow as a PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t PublicMonitorV2ParamsDistributionChangeDto_TimeWindow) AsPublicMonitorV2TimeSettingsIncrementalScanDto() (PublicMonitorV2TimeSettingsIncrementalScanDto, error) {
+	var body PublicMonitorV2TimeSettingsIncrementalScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsIncrementalScanDto overwrites any union data inside the PublicMonitorV2ParamsDistributionChangeDto_TimeWindow as the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsDistributionChangeDto_TimeWindow) FromPublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsIncrementalScanDto performs a merge with any union data inside the PublicMonitorV2ParamsDistributionChangeDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsDistributionChangeDto_TimeWindow) MergePublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsDistributionChangeDto_TimeWindow) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsDistributionChangeDto_TimeWindow) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2GroupByFlatDto returns the union data inside the PublicMonitorV2ParamsDuplicatesDto_GroupBy as a PublicMonitorV2GroupByFlatDto
+func (t PublicMonitorV2ParamsDuplicatesDto_GroupBy) AsPublicMonitorV2GroupByFlatDto() (PublicMonitorV2GroupByFlatDto, error) {
+	var body PublicMonitorV2GroupByFlatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2GroupByFlatDto overwrites any union data inside the PublicMonitorV2ParamsDuplicatesDto_GroupBy as the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsDuplicatesDto_GroupBy) FromPublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2GroupByFlatDto performs a merge with any union data inside the PublicMonitorV2ParamsDuplicatesDto_GroupBy, using the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsDuplicatesDto_GroupBy) MergePublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsDuplicatesDto_GroupBy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsDuplicatesDto_GroupBy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2PartitionIngestionTimeDto returns the union data inside the PublicMonitorV2ParamsDuplicatesDto_Partition as a PublicMonitorV2PartitionIngestionTimeDto
+func (t PublicMonitorV2ParamsDuplicatesDto_Partition) AsPublicMonitorV2PartitionIngestionTimeDto() (PublicMonitorV2PartitionIngestionTimeDto, error) {
+	var body PublicMonitorV2PartitionIngestionTimeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIngestionTimeDto overwrites any union data inside the PublicMonitorV2ParamsDuplicatesDto_Partition as the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsDuplicatesDto_Partition) FromPublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIngestionTimeDto performs a merge with any union data inside the PublicMonitorV2ParamsDuplicatesDto_Partition, using the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsDuplicatesDto_Partition) MergePublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionIntegerRangeDto returns the union data inside the PublicMonitorV2ParamsDuplicatesDto_Partition as a PublicMonitorV2PartitionIntegerRangeDto
+func (t PublicMonitorV2ParamsDuplicatesDto_Partition) AsPublicMonitorV2PartitionIntegerRangeDto() (PublicMonitorV2PartitionIntegerRangeDto, error) {
+	var body PublicMonitorV2PartitionIntegerRangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIntegerRangeDto overwrites any union data inside the PublicMonitorV2ParamsDuplicatesDto_Partition as the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsDuplicatesDto_Partition) FromPublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIntegerRangeDto performs a merge with any union data inside the PublicMonitorV2ParamsDuplicatesDto_Partition, using the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsDuplicatesDto_Partition) MergePublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionTimeUnitColumnDto returns the union data inside the PublicMonitorV2ParamsDuplicatesDto_Partition as a PublicMonitorV2PartitionTimeUnitColumnDto
+func (t PublicMonitorV2ParamsDuplicatesDto_Partition) AsPublicMonitorV2PartitionTimeUnitColumnDto() (PublicMonitorV2PartitionTimeUnitColumnDto, error) {
+	var body PublicMonitorV2PartitionTimeUnitColumnDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionTimeUnitColumnDto overwrites any union data inside the PublicMonitorV2ParamsDuplicatesDto_Partition as the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsDuplicatesDto_Partition) FromPublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionTimeUnitColumnDto performs a merge with any union data inside the PublicMonitorV2ParamsDuplicatesDto_Partition, using the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsDuplicatesDto_Partition) MergePublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsDuplicatesDto_Partition) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsDuplicatesDto_Partition) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ThresholdDynamicDto returns the union data inside the PublicMonitorV2ParamsDuplicatesDto_Threshold as a PublicMonitorV2ThresholdDynamicDto
+func (t PublicMonitorV2ParamsDuplicatesDto_Threshold) AsPublicMonitorV2ThresholdDynamicDto() (PublicMonitorV2ThresholdDynamicDto, error) {
+	var body PublicMonitorV2ThresholdDynamicDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdDynamicDto overwrites any union data inside the PublicMonitorV2ParamsDuplicatesDto_Threshold as the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsDuplicatesDto_Threshold) FromPublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdDynamicDto performs a merge with any union data inside the PublicMonitorV2ParamsDuplicatesDto_Threshold, using the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsDuplicatesDto_Threshold) MergePublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdRelativeDto returns the union data inside the PublicMonitorV2ParamsDuplicatesDto_Threshold as a PublicMonitorV2ThresholdRelativeDto
+func (t PublicMonitorV2ParamsDuplicatesDto_Threshold) AsPublicMonitorV2ThresholdRelativeDto() (PublicMonitorV2ThresholdRelativeDto, error) {
+	var body PublicMonitorV2ThresholdRelativeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdRelativeDto overwrites any union data inside the PublicMonitorV2ParamsDuplicatesDto_Threshold as the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsDuplicatesDto_Threshold) FromPublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdRelativeDto performs a merge with any union data inside the PublicMonitorV2ParamsDuplicatesDto_Threshold, using the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsDuplicatesDto_Threshold) MergePublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdStaticDto returns the union data inside the PublicMonitorV2ParamsDuplicatesDto_Threshold as a PublicMonitorV2ThresholdStaticDto
+func (t PublicMonitorV2ParamsDuplicatesDto_Threshold) AsPublicMonitorV2ThresholdStaticDto() (PublicMonitorV2ThresholdStaticDto, error) {
+	var body PublicMonitorV2ThresholdStaticDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdStaticDto overwrites any union data inside the PublicMonitorV2ParamsDuplicatesDto_Threshold as the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsDuplicatesDto_Threshold) FromPublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdStaticDto performs a merge with any union data inside the PublicMonitorV2ParamsDuplicatesDto_Threshold, using the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsDuplicatesDto_Threshold) MergePublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsDuplicatesDto_Threshold) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsDuplicatesDto_Threshold) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsFullScanDto returns the union data inside the PublicMonitorV2ParamsDuplicatesDto_TimeWindow as a PublicMonitorV2TimeSettingsFullScanDto
+func (t PublicMonitorV2ParamsDuplicatesDto_TimeWindow) AsPublicMonitorV2TimeSettingsFullScanDto() (PublicMonitorV2TimeSettingsFullScanDto, error) {
+	var body PublicMonitorV2TimeSettingsFullScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsFullScanDto overwrites any union data inside the PublicMonitorV2ParamsDuplicatesDto_TimeWindow as the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsDuplicatesDto_TimeWindow) FromPublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsFullScanDto performs a merge with any union data inside the PublicMonitorV2ParamsDuplicatesDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsDuplicatesDto_TimeWindow) MergePublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsIncrementalScanDto returns the union data inside the PublicMonitorV2ParamsDuplicatesDto_TimeWindow as a PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t PublicMonitorV2ParamsDuplicatesDto_TimeWindow) AsPublicMonitorV2TimeSettingsIncrementalScanDto() (PublicMonitorV2TimeSettingsIncrementalScanDto, error) {
+	var body PublicMonitorV2TimeSettingsIncrementalScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsIncrementalScanDto overwrites any union data inside the PublicMonitorV2ParamsDuplicatesDto_TimeWindow as the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsDuplicatesDto_TimeWindow) FromPublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsIncrementalScanDto performs a merge with any union data inside the PublicMonitorV2ParamsDuplicatesDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsDuplicatesDto_TimeWindow) MergePublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsDuplicatesDto_TimeWindow) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsDuplicatesDto_TimeWindow) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2GroupByFlatDto returns the union data inside the PublicMonitorV2ParamsEmailFormatDto_GroupBy as a PublicMonitorV2GroupByFlatDto
+func (t PublicMonitorV2ParamsEmailFormatDto_GroupBy) AsPublicMonitorV2GroupByFlatDto() (PublicMonitorV2GroupByFlatDto, error) {
+	var body PublicMonitorV2GroupByFlatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2GroupByFlatDto overwrites any union data inside the PublicMonitorV2ParamsEmailFormatDto_GroupBy as the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsEmailFormatDto_GroupBy) FromPublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2GroupByFlatDto performs a merge with any union data inside the PublicMonitorV2ParamsEmailFormatDto_GroupBy, using the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsEmailFormatDto_GroupBy) MergePublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsEmailFormatDto_GroupBy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsEmailFormatDto_GroupBy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2PartitionIngestionTimeDto returns the union data inside the PublicMonitorV2ParamsEmailFormatDto_Partition as a PublicMonitorV2PartitionIngestionTimeDto
+func (t PublicMonitorV2ParamsEmailFormatDto_Partition) AsPublicMonitorV2PartitionIngestionTimeDto() (PublicMonitorV2PartitionIngestionTimeDto, error) {
+	var body PublicMonitorV2PartitionIngestionTimeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIngestionTimeDto overwrites any union data inside the PublicMonitorV2ParamsEmailFormatDto_Partition as the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsEmailFormatDto_Partition) FromPublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIngestionTimeDto performs a merge with any union data inside the PublicMonitorV2ParamsEmailFormatDto_Partition, using the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsEmailFormatDto_Partition) MergePublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionIntegerRangeDto returns the union data inside the PublicMonitorV2ParamsEmailFormatDto_Partition as a PublicMonitorV2PartitionIntegerRangeDto
+func (t PublicMonitorV2ParamsEmailFormatDto_Partition) AsPublicMonitorV2PartitionIntegerRangeDto() (PublicMonitorV2PartitionIntegerRangeDto, error) {
+	var body PublicMonitorV2PartitionIntegerRangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIntegerRangeDto overwrites any union data inside the PublicMonitorV2ParamsEmailFormatDto_Partition as the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsEmailFormatDto_Partition) FromPublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIntegerRangeDto performs a merge with any union data inside the PublicMonitorV2ParamsEmailFormatDto_Partition, using the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsEmailFormatDto_Partition) MergePublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionTimeUnitColumnDto returns the union data inside the PublicMonitorV2ParamsEmailFormatDto_Partition as a PublicMonitorV2PartitionTimeUnitColumnDto
+func (t PublicMonitorV2ParamsEmailFormatDto_Partition) AsPublicMonitorV2PartitionTimeUnitColumnDto() (PublicMonitorV2PartitionTimeUnitColumnDto, error) {
+	var body PublicMonitorV2PartitionTimeUnitColumnDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionTimeUnitColumnDto overwrites any union data inside the PublicMonitorV2ParamsEmailFormatDto_Partition as the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsEmailFormatDto_Partition) FromPublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionTimeUnitColumnDto performs a merge with any union data inside the PublicMonitorV2ParamsEmailFormatDto_Partition, using the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsEmailFormatDto_Partition) MergePublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsEmailFormatDto_Partition) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsEmailFormatDto_Partition) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ThresholdDynamicDto returns the union data inside the PublicMonitorV2ParamsEmailFormatDto_Threshold as a PublicMonitorV2ThresholdDynamicDto
+func (t PublicMonitorV2ParamsEmailFormatDto_Threshold) AsPublicMonitorV2ThresholdDynamicDto() (PublicMonitorV2ThresholdDynamicDto, error) {
+	var body PublicMonitorV2ThresholdDynamicDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdDynamicDto overwrites any union data inside the PublicMonitorV2ParamsEmailFormatDto_Threshold as the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsEmailFormatDto_Threshold) FromPublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdDynamicDto performs a merge with any union data inside the PublicMonitorV2ParamsEmailFormatDto_Threshold, using the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsEmailFormatDto_Threshold) MergePublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdRelativeDto returns the union data inside the PublicMonitorV2ParamsEmailFormatDto_Threshold as a PublicMonitorV2ThresholdRelativeDto
+func (t PublicMonitorV2ParamsEmailFormatDto_Threshold) AsPublicMonitorV2ThresholdRelativeDto() (PublicMonitorV2ThresholdRelativeDto, error) {
+	var body PublicMonitorV2ThresholdRelativeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdRelativeDto overwrites any union data inside the PublicMonitorV2ParamsEmailFormatDto_Threshold as the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsEmailFormatDto_Threshold) FromPublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdRelativeDto performs a merge with any union data inside the PublicMonitorV2ParamsEmailFormatDto_Threshold, using the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsEmailFormatDto_Threshold) MergePublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdStaticDto returns the union data inside the PublicMonitorV2ParamsEmailFormatDto_Threshold as a PublicMonitorV2ThresholdStaticDto
+func (t PublicMonitorV2ParamsEmailFormatDto_Threshold) AsPublicMonitorV2ThresholdStaticDto() (PublicMonitorV2ThresholdStaticDto, error) {
+	var body PublicMonitorV2ThresholdStaticDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdStaticDto overwrites any union data inside the PublicMonitorV2ParamsEmailFormatDto_Threshold as the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsEmailFormatDto_Threshold) FromPublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdStaticDto performs a merge with any union data inside the PublicMonitorV2ParamsEmailFormatDto_Threshold, using the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsEmailFormatDto_Threshold) MergePublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsEmailFormatDto_Threshold) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsEmailFormatDto_Threshold) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsFullScanDto returns the union data inside the PublicMonitorV2ParamsEmailFormatDto_TimeWindow as a PublicMonitorV2TimeSettingsFullScanDto
+func (t PublicMonitorV2ParamsEmailFormatDto_TimeWindow) AsPublicMonitorV2TimeSettingsFullScanDto() (PublicMonitorV2TimeSettingsFullScanDto, error) {
+	var body PublicMonitorV2TimeSettingsFullScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsFullScanDto overwrites any union data inside the PublicMonitorV2ParamsEmailFormatDto_TimeWindow as the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsEmailFormatDto_TimeWindow) FromPublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsFullScanDto performs a merge with any union data inside the PublicMonitorV2ParamsEmailFormatDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsEmailFormatDto_TimeWindow) MergePublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsIncrementalScanDto returns the union data inside the PublicMonitorV2ParamsEmailFormatDto_TimeWindow as a PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t PublicMonitorV2ParamsEmailFormatDto_TimeWindow) AsPublicMonitorV2TimeSettingsIncrementalScanDto() (PublicMonitorV2TimeSettingsIncrementalScanDto, error) {
+	var body PublicMonitorV2TimeSettingsIncrementalScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsIncrementalScanDto overwrites any union data inside the PublicMonitorV2ParamsEmailFormatDto_TimeWindow as the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsEmailFormatDto_TimeWindow) FromPublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsIncrementalScanDto performs a merge with any union data inside the PublicMonitorV2ParamsEmailFormatDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsEmailFormatDto_TimeWindow) MergePublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsEmailFormatDto_TimeWindow) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsEmailFormatDto_TimeWindow) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2GroupByFlatDto returns the union data inside the PublicMonitorV2ParamsFreshnessDto_GroupBy as a PublicMonitorV2GroupByFlatDto
+func (t PublicMonitorV2ParamsFreshnessDto_GroupBy) AsPublicMonitorV2GroupByFlatDto() (PublicMonitorV2GroupByFlatDto, error) {
+	var body PublicMonitorV2GroupByFlatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2GroupByFlatDto overwrites any union data inside the PublicMonitorV2ParamsFreshnessDto_GroupBy as the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsFreshnessDto_GroupBy) FromPublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2GroupByFlatDto performs a merge with any union data inside the PublicMonitorV2ParamsFreshnessDto_GroupBy, using the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsFreshnessDto_GroupBy) MergePublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsFreshnessDto_GroupBy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsFreshnessDto_GroupBy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2PartitionIngestionTimeDto returns the union data inside the PublicMonitorV2ParamsFreshnessDto_Partition as a PublicMonitorV2PartitionIngestionTimeDto
+func (t PublicMonitorV2ParamsFreshnessDto_Partition) AsPublicMonitorV2PartitionIngestionTimeDto() (PublicMonitorV2PartitionIngestionTimeDto, error) {
+	var body PublicMonitorV2PartitionIngestionTimeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIngestionTimeDto overwrites any union data inside the PublicMonitorV2ParamsFreshnessDto_Partition as the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsFreshnessDto_Partition) FromPublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIngestionTimeDto performs a merge with any union data inside the PublicMonitorV2ParamsFreshnessDto_Partition, using the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsFreshnessDto_Partition) MergePublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionIntegerRangeDto returns the union data inside the PublicMonitorV2ParamsFreshnessDto_Partition as a PublicMonitorV2PartitionIntegerRangeDto
+func (t PublicMonitorV2ParamsFreshnessDto_Partition) AsPublicMonitorV2PartitionIntegerRangeDto() (PublicMonitorV2PartitionIntegerRangeDto, error) {
+	var body PublicMonitorV2PartitionIntegerRangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIntegerRangeDto overwrites any union data inside the PublicMonitorV2ParamsFreshnessDto_Partition as the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsFreshnessDto_Partition) FromPublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIntegerRangeDto performs a merge with any union data inside the PublicMonitorV2ParamsFreshnessDto_Partition, using the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsFreshnessDto_Partition) MergePublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionTimeUnitColumnDto returns the union data inside the PublicMonitorV2ParamsFreshnessDto_Partition as a PublicMonitorV2PartitionTimeUnitColumnDto
+func (t PublicMonitorV2ParamsFreshnessDto_Partition) AsPublicMonitorV2PartitionTimeUnitColumnDto() (PublicMonitorV2PartitionTimeUnitColumnDto, error) {
+	var body PublicMonitorV2PartitionTimeUnitColumnDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionTimeUnitColumnDto overwrites any union data inside the PublicMonitorV2ParamsFreshnessDto_Partition as the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsFreshnessDto_Partition) FromPublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionTimeUnitColumnDto performs a merge with any union data inside the PublicMonitorV2ParamsFreshnessDto_Partition, using the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsFreshnessDto_Partition) MergePublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsFreshnessDto_Partition) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsFreshnessDto_Partition) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ThresholdDynamicDto returns the union data inside the PublicMonitorV2ParamsFreshnessDto_Threshold as a PublicMonitorV2ThresholdDynamicDto
+func (t PublicMonitorV2ParamsFreshnessDto_Threshold) AsPublicMonitorV2ThresholdDynamicDto() (PublicMonitorV2ThresholdDynamicDto, error) {
+	var body PublicMonitorV2ThresholdDynamicDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdDynamicDto overwrites any union data inside the PublicMonitorV2ParamsFreshnessDto_Threshold as the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsFreshnessDto_Threshold) FromPublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdDynamicDto performs a merge with any union data inside the PublicMonitorV2ParamsFreshnessDto_Threshold, using the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsFreshnessDto_Threshold) MergePublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdFreshnessStaticDto returns the union data inside the PublicMonitorV2ParamsFreshnessDto_Threshold as a PublicMonitorV2ThresholdFreshnessStaticDto
+func (t PublicMonitorV2ParamsFreshnessDto_Threshold) AsPublicMonitorV2ThresholdFreshnessStaticDto() (PublicMonitorV2ThresholdFreshnessStaticDto, error) {
+	var body PublicMonitorV2ThresholdFreshnessStaticDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdFreshnessStaticDto overwrites any union data inside the PublicMonitorV2ParamsFreshnessDto_Threshold as the provided PublicMonitorV2ThresholdFreshnessStaticDto
+func (t *PublicMonitorV2ParamsFreshnessDto_Threshold) FromPublicMonitorV2ThresholdFreshnessStaticDto(v PublicMonitorV2ThresholdFreshnessStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdFreshnessStaticDto performs a merge with any union data inside the PublicMonitorV2ParamsFreshnessDto_Threshold, using the provided PublicMonitorV2ThresholdFreshnessStaticDto
+func (t *PublicMonitorV2ParamsFreshnessDto_Threshold) MergePublicMonitorV2ThresholdFreshnessStaticDto(v PublicMonitorV2ThresholdFreshnessStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsFreshnessDto_Threshold) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsFreshnessDto_Threshold) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsFullScanDto returns the union data inside the PublicMonitorV2ParamsFreshnessDto_TimeWindow as a PublicMonitorV2TimeSettingsFullScanDto
+func (t PublicMonitorV2ParamsFreshnessDto_TimeWindow) AsPublicMonitorV2TimeSettingsFullScanDto() (PublicMonitorV2TimeSettingsFullScanDto, error) {
+	var body PublicMonitorV2TimeSettingsFullScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsFullScanDto overwrites any union data inside the PublicMonitorV2ParamsFreshnessDto_TimeWindow as the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsFreshnessDto_TimeWindow) FromPublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsFullScanDto performs a merge with any union data inside the PublicMonitorV2ParamsFreshnessDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsFreshnessDto_TimeWindow) MergePublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsIncrementalScanDto returns the union data inside the PublicMonitorV2ParamsFreshnessDto_TimeWindow as a PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t PublicMonitorV2ParamsFreshnessDto_TimeWindow) AsPublicMonitorV2TimeSettingsIncrementalScanDto() (PublicMonitorV2TimeSettingsIncrementalScanDto, error) {
+	var body PublicMonitorV2TimeSettingsIncrementalScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsIncrementalScanDto overwrites any union data inside the PublicMonitorV2ParamsFreshnessDto_TimeWindow as the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsFreshnessDto_TimeWindow) FromPublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsIncrementalScanDto performs a merge with any union data inside the PublicMonitorV2ParamsFreshnessDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsFreshnessDto_TimeWindow) MergePublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsFreshnessDto_TimeWindow) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsFreshnessDto_TimeWindow) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ThresholdDynamicDto returns the union data inside the PublicMonitorV2ParamsFreshnessUpdateTimeGapDto_Threshold as a PublicMonitorV2ThresholdDynamicDto
+func (t PublicMonitorV2ParamsFreshnessUpdateTimeGapDto_Threshold) AsPublicMonitorV2ThresholdDynamicDto() (PublicMonitorV2ThresholdDynamicDto, error) {
+	var body PublicMonitorV2ThresholdDynamicDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdDynamicDto overwrites any union data inside the PublicMonitorV2ParamsFreshnessUpdateTimeGapDto_Threshold as the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsFreshnessUpdateTimeGapDto_Threshold) FromPublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdDynamicDto performs a merge with any union data inside the PublicMonitorV2ParamsFreshnessUpdateTimeGapDto_Threshold, using the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsFreshnessUpdateTimeGapDto_Threshold) MergePublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdStaticDto returns the union data inside the PublicMonitorV2ParamsFreshnessUpdateTimeGapDto_Threshold as a PublicMonitorV2ThresholdStaticDto
+func (t PublicMonitorV2ParamsFreshnessUpdateTimeGapDto_Threshold) AsPublicMonitorV2ThresholdStaticDto() (PublicMonitorV2ThresholdStaticDto, error) {
+	var body PublicMonitorV2ThresholdStaticDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdStaticDto overwrites any union data inside the PublicMonitorV2ParamsFreshnessUpdateTimeGapDto_Threshold as the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsFreshnessUpdateTimeGapDto_Threshold) FromPublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdStaticDto performs a merge with any union data inside the PublicMonitorV2ParamsFreshnessUpdateTimeGapDto_Threshold, using the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsFreshnessUpdateTimeGapDto_Threshold) MergePublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsFreshnessUpdateTimeGapDto_Threshold) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsFreshnessUpdateTimeGapDto_Threshold) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2GroupByFlatDto returns the union data inside the PublicMonitorV2ParamsMatchesRegexDto_GroupBy as a PublicMonitorV2GroupByFlatDto
+func (t PublicMonitorV2ParamsMatchesRegexDto_GroupBy) AsPublicMonitorV2GroupByFlatDto() (PublicMonitorV2GroupByFlatDto, error) {
+	var body PublicMonitorV2GroupByFlatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2GroupByFlatDto overwrites any union data inside the PublicMonitorV2ParamsMatchesRegexDto_GroupBy as the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsMatchesRegexDto_GroupBy) FromPublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2GroupByFlatDto performs a merge with any union data inside the PublicMonitorV2ParamsMatchesRegexDto_GroupBy, using the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsMatchesRegexDto_GroupBy) MergePublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsMatchesRegexDto_GroupBy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsMatchesRegexDto_GroupBy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2PartitionIngestionTimeDto returns the union data inside the PublicMonitorV2ParamsMatchesRegexDto_Partition as a PublicMonitorV2PartitionIngestionTimeDto
+func (t PublicMonitorV2ParamsMatchesRegexDto_Partition) AsPublicMonitorV2PartitionIngestionTimeDto() (PublicMonitorV2PartitionIngestionTimeDto, error) {
+	var body PublicMonitorV2PartitionIngestionTimeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIngestionTimeDto overwrites any union data inside the PublicMonitorV2ParamsMatchesRegexDto_Partition as the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsMatchesRegexDto_Partition) FromPublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIngestionTimeDto performs a merge with any union data inside the PublicMonitorV2ParamsMatchesRegexDto_Partition, using the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsMatchesRegexDto_Partition) MergePublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionIntegerRangeDto returns the union data inside the PublicMonitorV2ParamsMatchesRegexDto_Partition as a PublicMonitorV2PartitionIntegerRangeDto
+func (t PublicMonitorV2ParamsMatchesRegexDto_Partition) AsPublicMonitorV2PartitionIntegerRangeDto() (PublicMonitorV2PartitionIntegerRangeDto, error) {
+	var body PublicMonitorV2PartitionIntegerRangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIntegerRangeDto overwrites any union data inside the PublicMonitorV2ParamsMatchesRegexDto_Partition as the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsMatchesRegexDto_Partition) FromPublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIntegerRangeDto performs a merge with any union data inside the PublicMonitorV2ParamsMatchesRegexDto_Partition, using the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsMatchesRegexDto_Partition) MergePublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionTimeUnitColumnDto returns the union data inside the PublicMonitorV2ParamsMatchesRegexDto_Partition as a PublicMonitorV2PartitionTimeUnitColumnDto
+func (t PublicMonitorV2ParamsMatchesRegexDto_Partition) AsPublicMonitorV2PartitionTimeUnitColumnDto() (PublicMonitorV2PartitionTimeUnitColumnDto, error) {
+	var body PublicMonitorV2PartitionTimeUnitColumnDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionTimeUnitColumnDto overwrites any union data inside the PublicMonitorV2ParamsMatchesRegexDto_Partition as the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsMatchesRegexDto_Partition) FromPublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionTimeUnitColumnDto performs a merge with any union data inside the PublicMonitorV2ParamsMatchesRegexDto_Partition, using the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsMatchesRegexDto_Partition) MergePublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsMatchesRegexDto_Partition) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsMatchesRegexDto_Partition) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ThresholdDynamicDto returns the union data inside the PublicMonitorV2ParamsMatchesRegexDto_Threshold as a PublicMonitorV2ThresholdDynamicDto
+func (t PublicMonitorV2ParamsMatchesRegexDto_Threshold) AsPublicMonitorV2ThresholdDynamicDto() (PublicMonitorV2ThresholdDynamicDto, error) {
+	var body PublicMonitorV2ThresholdDynamicDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdDynamicDto overwrites any union data inside the PublicMonitorV2ParamsMatchesRegexDto_Threshold as the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsMatchesRegexDto_Threshold) FromPublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdDynamicDto performs a merge with any union data inside the PublicMonitorV2ParamsMatchesRegexDto_Threshold, using the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsMatchesRegexDto_Threshold) MergePublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdRelativeDto returns the union data inside the PublicMonitorV2ParamsMatchesRegexDto_Threshold as a PublicMonitorV2ThresholdRelativeDto
+func (t PublicMonitorV2ParamsMatchesRegexDto_Threshold) AsPublicMonitorV2ThresholdRelativeDto() (PublicMonitorV2ThresholdRelativeDto, error) {
+	var body PublicMonitorV2ThresholdRelativeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdRelativeDto overwrites any union data inside the PublicMonitorV2ParamsMatchesRegexDto_Threshold as the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsMatchesRegexDto_Threshold) FromPublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdRelativeDto performs a merge with any union data inside the PublicMonitorV2ParamsMatchesRegexDto_Threshold, using the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsMatchesRegexDto_Threshold) MergePublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdStaticDto returns the union data inside the PublicMonitorV2ParamsMatchesRegexDto_Threshold as a PublicMonitorV2ThresholdStaticDto
+func (t PublicMonitorV2ParamsMatchesRegexDto_Threshold) AsPublicMonitorV2ThresholdStaticDto() (PublicMonitorV2ThresholdStaticDto, error) {
+	var body PublicMonitorV2ThresholdStaticDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdStaticDto overwrites any union data inside the PublicMonitorV2ParamsMatchesRegexDto_Threshold as the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsMatchesRegexDto_Threshold) FromPublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdStaticDto performs a merge with any union data inside the PublicMonitorV2ParamsMatchesRegexDto_Threshold, using the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsMatchesRegexDto_Threshold) MergePublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsMatchesRegexDto_Threshold) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsMatchesRegexDto_Threshold) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsFullScanDto returns the union data inside the PublicMonitorV2ParamsMatchesRegexDto_TimeWindow as a PublicMonitorV2TimeSettingsFullScanDto
+func (t PublicMonitorV2ParamsMatchesRegexDto_TimeWindow) AsPublicMonitorV2TimeSettingsFullScanDto() (PublicMonitorV2TimeSettingsFullScanDto, error) {
+	var body PublicMonitorV2TimeSettingsFullScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsFullScanDto overwrites any union data inside the PublicMonitorV2ParamsMatchesRegexDto_TimeWindow as the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsMatchesRegexDto_TimeWindow) FromPublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsFullScanDto performs a merge with any union data inside the PublicMonitorV2ParamsMatchesRegexDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsMatchesRegexDto_TimeWindow) MergePublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsIncrementalScanDto returns the union data inside the PublicMonitorV2ParamsMatchesRegexDto_TimeWindow as a PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t PublicMonitorV2ParamsMatchesRegexDto_TimeWindow) AsPublicMonitorV2TimeSettingsIncrementalScanDto() (PublicMonitorV2TimeSettingsIncrementalScanDto, error) {
+	var body PublicMonitorV2TimeSettingsIncrementalScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsIncrementalScanDto overwrites any union data inside the PublicMonitorV2ParamsMatchesRegexDto_TimeWindow as the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsMatchesRegexDto_TimeWindow) FromPublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsIncrementalScanDto performs a merge with any union data inside the PublicMonitorV2ParamsMatchesRegexDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsMatchesRegexDto_TimeWindow) MergePublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsMatchesRegexDto_TimeWindow) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsMatchesRegexDto_TimeWindow) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2GroupByFlatDto returns the union data inside the PublicMonitorV2ParamsMetricsDto_GroupBy as a PublicMonitorV2GroupByFlatDto
+func (t PublicMonitorV2ParamsMetricsDto_GroupBy) AsPublicMonitorV2GroupByFlatDto() (PublicMonitorV2GroupByFlatDto, error) {
+	var body PublicMonitorV2GroupByFlatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2GroupByFlatDto overwrites any union data inside the PublicMonitorV2ParamsMetricsDto_GroupBy as the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsMetricsDto_GroupBy) FromPublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2GroupByFlatDto performs a merge with any union data inside the PublicMonitorV2ParamsMetricsDto_GroupBy, using the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsMetricsDto_GroupBy) MergePublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsMetricsDto_GroupBy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsMetricsDto_GroupBy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2AggregationMetricDto returns the union data inside the PublicMonitorV2ParamsMetricsDto_Metric as a PublicMonitorV2AggregationMetricDto
+func (t PublicMonitorV2ParamsMetricsDto_Metric) AsPublicMonitorV2AggregationMetricDto() (PublicMonitorV2AggregationMetricDto, error) {
+	var body PublicMonitorV2AggregationMetricDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2AggregationMetricDto overwrites any union data inside the PublicMonitorV2ParamsMetricsDto_Metric as the provided PublicMonitorV2AggregationMetricDto
+func (t *PublicMonitorV2ParamsMetricsDto_Metric) FromPublicMonitorV2AggregationMetricDto(v PublicMonitorV2AggregationMetricDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2AggregationMetricDto performs a merge with any union data inside the PublicMonitorV2ParamsMetricsDto_Metric, using the provided PublicMonitorV2AggregationMetricDto
+func (t *PublicMonitorV2ParamsMetricsDto_Metric) MergePublicMonitorV2AggregationMetricDto(v PublicMonitorV2AggregationMetricDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2QuantileMetricDto returns the union data inside the PublicMonitorV2ParamsMetricsDto_Metric as a PublicMonitorV2QuantileMetricDto
+func (t PublicMonitorV2ParamsMetricsDto_Metric) AsPublicMonitorV2QuantileMetricDto() (PublicMonitorV2QuantileMetricDto, error) {
+	var body PublicMonitorV2QuantileMetricDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2QuantileMetricDto overwrites any union data inside the PublicMonitorV2ParamsMetricsDto_Metric as the provided PublicMonitorV2QuantileMetricDto
+func (t *PublicMonitorV2ParamsMetricsDto_Metric) FromPublicMonitorV2QuantileMetricDto(v PublicMonitorV2QuantileMetricDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2QuantileMetricDto performs a merge with any union data inside the PublicMonitorV2ParamsMetricsDto_Metric, using the provided PublicMonitorV2QuantileMetricDto
+func (t *PublicMonitorV2ParamsMetricsDto_Metric) MergePublicMonitorV2QuantileMetricDto(v PublicMonitorV2QuantileMetricDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsMetricsDto_Metric) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsMetricsDto_Metric) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2PartitionIngestionTimeDto returns the union data inside the PublicMonitorV2ParamsMetricsDto_Partition as a PublicMonitorV2PartitionIngestionTimeDto
+func (t PublicMonitorV2ParamsMetricsDto_Partition) AsPublicMonitorV2PartitionIngestionTimeDto() (PublicMonitorV2PartitionIngestionTimeDto, error) {
+	var body PublicMonitorV2PartitionIngestionTimeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIngestionTimeDto overwrites any union data inside the PublicMonitorV2ParamsMetricsDto_Partition as the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsMetricsDto_Partition) FromPublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIngestionTimeDto performs a merge with any union data inside the PublicMonitorV2ParamsMetricsDto_Partition, using the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsMetricsDto_Partition) MergePublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionIntegerRangeDto returns the union data inside the PublicMonitorV2ParamsMetricsDto_Partition as a PublicMonitorV2PartitionIntegerRangeDto
+func (t PublicMonitorV2ParamsMetricsDto_Partition) AsPublicMonitorV2PartitionIntegerRangeDto() (PublicMonitorV2PartitionIntegerRangeDto, error) {
+	var body PublicMonitorV2PartitionIntegerRangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIntegerRangeDto overwrites any union data inside the PublicMonitorV2ParamsMetricsDto_Partition as the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsMetricsDto_Partition) FromPublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIntegerRangeDto performs a merge with any union data inside the PublicMonitorV2ParamsMetricsDto_Partition, using the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsMetricsDto_Partition) MergePublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionTimeUnitColumnDto returns the union data inside the PublicMonitorV2ParamsMetricsDto_Partition as a PublicMonitorV2PartitionTimeUnitColumnDto
+func (t PublicMonitorV2ParamsMetricsDto_Partition) AsPublicMonitorV2PartitionTimeUnitColumnDto() (PublicMonitorV2PartitionTimeUnitColumnDto, error) {
+	var body PublicMonitorV2PartitionTimeUnitColumnDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionTimeUnitColumnDto overwrites any union data inside the PublicMonitorV2ParamsMetricsDto_Partition as the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsMetricsDto_Partition) FromPublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionTimeUnitColumnDto performs a merge with any union data inside the PublicMonitorV2ParamsMetricsDto_Partition, using the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsMetricsDto_Partition) MergePublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsMetricsDto_Partition) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsMetricsDto_Partition) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ThresholdDynamicDto returns the union data inside the PublicMonitorV2ParamsMetricsDto_Threshold as a PublicMonitorV2ThresholdDynamicDto
+func (t PublicMonitorV2ParamsMetricsDto_Threshold) AsPublicMonitorV2ThresholdDynamicDto() (PublicMonitorV2ThresholdDynamicDto, error) {
+	var body PublicMonitorV2ThresholdDynamicDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdDynamicDto overwrites any union data inside the PublicMonitorV2ParamsMetricsDto_Threshold as the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsMetricsDto_Threshold) FromPublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdDynamicDto performs a merge with any union data inside the PublicMonitorV2ParamsMetricsDto_Threshold, using the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsMetricsDto_Threshold) MergePublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdRelativeDto returns the union data inside the PublicMonitorV2ParamsMetricsDto_Threshold as a PublicMonitorV2ThresholdRelativeDto
+func (t PublicMonitorV2ParamsMetricsDto_Threshold) AsPublicMonitorV2ThresholdRelativeDto() (PublicMonitorV2ThresholdRelativeDto, error) {
+	var body PublicMonitorV2ThresholdRelativeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdRelativeDto overwrites any union data inside the PublicMonitorV2ParamsMetricsDto_Threshold as the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsMetricsDto_Threshold) FromPublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdRelativeDto performs a merge with any union data inside the PublicMonitorV2ParamsMetricsDto_Threshold, using the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsMetricsDto_Threshold) MergePublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdStaticDto returns the union data inside the PublicMonitorV2ParamsMetricsDto_Threshold as a PublicMonitorV2ThresholdStaticDto
+func (t PublicMonitorV2ParamsMetricsDto_Threshold) AsPublicMonitorV2ThresholdStaticDto() (PublicMonitorV2ThresholdStaticDto, error) {
+	var body PublicMonitorV2ThresholdStaticDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdStaticDto overwrites any union data inside the PublicMonitorV2ParamsMetricsDto_Threshold as the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsMetricsDto_Threshold) FromPublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdStaticDto performs a merge with any union data inside the PublicMonitorV2ParamsMetricsDto_Threshold, using the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsMetricsDto_Threshold) MergePublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsMetricsDto_Threshold) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsMetricsDto_Threshold) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsFullScanDto returns the union data inside the PublicMonitorV2ParamsMetricsDto_TimeWindow as a PublicMonitorV2TimeSettingsFullScanDto
+func (t PublicMonitorV2ParamsMetricsDto_TimeWindow) AsPublicMonitorV2TimeSettingsFullScanDto() (PublicMonitorV2TimeSettingsFullScanDto, error) {
+	var body PublicMonitorV2TimeSettingsFullScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsFullScanDto overwrites any union data inside the PublicMonitorV2ParamsMetricsDto_TimeWindow as the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsMetricsDto_TimeWindow) FromPublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsFullScanDto performs a merge with any union data inside the PublicMonitorV2ParamsMetricsDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsMetricsDto_TimeWindow) MergePublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsIncrementalScanDto returns the union data inside the PublicMonitorV2ParamsMetricsDto_TimeWindow as a PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t PublicMonitorV2ParamsMetricsDto_TimeWindow) AsPublicMonitorV2TimeSettingsIncrementalScanDto() (PublicMonitorV2TimeSettingsIncrementalScanDto, error) {
+	var body PublicMonitorV2TimeSettingsIncrementalScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsIncrementalScanDto overwrites any union data inside the PublicMonitorV2ParamsMetricsDto_TimeWindow as the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsMetricsDto_TimeWindow) FromPublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsIncrementalScanDto performs a merge with any union data inside the PublicMonitorV2ParamsMetricsDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsMetricsDto_TimeWindow) MergePublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsMetricsDto_TimeWindow) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsMetricsDto_TimeWindow) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2GroupByFlatDto returns the union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_GroupBy as a PublicMonitorV2GroupByFlatDto
+func (t PublicMonitorV2ParamsNoCodeConditionsDto_GroupBy) AsPublicMonitorV2GroupByFlatDto() (PublicMonitorV2GroupByFlatDto, error) {
+	var body PublicMonitorV2GroupByFlatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2GroupByFlatDto overwrites any union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_GroupBy as the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsNoCodeConditionsDto_GroupBy) FromPublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2GroupByFlatDto performs a merge with any union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_GroupBy, using the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsNoCodeConditionsDto_GroupBy) MergePublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsNoCodeConditionsDto_GroupBy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsNoCodeConditionsDto_GroupBy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2PartitionIngestionTimeDto returns the union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_Partition as a PublicMonitorV2PartitionIngestionTimeDto
+func (t PublicMonitorV2ParamsNoCodeConditionsDto_Partition) AsPublicMonitorV2PartitionIngestionTimeDto() (PublicMonitorV2PartitionIngestionTimeDto, error) {
+	var body PublicMonitorV2PartitionIngestionTimeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIngestionTimeDto overwrites any union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_Partition as the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsNoCodeConditionsDto_Partition) FromPublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIngestionTimeDto performs a merge with any union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_Partition, using the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsNoCodeConditionsDto_Partition) MergePublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionIntegerRangeDto returns the union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_Partition as a PublicMonitorV2PartitionIntegerRangeDto
+func (t PublicMonitorV2ParamsNoCodeConditionsDto_Partition) AsPublicMonitorV2PartitionIntegerRangeDto() (PublicMonitorV2PartitionIntegerRangeDto, error) {
+	var body PublicMonitorV2PartitionIntegerRangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIntegerRangeDto overwrites any union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_Partition as the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsNoCodeConditionsDto_Partition) FromPublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIntegerRangeDto performs a merge with any union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_Partition, using the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsNoCodeConditionsDto_Partition) MergePublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionTimeUnitColumnDto returns the union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_Partition as a PublicMonitorV2PartitionTimeUnitColumnDto
+func (t PublicMonitorV2ParamsNoCodeConditionsDto_Partition) AsPublicMonitorV2PartitionTimeUnitColumnDto() (PublicMonitorV2PartitionTimeUnitColumnDto, error) {
+	var body PublicMonitorV2PartitionTimeUnitColumnDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionTimeUnitColumnDto overwrites any union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_Partition as the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsNoCodeConditionsDto_Partition) FromPublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionTimeUnitColumnDto performs a merge with any union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_Partition, using the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsNoCodeConditionsDto_Partition) MergePublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsNoCodeConditionsDto_Partition) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsNoCodeConditionsDto_Partition) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ThresholdDynamicDto returns the union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_Threshold as a PublicMonitorV2ThresholdDynamicDto
+func (t PublicMonitorV2ParamsNoCodeConditionsDto_Threshold) AsPublicMonitorV2ThresholdDynamicDto() (PublicMonitorV2ThresholdDynamicDto, error) {
+	var body PublicMonitorV2ThresholdDynamicDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdDynamicDto overwrites any union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_Threshold as the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsNoCodeConditionsDto_Threshold) FromPublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdDynamicDto performs a merge with any union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_Threshold, using the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsNoCodeConditionsDto_Threshold) MergePublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdRelativeDto returns the union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_Threshold as a PublicMonitorV2ThresholdRelativeDto
+func (t PublicMonitorV2ParamsNoCodeConditionsDto_Threshold) AsPublicMonitorV2ThresholdRelativeDto() (PublicMonitorV2ThresholdRelativeDto, error) {
+	var body PublicMonitorV2ThresholdRelativeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdRelativeDto overwrites any union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_Threshold as the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsNoCodeConditionsDto_Threshold) FromPublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdRelativeDto performs a merge with any union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_Threshold, using the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsNoCodeConditionsDto_Threshold) MergePublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdStaticDto returns the union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_Threshold as a PublicMonitorV2ThresholdStaticDto
+func (t PublicMonitorV2ParamsNoCodeConditionsDto_Threshold) AsPublicMonitorV2ThresholdStaticDto() (PublicMonitorV2ThresholdStaticDto, error) {
+	var body PublicMonitorV2ThresholdStaticDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdStaticDto overwrites any union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_Threshold as the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsNoCodeConditionsDto_Threshold) FromPublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdStaticDto performs a merge with any union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_Threshold, using the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsNoCodeConditionsDto_Threshold) MergePublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsNoCodeConditionsDto_Threshold) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsNoCodeConditionsDto_Threshold) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsFullScanDto returns the union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_TimeWindow as a PublicMonitorV2TimeSettingsFullScanDto
+func (t PublicMonitorV2ParamsNoCodeConditionsDto_TimeWindow) AsPublicMonitorV2TimeSettingsFullScanDto() (PublicMonitorV2TimeSettingsFullScanDto, error) {
+	var body PublicMonitorV2TimeSettingsFullScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsFullScanDto overwrites any union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_TimeWindow as the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsNoCodeConditionsDto_TimeWindow) FromPublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsFullScanDto performs a merge with any union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsNoCodeConditionsDto_TimeWindow) MergePublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsIncrementalScanDto returns the union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_TimeWindow as a PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t PublicMonitorV2ParamsNoCodeConditionsDto_TimeWindow) AsPublicMonitorV2TimeSettingsIncrementalScanDto() (PublicMonitorV2TimeSettingsIncrementalScanDto, error) {
+	var body PublicMonitorV2TimeSettingsIncrementalScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsIncrementalScanDto overwrites any union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_TimeWindow as the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsNoCodeConditionsDto_TimeWindow) FromPublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsIncrementalScanDto performs a merge with any union data inside the PublicMonitorV2ParamsNoCodeConditionsDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsNoCodeConditionsDto_TimeWindow) MergePublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsNoCodeConditionsDto_TimeWindow) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsNoCodeConditionsDto_TimeWindow) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2GroupByFlatDto returns the union data inside the PublicMonitorV2ParamsNullsDto_GroupBy as a PublicMonitorV2GroupByFlatDto
+func (t PublicMonitorV2ParamsNullsDto_GroupBy) AsPublicMonitorV2GroupByFlatDto() (PublicMonitorV2GroupByFlatDto, error) {
+	var body PublicMonitorV2GroupByFlatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2GroupByFlatDto overwrites any union data inside the PublicMonitorV2ParamsNullsDto_GroupBy as the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsNullsDto_GroupBy) FromPublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2GroupByFlatDto performs a merge with any union data inside the PublicMonitorV2ParamsNullsDto_GroupBy, using the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsNullsDto_GroupBy) MergePublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsNullsDto_GroupBy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsNullsDto_GroupBy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2PartitionIngestionTimeDto returns the union data inside the PublicMonitorV2ParamsNullsDto_Partition as a PublicMonitorV2PartitionIngestionTimeDto
+func (t PublicMonitorV2ParamsNullsDto_Partition) AsPublicMonitorV2PartitionIngestionTimeDto() (PublicMonitorV2PartitionIngestionTimeDto, error) {
+	var body PublicMonitorV2PartitionIngestionTimeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIngestionTimeDto overwrites any union data inside the PublicMonitorV2ParamsNullsDto_Partition as the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsNullsDto_Partition) FromPublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIngestionTimeDto performs a merge with any union data inside the PublicMonitorV2ParamsNullsDto_Partition, using the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsNullsDto_Partition) MergePublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionIntegerRangeDto returns the union data inside the PublicMonitorV2ParamsNullsDto_Partition as a PublicMonitorV2PartitionIntegerRangeDto
+func (t PublicMonitorV2ParamsNullsDto_Partition) AsPublicMonitorV2PartitionIntegerRangeDto() (PublicMonitorV2PartitionIntegerRangeDto, error) {
+	var body PublicMonitorV2PartitionIntegerRangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIntegerRangeDto overwrites any union data inside the PublicMonitorV2ParamsNullsDto_Partition as the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsNullsDto_Partition) FromPublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIntegerRangeDto performs a merge with any union data inside the PublicMonitorV2ParamsNullsDto_Partition, using the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsNullsDto_Partition) MergePublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionTimeUnitColumnDto returns the union data inside the PublicMonitorV2ParamsNullsDto_Partition as a PublicMonitorV2PartitionTimeUnitColumnDto
+func (t PublicMonitorV2ParamsNullsDto_Partition) AsPublicMonitorV2PartitionTimeUnitColumnDto() (PublicMonitorV2PartitionTimeUnitColumnDto, error) {
+	var body PublicMonitorV2PartitionTimeUnitColumnDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionTimeUnitColumnDto overwrites any union data inside the PublicMonitorV2ParamsNullsDto_Partition as the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsNullsDto_Partition) FromPublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionTimeUnitColumnDto performs a merge with any union data inside the PublicMonitorV2ParamsNullsDto_Partition, using the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsNullsDto_Partition) MergePublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsNullsDto_Partition) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsNullsDto_Partition) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ThresholdDynamicDto returns the union data inside the PublicMonitorV2ParamsNullsDto_Threshold as a PublicMonitorV2ThresholdDynamicDto
+func (t PublicMonitorV2ParamsNullsDto_Threshold) AsPublicMonitorV2ThresholdDynamicDto() (PublicMonitorV2ThresholdDynamicDto, error) {
+	var body PublicMonitorV2ThresholdDynamicDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdDynamicDto overwrites any union data inside the PublicMonitorV2ParamsNullsDto_Threshold as the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsNullsDto_Threshold) FromPublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdDynamicDto performs a merge with any union data inside the PublicMonitorV2ParamsNullsDto_Threshold, using the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsNullsDto_Threshold) MergePublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdRelativeDto returns the union data inside the PublicMonitorV2ParamsNullsDto_Threshold as a PublicMonitorV2ThresholdRelativeDto
+func (t PublicMonitorV2ParamsNullsDto_Threshold) AsPublicMonitorV2ThresholdRelativeDto() (PublicMonitorV2ThresholdRelativeDto, error) {
+	var body PublicMonitorV2ThresholdRelativeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdRelativeDto overwrites any union data inside the PublicMonitorV2ParamsNullsDto_Threshold as the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsNullsDto_Threshold) FromPublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdRelativeDto performs a merge with any union data inside the PublicMonitorV2ParamsNullsDto_Threshold, using the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsNullsDto_Threshold) MergePublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdStaticDto returns the union data inside the PublicMonitorV2ParamsNullsDto_Threshold as a PublicMonitorV2ThresholdStaticDto
+func (t PublicMonitorV2ParamsNullsDto_Threshold) AsPublicMonitorV2ThresholdStaticDto() (PublicMonitorV2ThresholdStaticDto, error) {
+	var body PublicMonitorV2ThresholdStaticDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdStaticDto overwrites any union data inside the PublicMonitorV2ParamsNullsDto_Threshold as the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsNullsDto_Threshold) FromPublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdStaticDto performs a merge with any union data inside the PublicMonitorV2ParamsNullsDto_Threshold, using the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsNullsDto_Threshold) MergePublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsNullsDto_Threshold) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsNullsDto_Threshold) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsFullScanDto returns the union data inside the PublicMonitorV2ParamsNullsDto_TimeWindow as a PublicMonitorV2TimeSettingsFullScanDto
+func (t PublicMonitorV2ParamsNullsDto_TimeWindow) AsPublicMonitorV2TimeSettingsFullScanDto() (PublicMonitorV2TimeSettingsFullScanDto, error) {
+	var body PublicMonitorV2TimeSettingsFullScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsFullScanDto overwrites any union data inside the PublicMonitorV2ParamsNullsDto_TimeWindow as the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsNullsDto_TimeWindow) FromPublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsFullScanDto performs a merge with any union data inside the PublicMonitorV2ParamsNullsDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsNullsDto_TimeWindow) MergePublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsIncrementalScanDto returns the union data inside the PublicMonitorV2ParamsNullsDto_TimeWindow as a PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t PublicMonitorV2ParamsNullsDto_TimeWindow) AsPublicMonitorV2TimeSettingsIncrementalScanDto() (PublicMonitorV2TimeSettingsIncrementalScanDto, error) {
+	var body PublicMonitorV2TimeSettingsIncrementalScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsIncrementalScanDto overwrites any union data inside the PublicMonitorV2ParamsNullsDto_TimeWindow as the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsNullsDto_TimeWindow) FromPublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsIncrementalScanDto performs a merge with any union data inside the PublicMonitorV2ParamsNullsDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsNullsDto_TimeWindow) MergePublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsNullsDto_TimeWindow) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsNullsDto_TimeWindow) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2GroupByFlatDto returns the union data inside the PublicMonitorV2ParamsPhoneFormatDto_GroupBy as a PublicMonitorV2GroupByFlatDto
+func (t PublicMonitorV2ParamsPhoneFormatDto_GroupBy) AsPublicMonitorV2GroupByFlatDto() (PublicMonitorV2GroupByFlatDto, error) {
+	var body PublicMonitorV2GroupByFlatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2GroupByFlatDto overwrites any union data inside the PublicMonitorV2ParamsPhoneFormatDto_GroupBy as the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsPhoneFormatDto_GroupBy) FromPublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2GroupByFlatDto performs a merge with any union data inside the PublicMonitorV2ParamsPhoneFormatDto_GroupBy, using the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsPhoneFormatDto_GroupBy) MergePublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsPhoneFormatDto_GroupBy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsPhoneFormatDto_GroupBy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2PartitionIngestionTimeDto returns the union data inside the PublicMonitorV2ParamsPhoneFormatDto_Partition as a PublicMonitorV2PartitionIngestionTimeDto
+func (t PublicMonitorV2ParamsPhoneFormatDto_Partition) AsPublicMonitorV2PartitionIngestionTimeDto() (PublicMonitorV2PartitionIngestionTimeDto, error) {
+	var body PublicMonitorV2PartitionIngestionTimeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIngestionTimeDto overwrites any union data inside the PublicMonitorV2ParamsPhoneFormatDto_Partition as the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsPhoneFormatDto_Partition) FromPublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIngestionTimeDto performs a merge with any union data inside the PublicMonitorV2ParamsPhoneFormatDto_Partition, using the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsPhoneFormatDto_Partition) MergePublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionIntegerRangeDto returns the union data inside the PublicMonitorV2ParamsPhoneFormatDto_Partition as a PublicMonitorV2PartitionIntegerRangeDto
+func (t PublicMonitorV2ParamsPhoneFormatDto_Partition) AsPublicMonitorV2PartitionIntegerRangeDto() (PublicMonitorV2PartitionIntegerRangeDto, error) {
+	var body PublicMonitorV2PartitionIntegerRangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIntegerRangeDto overwrites any union data inside the PublicMonitorV2ParamsPhoneFormatDto_Partition as the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsPhoneFormatDto_Partition) FromPublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIntegerRangeDto performs a merge with any union data inside the PublicMonitorV2ParamsPhoneFormatDto_Partition, using the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsPhoneFormatDto_Partition) MergePublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionTimeUnitColumnDto returns the union data inside the PublicMonitorV2ParamsPhoneFormatDto_Partition as a PublicMonitorV2PartitionTimeUnitColumnDto
+func (t PublicMonitorV2ParamsPhoneFormatDto_Partition) AsPublicMonitorV2PartitionTimeUnitColumnDto() (PublicMonitorV2PartitionTimeUnitColumnDto, error) {
+	var body PublicMonitorV2PartitionTimeUnitColumnDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionTimeUnitColumnDto overwrites any union data inside the PublicMonitorV2ParamsPhoneFormatDto_Partition as the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsPhoneFormatDto_Partition) FromPublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionTimeUnitColumnDto performs a merge with any union data inside the PublicMonitorV2ParamsPhoneFormatDto_Partition, using the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsPhoneFormatDto_Partition) MergePublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsPhoneFormatDto_Partition) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsPhoneFormatDto_Partition) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ThresholdDynamicDto returns the union data inside the PublicMonitorV2ParamsPhoneFormatDto_Threshold as a PublicMonitorV2ThresholdDynamicDto
+func (t PublicMonitorV2ParamsPhoneFormatDto_Threshold) AsPublicMonitorV2ThresholdDynamicDto() (PublicMonitorV2ThresholdDynamicDto, error) {
+	var body PublicMonitorV2ThresholdDynamicDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdDynamicDto overwrites any union data inside the PublicMonitorV2ParamsPhoneFormatDto_Threshold as the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsPhoneFormatDto_Threshold) FromPublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdDynamicDto performs a merge with any union data inside the PublicMonitorV2ParamsPhoneFormatDto_Threshold, using the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsPhoneFormatDto_Threshold) MergePublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdRelativeDto returns the union data inside the PublicMonitorV2ParamsPhoneFormatDto_Threshold as a PublicMonitorV2ThresholdRelativeDto
+func (t PublicMonitorV2ParamsPhoneFormatDto_Threshold) AsPublicMonitorV2ThresholdRelativeDto() (PublicMonitorV2ThresholdRelativeDto, error) {
+	var body PublicMonitorV2ThresholdRelativeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdRelativeDto overwrites any union data inside the PublicMonitorV2ParamsPhoneFormatDto_Threshold as the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsPhoneFormatDto_Threshold) FromPublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdRelativeDto performs a merge with any union data inside the PublicMonitorV2ParamsPhoneFormatDto_Threshold, using the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsPhoneFormatDto_Threshold) MergePublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdStaticDto returns the union data inside the PublicMonitorV2ParamsPhoneFormatDto_Threshold as a PublicMonitorV2ThresholdStaticDto
+func (t PublicMonitorV2ParamsPhoneFormatDto_Threshold) AsPublicMonitorV2ThresholdStaticDto() (PublicMonitorV2ThresholdStaticDto, error) {
+	var body PublicMonitorV2ThresholdStaticDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdStaticDto overwrites any union data inside the PublicMonitorV2ParamsPhoneFormatDto_Threshold as the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsPhoneFormatDto_Threshold) FromPublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdStaticDto performs a merge with any union data inside the PublicMonitorV2ParamsPhoneFormatDto_Threshold, using the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsPhoneFormatDto_Threshold) MergePublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsPhoneFormatDto_Threshold) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsPhoneFormatDto_Threshold) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsFullScanDto returns the union data inside the PublicMonitorV2ParamsPhoneFormatDto_TimeWindow as a PublicMonitorV2TimeSettingsFullScanDto
+func (t PublicMonitorV2ParamsPhoneFormatDto_TimeWindow) AsPublicMonitorV2TimeSettingsFullScanDto() (PublicMonitorV2TimeSettingsFullScanDto, error) {
+	var body PublicMonitorV2TimeSettingsFullScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsFullScanDto overwrites any union data inside the PublicMonitorV2ParamsPhoneFormatDto_TimeWindow as the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsPhoneFormatDto_TimeWindow) FromPublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsFullScanDto performs a merge with any union data inside the PublicMonitorV2ParamsPhoneFormatDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsPhoneFormatDto_TimeWindow) MergePublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsIncrementalScanDto returns the union data inside the PublicMonitorV2ParamsPhoneFormatDto_TimeWindow as a PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t PublicMonitorV2ParamsPhoneFormatDto_TimeWindow) AsPublicMonitorV2TimeSettingsIncrementalScanDto() (PublicMonitorV2TimeSettingsIncrementalScanDto, error) {
+	var body PublicMonitorV2TimeSettingsIncrementalScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsIncrementalScanDto overwrites any union data inside the PublicMonitorV2ParamsPhoneFormatDto_TimeWindow as the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsPhoneFormatDto_TimeWindow) FromPublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsIncrementalScanDto performs a merge with any union data inside the PublicMonitorV2ParamsPhoneFormatDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsPhoneFormatDto_TimeWindow) MergePublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsPhoneFormatDto_TimeWindow) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsPhoneFormatDto_TimeWindow) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2GroupByFlatDto returns the union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_GroupBy as a PublicMonitorV2GroupByFlatDto
+func (t PublicMonitorV2ParamsReferentialIntegrityDto_GroupBy) AsPublicMonitorV2GroupByFlatDto() (PublicMonitorV2GroupByFlatDto, error) {
+	var body PublicMonitorV2GroupByFlatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2GroupByFlatDto overwrites any union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_GroupBy as the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsReferentialIntegrityDto_GroupBy) FromPublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2GroupByFlatDto performs a merge with any union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_GroupBy, using the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsReferentialIntegrityDto_GroupBy) MergePublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsReferentialIntegrityDto_GroupBy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsReferentialIntegrityDto_GroupBy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2PartitionIngestionTimeDto returns the union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_Partition as a PublicMonitorV2PartitionIngestionTimeDto
+func (t PublicMonitorV2ParamsReferentialIntegrityDto_Partition) AsPublicMonitorV2PartitionIngestionTimeDto() (PublicMonitorV2PartitionIngestionTimeDto, error) {
+	var body PublicMonitorV2PartitionIngestionTimeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIngestionTimeDto overwrites any union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_Partition as the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsReferentialIntegrityDto_Partition) FromPublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIngestionTimeDto performs a merge with any union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_Partition, using the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsReferentialIntegrityDto_Partition) MergePublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionIntegerRangeDto returns the union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_Partition as a PublicMonitorV2PartitionIntegerRangeDto
+func (t PublicMonitorV2ParamsReferentialIntegrityDto_Partition) AsPublicMonitorV2PartitionIntegerRangeDto() (PublicMonitorV2PartitionIntegerRangeDto, error) {
+	var body PublicMonitorV2PartitionIntegerRangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIntegerRangeDto overwrites any union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_Partition as the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsReferentialIntegrityDto_Partition) FromPublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIntegerRangeDto performs a merge with any union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_Partition, using the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsReferentialIntegrityDto_Partition) MergePublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionTimeUnitColumnDto returns the union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_Partition as a PublicMonitorV2PartitionTimeUnitColumnDto
+func (t PublicMonitorV2ParamsReferentialIntegrityDto_Partition) AsPublicMonitorV2PartitionTimeUnitColumnDto() (PublicMonitorV2PartitionTimeUnitColumnDto, error) {
+	var body PublicMonitorV2PartitionTimeUnitColumnDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionTimeUnitColumnDto overwrites any union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_Partition as the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsReferentialIntegrityDto_Partition) FromPublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionTimeUnitColumnDto performs a merge with any union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_Partition, using the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsReferentialIntegrityDto_Partition) MergePublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsReferentialIntegrityDto_Partition) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsReferentialIntegrityDto_Partition) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ThresholdDynamicDto returns the union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_Threshold as a PublicMonitorV2ThresholdDynamicDto
+func (t PublicMonitorV2ParamsReferentialIntegrityDto_Threshold) AsPublicMonitorV2ThresholdDynamicDto() (PublicMonitorV2ThresholdDynamicDto, error) {
+	var body PublicMonitorV2ThresholdDynamicDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdDynamicDto overwrites any union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_Threshold as the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsReferentialIntegrityDto_Threshold) FromPublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdDynamicDto performs a merge with any union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_Threshold, using the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsReferentialIntegrityDto_Threshold) MergePublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdRelativeDto returns the union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_Threshold as a PublicMonitorV2ThresholdRelativeDto
+func (t PublicMonitorV2ParamsReferentialIntegrityDto_Threshold) AsPublicMonitorV2ThresholdRelativeDto() (PublicMonitorV2ThresholdRelativeDto, error) {
+	var body PublicMonitorV2ThresholdRelativeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdRelativeDto overwrites any union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_Threshold as the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsReferentialIntegrityDto_Threshold) FromPublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdRelativeDto performs a merge with any union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_Threshold, using the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsReferentialIntegrityDto_Threshold) MergePublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdStaticDto returns the union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_Threshold as a PublicMonitorV2ThresholdStaticDto
+func (t PublicMonitorV2ParamsReferentialIntegrityDto_Threshold) AsPublicMonitorV2ThresholdStaticDto() (PublicMonitorV2ThresholdStaticDto, error) {
+	var body PublicMonitorV2ThresholdStaticDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdStaticDto overwrites any union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_Threshold as the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsReferentialIntegrityDto_Threshold) FromPublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdStaticDto performs a merge with any union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_Threshold, using the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsReferentialIntegrityDto_Threshold) MergePublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsReferentialIntegrityDto_Threshold) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsReferentialIntegrityDto_Threshold) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsFullScanDto returns the union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_TimeWindow as a PublicMonitorV2TimeSettingsFullScanDto
+func (t PublicMonitorV2ParamsReferentialIntegrityDto_TimeWindow) AsPublicMonitorV2TimeSettingsFullScanDto() (PublicMonitorV2TimeSettingsFullScanDto, error) {
+	var body PublicMonitorV2TimeSettingsFullScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsFullScanDto overwrites any union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_TimeWindow as the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsReferentialIntegrityDto_TimeWindow) FromPublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsFullScanDto performs a merge with any union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsReferentialIntegrityDto_TimeWindow) MergePublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsIncrementalScanDto returns the union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_TimeWindow as a PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t PublicMonitorV2ParamsReferentialIntegrityDto_TimeWindow) AsPublicMonitorV2TimeSettingsIncrementalScanDto() (PublicMonitorV2TimeSettingsIncrementalScanDto, error) {
+	var body PublicMonitorV2TimeSettingsIncrementalScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsIncrementalScanDto overwrites any union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_TimeWindow as the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsReferentialIntegrityDto_TimeWindow) FromPublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsIncrementalScanDto performs a merge with any union data inside the PublicMonitorV2ParamsReferentialIntegrityDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsReferentialIntegrityDto_TimeWindow) MergePublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsReferentialIntegrityDto_TimeWindow) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsReferentialIntegrityDto_TimeWindow) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2GroupByFlatDto returns the union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_GroupBy as a PublicMonitorV2GroupByFlatDto
+func (t PublicMonitorV2ParamsRowLevelDuplicatesDto_GroupBy) AsPublicMonitorV2GroupByFlatDto() (PublicMonitorV2GroupByFlatDto, error) {
+	var body PublicMonitorV2GroupByFlatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2GroupByFlatDto overwrites any union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_GroupBy as the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsRowLevelDuplicatesDto_GroupBy) FromPublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2GroupByFlatDto performs a merge with any union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_GroupBy, using the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsRowLevelDuplicatesDto_GroupBy) MergePublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsRowLevelDuplicatesDto_GroupBy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsRowLevelDuplicatesDto_GroupBy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2PartitionIngestionTimeDto returns the union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_Partition as a PublicMonitorV2PartitionIngestionTimeDto
+func (t PublicMonitorV2ParamsRowLevelDuplicatesDto_Partition) AsPublicMonitorV2PartitionIngestionTimeDto() (PublicMonitorV2PartitionIngestionTimeDto, error) {
+	var body PublicMonitorV2PartitionIngestionTimeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIngestionTimeDto overwrites any union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_Partition as the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsRowLevelDuplicatesDto_Partition) FromPublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIngestionTimeDto performs a merge with any union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_Partition, using the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsRowLevelDuplicatesDto_Partition) MergePublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionIntegerRangeDto returns the union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_Partition as a PublicMonitorV2PartitionIntegerRangeDto
+func (t PublicMonitorV2ParamsRowLevelDuplicatesDto_Partition) AsPublicMonitorV2PartitionIntegerRangeDto() (PublicMonitorV2PartitionIntegerRangeDto, error) {
+	var body PublicMonitorV2PartitionIntegerRangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIntegerRangeDto overwrites any union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_Partition as the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsRowLevelDuplicatesDto_Partition) FromPublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIntegerRangeDto performs a merge with any union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_Partition, using the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsRowLevelDuplicatesDto_Partition) MergePublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionTimeUnitColumnDto returns the union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_Partition as a PublicMonitorV2PartitionTimeUnitColumnDto
+func (t PublicMonitorV2ParamsRowLevelDuplicatesDto_Partition) AsPublicMonitorV2PartitionTimeUnitColumnDto() (PublicMonitorV2PartitionTimeUnitColumnDto, error) {
+	var body PublicMonitorV2PartitionTimeUnitColumnDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionTimeUnitColumnDto overwrites any union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_Partition as the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsRowLevelDuplicatesDto_Partition) FromPublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionTimeUnitColumnDto performs a merge with any union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_Partition, using the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsRowLevelDuplicatesDto_Partition) MergePublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsRowLevelDuplicatesDto_Partition) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsRowLevelDuplicatesDto_Partition) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ThresholdDynamicDto returns the union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_Threshold as a PublicMonitorV2ThresholdDynamicDto
+func (t PublicMonitorV2ParamsRowLevelDuplicatesDto_Threshold) AsPublicMonitorV2ThresholdDynamicDto() (PublicMonitorV2ThresholdDynamicDto, error) {
+	var body PublicMonitorV2ThresholdDynamicDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdDynamicDto overwrites any union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_Threshold as the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsRowLevelDuplicatesDto_Threshold) FromPublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdDynamicDto performs a merge with any union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_Threshold, using the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsRowLevelDuplicatesDto_Threshold) MergePublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdRelativeDto returns the union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_Threshold as a PublicMonitorV2ThresholdRelativeDto
+func (t PublicMonitorV2ParamsRowLevelDuplicatesDto_Threshold) AsPublicMonitorV2ThresholdRelativeDto() (PublicMonitorV2ThresholdRelativeDto, error) {
+	var body PublicMonitorV2ThresholdRelativeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdRelativeDto overwrites any union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_Threshold as the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsRowLevelDuplicatesDto_Threshold) FromPublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdRelativeDto performs a merge with any union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_Threshold, using the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsRowLevelDuplicatesDto_Threshold) MergePublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdStaticDto returns the union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_Threshold as a PublicMonitorV2ThresholdStaticDto
+func (t PublicMonitorV2ParamsRowLevelDuplicatesDto_Threshold) AsPublicMonitorV2ThresholdStaticDto() (PublicMonitorV2ThresholdStaticDto, error) {
+	var body PublicMonitorV2ThresholdStaticDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdStaticDto overwrites any union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_Threshold as the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsRowLevelDuplicatesDto_Threshold) FromPublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdStaticDto performs a merge with any union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_Threshold, using the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsRowLevelDuplicatesDto_Threshold) MergePublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsRowLevelDuplicatesDto_Threshold) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsRowLevelDuplicatesDto_Threshold) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsFullScanDto returns the union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_TimeWindow as a PublicMonitorV2TimeSettingsFullScanDto
+func (t PublicMonitorV2ParamsRowLevelDuplicatesDto_TimeWindow) AsPublicMonitorV2TimeSettingsFullScanDto() (PublicMonitorV2TimeSettingsFullScanDto, error) {
+	var body PublicMonitorV2TimeSettingsFullScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsFullScanDto overwrites any union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_TimeWindow as the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsRowLevelDuplicatesDto_TimeWindow) FromPublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsFullScanDto performs a merge with any union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsRowLevelDuplicatesDto_TimeWindow) MergePublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsIncrementalScanDto returns the union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_TimeWindow as a PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t PublicMonitorV2ParamsRowLevelDuplicatesDto_TimeWindow) AsPublicMonitorV2TimeSettingsIncrementalScanDto() (PublicMonitorV2TimeSettingsIncrementalScanDto, error) {
+	var body PublicMonitorV2TimeSettingsIncrementalScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsIncrementalScanDto overwrites any union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_TimeWindow as the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsRowLevelDuplicatesDto_TimeWindow) FromPublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsIncrementalScanDto performs a merge with any union data inside the PublicMonitorV2ParamsRowLevelDuplicatesDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsRowLevelDuplicatesDto_TimeWindow) MergePublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsRowLevelDuplicatesDto_TimeWindow) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsRowLevelDuplicatesDto_TimeWindow) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2GroupByFlatDto returns the union data inside the PublicMonitorV2ParamsSqlConditionDto_GroupBy as a PublicMonitorV2GroupByFlatDto
+func (t PublicMonitorV2ParamsSqlConditionDto_GroupBy) AsPublicMonitorV2GroupByFlatDto() (PublicMonitorV2GroupByFlatDto, error) {
+	var body PublicMonitorV2GroupByFlatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2GroupByFlatDto overwrites any union data inside the PublicMonitorV2ParamsSqlConditionDto_GroupBy as the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsSqlConditionDto_GroupBy) FromPublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2GroupByFlatDto performs a merge with any union data inside the PublicMonitorV2ParamsSqlConditionDto_GroupBy, using the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsSqlConditionDto_GroupBy) MergePublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsSqlConditionDto_GroupBy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsSqlConditionDto_GroupBy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2PartitionIngestionTimeDto returns the union data inside the PublicMonitorV2ParamsSqlConditionDto_Partition as a PublicMonitorV2PartitionIngestionTimeDto
+func (t PublicMonitorV2ParamsSqlConditionDto_Partition) AsPublicMonitorV2PartitionIngestionTimeDto() (PublicMonitorV2PartitionIngestionTimeDto, error) {
+	var body PublicMonitorV2PartitionIngestionTimeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIngestionTimeDto overwrites any union data inside the PublicMonitorV2ParamsSqlConditionDto_Partition as the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsSqlConditionDto_Partition) FromPublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIngestionTimeDto performs a merge with any union data inside the PublicMonitorV2ParamsSqlConditionDto_Partition, using the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsSqlConditionDto_Partition) MergePublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionIntegerRangeDto returns the union data inside the PublicMonitorV2ParamsSqlConditionDto_Partition as a PublicMonitorV2PartitionIntegerRangeDto
+func (t PublicMonitorV2ParamsSqlConditionDto_Partition) AsPublicMonitorV2PartitionIntegerRangeDto() (PublicMonitorV2PartitionIntegerRangeDto, error) {
+	var body PublicMonitorV2PartitionIntegerRangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIntegerRangeDto overwrites any union data inside the PublicMonitorV2ParamsSqlConditionDto_Partition as the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsSqlConditionDto_Partition) FromPublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIntegerRangeDto performs a merge with any union data inside the PublicMonitorV2ParamsSqlConditionDto_Partition, using the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsSqlConditionDto_Partition) MergePublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionTimeUnitColumnDto returns the union data inside the PublicMonitorV2ParamsSqlConditionDto_Partition as a PublicMonitorV2PartitionTimeUnitColumnDto
+func (t PublicMonitorV2ParamsSqlConditionDto_Partition) AsPublicMonitorV2PartitionTimeUnitColumnDto() (PublicMonitorV2PartitionTimeUnitColumnDto, error) {
+	var body PublicMonitorV2PartitionTimeUnitColumnDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionTimeUnitColumnDto overwrites any union data inside the PublicMonitorV2ParamsSqlConditionDto_Partition as the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsSqlConditionDto_Partition) FromPublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionTimeUnitColumnDto performs a merge with any union data inside the PublicMonitorV2ParamsSqlConditionDto_Partition, using the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsSqlConditionDto_Partition) MergePublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsSqlConditionDto_Partition) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsSqlConditionDto_Partition) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ThresholdDynamicDto returns the union data inside the PublicMonitorV2ParamsSqlConditionDto_Threshold as a PublicMonitorV2ThresholdDynamicDto
+func (t PublicMonitorV2ParamsSqlConditionDto_Threshold) AsPublicMonitorV2ThresholdDynamicDto() (PublicMonitorV2ThresholdDynamicDto, error) {
+	var body PublicMonitorV2ThresholdDynamicDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdDynamicDto overwrites any union data inside the PublicMonitorV2ParamsSqlConditionDto_Threshold as the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsSqlConditionDto_Threshold) FromPublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdDynamicDto performs a merge with any union data inside the PublicMonitorV2ParamsSqlConditionDto_Threshold, using the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsSqlConditionDto_Threshold) MergePublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdRelativeDto returns the union data inside the PublicMonitorV2ParamsSqlConditionDto_Threshold as a PublicMonitorV2ThresholdRelativeDto
+func (t PublicMonitorV2ParamsSqlConditionDto_Threshold) AsPublicMonitorV2ThresholdRelativeDto() (PublicMonitorV2ThresholdRelativeDto, error) {
+	var body PublicMonitorV2ThresholdRelativeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdRelativeDto overwrites any union data inside the PublicMonitorV2ParamsSqlConditionDto_Threshold as the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsSqlConditionDto_Threshold) FromPublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdRelativeDto performs a merge with any union data inside the PublicMonitorV2ParamsSqlConditionDto_Threshold, using the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsSqlConditionDto_Threshold) MergePublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdStaticDto returns the union data inside the PublicMonitorV2ParamsSqlConditionDto_Threshold as a PublicMonitorV2ThresholdStaticDto
+func (t PublicMonitorV2ParamsSqlConditionDto_Threshold) AsPublicMonitorV2ThresholdStaticDto() (PublicMonitorV2ThresholdStaticDto, error) {
+	var body PublicMonitorV2ThresholdStaticDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdStaticDto overwrites any union data inside the PublicMonitorV2ParamsSqlConditionDto_Threshold as the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsSqlConditionDto_Threshold) FromPublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdStaticDto performs a merge with any union data inside the PublicMonitorV2ParamsSqlConditionDto_Threshold, using the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsSqlConditionDto_Threshold) MergePublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsSqlConditionDto_Threshold) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsSqlConditionDto_Threshold) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsFullScanDto returns the union data inside the PublicMonitorV2ParamsSqlConditionDto_TimeWindow as a PublicMonitorV2TimeSettingsFullScanDto
+func (t PublicMonitorV2ParamsSqlConditionDto_TimeWindow) AsPublicMonitorV2TimeSettingsFullScanDto() (PublicMonitorV2TimeSettingsFullScanDto, error) {
+	var body PublicMonitorV2TimeSettingsFullScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsFullScanDto overwrites any union data inside the PublicMonitorV2ParamsSqlConditionDto_TimeWindow as the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsSqlConditionDto_TimeWindow) FromPublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsFullScanDto performs a merge with any union data inside the PublicMonitorV2ParamsSqlConditionDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsSqlConditionDto_TimeWindow) MergePublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsIncrementalScanDto returns the union data inside the PublicMonitorV2ParamsSqlConditionDto_TimeWindow as a PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t PublicMonitorV2ParamsSqlConditionDto_TimeWindow) AsPublicMonitorV2TimeSettingsIncrementalScanDto() (PublicMonitorV2TimeSettingsIncrementalScanDto, error) {
+	var body PublicMonitorV2TimeSettingsIncrementalScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsIncrementalScanDto overwrites any union data inside the PublicMonitorV2ParamsSqlConditionDto_TimeWindow as the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsSqlConditionDto_TimeWindow) FromPublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsIncrementalScanDto performs a merge with any union data inside the PublicMonitorV2ParamsSqlConditionDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsSqlConditionDto_TimeWindow) MergePublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsSqlConditionDto_TimeWindow) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsSqlConditionDto_TimeWindow) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ThresholdDynamicDto returns the union data inside the PublicMonitorV2ParamsSqlQueryDto_Threshold as a PublicMonitorV2ThresholdDynamicDto
+func (t PublicMonitorV2ParamsSqlQueryDto_Threshold) AsPublicMonitorV2ThresholdDynamicDto() (PublicMonitorV2ThresholdDynamicDto, error) {
+	var body PublicMonitorV2ThresholdDynamicDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdDynamicDto overwrites any union data inside the PublicMonitorV2ParamsSqlQueryDto_Threshold as the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsSqlQueryDto_Threshold) FromPublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdDynamicDto performs a merge with any union data inside the PublicMonitorV2ParamsSqlQueryDto_Threshold, using the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsSqlQueryDto_Threshold) MergePublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdRelativeDto returns the union data inside the PublicMonitorV2ParamsSqlQueryDto_Threshold as a PublicMonitorV2ThresholdRelativeDto
+func (t PublicMonitorV2ParamsSqlQueryDto_Threshold) AsPublicMonitorV2ThresholdRelativeDto() (PublicMonitorV2ThresholdRelativeDto, error) {
+	var body PublicMonitorV2ThresholdRelativeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdRelativeDto overwrites any union data inside the PublicMonitorV2ParamsSqlQueryDto_Threshold as the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsSqlQueryDto_Threshold) FromPublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdRelativeDto performs a merge with any union data inside the PublicMonitorV2ParamsSqlQueryDto_Threshold, using the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsSqlQueryDto_Threshold) MergePublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdStaticDto returns the union data inside the PublicMonitorV2ParamsSqlQueryDto_Threshold as a PublicMonitorV2ThresholdStaticDto
+func (t PublicMonitorV2ParamsSqlQueryDto_Threshold) AsPublicMonitorV2ThresholdStaticDto() (PublicMonitorV2ThresholdStaticDto, error) {
+	var body PublicMonitorV2ThresholdStaticDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdStaticDto overwrites any union data inside the PublicMonitorV2ParamsSqlQueryDto_Threshold as the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsSqlQueryDto_Threshold) FromPublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdStaticDto performs a merge with any union data inside the PublicMonitorV2ParamsSqlQueryDto_Threshold, using the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsSqlQueryDto_Threshold) MergePublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsSqlQueryDto_Threshold) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsSqlQueryDto_Threshold) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2GroupByFlatDto returns the union data inside the PublicMonitorV2ParamsUniqueDto_GroupBy as a PublicMonitorV2GroupByFlatDto
+func (t PublicMonitorV2ParamsUniqueDto_GroupBy) AsPublicMonitorV2GroupByFlatDto() (PublicMonitorV2GroupByFlatDto, error) {
+	var body PublicMonitorV2GroupByFlatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2GroupByFlatDto overwrites any union data inside the PublicMonitorV2ParamsUniqueDto_GroupBy as the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsUniqueDto_GroupBy) FromPublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2GroupByFlatDto performs a merge with any union data inside the PublicMonitorV2ParamsUniqueDto_GroupBy, using the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsUniqueDto_GroupBy) MergePublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsUniqueDto_GroupBy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsUniqueDto_GroupBy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2PartitionIngestionTimeDto returns the union data inside the PublicMonitorV2ParamsUniqueDto_Partition as a PublicMonitorV2PartitionIngestionTimeDto
+func (t PublicMonitorV2ParamsUniqueDto_Partition) AsPublicMonitorV2PartitionIngestionTimeDto() (PublicMonitorV2PartitionIngestionTimeDto, error) {
+	var body PublicMonitorV2PartitionIngestionTimeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIngestionTimeDto overwrites any union data inside the PublicMonitorV2ParamsUniqueDto_Partition as the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsUniqueDto_Partition) FromPublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIngestionTimeDto performs a merge with any union data inside the PublicMonitorV2ParamsUniqueDto_Partition, using the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsUniqueDto_Partition) MergePublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionIntegerRangeDto returns the union data inside the PublicMonitorV2ParamsUniqueDto_Partition as a PublicMonitorV2PartitionIntegerRangeDto
+func (t PublicMonitorV2ParamsUniqueDto_Partition) AsPublicMonitorV2PartitionIntegerRangeDto() (PublicMonitorV2PartitionIntegerRangeDto, error) {
+	var body PublicMonitorV2PartitionIntegerRangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIntegerRangeDto overwrites any union data inside the PublicMonitorV2ParamsUniqueDto_Partition as the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsUniqueDto_Partition) FromPublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIntegerRangeDto performs a merge with any union data inside the PublicMonitorV2ParamsUniqueDto_Partition, using the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsUniqueDto_Partition) MergePublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionTimeUnitColumnDto returns the union data inside the PublicMonitorV2ParamsUniqueDto_Partition as a PublicMonitorV2PartitionTimeUnitColumnDto
+func (t PublicMonitorV2ParamsUniqueDto_Partition) AsPublicMonitorV2PartitionTimeUnitColumnDto() (PublicMonitorV2PartitionTimeUnitColumnDto, error) {
+	var body PublicMonitorV2PartitionTimeUnitColumnDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionTimeUnitColumnDto overwrites any union data inside the PublicMonitorV2ParamsUniqueDto_Partition as the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsUniqueDto_Partition) FromPublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionTimeUnitColumnDto performs a merge with any union data inside the PublicMonitorV2ParamsUniqueDto_Partition, using the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsUniqueDto_Partition) MergePublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsUniqueDto_Partition) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsUniqueDto_Partition) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsFullScanDto returns the union data inside the PublicMonitorV2ParamsUniqueDto_TimeWindow as a PublicMonitorV2TimeSettingsFullScanDto
+func (t PublicMonitorV2ParamsUniqueDto_TimeWindow) AsPublicMonitorV2TimeSettingsFullScanDto() (PublicMonitorV2TimeSettingsFullScanDto, error) {
+	var body PublicMonitorV2TimeSettingsFullScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsFullScanDto overwrites any union data inside the PublicMonitorV2ParamsUniqueDto_TimeWindow as the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsUniqueDto_TimeWindow) FromPublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsFullScanDto performs a merge with any union data inside the PublicMonitorV2ParamsUniqueDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsUniqueDto_TimeWindow) MergePublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsIncrementalScanDto returns the union data inside the PublicMonitorV2ParamsUniqueDto_TimeWindow as a PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t PublicMonitorV2ParamsUniqueDto_TimeWindow) AsPublicMonitorV2TimeSettingsIncrementalScanDto() (PublicMonitorV2TimeSettingsIncrementalScanDto, error) {
+	var body PublicMonitorV2TimeSettingsIncrementalScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsIncrementalScanDto overwrites any union data inside the PublicMonitorV2ParamsUniqueDto_TimeWindow as the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsUniqueDto_TimeWindow) FromPublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsIncrementalScanDto performs a merge with any union data inside the PublicMonitorV2ParamsUniqueDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsUniqueDto_TimeWindow) MergePublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsUniqueDto_TimeWindow) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsUniqueDto_TimeWindow) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2GroupByFlatDto returns the union data inside the PublicMonitorV2ParamsUuidFormatDto_GroupBy as a PublicMonitorV2GroupByFlatDto
+func (t PublicMonitorV2ParamsUuidFormatDto_GroupBy) AsPublicMonitorV2GroupByFlatDto() (PublicMonitorV2GroupByFlatDto, error) {
+	var body PublicMonitorV2GroupByFlatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2GroupByFlatDto overwrites any union data inside the PublicMonitorV2ParamsUuidFormatDto_GroupBy as the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsUuidFormatDto_GroupBy) FromPublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2GroupByFlatDto performs a merge with any union data inside the PublicMonitorV2ParamsUuidFormatDto_GroupBy, using the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsUuidFormatDto_GroupBy) MergePublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsUuidFormatDto_GroupBy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsUuidFormatDto_GroupBy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2PartitionIngestionTimeDto returns the union data inside the PublicMonitorV2ParamsUuidFormatDto_Partition as a PublicMonitorV2PartitionIngestionTimeDto
+func (t PublicMonitorV2ParamsUuidFormatDto_Partition) AsPublicMonitorV2PartitionIngestionTimeDto() (PublicMonitorV2PartitionIngestionTimeDto, error) {
+	var body PublicMonitorV2PartitionIngestionTimeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIngestionTimeDto overwrites any union data inside the PublicMonitorV2ParamsUuidFormatDto_Partition as the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsUuidFormatDto_Partition) FromPublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIngestionTimeDto performs a merge with any union data inside the PublicMonitorV2ParamsUuidFormatDto_Partition, using the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsUuidFormatDto_Partition) MergePublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionIntegerRangeDto returns the union data inside the PublicMonitorV2ParamsUuidFormatDto_Partition as a PublicMonitorV2PartitionIntegerRangeDto
+func (t PublicMonitorV2ParamsUuidFormatDto_Partition) AsPublicMonitorV2PartitionIntegerRangeDto() (PublicMonitorV2PartitionIntegerRangeDto, error) {
+	var body PublicMonitorV2PartitionIntegerRangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIntegerRangeDto overwrites any union data inside the PublicMonitorV2ParamsUuidFormatDto_Partition as the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsUuidFormatDto_Partition) FromPublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIntegerRangeDto performs a merge with any union data inside the PublicMonitorV2ParamsUuidFormatDto_Partition, using the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsUuidFormatDto_Partition) MergePublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionTimeUnitColumnDto returns the union data inside the PublicMonitorV2ParamsUuidFormatDto_Partition as a PublicMonitorV2PartitionTimeUnitColumnDto
+func (t PublicMonitorV2ParamsUuidFormatDto_Partition) AsPublicMonitorV2PartitionTimeUnitColumnDto() (PublicMonitorV2PartitionTimeUnitColumnDto, error) {
+	var body PublicMonitorV2PartitionTimeUnitColumnDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionTimeUnitColumnDto overwrites any union data inside the PublicMonitorV2ParamsUuidFormatDto_Partition as the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsUuidFormatDto_Partition) FromPublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionTimeUnitColumnDto performs a merge with any union data inside the PublicMonitorV2ParamsUuidFormatDto_Partition, using the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsUuidFormatDto_Partition) MergePublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsUuidFormatDto_Partition) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsUuidFormatDto_Partition) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ThresholdDynamicDto returns the union data inside the PublicMonitorV2ParamsUuidFormatDto_Threshold as a PublicMonitorV2ThresholdDynamicDto
+func (t PublicMonitorV2ParamsUuidFormatDto_Threshold) AsPublicMonitorV2ThresholdDynamicDto() (PublicMonitorV2ThresholdDynamicDto, error) {
+	var body PublicMonitorV2ThresholdDynamicDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdDynamicDto overwrites any union data inside the PublicMonitorV2ParamsUuidFormatDto_Threshold as the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsUuidFormatDto_Threshold) FromPublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdDynamicDto performs a merge with any union data inside the PublicMonitorV2ParamsUuidFormatDto_Threshold, using the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsUuidFormatDto_Threshold) MergePublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdRelativeDto returns the union data inside the PublicMonitorV2ParamsUuidFormatDto_Threshold as a PublicMonitorV2ThresholdRelativeDto
+func (t PublicMonitorV2ParamsUuidFormatDto_Threshold) AsPublicMonitorV2ThresholdRelativeDto() (PublicMonitorV2ThresholdRelativeDto, error) {
+	var body PublicMonitorV2ThresholdRelativeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdRelativeDto overwrites any union data inside the PublicMonitorV2ParamsUuidFormatDto_Threshold as the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsUuidFormatDto_Threshold) FromPublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdRelativeDto performs a merge with any union data inside the PublicMonitorV2ParamsUuidFormatDto_Threshold, using the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsUuidFormatDto_Threshold) MergePublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdStaticDto returns the union data inside the PublicMonitorV2ParamsUuidFormatDto_Threshold as a PublicMonitorV2ThresholdStaticDto
+func (t PublicMonitorV2ParamsUuidFormatDto_Threshold) AsPublicMonitorV2ThresholdStaticDto() (PublicMonitorV2ThresholdStaticDto, error) {
+	var body PublicMonitorV2ThresholdStaticDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdStaticDto overwrites any union data inside the PublicMonitorV2ParamsUuidFormatDto_Threshold as the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsUuidFormatDto_Threshold) FromPublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdStaticDto performs a merge with any union data inside the PublicMonitorV2ParamsUuidFormatDto_Threshold, using the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsUuidFormatDto_Threshold) MergePublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsUuidFormatDto_Threshold) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsUuidFormatDto_Threshold) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsFullScanDto returns the union data inside the PublicMonitorV2ParamsUuidFormatDto_TimeWindow as a PublicMonitorV2TimeSettingsFullScanDto
+func (t PublicMonitorV2ParamsUuidFormatDto_TimeWindow) AsPublicMonitorV2TimeSettingsFullScanDto() (PublicMonitorV2TimeSettingsFullScanDto, error) {
+	var body PublicMonitorV2TimeSettingsFullScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsFullScanDto overwrites any union data inside the PublicMonitorV2ParamsUuidFormatDto_TimeWindow as the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsUuidFormatDto_TimeWindow) FromPublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsFullScanDto performs a merge with any union data inside the PublicMonitorV2ParamsUuidFormatDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsUuidFormatDto_TimeWindow) MergePublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsIncrementalScanDto returns the union data inside the PublicMonitorV2ParamsUuidFormatDto_TimeWindow as a PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t PublicMonitorV2ParamsUuidFormatDto_TimeWindow) AsPublicMonitorV2TimeSettingsIncrementalScanDto() (PublicMonitorV2TimeSettingsIncrementalScanDto, error) {
+	var body PublicMonitorV2TimeSettingsIncrementalScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsIncrementalScanDto overwrites any union data inside the PublicMonitorV2ParamsUuidFormatDto_TimeWindow as the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsUuidFormatDto_TimeWindow) FromPublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsIncrementalScanDto performs a merge with any union data inside the PublicMonitorV2ParamsUuidFormatDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsUuidFormatDto_TimeWindow) MergePublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsUuidFormatDto_TimeWindow) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsUuidFormatDto_TimeWindow) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2GroupByFlatDto returns the union data inside the PublicMonitorV2ParamsValueListValidationDto_GroupBy as a PublicMonitorV2GroupByFlatDto
+func (t PublicMonitorV2ParamsValueListValidationDto_GroupBy) AsPublicMonitorV2GroupByFlatDto() (PublicMonitorV2GroupByFlatDto, error) {
+	var body PublicMonitorV2GroupByFlatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2GroupByFlatDto overwrites any union data inside the PublicMonitorV2ParamsValueListValidationDto_GroupBy as the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsValueListValidationDto_GroupBy) FromPublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2GroupByFlatDto performs a merge with any union data inside the PublicMonitorV2ParamsValueListValidationDto_GroupBy, using the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsValueListValidationDto_GroupBy) MergePublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsValueListValidationDto_GroupBy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsValueListValidationDto_GroupBy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2PartitionIngestionTimeDto returns the union data inside the PublicMonitorV2ParamsValueListValidationDto_Partition as a PublicMonitorV2PartitionIngestionTimeDto
+func (t PublicMonitorV2ParamsValueListValidationDto_Partition) AsPublicMonitorV2PartitionIngestionTimeDto() (PublicMonitorV2PartitionIngestionTimeDto, error) {
+	var body PublicMonitorV2PartitionIngestionTimeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIngestionTimeDto overwrites any union data inside the PublicMonitorV2ParamsValueListValidationDto_Partition as the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsValueListValidationDto_Partition) FromPublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIngestionTimeDto performs a merge with any union data inside the PublicMonitorV2ParamsValueListValidationDto_Partition, using the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsValueListValidationDto_Partition) MergePublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionIntegerRangeDto returns the union data inside the PublicMonitorV2ParamsValueListValidationDto_Partition as a PublicMonitorV2PartitionIntegerRangeDto
+func (t PublicMonitorV2ParamsValueListValidationDto_Partition) AsPublicMonitorV2PartitionIntegerRangeDto() (PublicMonitorV2PartitionIntegerRangeDto, error) {
+	var body PublicMonitorV2PartitionIntegerRangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIntegerRangeDto overwrites any union data inside the PublicMonitorV2ParamsValueListValidationDto_Partition as the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsValueListValidationDto_Partition) FromPublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIntegerRangeDto performs a merge with any union data inside the PublicMonitorV2ParamsValueListValidationDto_Partition, using the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsValueListValidationDto_Partition) MergePublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionTimeUnitColumnDto returns the union data inside the PublicMonitorV2ParamsValueListValidationDto_Partition as a PublicMonitorV2PartitionTimeUnitColumnDto
+func (t PublicMonitorV2ParamsValueListValidationDto_Partition) AsPublicMonitorV2PartitionTimeUnitColumnDto() (PublicMonitorV2PartitionTimeUnitColumnDto, error) {
+	var body PublicMonitorV2PartitionTimeUnitColumnDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionTimeUnitColumnDto overwrites any union data inside the PublicMonitorV2ParamsValueListValidationDto_Partition as the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsValueListValidationDto_Partition) FromPublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionTimeUnitColumnDto performs a merge with any union data inside the PublicMonitorV2ParamsValueListValidationDto_Partition, using the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsValueListValidationDto_Partition) MergePublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsValueListValidationDto_Partition) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsValueListValidationDto_Partition) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ThresholdDynamicDto returns the union data inside the PublicMonitorV2ParamsValueListValidationDto_Threshold as a PublicMonitorV2ThresholdDynamicDto
+func (t PublicMonitorV2ParamsValueListValidationDto_Threshold) AsPublicMonitorV2ThresholdDynamicDto() (PublicMonitorV2ThresholdDynamicDto, error) {
+	var body PublicMonitorV2ThresholdDynamicDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdDynamicDto overwrites any union data inside the PublicMonitorV2ParamsValueListValidationDto_Threshold as the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsValueListValidationDto_Threshold) FromPublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdDynamicDto performs a merge with any union data inside the PublicMonitorV2ParamsValueListValidationDto_Threshold, using the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsValueListValidationDto_Threshold) MergePublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdRelativeDto returns the union data inside the PublicMonitorV2ParamsValueListValidationDto_Threshold as a PublicMonitorV2ThresholdRelativeDto
+func (t PublicMonitorV2ParamsValueListValidationDto_Threshold) AsPublicMonitorV2ThresholdRelativeDto() (PublicMonitorV2ThresholdRelativeDto, error) {
+	var body PublicMonitorV2ThresholdRelativeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdRelativeDto overwrites any union data inside the PublicMonitorV2ParamsValueListValidationDto_Threshold as the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsValueListValidationDto_Threshold) FromPublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdRelativeDto performs a merge with any union data inside the PublicMonitorV2ParamsValueListValidationDto_Threshold, using the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsValueListValidationDto_Threshold) MergePublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdStaticDto returns the union data inside the PublicMonitorV2ParamsValueListValidationDto_Threshold as a PublicMonitorV2ThresholdStaticDto
+func (t PublicMonitorV2ParamsValueListValidationDto_Threshold) AsPublicMonitorV2ThresholdStaticDto() (PublicMonitorV2ThresholdStaticDto, error) {
+	var body PublicMonitorV2ThresholdStaticDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdStaticDto overwrites any union data inside the PublicMonitorV2ParamsValueListValidationDto_Threshold as the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsValueListValidationDto_Threshold) FromPublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdStaticDto performs a merge with any union data inside the PublicMonitorV2ParamsValueListValidationDto_Threshold, using the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsValueListValidationDto_Threshold) MergePublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsValueListValidationDto_Threshold) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsValueListValidationDto_Threshold) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsFullScanDto returns the union data inside the PublicMonitorV2ParamsValueListValidationDto_TimeWindow as a PublicMonitorV2TimeSettingsFullScanDto
+func (t PublicMonitorV2ParamsValueListValidationDto_TimeWindow) AsPublicMonitorV2TimeSettingsFullScanDto() (PublicMonitorV2TimeSettingsFullScanDto, error) {
+	var body PublicMonitorV2TimeSettingsFullScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsFullScanDto overwrites any union data inside the PublicMonitorV2ParamsValueListValidationDto_TimeWindow as the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsValueListValidationDto_TimeWindow) FromPublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsFullScanDto performs a merge with any union data inside the PublicMonitorV2ParamsValueListValidationDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsValueListValidationDto_TimeWindow) MergePublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsIncrementalScanDto returns the union data inside the PublicMonitorV2ParamsValueListValidationDto_TimeWindow as a PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t PublicMonitorV2ParamsValueListValidationDto_TimeWindow) AsPublicMonitorV2TimeSettingsIncrementalScanDto() (PublicMonitorV2TimeSettingsIncrementalScanDto, error) {
+	var body PublicMonitorV2TimeSettingsIncrementalScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsIncrementalScanDto overwrites any union data inside the PublicMonitorV2ParamsValueListValidationDto_TimeWindow as the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsValueListValidationDto_TimeWindow) FromPublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsIncrementalScanDto performs a merge with any union data inside the PublicMonitorV2ParamsValueListValidationDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsValueListValidationDto_TimeWindow) MergePublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsValueListValidationDto_TimeWindow) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsValueListValidationDto_TimeWindow) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2GroupByFlatDto returns the union data inside the PublicMonitorV2ParamsValueRangeDto_GroupBy as a PublicMonitorV2GroupByFlatDto
+func (t PublicMonitorV2ParamsValueRangeDto_GroupBy) AsPublicMonitorV2GroupByFlatDto() (PublicMonitorV2GroupByFlatDto, error) {
+	var body PublicMonitorV2GroupByFlatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2GroupByFlatDto overwrites any union data inside the PublicMonitorV2ParamsValueRangeDto_GroupBy as the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsValueRangeDto_GroupBy) FromPublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2GroupByFlatDto performs a merge with any union data inside the PublicMonitorV2ParamsValueRangeDto_GroupBy, using the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsValueRangeDto_GroupBy) MergePublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsValueRangeDto_GroupBy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsValueRangeDto_GroupBy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2PartitionIngestionTimeDto returns the union data inside the PublicMonitorV2ParamsValueRangeDto_Partition as a PublicMonitorV2PartitionIngestionTimeDto
+func (t PublicMonitorV2ParamsValueRangeDto_Partition) AsPublicMonitorV2PartitionIngestionTimeDto() (PublicMonitorV2PartitionIngestionTimeDto, error) {
+	var body PublicMonitorV2PartitionIngestionTimeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIngestionTimeDto overwrites any union data inside the PublicMonitorV2ParamsValueRangeDto_Partition as the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsValueRangeDto_Partition) FromPublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIngestionTimeDto performs a merge with any union data inside the PublicMonitorV2ParamsValueRangeDto_Partition, using the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsValueRangeDto_Partition) MergePublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionIntegerRangeDto returns the union data inside the PublicMonitorV2ParamsValueRangeDto_Partition as a PublicMonitorV2PartitionIntegerRangeDto
+func (t PublicMonitorV2ParamsValueRangeDto_Partition) AsPublicMonitorV2PartitionIntegerRangeDto() (PublicMonitorV2PartitionIntegerRangeDto, error) {
+	var body PublicMonitorV2PartitionIntegerRangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIntegerRangeDto overwrites any union data inside the PublicMonitorV2ParamsValueRangeDto_Partition as the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsValueRangeDto_Partition) FromPublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIntegerRangeDto performs a merge with any union data inside the PublicMonitorV2ParamsValueRangeDto_Partition, using the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsValueRangeDto_Partition) MergePublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionTimeUnitColumnDto returns the union data inside the PublicMonitorV2ParamsValueRangeDto_Partition as a PublicMonitorV2PartitionTimeUnitColumnDto
+func (t PublicMonitorV2ParamsValueRangeDto_Partition) AsPublicMonitorV2PartitionTimeUnitColumnDto() (PublicMonitorV2PartitionTimeUnitColumnDto, error) {
+	var body PublicMonitorV2PartitionTimeUnitColumnDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionTimeUnitColumnDto overwrites any union data inside the PublicMonitorV2ParamsValueRangeDto_Partition as the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsValueRangeDto_Partition) FromPublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionTimeUnitColumnDto performs a merge with any union data inside the PublicMonitorV2ParamsValueRangeDto_Partition, using the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsValueRangeDto_Partition) MergePublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsValueRangeDto_Partition) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsValueRangeDto_Partition) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ThresholdDynamicDto returns the union data inside the PublicMonitorV2ParamsValueRangeDto_Threshold as a PublicMonitorV2ThresholdDynamicDto
+func (t PublicMonitorV2ParamsValueRangeDto_Threshold) AsPublicMonitorV2ThresholdDynamicDto() (PublicMonitorV2ThresholdDynamicDto, error) {
+	var body PublicMonitorV2ThresholdDynamicDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdDynamicDto overwrites any union data inside the PublicMonitorV2ParamsValueRangeDto_Threshold as the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsValueRangeDto_Threshold) FromPublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdDynamicDto performs a merge with any union data inside the PublicMonitorV2ParamsValueRangeDto_Threshold, using the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsValueRangeDto_Threshold) MergePublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdRelativeDto returns the union data inside the PublicMonitorV2ParamsValueRangeDto_Threshold as a PublicMonitorV2ThresholdRelativeDto
+func (t PublicMonitorV2ParamsValueRangeDto_Threshold) AsPublicMonitorV2ThresholdRelativeDto() (PublicMonitorV2ThresholdRelativeDto, error) {
+	var body PublicMonitorV2ThresholdRelativeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdRelativeDto overwrites any union data inside the PublicMonitorV2ParamsValueRangeDto_Threshold as the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsValueRangeDto_Threshold) FromPublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdRelativeDto performs a merge with any union data inside the PublicMonitorV2ParamsValueRangeDto_Threshold, using the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsValueRangeDto_Threshold) MergePublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdStaticDto returns the union data inside the PublicMonitorV2ParamsValueRangeDto_Threshold as a PublicMonitorV2ThresholdStaticDto
+func (t PublicMonitorV2ParamsValueRangeDto_Threshold) AsPublicMonitorV2ThresholdStaticDto() (PublicMonitorV2ThresholdStaticDto, error) {
+	var body PublicMonitorV2ThresholdStaticDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdStaticDto overwrites any union data inside the PublicMonitorV2ParamsValueRangeDto_Threshold as the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsValueRangeDto_Threshold) FromPublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdStaticDto performs a merge with any union data inside the PublicMonitorV2ParamsValueRangeDto_Threshold, using the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsValueRangeDto_Threshold) MergePublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsValueRangeDto_Threshold) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsValueRangeDto_Threshold) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsFullScanDto returns the union data inside the PublicMonitorV2ParamsValueRangeDto_TimeWindow as a PublicMonitorV2TimeSettingsFullScanDto
+func (t PublicMonitorV2ParamsValueRangeDto_TimeWindow) AsPublicMonitorV2TimeSettingsFullScanDto() (PublicMonitorV2TimeSettingsFullScanDto, error) {
+	var body PublicMonitorV2TimeSettingsFullScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsFullScanDto overwrites any union data inside the PublicMonitorV2ParamsValueRangeDto_TimeWindow as the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsValueRangeDto_TimeWindow) FromPublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsFullScanDto performs a merge with any union data inside the PublicMonitorV2ParamsValueRangeDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsValueRangeDto_TimeWindow) MergePublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsIncrementalScanDto returns the union data inside the PublicMonitorV2ParamsValueRangeDto_TimeWindow as a PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t PublicMonitorV2ParamsValueRangeDto_TimeWindow) AsPublicMonitorV2TimeSettingsIncrementalScanDto() (PublicMonitorV2TimeSettingsIncrementalScanDto, error) {
+	var body PublicMonitorV2TimeSettingsIncrementalScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsIncrementalScanDto overwrites any union data inside the PublicMonitorV2ParamsValueRangeDto_TimeWindow as the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsValueRangeDto_TimeWindow) FromPublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsIncrementalScanDto performs a merge with any union data inside the PublicMonitorV2ParamsValueRangeDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsValueRangeDto_TimeWindow) MergePublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsValueRangeDto_TimeWindow) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsValueRangeDto_TimeWindow) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2GroupByFlatDto returns the union data inside the PublicMonitorV2ParamsVolumeDto_GroupBy as a PublicMonitorV2GroupByFlatDto
+func (t PublicMonitorV2ParamsVolumeDto_GroupBy) AsPublicMonitorV2GroupByFlatDto() (PublicMonitorV2GroupByFlatDto, error) {
+	var body PublicMonitorV2GroupByFlatDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2GroupByFlatDto overwrites any union data inside the PublicMonitorV2ParamsVolumeDto_GroupBy as the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsVolumeDto_GroupBy) FromPublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2GroupByFlatDto performs a merge with any union data inside the PublicMonitorV2ParamsVolumeDto_GroupBy, using the provided PublicMonitorV2GroupByFlatDto
+func (t *PublicMonitorV2ParamsVolumeDto_GroupBy) MergePublicMonitorV2GroupByFlatDto(v PublicMonitorV2GroupByFlatDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsVolumeDto_GroupBy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsVolumeDto_GroupBy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2PartitionIngestionTimeDto returns the union data inside the PublicMonitorV2ParamsVolumeDto_Partition as a PublicMonitorV2PartitionIngestionTimeDto
+func (t PublicMonitorV2ParamsVolumeDto_Partition) AsPublicMonitorV2PartitionIngestionTimeDto() (PublicMonitorV2PartitionIngestionTimeDto, error) {
+	var body PublicMonitorV2PartitionIngestionTimeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIngestionTimeDto overwrites any union data inside the PublicMonitorV2ParamsVolumeDto_Partition as the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsVolumeDto_Partition) FromPublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIngestionTimeDto performs a merge with any union data inside the PublicMonitorV2ParamsVolumeDto_Partition, using the provided PublicMonitorV2PartitionIngestionTimeDto
+func (t *PublicMonitorV2ParamsVolumeDto_Partition) MergePublicMonitorV2PartitionIngestionTimeDto(v PublicMonitorV2PartitionIngestionTimeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionIntegerRangeDto returns the union data inside the PublicMonitorV2ParamsVolumeDto_Partition as a PublicMonitorV2PartitionIntegerRangeDto
+func (t PublicMonitorV2ParamsVolumeDto_Partition) AsPublicMonitorV2PartitionIntegerRangeDto() (PublicMonitorV2PartitionIntegerRangeDto, error) {
+	var body PublicMonitorV2PartitionIntegerRangeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionIntegerRangeDto overwrites any union data inside the PublicMonitorV2ParamsVolumeDto_Partition as the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsVolumeDto_Partition) FromPublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionIntegerRangeDto performs a merge with any union data inside the PublicMonitorV2ParamsVolumeDto_Partition, using the provided PublicMonitorV2PartitionIntegerRangeDto
+func (t *PublicMonitorV2ParamsVolumeDto_Partition) MergePublicMonitorV2PartitionIntegerRangeDto(v PublicMonitorV2PartitionIntegerRangeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2PartitionTimeUnitColumnDto returns the union data inside the PublicMonitorV2ParamsVolumeDto_Partition as a PublicMonitorV2PartitionTimeUnitColumnDto
+func (t PublicMonitorV2ParamsVolumeDto_Partition) AsPublicMonitorV2PartitionTimeUnitColumnDto() (PublicMonitorV2PartitionTimeUnitColumnDto, error) {
+	var body PublicMonitorV2PartitionTimeUnitColumnDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2PartitionTimeUnitColumnDto overwrites any union data inside the PublicMonitorV2ParamsVolumeDto_Partition as the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsVolumeDto_Partition) FromPublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2PartitionTimeUnitColumnDto performs a merge with any union data inside the PublicMonitorV2ParamsVolumeDto_Partition, using the provided PublicMonitorV2PartitionTimeUnitColumnDto
+func (t *PublicMonitorV2ParamsVolumeDto_Partition) MergePublicMonitorV2PartitionTimeUnitColumnDto(v PublicMonitorV2PartitionTimeUnitColumnDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsVolumeDto_Partition) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsVolumeDto_Partition) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2ThresholdDynamicDto returns the union data inside the PublicMonitorV2ParamsVolumeDto_Threshold as a PublicMonitorV2ThresholdDynamicDto
+func (t PublicMonitorV2ParamsVolumeDto_Threshold) AsPublicMonitorV2ThresholdDynamicDto() (PublicMonitorV2ThresholdDynamicDto, error) {
+	var body PublicMonitorV2ThresholdDynamicDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdDynamicDto overwrites any union data inside the PublicMonitorV2ParamsVolumeDto_Threshold as the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsVolumeDto_Threshold) FromPublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdDynamicDto performs a merge with any union data inside the PublicMonitorV2ParamsVolumeDto_Threshold, using the provided PublicMonitorV2ThresholdDynamicDto
+func (t *PublicMonitorV2ParamsVolumeDto_Threshold) MergePublicMonitorV2ThresholdDynamicDto(v PublicMonitorV2ThresholdDynamicDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdRelativeDto returns the union data inside the PublicMonitorV2ParamsVolumeDto_Threshold as a PublicMonitorV2ThresholdRelativeDto
+func (t PublicMonitorV2ParamsVolumeDto_Threshold) AsPublicMonitorV2ThresholdRelativeDto() (PublicMonitorV2ThresholdRelativeDto, error) {
+	var body PublicMonitorV2ThresholdRelativeDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdRelativeDto overwrites any union data inside the PublicMonitorV2ParamsVolumeDto_Threshold as the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsVolumeDto_Threshold) FromPublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdRelativeDto performs a merge with any union data inside the PublicMonitorV2ParamsVolumeDto_Threshold, using the provided PublicMonitorV2ThresholdRelativeDto
+func (t *PublicMonitorV2ParamsVolumeDto_Threshold) MergePublicMonitorV2ThresholdRelativeDto(v PublicMonitorV2ThresholdRelativeDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2ThresholdStaticDto returns the union data inside the PublicMonitorV2ParamsVolumeDto_Threshold as a PublicMonitorV2ThresholdStaticDto
+func (t PublicMonitorV2ParamsVolumeDto_Threshold) AsPublicMonitorV2ThresholdStaticDto() (PublicMonitorV2ThresholdStaticDto, error) {
+	var body PublicMonitorV2ThresholdStaticDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2ThresholdStaticDto overwrites any union data inside the PublicMonitorV2ParamsVolumeDto_Threshold as the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsVolumeDto_Threshold) FromPublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2ThresholdStaticDto performs a merge with any union data inside the PublicMonitorV2ParamsVolumeDto_Threshold, using the provided PublicMonitorV2ThresholdStaticDto
+func (t *PublicMonitorV2ParamsVolumeDto_Threshold) MergePublicMonitorV2ThresholdStaticDto(v PublicMonitorV2ThresholdStaticDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsVolumeDto_Threshold) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsVolumeDto_Threshold) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsFullScanDto returns the union data inside the PublicMonitorV2ParamsVolumeDto_TimeWindow as a PublicMonitorV2TimeSettingsFullScanDto
+func (t PublicMonitorV2ParamsVolumeDto_TimeWindow) AsPublicMonitorV2TimeSettingsFullScanDto() (PublicMonitorV2TimeSettingsFullScanDto, error) {
+	var body PublicMonitorV2TimeSettingsFullScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsFullScanDto overwrites any union data inside the PublicMonitorV2ParamsVolumeDto_TimeWindow as the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsVolumeDto_TimeWindow) FromPublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsFullScanDto performs a merge with any union data inside the PublicMonitorV2ParamsVolumeDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsFullScanDto
+func (t *PublicMonitorV2ParamsVolumeDto_TimeWindow) MergePublicMonitorV2TimeSettingsFullScanDto(v PublicMonitorV2TimeSettingsFullScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPublicMonitorV2TimeSettingsIncrementalScanDto returns the union data inside the PublicMonitorV2ParamsVolumeDto_TimeWindow as a PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t PublicMonitorV2ParamsVolumeDto_TimeWindow) AsPublicMonitorV2TimeSettingsIncrementalScanDto() (PublicMonitorV2TimeSettingsIncrementalScanDto, error) {
+	var body PublicMonitorV2TimeSettingsIncrementalScanDto
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPublicMonitorV2TimeSettingsIncrementalScanDto overwrites any union data inside the PublicMonitorV2ParamsVolumeDto_TimeWindow as the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsVolumeDto_TimeWindow) FromPublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergePublicMonitorV2TimeSettingsIncrementalScanDto performs a merge with any union data inside the PublicMonitorV2ParamsVolumeDto_TimeWindow, using the provided PublicMonitorV2TimeSettingsIncrementalScanDto
+func (t *PublicMonitorV2ParamsVolumeDto_TimeWindow) MergePublicMonitorV2TimeSettingsIncrementalScanDto(v PublicMonitorV2TimeSettingsIncrementalScanDto) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PublicMonitorV2ParamsVolumeDto_TimeWindow) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PublicMonitorV2ParamsVolumeDto_TimeWindow) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -44077,6 +57329,48 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/users/{id}/reset-password (the `PublicResetUserPassword` operationId).
 	PublicResetUserPassword(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// PublicCreateMonitorV2WithBody Create a monitor
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v2/monitors (the `PublicCreateMonitorV2` operationId).
+	PublicCreateMonitorV2WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicCreateMonitorV2 Create a monitor
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v2/monitors (the `PublicCreateMonitorV2` operationId).
+	PublicCreateMonitorV2(ctx context.Context, body PublicCreateMonitorV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicDeleteMonitorV2 Delete a monitor
+	//
+	// Corresponds with DELETE /v2/monitors/{id} (the `PublicDeleteMonitorV2` operationId).
+	PublicDeleteMonitorV2(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicGetMonitorV2 Get a monitor by id
+	//
+	// Corresponds with GET /v2/monitors/{id} (the `PublicGetMonitorV2` operationId).
+	PublicGetMonitorV2(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicUpdateMonitorV2WithBody Update a monitor
+	//
+	// Replaces the whole monitor configuration. Fields that are omitted are reset to their default value. The kind of the monitor cannot be changed.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v2/monitors/{id} (the `PublicUpdateMonitorV2` operationId).
+	PublicUpdateMonitorV2WithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicUpdateMonitorV2 Update a monitor
+	//
+	// Replaces the whole monitor configuration. Fields that are omitted are reset to their default value. The kind of the monitor cannot be changed.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v2/monitors/{id} (the `PublicUpdateMonitorV2` operationId).
+	PublicUpdateMonitorV2(ctx context.Context, id openapi_types.UUID, body PublicUpdateMonitorV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// PublicGetMonitorV2Datapoints Get the datapoints of a monitor
 	//
 	// Returns the datapoints of a monitor for a monitor run. Monitors with a group by and distribution monitors must be fetched by group with /v2/monitors/{id}/groups/{groupValuesHash}/datapoints
@@ -44084,12 +57378,98 @@ type ClientInterface interface {
 	// Corresponds with GET /v2/monitors/{id}/datapoints (the `PublicGetMonitorV2Datapoints` operationId).
 	PublicGetMonitorV2Datapoints(ctx context.Context, id openapi_types.UUID, params *PublicGetMonitorV2DatapointsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// PublicQualifyMonitorV2DatapointsWithBody Qualify datapoints of a monitor
+	//
+	// Applies the same qualification to datapoints of a monitor run. Monitors with a group by and distribution monitors must be qualified by group with /v2/monitors/{id}/groups/{groupValuesHash}/datapoints/qualify. The request is rejected if any of the timestamps does not match a datapoint of the run
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v2/monitors/{id}/datapoints/qualify (the `PublicQualifyMonitorV2Datapoints` operationId).
+	PublicQualifyMonitorV2DatapointsWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicQualifyMonitorV2Datapoints Qualify datapoints of a monitor
+	//
+	// Applies the same qualification to datapoints of a monitor run. Monitors with a group by and distribution monitors must be qualified by group with /v2/monitors/{id}/groups/{groupValuesHash}/datapoints/qualify. The request is rejected if any of the timestamps does not match a datapoint of the run
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v2/monitors/{id}/datapoints/qualify (the `PublicQualifyMonitorV2Datapoints` operationId).
+	PublicQualifyMonitorV2Datapoints(ctx context.Context, id openapi_types.UUID, body PublicQualifyMonitorV2DatapointsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// PublicGetMonitorV2GroupDatapoints Get the datapoints of a monitor group
 	//
 	// Returns the datapoints of one group for a monitor run of a monitor with a group by, or of a distribution monitor. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
 	//
 	// Corresponds with GET /v2/monitors/{id}/groups/{groupValuesHash}/datapoints (the `PublicGetMonitorV2GroupDatapoints` operationId).
 	PublicGetMonitorV2GroupDatapoints(ctx context.Context, id openapi_types.UUID, groupValuesHash string, params *PublicGetMonitorV2GroupDatapointsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicQualifyMonitorV2GroupDatapointsWithBody Qualify datapoints of a monitor group
+	//
+	// Applies the same qualification to datapoints of one group of a monitor run, for a monitor with a group by or a distribution monitor. The request is rejected if any of the timestamps does not match a datapoint of the group in the run. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v2/monitors/{id}/groups/{groupValuesHash}/datapoints/qualify (the `PublicQualifyMonitorV2GroupDatapoints` operationId).
+	PublicQualifyMonitorV2GroupDatapointsWithBody(ctx context.Context, id openapi_types.UUID, groupValuesHash string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicQualifyMonitorV2GroupDatapoints Qualify datapoints of a monitor group
+	//
+	// Applies the same qualification to datapoints of one group of a monitor run, for a monitor with a group by or a distribution monitor. The request is rejected if any of the timestamps does not match a datapoint of the group in the run. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v2/monitors/{id}/groups/{groupValuesHash}/datapoints/qualify (the `PublicQualifyMonitorV2GroupDatapoints` operationId).
+	PublicQualifyMonitorV2GroupDatapoints(ctx context.Context, id openapi_types.UUID, groupValuesHash string, body PublicQualifyMonitorV2GroupDatapointsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicQualifyMonitorV2GroupWithBody Qualify the pending anomalies of a monitor group
+	//
+	// Qualifies all the anomalies of one group of the latest run of a monitor with a group by, or of a distribution monitor, that are pending review. Anomalies on a special date are not qualified. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v2/monitors/{id}/groups/{groupValuesHash}/qualify (the `PublicQualifyMonitorV2Group` operationId).
+	PublicQualifyMonitorV2GroupWithBody(ctx context.Context, id openapi_types.UUID, groupValuesHash string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicQualifyMonitorV2Group Qualify the pending anomalies of a monitor group
+	//
+	// Qualifies all the anomalies of one group of the latest run of a monitor with a group by, or of a distribution monitor, that are pending review. Anomalies on a special date are not qualified. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v2/monitors/{id}/groups/{groupValuesHash}/qualify (the `PublicQualifyMonitorV2Group` operationId).
+	PublicQualifyMonitorV2Group(ctx context.Context, id openapi_types.UUID, groupValuesHash string, body PublicQualifyMonitorV2GroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicQualifyMonitorV2WithBody Qualify the pending anomalies of a monitor
+	//
+	// Qualifies all the anomalies of the latest run of a monitor that are pending review, across all groups. Anomalies on a special date are not qualified
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v2/monitors/{id}/qualify (the `PublicQualifyMonitorV2` operationId).
+	PublicQualifyMonitorV2WithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicQualifyMonitorV2 Qualify the pending anomalies of a monitor
+	//
+	// Qualifies all the anomalies of the latest run of a monitor that are pending review, across all groups. Anomalies on a special date are not qualified
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v2/monitors/{id}/qualify (the `PublicQualifyMonitorV2` operationId).
+	PublicQualifyMonitorV2(ctx context.Context, id openapi_types.UUID, body PublicQualifyMonitorV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicGetMonitorV2Runs List the runs of a monitor
+	//
+	// Returns a page of the runs of a monitor, the most recent first by default
+	//
+	// Corresponds with GET /v2/monitors/{id}/runs (the `PublicGetMonitorV2Runs` operationId).
+	PublicGetMonitorV2Runs(ctx context.Context, id openapi_types.UUID, params *PublicGetMonitorV2RunsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublicGetMonitorV2Run Get a run of a monitor
+	//
+	// Returns a run of a monitor.
+	//
+	// Corresponds with GET /v2/monitors/{id}/runs/{runId} (the `PublicGetMonitorV2Run` operationId).
+	PublicGetMonitorV2Run(ctx context.Context, id openapi_types.UUID, runId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PublicGetSourcesV2 Get list of sources
 	//
@@ -45479,6 +58859,108 @@ func (c *Client) PublicResetUserPassword(ctx context.Context, id openapi_types.U
 	return c.Client.Do(req)
 }
 
+// PublicCreateMonitorV2WithBody Create a monitor
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v2/monitors (the `PublicCreateMonitorV2` operationId).
+func (c *Client) PublicCreateMonitorV2WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicCreateMonitorV2RequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicCreateMonitorV2 Create a monitor
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v2/monitors (the `PublicCreateMonitorV2` operationId).
+func (c *Client) PublicCreateMonitorV2(ctx context.Context, body PublicCreateMonitorV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicCreateMonitorV2Request(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicDeleteMonitorV2 Delete a monitor
+//
+// Corresponds with DELETE /v2/monitors/{id} (the `PublicDeleteMonitorV2` operationId).
+func (c *Client) PublicDeleteMonitorV2(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicDeleteMonitorV2Request(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicGetMonitorV2 Get a monitor by id
+//
+// Corresponds with GET /v2/monitors/{id} (the `PublicGetMonitorV2` operationId).
+func (c *Client) PublicGetMonitorV2(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicGetMonitorV2Request(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicUpdateMonitorV2WithBody Update a monitor
+//
+// Replaces the whole monitor configuration. Fields that are omitted are reset to their default value. The kind of the monitor cannot be changed.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v2/monitors/{id} (the `PublicUpdateMonitorV2` operationId).
+func (c *Client) PublicUpdateMonitorV2WithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicUpdateMonitorV2RequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicUpdateMonitorV2 Update a monitor
+//
+// Replaces the whole monitor configuration. Fields that are omitted are reset to their default value. The kind of the monitor cannot be changed.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v2/monitors/{id} (the `PublicUpdateMonitorV2` operationId).
+func (c *Client) PublicUpdateMonitorV2(ctx context.Context, id openapi_types.UUID, body PublicUpdateMonitorV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicUpdateMonitorV2Request(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // PublicGetMonitorV2Datapoints Get the datapoints of a monitor
 //
 // Returns the datapoints of a monitor for a monitor run. Monitors with a group by and distribution monitors must be fetched by group with /v2/monitors/{id}/groups/{groupValuesHash}/datapoints
@@ -45496,6 +58978,44 @@ func (c *Client) PublicGetMonitorV2Datapoints(ctx context.Context, id openapi_ty
 	return c.Client.Do(req)
 }
 
+// PublicQualifyMonitorV2DatapointsWithBody Qualify datapoints of a monitor
+//
+// Applies the same qualification to datapoints of a monitor run. Monitors with a group by and distribution monitors must be qualified by group with /v2/monitors/{id}/groups/{groupValuesHash}/datapoints/qualify. The request is rejected if any of the timestamps does not match a datapoint of the run
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v2/monitors/{id}/datapoints/qualify (the `PublicQualifyMonitorV2Datapoints` operationId).
+func (c *Client) PublicQualifyMonitorV2DatapointsWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicQualifyMonitorV2DatapointsRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicQualifyMonitorV2Datapoints Qualify datapoints of a monitor
+//
+// Applies the same qualification to datapoints of a monitor run. Monitors with a group by and distribution monitors must be qualified by group with /v2/monitors/{id}/groups/{groupValuesHash}/datapoints/qualify. The request is rejected if any of the timestamps does not match a datapoint of the run
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v2/monitors/{id}/datapoints/qualify (the `PublicQualifyMonitorV2Datapoints` operationId).
+func (c *Client) PublicQualifyMonitorV2Datapoints(ctx context.Context, id openapi_types.UUID, body PublicQualifyMonitorV2DatapointsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicQualifyMonitorV2DatapointsRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // PublicGetMonitorV2GroupDatapoints Get the datapoints of a monitor group
 //
 // Returns the datapoints of one group for a monitor run of a monitor with a group by, or of a distribution monitor. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
@@ -45503,6 +59023,154 @@ func (c *Client) PublicGetMonitorV2Datapoints(ctx context.Context, id openapi_ty
 // Corresponds with GET /v2/monitors/{id}/groups/{groupValuesHash}/datapoints (the `PublicGetMonitorV2GroupDatapoints` operationId).
 func (c *Client) PublicGetMonitorV2GroupDatapoints(ctx context.Context, id openapi_types.UUID, groupValuesHash string, params *PublicGetMonitorV2GroupDatapointsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPublicGetMonitorV2GroupDatapointsRequest(c.Server, id, groupValuesHash, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicQualifyMonitorV2GroupDatapointsWithBody Qualify datapoints of a monitor group
+//
+// Applies the same qualification to datapoints of one group of a monitor run, for a monitor with a group by or a distribution monitor. The request is rejected if any of the timestamps does not match a datapoint of the group in the run. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v2/monitors/{id}/groups/{groupValuesHash}/datapoints/qualify (the `PublicQualifyMonitorV2GroupDatapoints` operationId).
+func (c *Client) PublicQualifyMonitorV2GroupDatapointsWithBody(ctx context.Context, id openapi_types.UUID, groupValuesHash string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicQualifyMonitorV2GroupDatapointsRequestWithBody(c.Server, id, groupValuesHash, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicQualifyMonitorV2GroupDatapoints Qualify datapoints of a monitor group
+//
+// Applies the same qualification to datapoints of one group of a monitor run, for a monitor with a group by or a distribution monitor. The request is rejected if any of the timestamps does not match a datapoint of the group in the run. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v2/monitors/{id}/groups/{groupValuesHash}/datapoints/qualify (the `PublicQualifyMonitorV2GroupDatapoints` operationId).
+func (c *Client) PublicQualifyMonitorV2GroupDatapoints(ctx context.Context, id openapi_types.UUID, groupValuesHash string, body PublicQualifyMonitorV2GroupDatapointsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicQualifyMonitorV2GroupDatapointsRequest(c.Server, id, groupValuesHash, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicQualifyMonitorV2GroupWithBody Qualify the pending anomalies of a monitor group
+//
+// Qualifies all the anomalies of one group of the latest run of a monitor with a group by, or of a distribution monitor, that are pending review. Anomalies on a special date are not qualified. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v2/monitors/{id}/groups/{groupValuesHash}/qualify (the `PublicQualifyMonitorV2Group` operationId).
+func (c *Client) PublicQualifyMonitorV2GroupWithBody(ctx context.Context, id openapi_types.UUID, groupValuesHash string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicQualifyMonitorV2GroupRequestWithBody(c.Server, id, groupValuesHash, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicQualifyMonitorV2Group Qualify the pending anomalies of a monitor group
+//
+// Qualifies all the anomalies of one group of the latest run of a monitor with a group by, or of a distribution monitor, that are pending review. Anomalies on a special date are not qualified. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v2/monitors/{id}/groups/{groupValuesHash}/qualify (the `PublicQualifyMonitorV2Group` operationId).
+func (c *Client) PublicQualifyMonitorV2Group(ctx context.Context, id openapi_types.UUID, groupValuesHash string, body PublicQualifyMonitorV2GroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicQualifyMonitorV2GroupRequest(c.Server, id, groupValuesHash, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicQualifyMonitorV2WithBody Qualify the pending anomalies of a monitor
+//
+// Qualifies all the anomalies of the latest run of a monitor that are pending review, across all groups. Anomalies on a special date are not qualified
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v2/monitors/{id}/qualify (the `PublicQualifyMonitorV2` operationId).
+func (c *Client) PublicQualifyMonitorV2WithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicQualifyMonitorV2RequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicQualifyMonitorV2 Qualify the pending anomalies of a monitor
+//
+// Qualifies all the anomalies of the latest run of a monitor that are pending review, across all groups. Anomalies on a special date are not qualified
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v2/monitors/{id}/qualify (the `PublicQualifyMonitorV2` operationId).
+func (c *Client) PublicQualifyMonitorV2(ctx context.Context, id openapi_types.UUID, body PublicQualifyMonitorV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicQualifyMonitorV2Request(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicGetMonitorV2Runs List the runs of a monitor
+//
+// # Returns a page of the runs of a monitor, the most recent first by default
+//
+// Corresponds with GET /v2/monitors/{id}/runs (the `PublicGetMonitorV2Runs` operationId).
+func (c *Client) PublicGetMonitorV2Runs(ctx context.Context, id openapi_types.UUID, params *PublicGetMonitorV2RunsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicGetMonitorV2RunsRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublicGetMonitorV2Run Get a run of a monitor
+//
+// Returns a run of a monitor.
+//
+// Corresponds with GET /v2/monitors/{id}/runs/{runId} (the `PublicGetMonitorV2Run` operationId).
+func (c *Client) PublicGetMonitorV2Run(ctx context.Context, id openapi_types.UUID, runId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublicGetMonitorV2RunRequest(c.Server, id, runId)
 	if err != nil {
 		return nil, err
 	}
@@ -47591,6 +61259,30 @@ func NewGetSiffletRuleRunsRequest(server string, id openapi_types.UUID, params *
 
 		}
 
+		if params.CreatedAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "createdAfter", *params.CreatedAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int64"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "createdBefore", *params.CreatedBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int64"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Page != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
@@ -48454,6 +62146,161 @@ func NewPublicResetUserPasswordRequest(server string, id openapi_types.UUID) (*h
 	return req, nil
 }
 
+// NewPublicCreateMonitorV2Request calls the generic PublicCreateMonitorV2 builder with application/json body
+func NewPublicCreateMonitorV2Request(server string, body PublicCreateMonitorV2JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPublicCreateMonitorV2RequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPublicCreateMonitorV2RequestWithBody constructs an http.Request for the PublicCreateMonitorV2 method, with any body, and a specified content type
+func NewPublicCreateMonitorV2RequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/monitors"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPublicDeleteMonitorV2Request constructs an http.Request for the PublicDeleteMonitorV2 method
+func NewPublicDeleteMonitorV2Request(server string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/monitors/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPublicGetMonitorV2Request constructs an http.Request for the PublicGetMonitorV2 method
+func NewPublicGetMonitorV2Request(server string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/monitors/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPublicUpdateMonitorV2Request calls the generic PublicUpdateMonitorV2 builder with application/json body
+func NewPublicUpdateMonitorV2Request(server string, id openapi_types.UUID, body PublicUpdateMonitorV2JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPublicUpdateMonitorV2RequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewPublicUpdateMonitorV2RequestWithBody constructs an http.Request for the PublicUpdateMonitorV2 method, with any body, and a specified content type
+func NewPublicUpdateMonitorV2RequestWithBody(server string, id openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/monitors/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewPublicGetMonitorV2DatapointsRequest constructs an http.Request for the PublicGetMonitorV2Datapoints method
 func NewPublicGetMonitorV2DatapointsRequest(server string, id openapi_types.UUID, params *PublicGetMonitorV2DatapointsParams) (*http.Request, error) {
 	var err error
@@ -48511,6 +62358,53 @@ func NewPublicGetMonitorV2DatapointsRequest(server string, id openapi_types.UUID
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewPublicQualifyMonitorV2DatapointsRequest calls the generic PublicQualifyMonitorV2Datapoints builder with application/json body
+func NewPublicQualifyMonitorV2DatapointsRequest(server string, id openapi_types.UUID, body PublicQualifyMonitorV2DatapointsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPublicQualifyMonitorV2DatapointsRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewPublicQualifyMonitorV2DatapointsRequestWithBody constructs an http.Request for the PublicQualifyMonitorV2Datapoints method, with any body, and a specified content type
+func NewPublicQualifyMonitorV2DatapointsRequestWithBody(server string, id openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/monitors/" + pathParam0 + "/datapoints/qualify"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -48573,6 +62467,323 @@ func NewPublicGetMonitorV2GroupDatapointsRequest(server string, id openapi_types
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
 		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPublicQualifyMonitorV2GroupDatapointsRequest calls the generic PublicQualifyMonitorV2GroupDatapoints builder with application/json body
+func NewPublicQualifyMonitorV2GroupDatapointsRequest(server string, id openapi_types.UUID, groupValuesHash string, body PublicQualifyMonitorV2GroupDatapointsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPublicQualifyMonitorV2GroupDatapointsRequestWithBody(server, id, groupValuesHash, "application/json", bodyReader)
+}
+
+// NewPublicQualifyMonitorV2GroupDatapointsRequestWithBody constructs an http.Request for the PublicQualifyMonitorV2GroupDatapoints method, with any body, and a specified content type
+func NewPublicQualifyMonitorV2GroupDatapointsRequestWithBody(server string, id openapi_types.UUID, groupValuesHash string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "groupValuesHash", groupValuesHash, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/monitors/" + pathParam0 + "/groups/" + pathParam1 + "/datapoints/qualify"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPublicQualifyMonitorV2GroupRequest calls the generic PublicQualifyMonitorV2Group builder with application/json body
+func NewPublicQualifyMonitorV2GroupRequest(server string, id openapi_types.UUID, groupValuesHash string, body PublicQualifyMonitorV2GroupJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPublicQualifyMonitorV2GroupRequestWithBody(server, id, groupValuesHash, "application/json", bodyReader)
+}
+
+// NewPublicQualifyMonitorV2GroupRequestWithBody constructs an http.Request for the PublicQualifyMonitorV2Group method, with any body, and a specified content type
+func NewPublicQualifyMonitorV2GroupRequestWithBody(server string, id openapi_types.UUID, groupValuesHash string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "groupValuesHash", groupValuesHash, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/monitors/" + pathParam0 + "/groups/" + pathParam1 + "/qualify"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPublicQualifyMonitorV2Request calls the generic PublicQualifyMonitorV2 builder with application/json body
+func NewPublicQualifyMonitorV2Request(server string, id openapi_types.UUID, body PublicQualifyMonitorV2JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPublicQualifyMonitorV2RequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewPublicQualifyMonitorV2RequestWithBody constructs an http.Request for the PublicQualifyMonitorV2 method, with any body, and a specified content type
+func NewPublicQualifyMonitorV2RequestWithBody(server string, id openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/monitors/" + pathParam0 + "/qualify"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPublicGetMonitorV2RunsRequest constructs an http.Request for the PublicGetMonitorV2Runs method
+func NewPublicGetMonitorV2RunsRequest(server string, id openapi_types.UUID, params *PublicGetMonitorV2RunsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/monitors/" + pathParam0 + "/runs"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ItemsPerPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "itemsPerPage", *params.ItemsPerPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedAfter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "createdAfter", *params.CreatedAfter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int64"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedBefore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "createdBefore", *params.CreatedBefore, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int64"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPublicGetMonitorV2RunRequest constructs an http.Request for the PublicGetMonitorV2Run method
+func NewPublicGetMonitorV2RunRequest(server string, id openapi_types.UUID, runId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "runId", runId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v2/monitors/" + pathParam0 + "/runs/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -49661,6 +63872,52 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/users/{id}/reset-password (the `PublicResetUserPassword` operationId).
 	PublicResetUserPasswordWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*PublicResetUserPasswordResponse, error)
 
+	// PublicCreateMonitorV2WithBodyWithResponse Create a monitor
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/monitors (the `PublicCreateMonitorV2` operationId).
+	PublicCreateMonitorV2WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicCreateMonitorV2Response, error)
+
+	// PublicCreateMonitorV2WithResponse Create a monitor
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/monitors (the `PublicCreateMonitorV2` operationId).
+	PublicCreateMonitorV2WithResponse(ctx context.Context, body PublicCreateMonitorV2JSONRequestBody, reqEditors ...RequestEditorFn) (*PublicCreateMonitorV2Response, error)
+
+	// PublicDeleteMonitorV2WithResponse Delete a monitor
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v2/monitors/{id} (the `PublicDeleteMonitorV2` operationId).
+	PublicDeleteMonitorV2WithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*PublicDeleteMonitorV2Response, error)
+
+	// PublicGetMonitorV2WithResponse Get a monitor by id
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v2/monitors/{id} (the `PublicGetMonitorV2` operationId).
+	PublicGetMonitorV2WithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*PublicGetMonitorV2Response, error)
+
+	// PublicUpdateMonitorV2WithBodyWithResponse Update a monitor
+	//
+	// Replaces the whole monitor configuration. Fields that are omitted are reset to their default value. The kind of the monitor cannot be changed.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v2/monitors/{id} (the `PublicUpdateMonitorV2` operationId).
+	PublicUpdateMonitorV2WithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicUpdateMonitorV2Response, error)
+
+	// PublicUpdateMonitorV2WithResponse Update a monitor
+	//
+	// Replaces the whole monitor configuration. Fields that are omitted are reset to their default value. The kind of the monitor cannot be changed.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v2/monitors/{id} (the `PublicUpdateMonitorV2` operationId).
+	PublicUpdateMonitorV2WithResponse(ctx context.Context, id openapi_types.UUID, body PublicUpdateMonitorV2JSONRequestBody, reqEditors ...RequestEditorFn) (*PublicUpdateMonitorV2Response, error)
+
 	// PublicGetMonitorV2DatapointsWithResponse Get the datapoints of a monitor
 	//
 	// Returns the datapoints of a monitor for a monitor run. Monitors with a group by and distribution monitors must be fetched by group with /v2/monitors/{id}/groups/{groupValuesHash}/datapoints
@@ -49670,6 +63927,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v2/monitors/{id}/datapoints (the `PublicGetMonitorV2Datapoints` operationId).
 	PublicGetMonitorV2DatapointsWithResponse(ctx context.Context, id openapi_types.UUID, params *PublicGetMonitorV2DatapointsParams, reqEditors ...RequestEditorFn) (*PublicGetMonitorV2DatapointsResponse, error)
 
+	// PublicQualifyMonitorV2DatapointsWithBodyWithResponse Qualify datapoints of a monitor
+	//
+	// Applies the same qualification to datapoints of a monitor run. Monitors with a group by and distribution monitors must be qualified by group with /v2/monitors/{id}/groups/{groupValuesHash}/datapoints/qualify. The request is rejected if any of the timestamps does not match a datapoint of the run
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/monitors/{id}/datapoints/qualify (the `PublicQualifyMonitorV2Datapoints` operationId).
+	PublicQualifyMonitorV2DatapointsWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicQualifyMonitorV2DatapointsResponse, error)
+
+	// PublicQualifyMonitorV2DatapointsWithResponse Qualify datapoints of a monitor
+	//
+	// Applies the same qualification to datapoints of a monitor run. Monitors with a group by and distribution monitors must be qualified by group with /v2/monitors/{id}/groups/{groupValuesHash}/datapoints/qualify. The request is rejected if any of the timestamps does not match a datapoint of the run
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/monitors/{id}/datapoints/qualify (the `PublicQualifyMonitorV2Datapoints` operationId).
+	PublicQualifyMonitorV2DatapointsWithResponse(ctx context.Context, id openapi_types.UUID, body PublicQualifyMonitorV2DatapointsJSONRequestBody, reqEditors ...RequestEditorFn) (*PublicQualifyMonitorV2DatapointsResponse, error)
+
 	// PublicGetMonitorV2GroupDatapointsWithResponse Get the datapoints of a monitor group
 	//
 	// Returns the datapoints of one group for a monitor run of a monitor with a group by, or of a distribution monitor. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
@@ -49678,6 +63953,78 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v2/monitors/{id}/groups/{groupValuesHash}/datapoints (the `PublicGetMonitorV2GroupDatapoints` operationId).
 	PublicGetMonitorV2GroupDatapointsWithResponse(ctx context.Context, id openapi_types.UUID, groupValuesHash string, params *PublicGetMonitorV2GroupDatapointsParams, reqEditors ...RequestEditorFn) (*PublicGetMonitorV2GroupDatapointsResponse, error)
+
+	// PublicQualifyMonitorV2GroupDatapointsWithBodyWithResponse Qualify datapoints of a monitor group
+	//
+	// Applies the same qualification to datapoints of one group of a monitor run, for a monitor with a group by or a distribution monitor. The request is rejected if any of the timestamps does not match a datapoint of the group in the run. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/monitors/{id}/groups/{groupValuesHash}/datapoints/qualify (the `PublicQualifyMonitorV2GroupDatapoints` operationId).
+	PublicQualifyMonitorV2GroupDatapointsWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, groupValuesHash string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicQualifyMonitorV2GroupDatapointsResponse, error)
+
+	// PublicQualifyMonitorV2GroupDatapointsWithResponse Qualify datapoints of a monitor group
+	//
+	// Applies the same qualification to datapoints of one group of a monitor run, for a monitor with a group by or a distribution monitor. The request is rejected if any of the timestamps does not match a datapoint of the group in the run. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/monitors/{id}/groups/{groupValuesHash}/datapoints/qualify (the `PublicQualifyMonitorV2GroupDatapoints` operationId).
+	PublicQualifyMonitorV2GroupDatapointsWithResponse(ctx context.Context, id openapi_types.UUID, groupValuesHash string, body PublicQualifyMonitorV2GroupDatapointsJSONRequestBody, reqEditors ...RequestEditorFn) (*PublicQualifyMonitorV2GroupDatapointsResponse, error)
+
+	// PublicQualifyMonitorV2GroupWithBodyWithResponse Qualify the pending anomalies of a monitor group
+	//
+	// Qualifies all the anomalies of one group of the latest run of a monitor with a group by, or of a distribution monitor, that are pending review. Anomalies on a special date are not qualified. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/monitors/{id}/groups/{groupValuesHash}/qualify (the `PublicQualifyMonitorV2Group` operationId).
+	PublicQualifyMonitorV2GroupWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, groupValuesHash string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicQualifyMonitorV2GroupResponse, error)
+
+	// PublicQualifyMonitorV2GroupWithResponse Qualify the pending anomalies of a monitor group
+	//
+	// Qualifies all the anomalies of one group of the latest run of a monitor with a group by, or of a distribution monitor, that are pending review. Anomalies on a special date are not qualified. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/monitors/{id}/groups/{groupValuesHash}/qualify (the `PublicQualifyMonitorV2Group` operationId).
+	PublicQualifyMonitorV2GroupWithResponse(ctx context.Context, id openapi_types.UUID, groupValuesHash string, body PublicQualifyMonitorV2GroupJSONRequestBody, reqEditors ...RequestEditorFn) (*PublicQualifyMonitorV2GroupResponse, error)
+
+	// PublicQualifyMonitorV2WithBodyWithResponse Qualify the pending anomalies of a monitor
+	//
+	// Qualifies all the anomalies of the latest run of a monitor that are pending review, across all groups. Anomalies on a special date are not qualified
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/monitors/{id}/qualify (the `PublicQualifyMonitorV2` operationId).
+	PublicQualifyMonitorV2WithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicQualifyMonitorV2Response, error)
+
+	// PublicQualifyMonitorV2WithResponse Qualify the pending anomalies of a monitor
+	//
+	// Qualifies all the anomalies of the latest run of a monitor that are pending review, across all groups. Anomalies on a special date are not qualified
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/monitors/{id}/qualify (the `PublicQualifyMonitorV2` operationId).
+	PublicQualifyMonitorV2WithResponse(ctx context.Context, id openapi_types.UUID, body PublicQualifyMonitorV2JSONRequestBody, reqEditors ...RequestEditorFn) (*PublicQualifyMonitorV2Response, error)
+
+	// PublicGetMonitorV2RunsWithResponse List the runs of a monitor
+	//
+	// Returns a page of the runs of a monitor, the most recent first by default
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v2/monitors/{id}/runs (the `PublicGetMonitorV2Runs` operationId).
+	PublicGetMonitorV2RunsWithResponse(ctx context.Context, id openapi_types.UUID, params *PublicGetMonitorV2RunsParams, reqEditors ...RequestEditorFn) (*PublicGetMonitorV2RunsResponse, error)
+
+	// PublicGetMonitorV2RunWithResponse Get a run of a monitor
+	//
+	// Returns a run of a monitor.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v2/monitors/{id}/runs/{runId} (the `PublicGetMonitorV2Run` operationId).
+	PublicGetMonitorV2RunWithResponse(ctx context.Context, id openapi_types.UUID, runId openapi_types.UUID, reqEditors ...RequestEditorFn) (*PublicGetMonitorV2RunResponse, error)
 
 	// PublicGetSourcesV2WithResponse Get list of sources
 	//
@@ -53790,6 +68137,324 @@ func (r PublicResetUserPasswordResponse) ContentType() string {
 	return ""
 }
 
+type PublicCreateMonitorV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *PublicGetMonitorV2Dto
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ApiProblemSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r PublicCreateMonitorV2Response) GetJSON201() *PublicGetMonitorV2Dto {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r PublicCreateMonitorV2Response) GetApplicationproblemJSON400() *ApiProblemSchema {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicCreateMonitorV2Response) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicCreateMonitorV2Response) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r PublicCreateMonitorV2Response) GetApplicationproblemJSON409() *ApiProblemSchema {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicCreateMonitorV2Response) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicCreateMonitorV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicCreateMonitorV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicCreateMonitorV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicCreateMonitorV2Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PublicDeleteMonitorV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ApiProblemSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ApiProblemSchema
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r PublicDeleteMonitorV2Response) GetApplicationproblemJSON400() *ApiProblemSchema {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicDeleteMonitorV2Response) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicDeleteMonitorV2Response) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r PublicDeleteMonitorV2Response) GetApplicationproblemJSON404() *ApiProblemSchema {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r PublicDeleteMonitorV2Response) GetApplicationproblemJSON409() *ApiProblemSchema {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicDeleteMonitorV2Response) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicDeleteMonitorV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicDeleteMonitorV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicDeleteMonitorV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicDeleteMonitorV2Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PublicGetMonitorV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PublicGetMonitorV2Dto
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ApiProblemSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ApiProblemSchema
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PublicGetMonitorV2Response) GetJSON200() *PublicGetMonitorV2Dto {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r PublicGetMonitorV2Response) GetApplicationproblemJSON400() *ApiProblemSchema {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicGetMonitorV2Response) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicGetMonitorV2Response) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r PublicGetMonitorV2Response) GetApplicationproblemJSON404() *ApiProblemSchema {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r PublicGetMonitorV2Response) GetApplicationproblemJSON409() *ApiProblemSchema {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicGetMonitorV2Response) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicGetMonitorV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicGetMonitorV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicGetMonitorV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicGetMonitorV2Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PublicUpdateMonitorV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PublicGetMonitorV2Dto
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ApiProblemSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ApiProblemSchema
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PublicUpdateMonitorV2Response) GetJSON200() *PublicGetMonitorV2Dto {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r PublicUpdateMonitorV2Response) GetApplicationproblemJSON400() *ApiProblemSchema {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicUpdateMonitorV2Response) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicUpdateMonitorV2Response) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r PublicUpdateMonitorV2Response) GetApplicationproblemJSON404() *ApiProblemSchema {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r PublicUpdateMonitorV2Response) GetApplicationproblemJSON409() *ApiProblemSchema {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicUpdateMonitorV2Response) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicUpdateMonitorV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicUpdateMonitorV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicUpdateMonitorV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicUpdateMonitorV2Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type PublicGetMonitorV2DatapointsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -53873,6 +68538,82 @@ func (r PublicGetMonitorV2DatapointsResponse) ContentType() string {
 	return ""
 }
 
+type PublicQualifyMonitorV2DatapointsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ApiProblemSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ApiProblemSchema
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r PublicQualifyMonitorV2DatapointsResponse) GetApplicationproblemJSON400() *ApiProblemSchema {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicQualifyMonitorV2DatapointsResponse) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicQualifyMonitorV2DatapointsResponse) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r PublicQualifyMonitorV2DatapointsResponse) GetApplicationproblemJSON404() *ApiProblemSchema {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r PublicQualifyMonitorV2DatapointsResponse) GetApplicationproblemJSON409() *ApiProblemSchema {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicQualifyMonitorV2DatapointsResponse) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicQualifyMonitorV2DatapointsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicQualifyMonitorV2DatapointsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicQualifyMonitorV2DatapointsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicQualifyMonitorV2DatapointsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type PublicGetMonitorV2GroupDatapointsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -53950,6 +68691,400 @@ func (r PublicGetMonitorV2GroupDatapointsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PublicGetMonitorV2GroupDatapointsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PublicQualifyMonitorV2GroupDatapointsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ApiProblemSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ApiProblemSchema
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r PublicQualifyMonitorV2GroupDatapointsResponse) GetApplicationproblemJSON400() *ApiProblemSchema {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicQualifyMonitorV2GroupDatapointsResponse) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicQualifyMonitorV2GroupDatapointsResponse) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r PublicQualifyMonitorV2GroupDatapointsResponse) GetApplicationproblemJSON404() *ApiProblemSchema {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r PublicQualifyMonitorV2GroupDatapointsResponse) GetApplicationproblemJSON409() *ApiProblemSchema {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicQualifyMonitorV2GroupDatapointsResponse) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicQualifyMonitorV2GroupDatapointsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicQualifyMonitorV2GroupDatapointsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicQualifyMonitorV2GroupDatapointsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicQualifyMonitorV2GroupDatapointsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PublicQualifyMonitorV2GroupResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ApiProblemSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ApiProblemSchema
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r PublicQualifyMonitorV2GroupResponse) GetApplicationproblemJSON400() *ApiProblemSchema {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicQualifyMonitorV2GroupResponse) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicQualifyMonitorV2GroupResponse) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r PublicQualifyMonitorV2GroupResponse) GetApplicationproblemJSON404() *ApiProblemSchema {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r PublicQualifyMonitorV2GroupResponse) GetApplicationproblemJSON409() *ApiProblemSchema {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicQualifyMonitorV2GroupResponse) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicQualifyMonitorV2GroupResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicQualifyMonitorV2GroupResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicQualifyMonitorV2GroupResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicQualifyMonitorV2GroupResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PublicQualifyMonitorV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ApiProblemSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ApiProblemSchema
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r PublicQualifyMonitorV2Response) GetApplicationproblemJSON400() *ApiProblemSchema {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicQualifyMonitorV2Response) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicQualifyMonitorV2Response) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r PublicQualifyMonitorV2Response) GetApplicationproblemJSON404() *ApiProblemSchema {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r PublicQualifyMonitorV2Response) GetApplicationproblemJSON409() *ApiProblemSchema {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicQualifyMonitorV2Response) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicQualifyMonitorV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicQualifyMonitorV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicQualifyMonitorV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicQualifyMonitorV2Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PublicGetMonitorV2RunsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PublicPageDtoPublicMonitorV2RunDto
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ApiProblemSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ApiProblemSchema
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PublicGetMonitorV2RunsResponse) GetJSON200() *PublicPageDtoPublicMonitorV2RunDto {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r PublicGetMonitorV2RunsResponse) GetApplicationproblemJSON400() *ApiProblemSchema {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicGetMonitorV2RunsResponse) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicGetMonitorV2RunsResponse) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r PublicGetMonitorV2RunsResponse) GetApplicationproblemJSON404() *ApiProblemSchema {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r PublicGetMonitorV2RunsResponse) GetApplicationproblemJSON409() *ApiProblemSchema {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicGetMonitorV2RunsResponse) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicGetMonitorV2RunsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicGetMonitorV2RunsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicGetMonitorV2RunsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicGetMonitorV2RunsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PublicGetMonitorV2RunResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PublicMonitorV2RunDto
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ApiProblemSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ApiProblemSchema
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ApiProblemSchema
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ApiProblemSchema
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *ApiProblemSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ApiProblemSchema
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PublicGetMonitorV2RunResponse) GetJSON200() *PublicMonitorV2RunDto {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r PublicGetMonitorV2RunResponse) GetApplicationproblemJSON400() *ApiProblemSchema {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r PublicGetMonitorV2RunResponse) GetApplicationproblemJSON401() *ApiProblemSchema {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r PublicGetMonitorV2RunResponse) GetApplicationproblemJSON403() *ApiProblemSchema {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r PublicGetMonitorV2RunResponse) GetApplicationproblemJSON404() *ApiProblemSchema {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r PublicGetMonitorV2RunResponse) GetApplicationproblemJSON409() *ApiProblemSchema {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r PublicGetMonitorV2RunResponse) GetApplicationproblemJSON500() *ApiProblemSchema {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r PublicGetMonitorV2RunResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublicGetMonitorV2RunResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublicGetMonitorV2RunResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublicGetMonitorV2RunResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -55952,6 +71087,88 @@ func (c *ClientWithResponses) PublicResetUserPasswordWithResponse(ctx context.Co
 	return ParsePublicResetUserPasswordResponse(rsp)
 }
 
+// PublicCreateMonitorV2WithBodyWithResponse Create a monitor
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/monitors (the `PublicCreateMonitorV2` operationId).
+func (c *ClientWithResponses) PublicCreateMonitorV2WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicCreateMonitorV2Response, error) {
+	rsp, err := c.PublicCreateMonitorV2WithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicCreateMonitorV2Response(rsp)
+}
+
+// PublicCreateMonitorV2WithResponse Create a monitor
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/monitors (the `PublicCreateMonitorV2` operationId).
+func (c *ClientWithResponses) PublicCreateMonitorV2WithResponse(ctx context.Context, body PublicCreateMonitorV2JSONRequestBody, reqEditors ...RequestEditorFn) (*PublicCreateMonitorV2Response, error) {
+	rsp, err := c.PublicCreateMonitorV2(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicCreateMonitorV2Response(rsp)
+}
+
+// PublicDeleteMonitorV2WithResponse Delete a monitor
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v2/monitors/{id} (the `PublicDeleteMonitorV2` operationId).
+func (c *ClientWithResponses) PublicDeleteMonitorV2WithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*PublicDeleteMonitorV2Response, error) {
+	rsp, err := c.PublicDeleteMonitorV2(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicDeleteMonitorV2Response(rsp)
+}
+
+// PublicGetMonitorV2WithResponse Get a monitor by id
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/monitors/{id} (the `PublicGetMonitorV2` operationId).
+func (c *ClientWithResponses) PublicGetMonitorV2WithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*PublicGetMonitorV2Response, error) {
+	rsp, err := c.PublicGetMonitorV2(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicGetMonitorV2Response(rsp)
+}
+
+// PublicUpdateMonitorV2WithBodyWithResponse Update a monitor
+//
+// Replaces the whole monitor configuration. Fields that are omitted are reset to their default value. The kind of the monitor cannot be changed.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v2/monitors/{id} (the `PublicUpdateMonitorV2` operationId).
+func (c *ClientWithResponses) PublicUpdateMonitorV2WithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicUpdateMonitorV2Response, error) {
+	rsp, err := c.PublicUpdateMonitorV2WithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicUpdateMonitorV2Response(rsp)
+}
+
+// PublicUpdateMonitorV2WithResponse Update a monitor
+//
+// Replaces the whole monitor configuration. Fields that are omitted are reset to their default value. The kind of the monitor cannot be changed.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v2/monitors/{id} (the `PublicUpdateMonitorV2` operationId).
+func (c *ClientWithResponses) PublicUpdateMonitorV2WithResponse(ctx context.Context, id openapi_types.UUID, body PublicUpdateMonitorV2JSONRequestBody, reqEditors ...RequestEditorFn) (*PublicUpdateMonitorV2Response, error) {
+	rsp, err := c.PublicUpdateMonitorV2(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicUpdateMonitorV2Response(rsp)
+}
+
 // PublicGetMonitorV2DatapointsWithResponse Get the datapoints of a monitor
 //
 // Returns the datapoints of a monitor for a monitor run. Monitors with a group by and distribution monitors must be fetched by group with /v2/monitors/{id}/groups/{groupValuesHash}/datapoints
@@ -55967,6 +71184,36 @@ func (c *ClientWithResponses) PublicGetMonitorV2DatapointsWithResponse(ctx conte
 	return ParsePublicGetMonitorV2DatapointsResponse(rsp)
 }
 
+// PublicQualifyMonitorV2DatapointsWithBodyWithResponse Qualify datapoints of a monitor
+//
+// Applies the same qualification to datapoints of a monitor run. Monitors with a group by and distribution monitors must be qualified by group with /v2/monitors/{id}/groups/{groupValuesHash}/datapoints/qualify. The request is rejected if any of the timestamps does not match a datapoint of the run
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/monitors/{id}/datapoints/qualify (the `PublicQualifyMonitorV2Datapoints` operationId).
+func (c *ClientWithResponses) PublicQualifyMonitorV2DatapointsWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicQualifyMonitorV2DatapointsResponse, error) {
+	rsp, err := c.PublicQualifyMonitorV2DatapointsWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicQualifyMonitorV2DatapointsResponse(rsp)
+}
+
+// PublicQualifyMonitorV2DatapointsWithResponse Qualify datapoints of a monitor
+//
+// Applies the same qualification to datapoints of a monitor run. Monitors with a group by and distribution monitors must be qualified by group with /v2/monitors/{id}/groups/{groupValuesHash}/datapoints/qualify. The request is rejected if any of the timestamps does not match a datapoint of the run
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/monitors/{id}/datapoints/qualify (the `PublicQualifyMonitorV2Datapoints` operationId).
+func (c *ClientWithResponses) PublicQualifyMonitorV2DatapointsWithResponse(ctx context.Context, id openapi_types.UUID, body PublicQualifyMonitorV2DatapointsJSONRequestBody, reqEditors ...RequestEditorFn) (*PublicQualifyMonitorV2DatapointsResponse, error) {
+	rsp, err := c.PublicQualifyMonitorV2Datapoints(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicQualifyMonitorV2DatapointsResponse(rsp)
+}
+
 // PublicGetMonitorV2GroupDatapointsWithResponse Get the datapoints of a monitor group
 //
 // Returns the datapoints of one group for a monitor run of a monitor with a group by, or of a distribution monitor. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
@@ -55980,6 +71227,126 @@ func (c *ClientWithResponses) PublicGetMonitorV2GroupDatapointsWithResponse(ctx 
 		return nil, err
 	}
 	return ParsePublicGetMonitorV2GroupDatapointsResponse(rsp)
+}
+
+// PublicQualifyMonitorV2GroupDatapointsWithBodyWithResponse Qualify datapoints of a monitor group
+//
+// Applies the same qualification to datapoints of one group of a monitor run, for a monitor with a group by or a distribution monitor. The request is rejected if any of the timestamps does not match a datapoint of the group in the run. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/monitors/{id}/groups/{groupValuesHash}/datapoints/qualify (the `PublicQualifyMonitorV2GroupDatapoints` operationId).
+func (c *ClientWithResponses) PublicQualifyMonitorV2GroupDatapointsWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, groupValuesHash string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicQualifyMonitorV2GroupDatapointsResponse, error) {
+	rsp, err := c.PublicQualifyMonitorV2GroupDatapointsWithBody(ctx, id, groupValuesHash, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicQualifyMonitorV2GroupDatapointsResponse(rsp)
+}
+
+// PublicQualifyMonitorV2GroupDatapointsWithResponse Qualify datapoints of a monitor group
+//
+// Applies the same qualification to datapoints of one group of a monitor run, for a monitor with a group by or a distribution monitor. The request is rejected if any of the timestamps does not match a datapoint of the group in the run. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/monitors/{id}/groups/{groupValuesHash}/datapoints/qualify (the `PublicQualifyMonitorV2GroupDatapoints` operationId).
+func (c *ClientWithResponses) PublicQualifyMonitorV2GroupDatapointsWithResponse(ctx context.Context, id openapi_types.UUID, groupValuesHash string, body PublicQualifyMonitorV2GroupDatapointsJSONRequestBody, reqEditors ...RequestEditorFn) (*PublicQualifyMonitorV2GroupDatapointsResponse, error) {
+	rsp, err := c.PublicQualifyMonitorV2GroupDatapoints(ctx, id, groupValuesHash, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicQualifyMonitorV2GroupDatapointsResponse(rsp)
+}
+
+// PublicQualifyMonitorV2GroupWithBodyWithResponse Qualify the pending anomalies of a monitor group
+//
+// Qualifies all the anomalies of one group of the latest run of a monitor with a group by, or of a distribution monitor, that are pending review. Anomalies on a special date are not qualified. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/monitors/{id}/groups/{groupValuesHash}/qualify (the `PublicQualifyMonitorV2Group` operationId).
+func (c *ClientWithResponses) PublicQualifyMonitorV2GroupWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, groupValuesHash string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicQualifyMonitorV2GroupResponse, error) {
+	rsp, err := c.PublicQualifyMonitorV2GroupWithBody(ctx, id, groupValuesHash, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicQualifyMonitorV2GroupResponse(rsp)
+}
+
+// PublicQualifyMonitorV2GroupWithResponse Qualify the pending anomalies of a monitor group
+//
+// Qualifies all the anomalies of one group of the latest run of a monitor with a group by, or of a distribution monitor, that are pending review. Anomalies on a special date are not qualified. To find the groupValuesHash of a group, use the /v1/rules/{id}/decrypt endpoint
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/monitors/{id}/groups/{groupValuesHash}/qualify (the `PublicQualifyMonitorV2Group` operationId).
+func (c *ClientWithResponses) PublicQualifyMonitorV2GroupWithResponse(ctx context.Context, id openapi_types.UUID, groupValuesHash string, body PublicQualifyMonitorV2GroupJSONRequestBody, reqEditors ...RequestEditorFn) (*PublicQualifyMonitorV2GroupResponse, error) {
+	rsp, err := c.PublicQualifyMonitorV2Group(ctx, id, groupValuesHash, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicQualifyMonitorV2GroupResponse(rsp)
+}
+
+// PublicQualifyMonitorV2WithBodyWithResponse Qualify the pending anomalies of a monitor
+//
+// Qualifies all the anomalies of the latest run of a monitor that are pending review, across all groups. Anomalies on a special date are not qualified
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/monitors/{id}/qualify (the `PublicQualifyMonitorV2` operationId).
+func (c *ClientWithResponses) PublicQualifyMonitorV2WithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublicQualifyMonitorV2Response, error) {
+	rsp, err := c.PublicQualifyMonitorV2WithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicQualifyMonitorV2Response(rsp)
+}
+
+// PublicQualifyMonitorV2WithResponse Qualify the pending anomalies of a monitor
+//
+// Qualifies all the anomalies of the latest run of a monitor that are pending review, across all groups. Anomalies on a special date are not qualified
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/monitors/{id}/qualify (the `PublicQualifyMonitorV2` operationId).
+func (c *ClientWithResponses) PublicQualifyMonitorV2WithResponse(ctx context.Context, id openapi_types.UUID, body PublicQualifyMonitorV2JSONRequestBody, reqEditors ...RequestEditorFn) (*PublicQualifyMonitorV2Response, error) {
+	rsp, err := c.PublicQualifyMonitorV2(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicQualifyMonitorV2Response(rsp)
+}
+
+// PublicGetMonitorV2RunsWithResponse List the runs of a monitor
+//
+// # Returns a page of the runs of a monitor, the most recent first by default
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/monitors/{id}/runs (the `PublicGetMonitorV2Runs` operationId).
+func (c *ClientWithResponses) PublicGetMonitorV2RunsWithResponse(ctx context.Context, id openapi_types.UUID, params *PublicGetMonitorV2RunsParams, reqEditors ...RequestEditorFn) (*PublicGetMonitorV2RunsResponse, error) {
+	rsp, err := c.PublicGetMonitorV2Runs(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicGetMonitorV2RunsResponse(rsp)
+}
+
+// PublicGetMonitorV2RunWithResponse Get a run of a monitor
+//
+// Returns a run of a monitor.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/monitors/{id}/runs/{runId} (the `PublicGetMonitorV2Run` operationId).
+func (c *ClientWithResponses) PublicGetMonitorV2RunWithResponse(ctx context.Context, id openapi_types.UUID, runId openapi_types.UUID, reqEditors ...RequestEditorFn) (*PublicGetMonitorV2RunResponse, error) {
+	rsp, err := c.PublicGetMonitorV2Run(ctx, id, runId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublicGetMonitorV2RunResponse(rsp)
 }
 
 // PublicGetSourcesV2WithResponse Get list of sources
@@ -59411,6 +74778,267 @@ func ParsePublicResetUserPasswordResponse(rsp *http.Response) (*PublicResetUserP
 	return response, nil
 }
 
+// ParsePublicCreateMonitorV2Response parses an HTTP response from a PublicCreateMonitorV2WithResponse call
+func ParsePublicCreateMonitorV2Response(rsp *http.Response) (*PublicCreateMonitorV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicCreateMonitorV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest PublicGetMonitorV2Dto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePublicDeleteMonitorV2Response parses an HTTP response from a PublicDeleteMonitorV2WithResponse call
+func ParsePublicDeleteMonitorV2Response(rsp *http.Response) (*PublicDeleteMonitorV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicDeleteMonitorV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePublicGetMonitorV2Response parses an HTTP response from a PublicGetMonitorV2WithResponse call
+func ParsePublicGetMonitorV2Response(rsp *http.Response) (*PublicGetMonitorV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicGetMonitorV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicGetMonitorV2Dto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePublicUpdateMonitorV2Response parses an HTTP response from a PublicUpdateMonitorV2WithResponse call
+func ParsePublicUpdateMonitorV2Response(rsp *http.Response) (*PublicUpdateMonitorV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicUpdateMonitorV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicGetMonitorV2Dto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParsePublicGetMonitorV2DatapointsResponse parses an HTTP response from a PublicGetMonitorV2DatapointsWithResponse call
 func ParsePublicGetMonitorV2DatapointsResponse(rsp *http.Response) (*PublicGetMonitorV2DatapointsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -59479,6 +75107,70 @@ func ParsePublicGetMonitorV2DatapointsResponse(rsp *http.Response) (*PublicGetMo
 	return response, nil
 }
 
+// ParsePublicQualifyMonitorV2DatapointsResponse parses an HTTP response from a PublicQualifyMonitorV2DatapointsWithResponse call
+func ParsePublicQualifyMonitorV2DatapointsResponse(rsp *http.Response) (*PublicQualifyMonitorV2DatapointsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicQualifyMonitorV2DatapointsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParsePublicGetMonitorV2GroupDatapointsResponse parses an HTTP response from a PublicGetMonitorV2GroupDatapointsWithResponse call
 func ParsePublicGetMonitorV2GroupDatapointsResponse(rsp *http.Response) (*PublicGetMonitorV2GroupDatapointsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -59495,6 +75187,334 @@ func ParsePublicGetMonitorV2GroupDatapointsResponse(rsp *http.Response) (*Public
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest PublicGetMonitorV2GroupDatapointsDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePublicQualifyMonitorV2GroupDatapointsResponse parses an HTTP response from a PublicQualifyMonitorV2GroupDatapointsWithResponse call
+func ParsePublicQualifyMonitorV2GroupDatapointsResponse(rsp *http.Response) (*PublicQualifyMonitorV2GroupDatapointsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicQualifyMonitorV2GroupDatapointsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePublicQualifyMonitorV2GroupResponse parses an HTTP response from a PublicQualifyMonitorV2GroupWithResponse call
+func ParsePublicQualifyMonitorV2GroupResponse(rsp *http.Response) (*PublicQualifyMonitorV2GroupResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicQualifyMonitorV2GroupResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePublicQualifyMonitorV2Response parses an HTTP response from a PublicQualifyMonitorV2WithResponse call
+func ParsePublicQualifyMonitorV2Response(rsp *http.Response) (*PublicQualifyMonitorV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicQualifyMonitorV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePublicGetMonitorV2RunsResponse parses an HTTP response from a PublicGetMonitorV2RunsWithResponse call
+func ParsePublicGetMonitorV2RunsResponse(rsp *http.Response) (*PublicGetMonitorV2RunsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicGetMonitorV2RunsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicPageDtoPublicMonitorV2RunDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ApiProblemSchema
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePublicGetMonitorV2RunResponse parses an HTTP response from a PublicGetMonitorV2RunWithResponse call
+func ParsePublicGetMonitorV2RunResponse(rsp *http.Response) (*PublicGetMonitorV2RunResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublicGetMonitorV2RunResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PublicMonitorV2RunDto
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
