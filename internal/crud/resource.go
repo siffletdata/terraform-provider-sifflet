@@ -168,6 +168,28 @@ type ResourceDefinition[M any] struct {
 	// ImportIDAttribute is the attribute that receives the ID given to `terraform import`.
 	// Defaults to "id".
 	ImportIDAttribute string
+
+	// DefaultTimeouts overrides the default timeouts (tfutils.DefaultTimeouts) of the resource, for resources whose
+	// operations are expected to take longer than usual. These are used when the configuration doesn't set the
+	// timeouts. Zero values keep the default.
+	DefaultTimeouts Timeouts
+}
+
+// Timeouts holds a timeout per operation. A zero duration means the default timeout of the operation
+// (see tfutils.DefaultTimeouts).
+type Timeouts struct {
+	Create time.Duration
+	Read   time.Duration
+	Update time.Duration
+	Delete time.Duration
+}
+
+// orDefault returns timeout, or defaultTimeout if timeout is zero.
+func orDefault(timeout time.Duration, defaultTimeout time.Duration) time.Duration {
+	if timeout == 0 {
+		return defaultTimeout
+	}
+	return timeout
 }
 
 // WithTimeouts is implemented by models with a `timeouts` attribute
@@ -238,7 +260,7 @@ func (r *Resource[M]) Create(ctx context.Context, req resource.CreateRequest, re
 		return
 	}
 
-	ctx, cancel, diags := withTimeout(ctx, &plan, timeouts.Value.Create, tfutils.DefaultTimeouts.Create)
+	ctx, cancel, diags := withTimeout(ctx, &plan, timeouts.Value.Create, orDefault(r.definition.DefaultTimeouts.Create, tfutils.DefaultTimeouts.Create))
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -267,7 +289,7 @@ func (r *Resource[M]) Read(ctx context.Context, req resource.ReadRequest, resp *
 		return
 	}
 
-	ctx, cancel, diags := withTimeout(ctx, &state, timeouts.Value.Read, tfutils.DefaultTimeouts.Read)
+	ctx, cancel, diags := withTimeout(ctx, &state, timeouts.Value.Read, orDefault(r.definition.DefaultTimeouts.Read, tfutils.DefaultTimeouts.Read))
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -301,7 +323,7 @@ func (r *Resource[M]) Update(ctx context.Context, req resource.UpdateRequest, re
 		return
 	}
 
-	ctx, cancel, diags := withTimeout(ctx, &plan, timeouts.Value.Update, tfutils.DefaultTimeouts.Update)
+	ctx, cancel, diags := withTimeout(ctx, &plan, timeouts.Value.Update, orDefault(r.definition.DefaultTimeouts.Update, tfutils.DefaultTimeouts.Update))
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -330,7 +352,7 @@ func (r *Resource[M]) Delete(ctx context.Context, req resource.DeleteRequest, re
 		return
 	}
 
-	ctx, cancel, diags := withTimeout(ctx, &state, timeouts.Value.Delete, tfutils.DefaultTimeouts.Delete)
+	ctx, cancel, diags := withTimeout(ctx, &state, timeouts.Value.Delete, orDefault(r.definition.DefaultTimeouts.Delete, tfutils.DefaultTimeouts.Delete))
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
