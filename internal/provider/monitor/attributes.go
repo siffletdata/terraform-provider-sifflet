@@ -22,13 +22,16 @@ var descriptionAttribute = mapper.Attr(schema.StringAttribute{Description: "Desc
 var severityAttribute = mapperutil.OptionalString("Severity of the monitor: `LOW`, `MODERATE`, `HIGH` or `CRITICAL`.", "LOW")
 
 var datasetsAttribute = datasetReference.setNode(schema.SetNestedAttribute{
-	Description: "Datasets used by the monitor: the monitored dataset, and every dataset referenced in the parameters or in the joins.",
-	Required:    true,
+	Description: "Datasets used by the monitor: the monitored dataset, and every dataset referenced in the parameters or in the joins. " +
+		"Defaults to the datasets referenced in the parameters and in the joins: it must be set when the parameters don't reference the monitored dataset (e.g. for a `volume` monitor). " +
+		"When it's omitted, reference each dataset in the same way (by ID or by URI) everywhere.",
+	Optional: true,
+	Computed: true,
 })
 
 var joinsAttribute = mapper.Object{
 	Schema: schema.SingleNestedAttribute{
-		Description: "Joins of the datasets, for monitors computed on several joined datasets. The joined datasets must be listed in `datasets`.",
+		Description: "Joins of the datasets, for monitors computed on several joined datasets. If `datasets` is set, the joined datasets must be listed there.",
 		Optional:    true,
 	},
 	Fields: mapper.Fields{

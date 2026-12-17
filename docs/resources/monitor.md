@@ -5,7 +5,7 @@ subcategory: ""
 description: |-
   A Sifflet monitor. A monitor checks the quality of one or several datasets, and raises incidents when it finds anomalies.
   The kind of monitor (volume, freshness, nulls, SQL query...) is chosen by setting one of the nested attributes of parameters.
-  Datasets can be referenced by ID or by URI. Every dataset used in the parameters or in the joins must also be listed in datasets.
+  Datasets can be referenced by ID or by URI. The API needs the list of all the datasets used by the monitor, in datasets: it defaults to the datasets referenced in the parameters and in the joins, so it only needs to be set when the parameters don't reference the monitored dataset (e.g. for a volume monitor).
   ~> The whole configuration of the monitor is managed by Terraform: any optional attributes that is omitted (muting, notifications, tags...) will be set to their default value on each apply, including when they were edited outside of Terraform.
   ~> Deleting a monitor deletes its history (runs, datapoints, incidents...), and so does replacing it, e.g. when changing its kind: the new monitor starts without history.
 ---
@@ -16,7 +16,7 @@ A Sifflet monitor. A monitor checks the quality of one or several datasets, and 
 
 The kind of monitor (volume, freshness, nulls, SQL query...) is chosen by setting one of the nested attributes of `parameters`.
 
-Datasets can be referenced by ID or by URI. Every dataset used in the parameters or in the joins must also be listed in `datasets`.
+Datasets can be referenced by ID or by URI. The API needs the list of all the datasets used by the monitor, in `datasets`: it defaults to the datasets referenced in the parameters and in the joins, so it only needs to be set when the parameters don't reference the monitored dataset (e.g. for a `volume` monitor).
 
 ~> The whole configuration of the monitor is managed by Terraform: any optional attributes that is omitted (muting, notifications, tags...) will be set to their default value on each apply, including when they were edited outside of Terraform.
 
@@ -46,12 +46,12 @@ resource "sifflet_monitor" "volume" {
   }
 }
 
-# A null values monitor on a column, scanned incrementally.
+# A null values monitor on a column, scanned incrementally. `datasets` is omitted: it defaults to the dataset
+# of the monitored field.
 resource "sifflet_monitor" "nulls" {
   name        = "Customer email is never empty"
   description = "Every order must have a customer email."
   severity    = "CRITICAL"
-  datasets    = [{ uri = "bigquery:my-project.my_dataset.orders" }]
   parameters = {
     nulls = {
       field = {
@@ -108,7 +108,6 @@ resource "sifflet_monitor" "sql" {
 
 ### Required
 
-- `datasets` (Attributes Set) Datasets used by the monitor: the monitored dataset, and every dataset referenced in the parameters or in the joins. (see [below for nested schema](#nestedatt--datasets))
 - `name` (String) Name of the monitor.
 - `parameters` (Attributes) Parameters of the monitor. Provide exactly one nested attribute, named after the kind of the monitor. (see [below for nested schema](#nestedatt--parameters))
 
@@ -116,9 +115,10 @@ resource "sifflet_monitor" "sql" {
 
 - `business_terms` (Attributes Set) Business glossary terms of the monitor. (see [below for nested schema](#nestedatt--business_terms))
 - `custom_metadata` (Attributes Set) Custom metadata of the monitor. For each entry, exactly one of the nested attributes, named after the type of the custom metadata, must be set. (see [below for nested schema](#nestedatt--custom_metadata))
+- `datasets` (Attributes Set) Datasets used by the monitor: the monitored dataset, and every dataset referenced in the parameters or in the joins. Defaults to the datasets referenced in the parameters and in the joins: it must be set when the parameters don't reference the monitored dataset (e.g. for a `volume` monitor). When it's omitted, reference each dataset in the same way (by ID or by URI) everywhere. (see [below for nested schema](#nestedatt--datasets))
 - `description` (String) Description of the monitor.
 - `incident_settings` (Attributes) Incident settings of the monitor. (see [below for nested schema](#nestedatt--incident_settings))
-- `joins` (Attributes) Joins of the datasets, for monitors computed on several joined datasets. The joined datasets must be listed in `datasets`. (see [below for nested schema](#nestedatt--joins))
+- `joins` (Attributes) Joins of the datasets, for monitors computed on several joined datasets. If `datasets` is set, the joined datasets must be listed there. (see [below for nested schema](#nestedatt--joins))
 - `muting` (Attributes) Muting of the monitor. Defaults to not muted. (see [below for nested schema](#nestedatt--muting))
 - `notification_settings` (Attributes) Notification settings of the monitor. Defaults to using the global notification rules. (see [below for nested schema](#nestedatt--notification_settings))
 - `schedule` (Attributes) Schedule of the monitor. If omitted, the monitor only runs when triggered manually. (see [below for nested schema](#nestedatt--schedule))
@@ -129,15 +129,6 @@ resource "sifflet_monitor" "sql" {
 ### Read-Only
 
 - `id` (String) The ID of the monitor.
-
-<a id="nestedatt--datasets"></a>
-### Nested Schema for `datasets`
-
-Optional:
-
-- `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
-
 
 <a id="nestedatt--parameters"></a>
 ### Nested Schema for `parameters`
@@ -221,7 +212,7 @@ Optional:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--average--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--average--field--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--average--field--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.average.field.dataset`
@@ -253,7 +244,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--average--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--average--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--average--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.average.group_by.flat.fields.dataset`
@@ -326,7 +317,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--average--time_window_field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--average--time_window_field--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--average--time_window_field--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.average.time_window_field.dataset`
@@ -383,7 +374,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--count_all_rows--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--count_all_rows--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--count_all_rows--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.count_all_rows.group_by.flat.fields.dataset`
@@ -456,7 +447,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--count_all_rows--time_window_field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--count_all_rows--time_window_field--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--count_all_rows--time_window_field--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.count_all_rows.time_window_field.dataset`
@@ -490,7 +481,7 @@ Optional:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--distinct_count--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--distinct_count--field--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--distinct_count--field--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.distinct_count.field.dataset`
@@ -522,7 +513,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--distinct_count--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--distinct_count--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--distinct_count--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.distinct_count.group_by.flat.fields.dataset`
@@ -595,7 +586,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--distinct_count--time_window_field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--distinct_count--time_window_field--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--distinct_count--time_window_field--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.distinct_count.time_window_field.dataset`
@@ -629,7 +620,7 @@ Optional:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--max--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--max--field--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--max--field--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.max.field.dataset`
@@ -661,7 +652,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--max--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--max--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--max--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.max.group_by.flat.fields.dataset`
@@ -734,7 +725,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--max--time_window_field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--max--time_window_field--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--max--time_window_field--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.max.time_window_field.dataset`
@@ -768,7 +759,7 @@ Optional:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--min--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--min--field--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--min--field--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.min.field.dataset`
@@ -800,7 +791,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--min--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--min--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--min--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.min.group_by.flat.fields.dataset`
@@ -873,7 +864,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--min--time_window_field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--min--time_window_field--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--min--time_window_field--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.min.time_window_field.dataset`
@@ -907,7 +898,7 @@ Optional:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--normalized_average--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--normalized_average--field--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--normalized_average--field--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.normalized_average.field.dataset`
@@ -939,7 +930,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--normalized_average--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--normalized_average--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--normalized_average--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.normalized_average.group_by.flat.fields.dataset`
@@ -1012,7 +1003,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--normalized_average--time_window_field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--normalized_average--time_window_field--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--normalized_average--time_window_field--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.normalized_average.time_window_field.dataset`
@@ -1047,7 +1038,7 @@ Optional:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--quantile--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--quantile--field--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--quantile--field--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.quantile.field.dataset`
@@ -1079,7 +1070,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--quantile--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--quantile--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--quantile--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.quantile.group_by.flat.fields.dataset`
@@ -1152,7 +1143,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--quantile--time_window_field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--quantile--time_window_field--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--quantile--time_window_field--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.quantile.time_window_field.dataset`
@@ -1186,7 +1177,7 @@ Optional:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--standard_deviation--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--standard_deviation--field--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--standard_deviation--field--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.standard_deviation.field.dataset`
@@ -1218,7 +1209,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--standard_deviation--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--standard_deviation--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--standard_deviation--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.standard_deviation.group_by.flat.fields.dataset`
@@ -1291,7 +1282,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--standard_deviation--time_window_field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--standard_deviation--time_window_field--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--standard_deviation--time_window_field--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.standard_deviation.time_window_field.dataset`
@@ -1325,7 +1316,7 @@ Optional:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--sum--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--sum--field--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--sum--field--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.sum.field.dataset`
@@ -1357,7 +1348,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--sum--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--sum--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--sum--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.sum.group_by.flat.fields.dataset`
@@ -1430,7 +1421,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--sum--time_window_field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--sum--time_window_field--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--sum--time_window_field--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.sum.time_window_field.dataset`
@@ -1464,7 +1455,7 @@ Optional:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--variance--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--variance--field--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--variance--field--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.variance.field.dataset`
@@ -1496,7 +1487,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--variance--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--variance--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--variance--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.variance.group_by.flat.fields.dataset`
@@ -1569,7 +1560,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--variance--time_window_field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--correlated_metrics--metrics--variance--time_window_field--dataset))
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--variance--time_window_field--dataset"></a>
 ### Nested Schema for `parameters.correlated_metrics.metrics.variance.time_window_field.dataset`
@@ -1782,7 +1773,7 @@ Optional:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--distribution_change--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--distribution_change--fields--dataset))
 
 <a id="nestedatt--parameters--distribution_change--fields--dataset"></a>
 ### Nested Schema for `parameters.distribution_change.fields.dataset`
@@ -1942,7 +1933,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--distribution_change--time_window--incremental_scan--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--distribution_change--time_window--incremental_scan--field--dataset))
 
 <a id="nestedatt--parameters--distribution_change--time_window--incremental_scan--field--dataset"></a>
 ### Nested Schema for `parameters.distribution_change.time_window.incremental_scan.field.dataset`
@@ -1996,7 +1987,7 @@ Optional:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--duplicates--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--duplicates--fields--dataset))
 
 <a id="nestedatt--parameters--duplicates--fields--dataset"></a>
 ### Nested Schema for `parameters.duplicates.fields.dataset`
@@ -2028,7 +2019,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--duplicates--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--duplicates--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--duplicates--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.duplicates.group_by.flat.fields.dataset`
@@ -2191,7 +2182,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--duplicates--time_window--incremental_scan--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--duplicates--time_window--incremental_scan--field--dataset))
 
 <a id="nestedatt--parameters--duplicates--time_window--incremental_scan--field--dataset"></a>
 ### Nested Schema for `parameters.duplicates.time_window.incremental_scan.field.dataset`
@@ -2255,7 +2246,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--freshness--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--freshness--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--freshness--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.freshness.group_by.flat.fields.dataset`
@@ -2396,7 +2387,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--freshness--time_window--incremental_scan--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--freshness--time_window--incremental_scan--field--dataset))
 
 <a id="nestedatt--parameters--freshness--time_window--incremental_scan--field--dataset"></a>
 ### Nested Schema for `parameters.freshness.time_window.incremental_scan.field.dataset`
@@ -2495,7 +2486,7 @@ Optional:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--is_email--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--is_email--field--dataset))
 
 <a id="nestedatt--parameters--is_email--field--dataset"></a>
 ### Nested Schema for `parameters.is_email.field.dataset`
@@ -2527,7 +2518,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--is_email--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--is_email--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--is_email--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.is_email.group_by.flat.fields.dataset`
@@ -2690,7 +2681,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--is_email--time_window--incremental_scan--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--is_email--time_window--incremental_scan--field--dataset))
 
 <a id="nestedatt--parameters--is_email--time_window--incremental_scan--field--dataset"></a>
 ### Nested Schema for `parameters.is_email.time_window.incremental_scan.field.dataset`
@@ -2744,7 +2735,7 @@ Optional:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--is_phone_number--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--is_phone_number--field--dataset))
 
 <a id="nestedatt--parameters--is_phone_number--field--dataset"></a>
 ### Nested Schema for `parameters.is_phone_number.field.dataset`
@@ -2776,7 +2767,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--is_phone_number--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--is_phone_number--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--is_phone_number--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.is_phone_number.group_by.flat.fields.dataset`
@@ -2939,7 +2930,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--is_phone_number--time_window--incremental_scan--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--is_phone_number--time_window--incremental_scan--field--dataset))
 
 <a id="nestedatt--parameters--is_phone_number--time_window--incremental_scan--field--dataset"></a>
 ### Nested Schema for `parameters.is_phone_number.time_window.incremental_scan.field.dataset`
@@ -2993,7 +2984,7 @@ Optional:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--is_uuid--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--is_uuid--field--dataset))
 
 <a id="nestedatt--parameters--is_uuid--field--dataset"></a>
 ### Nested Schema for `parameters.is_uuid.field.dataset`
@@ -3025,7 +3016,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--is_uuid--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--is_uuid--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--is_uuid--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.is_uuid.group_by.flat.fields.dataset`
@@ -3188,7 +3179,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--is_uuid--time_window--incremental_scan--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--is_uuid--time_window--incremental_scan--field--dataset))
 
 <a id="nestedatt--parameters--is_uuid--time_window--incremental_scan--field--dataset"></a>
 ### Nested Schema for `parameters.is_uuid.time_window.incremental_scan.field.dataset`
@@ -3243,7 +3234,7 @@ Optional:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--matches_regex--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--matches_regex--field--dataset))
 
 <a id="nestedatt--parameters--matches_regex--field--dataset"></a>
 ### Nested Schema for `parameters.matches_regex.field.dataset`
@@ -3275,7 +3266,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--matches_regex--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--matches_regex--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--matches_regex--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.matches_regex.group_by.flat.fields.dataset`
@@ -3438,7 +3429,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--matches_regex--time_window--incremental_scan--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--matches_regex--time_window--incremental_scan--field--dataset))
 
 <a id="nestedatt--parameters--matches_regex--time_window--incremental_scan--field--dataset"></a>
 ### Nested Schema for `parameters.matches_regex.time_window.incremental_scan.field.dataset`
@@ -3514,7 +3505,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--metrics--metric--average--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--metrics--metric--average--field--dataset))
 
 <a id="nestedatt--parameters--metrics--metric--average--field--dataset"></a>
 ### Nested Schema for `parameters.metrics.metric.average.field.dataset`
@@ -3540,7 +3531,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--metrics--metric--distinct_count--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--metrics--metric--distinct_count--field--dataset))
 
 <a id="nestedatt--parameters--metrics--metric--distinct_count--field--dataset"></a>
 ### Nested Schema for `parameters.metrics.metric.distinct_count.field.dataset`
@@ -3566,7 +3557,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--metrics--metric--max--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--metrics--metric--max--field--dataset))
 
 <a id="nestedatt--parameters--metrics--metric--max--field--dataset"></a>
 ### Nested Schema for `parameters.metrics.metric.max.field.dataset`
@@ -3592,7 +3583,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--metrics--metric--min--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--metrics--metric--min--field--dataset))
 
 <a id="nestedatt--parameters--metrics--metric--min--field--dataset"></a>
 ### Nested Schema for `parameters.metrics.metric.min.field.dataset`
@@ -3618,7 +3609,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--metrics--metric--normalized_average--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--metrics--metric--normalized_average--field--dataset))
 
 <a id="nestedatt--parameters--metrics--metric--normalized_average--field--dataset"></a>
 ### Nested Schema for `parameters.metrics.metric.normalized_average.field.dataset`
@@ -3645,7 +3636,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--metrics--metric--quantile--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--metrics--metric--quantile--field--dataset))
 
 <a id="nestedatt--parameters--metrics--metric--quantile--field--dataset"></a>
 ### Nested Schema for `parameters.metrics.metric.quantile.field.dataset`
@@ -3671,7 +3662,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--metrics--metric--standard_deviation--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--metrics--metric--standard_deviation--field--dataset))
 
 <a id="nestedatt--parameters--metrics--metric--standard_deviation--field--dataset"></a>
 ### Nested Schema for `parameters.metrics.metric.standard_deviation.field.dataset`
@@ -3697,7 +3688,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--metrics--metric--sum--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--metrics--metric--sum--field--dataset))
 
 <a id="nestedatt--parameters--metrics--metric--sum--field--dataset"></a>
 ### Nested Schema for `parameters.metrics.metric.sum.field.dataset`
@@ -3723,7 +3714,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--metrics--metric--variance--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--metrics--metric--variance--field--dataset))
 
 <a id="nestedatt--parameters--metrics--metric--variance--field--dataset"></a>
 ### Nested Schema for `parameters.metrics.metric.variance.field.dataset`
@@ -3757,7 +3748,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--metrics--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--metrics--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--metrics--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.metrics.group_by.flat.fields.dataset`
@@ -3920,7 +3911,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--metrics--time_window--incremental_scan--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--metrics--time_window--incremental_scan--field--dataset))
 
 <a id="nestedatt--parameters--metrics--time_window--incremental_scan--field--dataset"></a>
 ### Nested Schema for `parameters.metrics.time_window.incremental_scan.field.dataset`
@@ -4039,7 +4030,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--contains--compared_to--column--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--contains--compared_to--column--field--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--contains--compared_to--column--field--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.condition.condition_groups.conditions.contains.compared_to.column.field.dataset`
@@ -4067,7 +4058,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--contains--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--contains--field--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--contains--field--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.condition.condition_groups.conditions.contains.field.dataset`
@@ -4109,7 +4100,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--equals--compared_to--column--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--equals--compared_to--column--field--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--equals--compared_to--column--field--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.condition.condition_groups.conditions.equals.compared_to.column.field.dataset`
@@ -4137,7 +4128,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--equals--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--equals--field--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--equals--field--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.condition.condition_groups.conditions.equals.field.dataset`
@@ -4179,7 +4170,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--greater_than--compared_to--column--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--greater_than--compared_to--column--field--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--greater_than--compared_to--column--field--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.condition.condition_groups.conditions.greater_than.compared_to.column.field.dataset`
@@ -4207,7 +4198,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--greater_than--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--greater_than--field--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--greater_than--field--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.condition.condition_groups.conditions.greater_than.field.dataset`
@@ -4249,7 +4240,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--greater_than_or_equals--compared_to--column--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--greater_than_or_equals--compared_to--column--field--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--greater_than_or_equals--compared_to--column--field--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.condition.condition_groups.conditions.greater_than_or_equals.compared_to.column.field.dataset`
@@ -4277,7 +4268,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--greater_than_or_equals--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--greater_than_or_equals--field--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--greater_than_or_equals--field--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.condition.condition_groups.conditions.greater_than_or_equals.field.dataset`
@@ -4304,7 +4295,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--is_a_time_period_greater_than--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--is_a_time_period_greater_than--field--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--is_a_time_period_greater_than--field--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.condition.condition_groups.conditions.is_a_time_period_greater_than.field.dataset`
@@ -4340,7 +4331,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--is_a_time_period_lower_than--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--is_a_time_period_lower_than--field--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--is_a_time_period_lower_than--field--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.condition.condition_groups.conditions.is_a_time_period_lower_than.field.dataset`
@@ -4375,7 +4366,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--is_false--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--is_false--field--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--is_false--field--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.condition.condition_groups.conditions.is_false.field.dataset`
@@ -4401,7 +4392,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--is_not_null--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--is_not_null--field--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--is_not_null--field--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.condition.condition_groups.conditions.is_not_null.field.dataset`
@@ -4427,7 +4418,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--is_null--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--is_null--field--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--is_null--field--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.condition.condition_groups.conditions.is_null.field.dataset`
@@ -4453,7 +4444,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--is_true--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--is_true--field--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--is_true--field--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.condition.condition_groups.conditions.is_true.field.dataset`
@@ -4495,7 +4486,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--less_than--compared_to--column--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--less_than--compared_to--column--field--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--less_than--compared_to--column--field--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.condition.condition_groups.conditions.less_than.compared_to.column.field.dataset`
@@ -4523,7 +4514,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--less_than--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--less_than--field--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--less_than--field--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.condition.condition_groups.conditions.less_than.field.dataset`
@@ -4565,7 +4556,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--less_than_or_equals--compared_to--column--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--less_than_or_equals--compared_to--column--field--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--less_than_or_equals--compared_to--column--field--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.condition.condition_groups.conditions.less_than_or_equals.compared_to.column.field.dataset`
@@ -4593,7 +4584,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--less_than_or_equals--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--less_than_or_equals--field--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--less_than_or_equals--field--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.condition.condition_groups.conditions.less_than_or_equals.field.dataset`
@@ -4635,7 +4626,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--not_contains--compared_to--column--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--not_contains--compared_to--column--field--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--not_contains--compared_to--column--field--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.condition.condition_groups.conditions.not_contains.compared_to.column.field.dataset`
@@ -4663,7 +4654,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--not_contains--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--not_contains--field--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--not_contains--field--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.condition.condition_groups.conditions.not_contains.field.dataset`
@@ -4705,7 +4696,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--not_equals--compared_to--column--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--not_equals--compared_to--column--field--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--not_equals--compared_to--column--field--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.condition.condition_groups.conditions.not_equals.compared_to.column.field.dataset`
@@ -4733,7 +4724,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--not_equals--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--not_equals--field--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--condition--condition_groups--conditions--not_equals--field--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.condition.condition_groups.conditions.not_equals.field.dataset`
@@ -4769,7 +4760,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.group_by.flat.fields.dataset`
@@ -4932,7 +4923,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--time_window--incremental_scan--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--no_code_conditions--time_window--incremental_scan--field--dataset))
 
 <a id="nestedatt--parameters--no_code_conditions--time_window--incremental_scan--field--dataset"></a>
 ### Nested Schema for `parameters.no_code_conditions.time_window.incremental_scan.field.dataset`
@@ -4987,7 +4978,7 @@ Optional:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--nulls--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--nulls--field--dataset))
 
 <a id="nestedatt--parameters--nulls--field--dataset"></a>
 ### Nested Schema for `parameters.nulls.field.dataset`
@@ -5019,7 +5010,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--nulls--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--nulls--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--nulls--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.nulls.group_by.flat.fields.dataset`
@@ -5182,7 +5173,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--nulls--time_window--incremental_scan--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--nulls--time_window--incremental_scan--field--dataset))
 
 <a id="nestedatt--parameters--nulls--time_window--incremental_scan--field--dataset"></a>
 ### Nested Schema for `parameters.nulls.time_window.incremental_scan.field.dataset`
@@ -5295,7 +5286,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--referential_integrity--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--referential_integrity--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--referential_integrity--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.referential_integrity.group_by.flat.fields.dataset`
@@ -5458,7 +5449,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--referential_integrity--time_window--incremental_scan--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--referential_integrity--time_window--incremental_scan--field--dataset))
 
 <a id="nestedatt--parameters--referential_integrity--time_window--incremental_scan--field--dataset"></a>
 ### Nested Schema for `parameters.referential_integrity.time_window.incremental_scan.field.dataset`
@@ -5522,7 +5513,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--row_level_duplicates--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--row_level_duplicates--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--row_level_duplicates--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.row_level_duplicates.group_by.flat.fields.dataset`
@@ -5685,7 +5676,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--row_level_duplicates--time_window--incremental_scan--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--row_level_duplicates--time_window--incremental_scan--field--dataset))
 
 <a id="nestedatt--parameters--row_level_duplicates--time_window--incremental_scan--field--dataset"></a>
 ### Nested Schema for `parameters.row_level_duplicates.time_window.incremental_scan.field.dataset`
@@ -5757,7 +5748,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--sql_condition--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--sql_condition--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--sql_condition--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.sql_condition.group_by.flat.fields.dataset`
@@ -5920,7 +5911,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--sql_condition--time_window--incremental_scan--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--sql_condition--time_window--incremental_scan--field--dataset))
 
 <a id="nestedatt--parameters--sql_condition--time_window--incremental_scan--field--dataset"></a>
 ### Nested Schema for `parameters.sql_condition.time_window.incremental_scan.field.dataset`
@@ -6030,7 +6021,7 @@ Optional:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--unique--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--unique--fields--dataset))
 
 <a id="nestedatt--parameters--unique--fields--dataset"></a>
 ### Nested Schema for `parameters.unique.fields.dataset`
@@ -6062,7 +6053,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--unique--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--unique--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--unique--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.unique.group_by.flat.fields.dataset`
@@ -6180,7 +6171,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--unique--time_window--incremental_scan--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--unique--time_window--incremental_scan--field--dataset))
 
 <a id="nestedatt--parameters--unique--time_window--incremental_scan--field--dataset"></a>
 ### Nested Schema for `parameters.unique.time_window.incremental_scan.field.dataset`
@@ -6235,7 +6226,7 @@ Optional:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--value_list_validation--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--value_list_validation--field--dataset))
 
 <a id="nestedatt--parameters--value_list_validation--field--dataset"></a>
 ### Nested Schema for `parameters.value_list_validation.field.dataset`
@@ -6267,7 +6258,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--value_list_validation--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--value_list_validation--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--value_list_validation--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.value_list_validation.group_by.flat.fields.dataset`
@@ -6430,7 +6421,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--value_list_validation--time_window--incremental_scan--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--value_list_validation--time_window--incremental_scan--field--dataset))
 
 <a id="nestedatt--parameters--value_list_validation--time_window--incremental_scan--field--dataset"></a>
 ### Nested Schema for `parameters.value_list_validation.time_window.incremental_scan.field.dataset`
@@ -6485,7 +6476,7 @@ Optional:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--value_range--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--value_range--field--dataset))
 
 <a id="nestedatt--parameters--value_range--field--dataset"></a>
 ### Nested Schema for `parameters.value_range.field.dataset`
@@ -6528,7 +6519,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--value_range--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--value_range--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--value_range--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.value_range.group_by.flat.fields.dataset`
@@ -6691,7 +6682,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--value_range--time_window--incremental_scan--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--value_range--time_window--incremental_scan--field--dataset))
 
 <a id="nestedatt--parameters--value_range--time_window--incremental_scan--field--dataset"></a>
 ### Nested Schema for `parameters.value_range.time_window.incremental_scan.field.dataset`
@@ -6756,7 +6747,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--volume--group_by--flat--fields--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--volume--group_by--flat--fields--dataset))
 
 <a id="nestedatt--parameters--volume--group_by--flat--fields--dataset"></a>
 ### Nested Schema for `parameters.volume.group_by.flat.fields.dataset`
@@ -6919,7 +6910,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--parameters--volume--time_window--incremental_scan--field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--parameters--volume--time_window--incremental_scan--field--dataset))
 
 <a id="nestedatt--parameters--volume--time_window--incremental_scan--field--dataset"></a>
 ### Nested Schema for `parameters.volume.time_window.incremental_scan.field.dataset`
@@ -7009,6 +7000,15 @@ Required:
 
 
 
+<a id="nestedatt--datasets"></a>
+### Nested Schema for `datasets`
+
+Optional:
+
+- `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+
+
 <a id="nestedatt--incident_settings"></a>
 ### Nested Schema for `incident_settings`
 
@@ -7066,7 +7066,7 @@ Required:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--joins--join_steps--field_pairs--left_field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--joins--join_steps--field_pairs--left_field--dataset))
 
 <a id="nestedatt--joins--join_steps--field_pairs--left_field--dataset"></a>
 ### Nested Schema for `joins.join_steps.field_pairs.left_field.dataset`
@@ -7084,7 +7084,7 @@ Optional:
 Required:
 
 - `column` (String) Name of the column.
-- `dataset` (Attributes) Dataset of the column. It must be listed in the `datasets` of the monitor. (see [below for nested schema](#nestedatt--joins--join_steps--field_pairs--right_field--dataset))
+- `dataset` (Attributes) Dataset of the column. If `datasets` is set, it must be listed there. (see [below for nested schema](#nestedatt--joins--join_steps--field_pairs--right_field--dataset))
 
 <a id="nestedatt--joins--join_steps--field_pairs--right_field--dataset"></a>
 ### Nested Schema for `joins.join_steps.field_pairs.right_field.dataset`

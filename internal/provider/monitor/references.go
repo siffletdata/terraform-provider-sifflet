@@ -286,7 +286,7 @@ func fieldReference(s schema.SingleNestedAttribute) mapper.Object {
 		Schema: s,
 		Fields: mapper.Fields{
 			"dataset": datasetReference.node(schema.SingleNestedAttribute{
-				Description: "Dataset of the column. It must be listed in the `datasets` of the monitor.",
+				Description: "Dataset of the column. If `datasets` is set, it must be listed there.",
 				Required:    true,
 			}),
 			"column": mapper.Attr(schema.StringAttribute{Description: "Name of the column.", Required: true}),

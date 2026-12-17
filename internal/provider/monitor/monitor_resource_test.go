@@ -379,12 +379,12 @@ func TestAccMonitorReferentialIntegrity(t *testing.T) {
 	resource.Test(t, resource.TestCase{
 		ProtoV6ProviderFactories: provider.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
+			// datasets is omitted: it defaults to the datasets of both sides.
 			{
 				Config: providertests.ProviderConfig() + fmt.Sprintf(`
 					resource "sifflet_monitor" "test" {
 						name     = "%s"
 						severity = "LOW"
-						datasets = [{ uri = "%[2]s" }, { uri = "%[3]s" }]
 						parameters = {
 							referential_integrity = {
 								match_type = "LEFT_ON_RIGHT"

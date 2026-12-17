@@ -19,12 +19,12 @@ resource "sifflet_monitor" "volume" {
   }
 }
 
-# A null values monitor on a column, scanned incrementally.
+# A null values monitor on a column, scanned incrementally. `datasets` is omitted: it defaults to the dataset
+# of the monitored field.
 resource "sifflet_monitor" "nulls" {
   name        = "Customer email is never empty"
   description = "Every order must have a customer email."
   severity    = "CRITICAL"
-  datasets    = [{ uri = "bigquery:my-project.my_dataset.orders" }]
   parameters = {
     nulls = {
       field = {

@@ -17,6 +17,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
 var (
@@ -72,7 +73,7 @@ func MonitorResourceSchema(ctx context.Context) schema.Schema {
 
 The kind of monitor (volume, freshness, nulls, SQL query...) is chosen by setting one of the nested attributes of ` + "`parameters`" + `.
 
-Datasets can be referenced by ID or by URI. Every dataset used in the parameters or in the joins must also be listed in ` + "`datasets`" + `.
+Datasets can be referenced by ID or by URI. The API needs the list of all the datasets used by the monitor, in ` + "`datasets`" + `: it defaults to the datasets referenced in the parameters and in the joins, so it only needs to be set when the parameters don't reference the monitored dataset (e.g. for a ` + "`volume`" + ` monitor).
 
 ~> The whole configuration of the monitor is managed by Terraform: any optional attributes that is omitted (muting, notifications, tags...) will be set to their default value on each apply, including when they were edited outside of Terraform.
 
@@ -81,8 +82,8 @@ Datasets can be referenced by ID or by URI. Every dataset used in the parameters
 	}
 }
 
-// ModifyPlan sets the computed parameters.kind attribute based on the parameters, so that users see the
-// monitor kind in the plan before the monitor is created.
+// ModifyPlan sets the computed attributes that depend on the configuration, so that users see them in the
+// plan before the monitor is created: datasets when it's omitted, and parameters.kind.
 func (r monitorResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
 	if req.Plan.Raw.IsNull() {
 		// The resource is planned for destruction.
@@ -91,9 +92,15 @@ func (r monitorResource) ModifyPlan(ctx context.Context, req resource.ModifyPlan
 
 	var plan monitorModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
+	var configDatasets types.Set
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("datasets"), &configDatasets)...)
 	if resp.Diagnostics.HasError() {
 		return
 	}
+
+	datasets, diags := planDatasets(ctx, configDatasets, plan)
+	resp.Diagnostics.Append(diags...)
+	resp.Diagnostics.Append(resp.Plan.SetAttribute(ctx, path.Root("datasets"), datasets)...)
 
 	kind, ok := parameters.SelectedVariant(ctx, plan.Parameters)
 	if !ok {
