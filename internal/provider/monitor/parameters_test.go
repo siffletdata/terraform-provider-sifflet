@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	"terraform-provider-sifflet/internal/mapper"
+	"terraform-provider-sifflet/internal/mapper/mapperutil"
 
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
@@ -614,19 +615,30 @@ func TestEmptyCustomNotificationsAreReadAsNull(t *testing.T) {
 	response := map[string]any{"customNotifications": map[string]any{
 		"notificationDestinations": []any{}, "ticketingDestinations": []any{}, "message": nil, "customEmailSubject": nil,
 	}}
-	prior := types.ObjectNull(as[types.ObjectType](t, customNotifications.SchemaAttribute().GetType()).AttrTypes)
-	got, diags := mapper.DecodeField(context.Background(), "custom_notifications", customNotificationsAttribute, response, prior)
+	nullPrior := types.ObjectNull(as[types.ObjectType](t, customNotifications.SchemaAttribute().GetType()).AttrTypes)
+	emptyPrior, diags := mapperutil.Decode(context.Background(), customNotifications, map[string]any{"notificationDestinations": []any{}, "ticketingDestinations": []any{}}, nil)
 	if diags.HasError() {
 		t.Fatalf("unexpected diagnostics: %v", diags)
 	}
-	if !got.IsNull() {
-		t.Errorf("expected null custom notifications, got %s", got)
+	tests := []struct {
+		name     string
+		prior    attr.Value
+		wantNull bool
+	}{
+		{"not set by the user", nullPrior, true},
+		{"no prior value (import)", nil, true},
+		{"empty object set by the user", emptyPrior, false},
 	}
-
-	// When the user set them, they're read as returned by the API.
-	written, diags := mapper.DecodeField(context.Background(), "custom_notifications", customNotificationsAttribute, response, nil)
-	if diags.HasError() || written.IsNull() {
-		t.Errorf("expected custom notifications, got %s (%v)", written, diags)
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			got, diags := mapper.DecodeField(context.Background(), "custom_notifications", customNotificationsAttribute, response, test.prior)
+			if diags.HasError() {
+				t.Fatalf("unexpected diagnostics: %v", diags)
+			}
+			if got.IsNull() != test.wantNull {
+				t.Errorf("got %s, want null: %t", got, test.wantNull)
+			}
+		})
 	}
 }
 

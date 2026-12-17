@@ -156,7 +156,9 @@ var customNotificationsAttribute = mapper.Custom{
 		return mapperutil.Encode(ctx, customNotifications, value)
 	},
 	Decode: func(ctx context.Context, data any, prior attr.Value) (attr.Value, diag.Diagnostics) {
-		if prior != nil && prior.IsNull() && isEmptyCustomNotifications(data) {
+		// Without notification destinations nor message, the API returns an empty object: it's read as null, unless
+		// the configuration has an empty object. Without prior value (e.g. on import), it's read as null too.
+		if (prior == nil || prior.IsNull()) && isEmptyCustomNotifications(data) {
 			data = nil
 		}
 		return mapperutil.Decode(ctx, customNotifications, data, prior)

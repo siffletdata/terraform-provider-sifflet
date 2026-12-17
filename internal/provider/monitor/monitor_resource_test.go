@@ -98,7 +98,7 @@ func TestAccMonitorBasic(t *testing.T) {
 					resource.TestCheckResourceAttr("sifflet_monitor.test", "parameters.kind", "volume"),
 					resource.TestCheckResourceAttr("sifflet_monitor.test", "parameters.volume.threshold.dynamic.sensitivity", "25"),
 					resource.TestCheckResourceAttr("sifflet_monitor.test", "parameters.volume.time_window.full_scan.excluded_calendars.#", "0"),
-					resource.TestCheckResourceAttr("sifflet_monitor.test", "schedule.timezone", "UTC"),
+					resource.TestCheckNoResourceAttr("sifflet_monitor.test", "schedule"),
 					resource.TestCheckResourceAttr("sifflet_monitor.test", "muting.mode", "NOT_MUTED"),
 					resource.TestCheckResourceAttr("sifflet_monitor.test", "incident_settings.create_on_failure", "true"),
 					resource.TestCheckResourceAttr("sifflet_monitor.test", "notification_settings.disables_global_notifications", "false"),
@@ -312,38 +312,58 @@ func TestAccMonitorFieldMonitor(t *testing.T) {
 	})
 }
 
+// Notification destinations must exist in Sifflet, and can't be created with the API: the test only sets the
+// other attributes of custom notifications (the destinations are covered by the unit tests).
 func TestAccMonitorNotifications(t *testing.T) {
 	datasetURI, _ := testDataset(t)
 	name := providertests.RandomName()
-	email := providertests.RandomEmail()
+	config := func(notificationSettings string) string {
+		return providertests.ProviderConfig() + fmt.Sprintf(`
+			resource "sifflet_monitor" "test" {
+				name     = "%s"
+				severity = "LOW"
+				datasets = [{ uri = "%s" }]
+				parameters = {
+					freshness = {}
+				}
+				%s
+			}
+		`, name, datasetURI, notificationSettings)
+	}
 
 	resource.Test(t, resource.TestCase{
 		ProtoV6ProviderFactories: provider.TestAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: providertests.ProviderConfig() + fmt.Sprintf(`
-					resource "sifflet_monitor" "test" {
-						name     = "%s"
-						severity = "LOW"
-						datasets = [{ uri = "%s" }]
-						parameters = {
-							freshness = {}
-						}
-						notification_settings = {
-							disables_global_notifications = true
-							custom_notifications = {
-								notification_destinations = [
-									{ mail = { email = "%s" } },
-								]
-								message = "Data is late"
-							}
+				Config: config(`
+					notification_settings = {
+						disables_global_notifications = true
+						custom_notifications = {
+							message              = "Data is late"
+							custom_email_subject = "Late data"
 						}
 					}
-				`, name, datasetURI, email),
+				`),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckNoResourceAttr("sifflet_monitor.test", "parameters.freshness.threshold.dynamic"),
-					resource.TestCheckResourceAttr("sifflet_monitor.test", "notification_settings.custom_notifications.notification_destinations.0.mail.email", email),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "notification_settings.disables_global_notifications", "true"),
 					resource.TestCheckResourceAttr("sifflet_monitor.test", "notification_settings.custom_notifications.message", "Data is late"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "notification_settings.custom_notifications.custom_email_subject", "Late data"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "notification_settings.custom_notifications.notification_destinations.#", "0"),
+				),
+			},
+			{
+				ResourceName:            "sifflet_monitor.test",
+				ImportState:             true,
+				ImportStateVerify:       true,
+				ImportStateVerifyIgnore: []string{"datasets", "timeouts"},
+			},
+			// Removing the notification settings goes back to the global notification rules.
+			{
+				Config: config(""),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "notification_settings.disables_global_notifications", "false"),
+					resource.TestCheckNoResourceAttr("sifflet_monitor.test", "notification_settings.custom_notifications"),
 				),
 			},
 		},
