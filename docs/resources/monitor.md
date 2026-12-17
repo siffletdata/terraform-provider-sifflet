@@ -28,7 +28,7 @@ Datasets can be referenced by ID or by URI. Every dataset used in the parameters
 # A volume monitor using the default dynamic threshold.
 resource "sifflet_monitor" "volume" {
   name     = "Orders volume"
-  datasets = [{ uri = "snowflake://my-account.my_database.my_schema.orders" }]
+  datasets = [{ uri = "bigquery:my-project.my_dataset.orders" }]
   parameters = {
     # Pass the parameter block that matches the monitor kind.
     volume = {
@@ -51,11 +51,11 @@ resource "sifflet_monitor" "nulls" {
   name        = "Customer email is never empty"
   description = "Every order must have a customer email."
   severity    = "CRITICAL"
-  datasets    = [{ uri = "snowflake://my-account.my_database.my_schema.orders" }]
+  datasets    = [{ uri = "bigquery:my-project.my_dataset.orders" }]
   parameters = {
     nulls = {
       field = {
-        dataset = { uri = "snowflake://my-account.my_database.my_schema.orders" }
+        dataset = { uri = "bigquery:my-project.my_dataset.orders" }
         column  = "customer_email"
       }
       null_values = "NULL_AND_EMPTY"
@@ -88,7 +88,7 @@ resource "sifflet_monitor" "nulls" {
 resource "sifflet_monitor" "sql" {
   name     = "No negative amounts"
   severity = "MODERATE"
-  datasets = [{ uri = "snowflake://my-account.my_database.my_schema.orders" }]
+  datasets = [{ uri = "bigquery:my-project.my_dataset.orders" }]
   parameters = {
     sql_condition = {
       sql = "amount < 0"
@@ -136,7 +136,7 @@ resource "sifflet_monitor" "sql" {
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 <a id="nestedatt--parameters"></a>
@@ -229,7 +229,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -261,7 +261,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -334,7 +334,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -360,7 +360,7 @@ Optional:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 <a id="nestedatt--parameters--correlated_metrics--metrics--count_all_rows--group_by"></a>
@@ -391,7 +391,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -464,7 +464,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -498,7 +498,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -530,7 +530,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -603,7 +603,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -637,7 +637,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -669,7 +669,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -742,7 +742,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -776,7 +776,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -808,7 +808,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -881,7 +881,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -915,7 +915,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -947,7 +947,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -1020,7 +1020,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -1055,7 +1055,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -1087,7 +1087,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -1160,7 +1160,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -1194,7 +1194,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -1226,7 +1226,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -1299,7 +1299,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -1333,7 +1333,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -1365,7 +1365,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -1438,7 +1438,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -1472,7 +1472,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -1504,7 +1504,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -1577,7 +1577,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -1790,7 +1790,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -1950,7 +1950,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -2004,7 +2004,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -2036,7 +2036,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -2199,7 +2199,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -2263,7 +2263,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -2404,7 +2404,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -2503,7 +2503,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -2535,7 +2535,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -2698,7 +2698,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -2752,7 +2752,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -2784,7 +2784,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -2947,7 +2947,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -3001,7 +3001,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -3033,7 +3033,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -3196,7 +3196,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -3251,7 +3251,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -3283,7 +3283,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -3446,7 +3446,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -3522,7 +3522,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -3548,7 +3548,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -3574,7 +3574,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -3600,7 +3600,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -3626,7 +3626,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -3653,7 +3653,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -3679,7 +3679,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -3705,7 +3705,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -3731,7 +3731,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -3765,7 +3765,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -3928,7 +3928,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4047,7 +4047,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4075,7 +4075,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4117,7 +4117,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4145,7 +4145,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4187,7 +4187,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4215,7 +4215,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4257,7 +4257,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4285,7 +4285,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4312,7 +4312,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4348,7 +4348,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4383,7 +4383,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4409,7 +4409,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4435,7 +4435,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4461,7 +4461,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4503,7 +4503,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4531,7 +4531,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4573,7 +4573,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4601,7 +4601,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4643,7 +4643,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4671,7 +4671,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4713,7 +4713,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4741,7 +4741,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4777,7 +4777,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4940,7 +4940,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -4995,7 +4995,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -5027,7 +5027,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -5190,7 +5190,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -5249,7 +5249,7 @@ Optional:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -5271,7 +5271,7 @@ Optional:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -5303,7 +5303,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -5466,7 +5466,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -5530,7 +5530,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -5693,7 +5693,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -5765,7 +5765,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -5928,7 +5928,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -6038,7 +6038,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -6070,7 +6070,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -6188,7 +6188,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -6243,7 +6243,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -6275,7 +6275,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -6438,7 +6438,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -6493,7 +6493,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -6536,7 +6536,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -6699,7 +6699,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -6764,7 +6764,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -6927,7 +6927,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -7031,7 +7031,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 <a id="nestedatt--joins--join_steps"></a>
@@ -7049,7 +7049,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 <a id="nestedatt--joins--join_steps--field_pairs"></a>
@@ -7074,7 +7074,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 
@@ -7092,7 +7092,7 @@ Required:
 Optional:
 
 - `id` (String) ID of the dataset. Exactly one of `id` or `uri` must be set.
-- `uri` (String) URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
+- `uri` (String) URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.
 
 
 

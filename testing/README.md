@@ -2,7 +2,7 @@
 
 Some acceptance tests, such as the ones of `sifflet_monitor`, need datasets in the catalog of the Sifflet instance
 they run against. These Terraform modules set them up, once: the tests don't create them, and only reference the
-tables by URI (`bigquery://<project_id>.sifflet_tf_provider_tests.<table>`).
+tables by URI (`bigquery:<project_id>.sifflet_tf_provider_tests.<table>`).
 
 - `bigquery/` creates a BigQuery dataset with empty tables (defined in `tables.json`), and a read-only service account
   for Sifflet. Apply it once per GCP project, and again when `tables.json` changes.

@@ -254,7 +254,7 @@ var datasetReference = reference{
 	keys: []string{"id", "uri"},
 	descriptions: map[string]string{
 		"id":  "ID of the dataset. Exactly one of `id` or `uri` must be set.",
-		"uri": "URI of the dataset, e.g. `bigquery://my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.",
+		"uri": "URI of the dataset, e.g. `bigquery:my-project.my_dataset.my_table`. Exactly one of `id` or `uri` must be set.",
 	},
 	validators: []validator.Object{exactlyOneOf("id", "uri")},
 }

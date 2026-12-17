@@ -28,7 +28,7 @@ import (
 
 const (
 	datasetID  = "0199a8a5-0000-7000-8000-000000000001"
-	datasetURI = "bigquery://my-project.my_dataset.orders"
+	datasetURI = "bigquery:my-project.my_dataset.orders"
 	calendarID = "0199a8a5-0000-7000-8000-0000000000ca"
 )
 
@@ -571,7 +571,7 @@ func TestReferencesKeepTheFormWrittenByTheUser(t *testing.T) {
 		types.ObjectValueMust(datasetReference.objectType().AttrTypes, map[string]attr.Value{"id": types.StringValue("other-id"), "uri": types.StringNull()}),
 	})
 	response := map[string]any{"datasets": []any{
-		map[string]any{"id": "other-id", "uri": "bigquery://other", "name": "other"},
+		map[string]any{"id": "other-id", "uri": "bigquery:other", "name": "other"},
 		map[string]any{"id": datasetID, "uri": datasetURI, "name": "orders"},
 	}}
 	got, diags := mapper.DecodeField(context.Background(), "datasets", datasetsAttribute, response, written)

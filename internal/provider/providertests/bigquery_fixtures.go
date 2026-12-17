@@ -15,5 +15,5 @@ func BigQueryTableURI(t *testing.T, table string) string {
 	if projectID == "" {
 		t.Skip("SIFFLET_TEST_BIGQUERY_PROJECT_ID is not set, see testing/README.md")
 	}
-	return fmt.Sprintf("bigquery://%s.sifflet_tf_provider_tests.%s", projectID, table)
+	return fmt.Sprintf("bigquery:%s.sifflet_tf_provider_tests.%s", projectID, table)
 }

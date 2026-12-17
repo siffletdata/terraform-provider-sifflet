@@ -1,7 +1,7 @@
 # A volume monitor using the default dynamic threshold.
 resource "sifflet_monitor" "volume" {
   name     = "Orders volume"
-  datasets = [{ uri = "snowflake://my-account.my_database.my_schema.orders" }]
+  datasets = [{ uri = "bigquery:my-project.my_dataset.orders" }]
   parameters = {
     # Pass the parameter block that matches the monitor kind.
     volume = {
@@ -24,11 +24,11 @@ resource "sifflet_monitor" "nulls" {
   name        = "Customer email is never empty"
   description = "Every order must have a customer email."
   severity    = "CRITICAL"
-  datasets    = [{ uri = "snowflake://my-account.my_database.my_schema.orders" }]
+  datasets    = [{ uri = "bigquery:my-project.my_dataset.orders" }]
   parameters = {
     nulls = {
       field = {
-        dataset = { uri = "snowflake://my-account.my_database.my_schema.orders" }
+        dataset = { uri = "bigquery:my-project.my_dataset.orders" }
         column  = "customer_email"
       }
       null_values = "NULL_AND_EMPTY"
@@ -61,7 +61,7 @@ resource "sifflet_monitor" "nulls" {
 resource "sifflet_monitor" "sql" {
   name     = "No negative amounts"
   severity = "MODERATE"
-  datasets = [{ uri = "snowflake://my-account.my_database.my_schema.orders" }]
+  datasets = [{ uri = "bigquery:my-project.my_dataset.orders" }]
   parameters = {
     sql_condition = {
       sql = "amount < 0"
