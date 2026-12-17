@@ -1,0 +1,26 @@
+{
+  "orders": {
+    "description": "Orders, partitioned by day on created_at.",
+    "time_partitioning_field": "created_at",
+    "schema": [
+      { "name": "id", "type": "INT64", "mode": "REQUIRED" },
+      { "name": "customer_id", "type": "INT64", "mode": "NULLABLE" },
+      { "name": "amount", "type": "FLOAT64", "mode": "NULLABLE" },
+      { "name": "status", "type": "STRING", "mode": "NULLABLE" },
+      { "name": "customer_email", "type": "STRING", "mode": "NULLABLE" },
+      { "name": "order_date", "type": "DATE", "mode": "NULLABLE" },
+      { "name": "created_at", "type": "TIMESTAMP", "mode": "NULLABLE" }
+    ]
+  },
+  "customers": {
+    "description": "Customers, not partitioned.",
+    "time_partitioning_field": null,
+    "schema": [
+      { "name": "id", "type": "INT64", "mode": "REQUIRED" },
+      { "name": "email", "type": "STRING", "mode": "NULLABLE" },
+      { "name": "phone_number", "type": "STRING", "mode": "NULLABLE" },
+      { "name": "country", "type": "STRING", "mode": "NULLABLE" },
+      { "name": "created_at", "type": "TIMESTAMP", "mode": "NULLABLE" }
+    ]
+  }
+}

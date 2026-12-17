@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 	"net/http"
-	"os"
 	"strings"
 	"testing"
 
@@ -58,17 +57,11 @@ func init() {
 	})
 }
 
-// testDataset returns the URI of a dataset of the test tenant, and the name of one of its columns, on which
-// the monitors of the acceptance tests are created. Monitors need a dataset that is actually ingested from
-// a source, which the provider can't create, so the tests are skipped when they aren't configured.
+// testDataset returns the URI of the dataset on which the monitors of the acceptance tests are created, and the name
+// of one of its columns.
 func testDataset(t *testing.T) (string, string) {
 	t.Helper()
-	uri := os.Getenv("SIFFLET_ACC_MONITOR_DATASET_URI")
-	column := os.Getenv("SIFFLET_ACC_MONITOR_DATASET_COLUMN")
-	if uri == "" || column == "" {
-		t.Skip("SIFFLET_ACC_MONITOR_DATASET_URI and SIFFLET_ACC_MONITOR_DATASET_COLUMN must be set to run the monitor acceptance tests")
-	}
-	return uri, column
+	return providertests.BigQueryTableURI(t, "orders"), "customer_email"
 }
 
 func TestAccMonitorBasic(t *testing.T) {
@@ -352,6 +345,59 @@ func TestAccMonitorNotifications(t *testing.T) {
 					resource.TestCheckResourceAttr("sifflet_monitor.test", "notification_settings.custom_notifications.notification_destinations.0.mail.email", email),
 					resource.TestCheckResourceAttr("sifflet_monitor.test", "notification_settings.custom_notifications.message", "Data is late"),
 				),
+			},
+		},
+	})
+}
+
+// A monitor on two datasets.
+func TestAccMonitorReferentialIntegrity(t *testing.T) {
+	ordersURI := providertests.BigQueryTableURI(t, "orders")
+	customersURI := providertests.BigQueryTableURI(t, "customers")
+	name := providertests.RandomName()
+
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: provider.TestAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: providertests.ProviderConfig() + fmt.Sprintf(`
+					resource "sifflet_monitor" "test" {
+						name     = "%s"
+						severity = "LOW"
+						datasets = [{ uri = "%[2]s" }, { uri = "%[3]s" }]
+						parameters = {
+							referential_integrity = {
+								match_type = "LEFT_ON_RIGHT"
+								left = {
+									dataset         = { uri = "%[2]s" }
+									columns         = ["customer_id"]
+									where_statement = "status != 'CANCELLED'"
+								}
+								right = {
+									dataset = { uri = "%[3]s" }
+									columns = ["id"]
+								}
+							}
+						}
+					}
+				`, name, ordersURI, customersURI),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "datasets.#", "2"),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "parameters.referential_integrity.left.dataset.uri", ordersURI),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "parameters.referential_integrity.right.dataset.uri", customersURI),
+					resource.TestCheckResourceAttr("sifflet_monitor.test", "parameters.referential_integrity.right.columns.0", "id"),
+				),
+			},
+			{
+				ResourceName:      "sifflet_monitor.test",
+				ImportState:       true,
+				ImportStateVerify: true,
+				ImportStateVerifyIgnore: []string{
+					"datasets",
+					"parameters.referential_integrity.left.dataset",
+					"parameters.referential_integrity.right.dataset",
+					"timeouts",
+				},
 			},
 		},
 	})

@@ -90,5 +90,7 @@ jobs:
           TF_ACC: "1"
           SIFFLET_HOST: ${{ secrets.SIFFLET_TF_PROVIDER_HOST }}
           SIFFLET_TOKEN: ${{ secrets.SIFFLET_TF_PROVIDER_TOKEN }}
+          # GCP project containing BigQuery fixtures (see testing/README.md).
+          SIFFLET_TEST_BIGQUERY_PROJECT_ID: sifflet-tf-provider-tests
         run: go test -v -cover ./...
         timeout-minutes: 10
