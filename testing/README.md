@@ -22,7 +22,22 @@ Requirements:
   BigQuery with a service account key.
 - for the `sifflet` module, the `SIFFLET_HOST` and `SIFFLET_TOKEN` environment variables of the Sifflet instance, as
   for the tests. Until a release of the provider includes `sifflet_source_v2_metadata_refresh`, use a local build of the
-  provider with [development overrides](https://developer.hashicorp.com/terraform/cli/config/config-file#development-overrides-for-provider-developers).
+  provider (`go install .`) with a
+  [development override](https://developer.hashicorp.com/terraform/cli/config/config-file#development-overrides-for-provider-developers)
+  of `siffletdata/sifflet`, e.g. in a dedicated CLI configuration file, used with
+  `TF_CLI_CONFIG_FILE=/path/to/this/file`:
+
+  ```hcl
+  provider_installation {
+    dev_overrides {
+      "siffletdata/sifflet" = "/path/to/go/bin" # the output of `go env GOPATH`, followed by /bin
+    }
+    direct {}
+  }
+  ```
+
+  Keep `source = "siffletdata/sifflet"` in the module: `terraform init` still looks the provider up in its registry
+  (and downloads the published version, unused), which fails with addresses such as `hashicorp.com/edu/sifflet`.
 
 In both `bigquery/` and `sifflet/`, copy `terraform.tfvars.example` to `terraform.tfvars` and `backend.hcl.example` to
 `backend.hcl`, and fill them in. In `sifflet/backend.hcl`, use one prefix per Sifflet instance. Then:
