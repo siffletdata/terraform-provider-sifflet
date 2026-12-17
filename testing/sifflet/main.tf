@@ -45,8 +45,10 @@ resource "sifflet_credentials" "bigquery" {
 }
 
 resource "sifflet_source_v2" "bigquery" {
-  name            = local.name
-  test_connection = true
+  name = local.name
+  # The connection test of BigQuery sources without worker projects fails with an error 500 (BIG-3705). Errors are
+  # still reported by the metadata refresh below.
+  test_connection = false
   parameters = {
     bigquery = {
       project_id  = var.project_id
