@@ -220,6 +220,24 @@ func TestCreate(t *testing.T) {
 		requireTimeoutAround(t, gotTimeout, tfutils.DefaultTimeouts.Create)
 	})
 
+	t.Run("uses the default create timeout of the definition when the timeouts attribute is null", func(t *testing.T) {
+		s := timeoutsSchema(ctx)
+		plan := timeoutsModel{ID: types.StringUnknown(), Name: types.StringValue("a"), Timeouts: timeoutsValue(t, "")}
+		var gotTimeout time.Duration
+		r := NewResource(ResourceDefinition[timeoutsModel]{
+			DefaultTimeouts: Timeouts{Create: 2 * time.Hour},
+			CreateInSifflet: func(ctx context.Context, _ *apiclients.HttpClients, p timeoutsModel) (timeoutsModel, diag.Diagnostics) {
+				gotTimeout = remaining(t, ctx)
+				return timeoutsModel{ID: types.StringValue("new-id"), Name: p.Name}, nil
+			},
+		})
+
+		resp := &resource.CreateResponse{State: emptyState(ctx, s)}
+		r.Create(ctx, resource.CreateRequest{Plan: planOf(t, ctx, s, plan)}, resp)
+		requireNoError(t, resp.Diagnostics)
+		requireTimeoutAround(t, gotTimeout, 2*time.Hour)
+	})
+
 	t.Run("leaves the state untouched on error", func(t *testing.T) {
 		s := plainSchema(ctx)
 		r := NewResource(ResourceDefinition[plainModel]{CreateInSifflet: func(context.Context, *apiclients.HttpClients, plainModel) (plainModel, diag.Diagnostics) {
@@ -325,6 +343,26 @@ func TestUpdate(t *testing.T) {
 	if got.Name.ValueString() != "new" || !got.Timeouts.Equal(plan.Timeouts) {
 		t.Errorf("unexpected state %v", got)
 	}
+}
+
+func TestUpdateDefaultTimeoutOfTheDefinition(t *testing.T) {
+	ctx := context.Background()
+	s := timeoutsSchema(ctx)
+	plan := timeoutsModel{ID: types.StringValue("id"), Name: types.StringValue("new"), Timeouts: timeoutsValue(t, "")}
+
+	var gotTimeout time.Duration
+	r := NewResource(ResourceDefinition[timeoutsModel]{
+		DefaultTimeouts: Timeouts{Update: 7 * time.Minute},
+		UpdateInSifflet: func(ctx context.Context, _ *apiclients.HttpClients, p timeoutsModel) (timeoutsModel, diag.Diagnostics) {
+			gotTimeout = remaining(t, ctx)
+			return timeoutsModel{ID: p.ID, Name: p.Name}, nil
+		},
+	})
+
+	resp := &resource.UpdateResponse{State: emptyState(ctx, s)}
+	r.Update(ctx, resource.UpdateRequest{Plan: planOf(t, ctx, s, plan)}, resp)
+	requireNoError(t, resp.Diagnostics)
+	requireTimeoutAround(t, gotTimeout, 7*time.Minute)
 }
 
 func TestDelete(t *testing.T) {

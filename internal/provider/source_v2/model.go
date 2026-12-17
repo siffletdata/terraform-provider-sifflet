@@ -25,8 +25,10 @@ type sourceV2Model struct {
 	ID   types.String `tfsdk:"id"`
 	Name types.String `tfsdk:"name"`
 	// Parameters is described by the [parameters] union.
-	Parameters types.Object   `tfsdk:"parameters"`
-	Timeouts   timeouts.Value `tfsdk:"timeouts"`
+	Parameters types.Object `tfsdk:"parameters"`
+	// TestConnection only exists in Terraform: the API doesn't store it.
+	TestConnection types.Bool     `tfsdk:"test_connection"`
+	Timeouts       timeouts.Value `tfsdk:"timeouts"`
 }
 
 var (
@@ -91,9 +93,16 @@ func sourceV2ModelFromResponse(ctx context.Context, response []byte, prior sourc
 		return sourceV2Model{}, diags
 	}
 
+	// test_connection isn't returned by the API: keep the planned or prior value (false after an import).
+	testConnection := prior.TestConnection
+	if testConnection.IsNull() || testConnection.IsUnknown() {
+		testConnection = types.BoolValue(false)
+	}
+
 	return sourceV2Model{
-		ID:         types.StringValue(id),
-		Name:       types.StringValue(name),
-		Parameters: parametersObject,
+		ID:             types.StringValue(id),
+		Name:           types.StringValue(name),
+		Parameters:     parametersObject,
+		TestConnection: testConnection,
 	}, diags
 }

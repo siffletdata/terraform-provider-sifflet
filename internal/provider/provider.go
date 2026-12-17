@@ -23,6 +23,7 @@ import (
 	"terraform-provider-sifflet/internal/provider/domain"
 	"terraform-provider-sifflet/internal/provider/source"
 	"terraform-provider-sifflet/internal/provider/source_v2"
+	"terraform-provider-sifflet/internal/provider/source_v2_metadata_refresh"
 	"terraform-provider-sifflet/internal/provider/tag"
 	"terraform-provider-sifflet/internal/provider/team"
 	"terraform-provider-sifflet/internal/provider/user"
@@ -205,6 +206,7 @@ func (p *siffletProvider) DataSources(_ context.Context) []func() datasource.Dat
 		domain.DataSources(),
 		source.DataSources(),
 		source_v2.DataSources(),
+		source_v2_metadata_refresh.DataSources(),
 		tag.DataSources(),
 		team.DataSources(),
 		user.DataSources(),
@@ -219,6 +221,7 @@ func (p *siffletProvider) Resources(_ context.Context) []func() resource.Resourc
 		domain.Resources(),
 		source.Resources(),
 		source_v2.Resources(),
+		source_v2_metadata_refresh.Resources(),
 		tag.Resources(),
 		team.Resources(),
 		user.Resources(),
