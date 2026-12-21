@@ -1,0 +1,2 @@
+# Copy this file to terraform.tfvars in both bigquery/ and sifflet/ (or symlink it).
+project_id = "my-gcp-project"

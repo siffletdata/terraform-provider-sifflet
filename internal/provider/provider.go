@@ -21,6 +21,7 @@ import (
 	"terraform-provider-sifflet/internal/provider/asset"
 	"terraform-provider-sifflet/internal/provider/credentials"
 	"terraform-provider-sifflet/internal/provider/domain"
+	"terraform-provider-sifflet/internal/provider/monitor"
 	"terraform-provider-sifflet/internal/provider/source"
 	"terraform-provider-sifflet/internal/provider/source_v2"
 	"terraform-provider-sifflet/internal/provider/source_v2_metadata_refresh"
@@ -204,6 +205,7 @@ func (p *siffletProvider) DataSources(_ context.Context) []func() datasource.Dat
 		asset.DataSources(),
 		credentials.DataSources(),
 		domain.DataSources(),
+		monitor.DataSources(),
 		source.DataSources(),
 		source_v2.DataSources(),
 		source_v2_metadata_refresh.DataSources(),
@@ -219,6 +221,7 @@ func (p *siffletProvider) Resources(_ context.Context) []func() resource.Resourc
 		asset.Resources(),
 		credentials.Resources(),
 		domain.Resources(),
+		monitor.Resources(),
 		source.Resources(),
 		source_v2.Resources(),
 		source_v2_metadata_refresh.Resources(),

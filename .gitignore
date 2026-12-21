@@ -39,3 +39,7 @@ website/vendor
 
 # Keep windows files with windows line endings
 *.winfile eol=crlf
+
+# Configuration of the acceptance tests fixtures, provided by each developer (see testing/README.md)
+testing/**/terraform.tfvars
+testing/**/backend.hcl

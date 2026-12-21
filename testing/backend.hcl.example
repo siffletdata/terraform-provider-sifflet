@@ -1,0 +1,4 @@
+# Copy this file to backend.hcl in both bigquery/ and sifflet/, then run `terraform init -backend-config=backend.hcl`.
+bucket = "my-gcp-project-tfstate"
+# Use a different prefix per module, and in the sifflet module, per Sifflet instance.
+prefix = "bigquery"
