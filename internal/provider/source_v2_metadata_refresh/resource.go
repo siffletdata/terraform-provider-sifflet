@@ -50,11 +50,7 @@ func (m *metadataRefreshModel) SetTimeouts(t timeouts.Value) {
 }
 
 func (m metadataRefreshModel) sourceUUID() (uuid.UUID, diag.Diagnostics) {
-	id, err := uuid.Parse(m.SourceID.ValueString())
-	if err != nil {
-		return uuid.Nil, tfutils.ErrToDiags("Could not parse source_id as UUID", err)
-	}
-	return id, nil
+	return tfutils.ParseUUID(m.SourceID)
 }
 
 // refreshedAfter returns the parsed refreshed_after attribute, or nil when it's not set.

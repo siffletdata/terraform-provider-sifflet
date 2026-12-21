@@ -50,11 +50,7 @@ var (
 )
 
 func (m domainModel) ModelId() (uuid.UUID, diag.Diagnostics) {
-	id, err := uuid.Parse(m.Id.ValueString())
-	if err != nil {
-		return uuid.Nil, tfutils.ErrToDiags("Could not parse ID as UUID", err)
-	}
-	return id, diag.Diagnostics{}
+	return tfutils.ParseUUID(m.Id)
 }
 
 func (m domainModel) getDynamicContentDefinitionDto(ctx context.Context) (sifflet.PublicDynamicDomainContentDefinitionDto, diag.Diagnostics) {
@@ -461,11 +457,9 @@ func (m tagModel) ToDto(_ context.Context) (sifflet.PublicExternalTagReferenceDt
 	var name *string
 	if !m.Id.IsNull() && m.Id.ValueString() != "" {
 		// If an ID was provided, the DTO should not include a name or kind
-		idv, err := uuid.Parse(m.Id.ValueString())
-		if err != nil {
-			return sifflet.PublicExternalTagReferenceDto{}, diag.Diagnostics{
-				diag.NewErrorDiagnostic("Tag ID is not a valid UUID", err.Error()),
-			}
+		idv, diags := tfutils.ParseUUID(m.Id)
+		if diags.HasError() {
+			return sifflet.PublicExternalTagReferenceDto{}, diags
 		}
 		id = &idv
 	} else {

@@ -27,11 +27,7 @@ var (
 )
 
 func (m teamModel) ModelId() (uuid.UUID, diag.Diagnostics) {
-	id, err := uuid.Parse(m.Id.ValueString())
-	if err != nil {
-		return uuid.Nil, tfutils.ErrToDiags("Could not parse ID as UUID", err)
-	}
-	return id, diag.Diagnostics{}
+	return tfutils.ParseUUID(m.Id)
 }
 
 func (m teamModel) getDomainPermissionsModel() ([]domainPermissionModel, diag.Diagnostics) {
@@ -228,9 +224,9 @@ func (m *domainPermissionModel) FromDto(_ context.Context, dto sifflet.PublicTea
 }
 
 func (m domainPermissionModel) ToDto(_ context.Context) (sifflet.PublicTeamPermissionAssignmentDto, diag.Diagnostics) {
-	uid, err := uuid.Parse(m.DomainId.ValueString())
-	if err != nil {
-		return sifflet.PublicTeamPermissionAssignmentDto{}, tfutils.ErrToDiags("Could not parse domain ID as UUID", err)
+	uid, diags := tfutils.ParseUUID(m.DomainId)
+	if diags.HasError() {
+		return sifflet.PublicTeamPermissionAssignmentDto{}, diags
 	}
 	role := sifflet.PublicTeamPermissionAssignmentDtoDomainRole(m.DomainRole.ValueString())
 	return sifflet.PublicTeamPermissionAssignmentDto{
@@ -272,9 +268,9 @@ func (m *userReferenceModel) FromDto(_ context.Context, dto sifflet.PublicRefere
 func (m userReferenceModel) ToDto(_ context.Context) (sifflet.PublicReferenceByIdOrEmailDto, diag.Diagnostics) {
 	var userId *uuid.UUID
 	if !m.UserId.IsNull() && !m.UserId.IsUnknown() {
-		uid, err := uuid.Parse(m.UserId.ValueString())
-		if err != nil {
-			return sifflet.PublicReferenceByIdOrEmailDto{}, tfutils.ErrToDiags("Could not parse user ID as UUID", err)
+		uid, diags := tfutils.ParseUUID(m.UserId)
+		if diags.HasError() {
+			return sifflet.PublicReferenceByIdOrEmailDto{}, diags
 		}
 		userId = &uid
 	}

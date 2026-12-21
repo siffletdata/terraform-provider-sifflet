@@ -10,7 +10,6 @@ import (
 	"terraform-provider-sifflet/internal/crud"
 	"terraform-provider-sifflet/internal/tfutils"
 
-	"github.com/google/uuid"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
@@ -86,8 +85,7 @@ func (m schemaModel) AttributeTypes() map[string]attr.Type {
 }
 
 func readSourceV2Schemas(ctx context.Context, clients *apiclients.HttpClients, data sourceV2SchemasModel) (sourceV2SchemasModel, diag.Diagnostics) {
-	sourceId, err := uuid.Parse(data.SourceId.ValueString())
-	diags := tfutils.ErrToDiags("Could not parse ID as UUID", err)
+	sourceId, diags := tfutils.ParseUUID(data.SourceId)
 	if diags.HasError() {
 		return data, diags
 	}

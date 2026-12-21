@@ -45,11 +45,7 @@ func (m *sourceV2Model) SetTimeouts(t timeouts.Value) {
 }
 
 func (m sourceV2Model) ModelId() (uuid.UUID, diag.Diagnostics) {
-	id, err := uuid.Parse(m.ID.ValueString())
-	if err != nil {
-		return uuid.Nil, tfutils.ErrToDiags("Could not parse ID as UUID", err)
-	}
-	return id, diag.Diagnostics{}
+	return tfutils.ParseUUID(m.ID)
 }
 
 // requestBody returns the JSON body of the requests that create or update the source (both have the same

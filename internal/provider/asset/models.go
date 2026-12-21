@@ -78,9 +78,5 @@ func (m *assetModel) FromListDto(ctx context.Context, dto sifflet.PublicGetAsset
 }
 
 func (m assetModel) ModelId() (uuid.UUID, diag.Diagnostics) {
-	id, err := uuid.Parse(m.Id.ValueString())
-	if err != nil {
-		return uuid.Nil, tfutils.ErrToDiags("Could not parse ID as UUID", err)
-	}
-	return id, diag.Diagnostics{}
+	return tfutils.ParseUUID(m.Id)
 }
