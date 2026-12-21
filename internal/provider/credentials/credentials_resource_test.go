@@ -2,6 +2,7 @@ package credentials_test
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"regexp"
 	"strings"
@@ -31,16 +32,18 @@ func init() {
 			if credentials.StatusCode() != 200 {
 				return fmt.Errorf("Error listing credentials: status code %s", credentials.Status())
 			}
+			var errs []error
 			for _, creds := range credentials.JSON200.Data {
 				if strings.HasPrefix(creds.Name, providertests.AcceptanceTestPrefix()) {
 					_, err := client.PublicDeleteCredentialsWithResponse(ctx, creds.Name)
 					if err != nil {
-						return fmt.Errorf("Error deleting credential %s: %s", creds.Name, err)
+						errs = append(errs, fmt.Errorf("Error deleting credential %s: %s", creds.Name, err))
+						continue
 					}
 					fmt.Printf("Deleted dangling credential %s\n", creds.Name)
 				}
 			}
-			return nil
+			return errors.Join(errs...)
 		},
 	})
 }
