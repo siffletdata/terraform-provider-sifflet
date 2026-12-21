@@ -74,11 +74,7 @@ func (m sourceModel) AttributeTypes() map[string]attr.Type {
 }
 
 func (m sourceModel) ModelId() (uuid.UUID, diag.Diagnostics) {
-	id, err := uuid.Parse(m.ID.ValueString())
-	if err != nil {
-		return uuid.Nil, tfutils.ErrToDiags("Could not parse ID as UUID", err)
-	}
-	return id, diag.Diagnostics{}
+	return tfutils.ParseUUID(m.ID)
 }
 
 func (m sourceModel) getTags() ([]tag.PublicApiTagModel, diag.Diagnostics) {

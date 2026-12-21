@@ -28,11 +28,7 @@ var (
 )
 
 func (m userModel) ModelId() (uuid.UUID, diag.Diagnostics) {
-	id, err := uuid.Parse(m.Id.ValueString())
-	if err != nil {
-		return uuid.Nil, tfutils.ErrToDiags("Could not parse ID as UUID", err)
-	}
-	return id, diag.Diagnostics{}
+	return tfutils.ParseUUID(m.Id)
 }
 
 func (m userModel) getPermissionsModel() ([]permissionModel, diag.Diagnostics) {
@@ -180,9 +176,9 @@ func (m *permissionModel) FromDto(_ context.Context, dto sifflet.PublicUserPermi
 }
 
 func (m permissionModel) ToDto(_ context.Context) (sifflet.PublicUserPermissionAssignmentDto, diag.Diagnostics) {
-	uid, err := uuid.Parse(m.DomainId.ValueString())
-	if err != nil {
-		return sifflet.PublicUserPermissionAssignmentDto{}, tfutils.ErrToDiags("Could not parse domain ID as UUID", err)
+	uid, diags := tfutils.ParseUUID(m.DomainId)
+	if diags.HasError() {
+		return sifflet.PublicUserPermissionAssignmentDto{}, diags
 	}
 	role := sifflet.PublicUserPermissionAssignmentDtoDomainRole(m.DomainRole.ValueString())
 	return sifflet.PublicUserPermissionAssignmentDto{

@@ -3,6 +3,7 @@ package tag
 import (
 	"context"
 	"terraform-provider-sifflet/internal/model"
+	"terraform-provider-sifflet/internal/tfutils"
 
 	sifflet "terraform-provider-sifflet/internal/client"
 
@@ -28,11 +29,9 @@ func (m PublicApiTagModel) ToDto(_ context.Context) (sifflet.PublicTagReferenceD
 	var name *string
 	if !m.ID.IsNull() && m.ID.ValueString() != "" {
 		// If an ID was provided, the DTO should not include a name or kind
-		idv, err := uuid.Parse(m.ID.ValueString())
-		if err != nil {
-			return sifflet.PublicTagReferenceDto{}, diag.Diagnostics{
-				diag.NewErrorDiagnostic("Tag ID is not a valid UUID", err.Error()),
-			}
+		idv, diags := tfutils.ParseUUID(m.ID)
+		if diags.HasError() {
+			return sifflet.PublicTagReferenceDto{}, diags
 		}
 		id = &idv
 	} else {

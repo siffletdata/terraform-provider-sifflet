@@ -8,8 +8,8 @@ import (
 	"terraform-provider-sifflet/internal/apiclients"
 	sifflet "terraform-provider-sifflet/internal/client"
 	"terraform-provider-sifflet/internal/crud"
+	"terraform-provider-sifflet/internal/tfutils"
 
-	"github.com/google/uuid"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
@@ -60,13 +60,9 @@ type domainDataSourceModel struct {
 }
 
 func readDomainDataSource(ctx context.Context, clients *apiclients.HttpClients, data domainDataSourceModel) (domainDataSourceModel, diag.Diagnostics) {
-	idStr := data.Id.ValueString()
-	id, err := uuid.Parse(idStr)
-	if err != nil {
-		return data, diag.Diagnostics{diag.NewErrorDiagnostic(
-			"Unable to parse domain ID",
-			err.Error(),
-		)}
+	id, diags := tfutils.ParseUUID(data.Id)
+	if diags.HasError() {
+		return data, diags
 	}
 
 	domainResponse, _, diags := apicall.Do[sifflet.PublicGetDomainDto](ctx, "Unable to read domain",
