@@ -3,6 +3,7 @@ package source_v2_test
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"regexp"
@@ -36,23 +37,27 @@ func init() {
 			if sources.StatusCode() != 200 {
 				return fmt.Errorf("Error listing source: status code %s", sources.Status())
 			}
+			var errs []error
 			for _, source := range sources.JSON200.Data {
 				sourceId, sourceName, err := sourceIdAndName(source)
 				if err != nil {
-					return fmt.Errorf("Error reading source: %s", err)
+					errs = append(errs, fmt.Errorf("Error reading source: %s", err))
+					continue
 				}
 				if strings.HasPrefix(sourceName, providertests.AcceptanceTestPrefix()) {
 					deleteResponse, err := client.PublicDeleteSourceV2WithResponse(ctx, sourceId)
 					if err != nil {
-						return fmt.Errorf("Error deleting source %s: %s", sourceName, err)
+						errs = append(errs, fmt.Errorf("Error deleting source %s: %s", sourceName, err))
+						continue
 					}
 					if deleteResponse.StatusCode() != http.StatusNoContent {
-						return fmt.Errorf("Error deleting source: %s status code %d", deleteResponse.Status(), deleteResponse.StatusCode())
+						errs = append(errs, fmt.Errorf("Error deleting source %s: status code %d", sourceName, deleteResponse.StatusCode()))
+						continue
 					}
 					fmt.Printf("Deleted dangling source v2 with id %s and name %s\n", sourceId, sourceName)
 				}
 			}
-			return nil
+			return errors.Join(errs...)
 		},
 	})
 }
