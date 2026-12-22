@@ -173,6 +173,18 @@ To catch early some common issues that would be rejected in CI, you can install 
 pre-commit install
 ```
 
+### Release a new version
+
+Push a `vX.Y.Z` tag on `main`. CI then builds the provider and publishes a
+[GitHub release](https://github.com/siffletdata/terraform-provider-sifflet/releases).
+
+The release notes serve as the changelog. They are generated from the messages of the commits since the previous tag, so
+commit and pull request titles must follow [Conventional Commits](https://www.conventionalcommits.org/):
+
+- `feat: ...` and `fix: ...` are listed as features and bug fixes.
+- `feat!: ...`, `fix!: ...`, `chore!: ...`, etc. are listed as breaking changes.
+- Everything else (`chore`, `ci`, `docs`, `refactor`, `test`...) is listed as internal changes.
+
 ## Thanks
 
 The first version of this provider was contributed by [Benjamin Berriot](https://github.com/IIBenII). Many thanks from the Sifflet

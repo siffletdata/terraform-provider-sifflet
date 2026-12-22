@@ -57,5 +57,26 @@ release:
       name_template: '{{ .ProjectName }}_{{ .Version }}_manifest.json'
   # If you want to manually examine the release before its live, uncomment this line:
   # draft: true
+
+# Release notes are generated from the commits since the previous tag, and grouped based on
+# their Conventional Commits prefix.
 changelog:
-  disable: true
+  sort: asc
+  filters:
+    exclude:
+      # The commits brought by a merge are already listed.
+      - '^Merge '
+  groups:
+    # A commit is listed in the first group that matches.
+    - title: Breaking changes
+      regexp: '^\w+(\(.+\))?!:'
+      order: 0
+    - title: Features
+      regexp: '^feat(\(.+\))?:'
+      order: 1
+    - title: Bug fixes
+      regexp: '^fix(\(.+\))?:'
+      order: 2
+    # Everything else: chore, ci, docs, refactor, test...
+    - title: Internal changes
+      order: 999
