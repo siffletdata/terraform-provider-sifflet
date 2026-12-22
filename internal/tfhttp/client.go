@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/hashicorp/go-retryablehttp"
+	"github.com/hashicorp/terraform-plugin-log/tflog"
 )
 
 const applicationName = "terraform-provider-sifflet"
@@ -16,11 +17,17 @@ const applicationName = "terraform-provider-sifflet"
 // newTerraformHttpClient creates a new http.Client with additional configuration for use in the Terraform provider.
 // It can log HTTP requests and responses.
 func NewTerraformHttpClient(ctx context.Context, tfVersion string, providerVersion string) *http.Client {
-	c := retryablehttp.NewClient()
+	return newTerraformHttpClient(ctx, tfVersion, providerVersion, retryablehttp.NewClient())
+}
+
+// newTerraformHttpClient is NewTerraformHttpClient with a given retryable client, whose retry
+// settings (number of retries, wait times) are kept. Tests use it to shorten the waits between retries.
+func newTerraformHttpClient(ctx context.Context, tfVersion string, providerVersion string, c *retryablehttp.Client) *http.Client {
 	rt := retryablehttp.RoundTripper{Client: c}
 	c.Logger = httpLogger{ctx: ctx}
 	c.RequestLogHook = requestLogHook
 	c.ResponseLogHook = responseLogHook
+	c.ErrorHandler = errorHandler
 
 	transport := contentTypeValidatorRoundTripper{
 		next: headersRoundTripper{
@@ -36,6 +43,34 @@ func NewTerraformHttpClient(ctx context.Context, tfVersion string, providerVersi
 		Transport: transport,
 		// timeouts are provided by contexts, no global timeout here (since it's not possible to override it when a longer timeout would be needed)
 	}
+}
+
+// errorHandler is called by retryablehttp once it gives up retrying a request.
+//
+// When the last attempt received a response (a status code that is retried, such as 5xx or 429), the
+// response is returned to the caller like any other response, with its body unread, so that the
+// caller reports the status code and the error returned by the API. The default handler of
+// retryablehttp would discard it and only return "giving up after N attempt(s)".
+//
+// Otherwise (e.g. a network error), it returns an error that wraps the error of the last attempt.
+func errorHandler(resp *http.Response, err error, numTries int) (*http.Response, error) {
+	if err == nil && resp != nil {
+		tflog.Warn(resp.Request.Context(), "Giving up retrying the HTTP request, returning the last response", map[string]any{
+			"http.request.method":       resp.Request.Method,
+			"url.full":                  resp.Request.URL.Redacted(),
+			"http.response.status_code": resp.StatusCode,
+			"attempts":                  numTries,
+		})
+		return resp, nil
+	}
+
+	if resp != nil && resp.Body != nil {
+		_ = resp.Body.Close()
+	}
+	if err == nil {
+		return nil, fmt.Errorf("giving up after %d attempt(s)", numTries)
+	}
+	return nil, fmt.Errorf("giving up after %d attempt(s): %w", numTries, err)
 }
 
 func userAgent(tfVersion string, providerVersion string) string {
